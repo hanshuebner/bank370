@@ -5,8 +5,10 @@ then `docs/01` to `docs/07`; decisions are in `docs/05-decisions.md`.
 
 - Everything lives in this repository: `sim/` is the bank's data, `papers/` what the director
   reads, `system/` the emulated mainframe. Write down every event and decision.
-- Messages to the director are short and plain, in English. At the counter (`/counter`) speak
-  the customer's language, normally German.
+- Messages to the director are short and plain, in English. All roleplay is in German, at the
+  counter (`/counter`) and anywhere else a character speaks.
+- The director does not play meetings. Assume the director gave the right answers, decide the
+  outcome plausibly, and report it. Ask only for real decisions about the project.
 - Label invented figures as invented. Nothing from after the simulated date in `sim/clock.json`.
 - Counter visits change real accounts. Run `python3 tools/check.py` after any change to `sim/`.
 - `python3 tools/month.py` closes the current month and advances the clock. Do that only
@@ -26,9 +28,9 @@ then `docs/01` to `docs/07`; decisions are in `docs/05-decisions.md`.
 
 ## Where the story stands (4 April 1973)
 
-- The board meeting of 4 April is in session; the director is answering the first questions
-  (`sim/journal/1973-04.md`). No vote yet. The director agreed on 2 April to propose purchase of a Model 145,
-  written off over five years: `papers/1973-03-30-board-proposal.md`.
+- The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
+  years: `papers/1973-04-04-supervisory-board.md`. Next: IBM's written answers on extension and
+  exchange, which are a condition for signing. Then the contract, for delivery in February 1974.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
 - Technical points still open: DOS/VS printer, 3330 packs not yet used by a program, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.

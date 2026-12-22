@@ -44,8 +44,8 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 
 ## Planned next
 
-1. The board meeting on 4 April. If it agrees: the order to IBM, with written answers on
-   extending the machine and exchanging it for a larger one.
+1. IBM's written answers on extending the machine and exchanging it for a larger one. The board
+   approved the purchase on 4 April; the contract is signed only after these answers.
 2. April: Renate Falk settles in and starts the design of the savings system, which is the
    first area to go onto the computer. Common account numbers come before that.
 3. Own VM user IDs for the staff in place of the distribution's.
