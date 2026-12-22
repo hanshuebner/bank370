@@ -1,0 +1,19 @@
+{
+ "titel": "Der Zinslauf für das ganze Jahr, als Probe",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {"vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$", "sagt": "Vorführung vom 2. September 1974: der Zinslauf für das ganze Jahr, als Probe. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.", "bis": "CP READ$", "wieder": true},
+  {"vor": "CP READ$", "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.", "tippe": "logon cmsuser", "bis": "PASSWORD"},
+  {"vor": "PASSWORD", "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.", "tippe": "@kennwort", "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$", "auto": true},
+  {"nur": "RECONNECTED|CP READ$", "vor": ".", "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.", "tippe": "#cp ipl cms", "bis": "VM READ$|^CMS", "auto": true},
+  {"vor": "VM READ$|^CMS|LOGON|RUNNING$", "sagt": "Angemeldet. Noch einmal die Eingabetaste.", "bis": "^Ready", "auto": true, "wieder": true},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Zum Jahresende schreiben heute zwölf Leute drei Wochen lang Zinsen gut (Annahme). Ob die Maschine das kann, haben wir am 30. August an den echten Sparkonten geprobt, ohne sie zu verändern. Hier das Ergebnis:", "tippe": "type probe bericht"},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Kein Konto weicht ab. Zuerst taten es drei, zusammen um 1,34 DM. Die Maschine hatte recht: Diese Kunden hatten ohne Kündigung mehr als 2.000 DM abgehoben, und die Kontrollrechnung hatte die Vorschusszinsen vergessen. Jetzt der Lauf selbst, für alle 53.650 Sparkonten:", "tippe": "zinslauf"},
+  {"vor": "^Ready", "leer": true, "bis": "^KONTONUMMER, ODER ENDE", "sagt": "Das waren wenige Sekunden. Rechts steht der Saldo je Geschäftsstelle mit Zinsen, unten die Abstimmung: Differenz null. Rund 14,3 Millionen DM, wenn sich bis Dezember nichts mehr bewegt. Nun einzelne Konten:", "tippe": "zinsfrag"},
+  {"vor": "^KONTONUMMER, ODER ENDE", "bis": "^KONTONUMMER, ODER ENDE", "sagt": "Ein gewöhnliches Sparbuch. Sie können an dieser Stelle auch selbst eine Nummer eintippen.", "tippe": "10000003"},
+  {"vor": "^KONTONUMMER, ODER ENDE", "bis": "^KONTONUMMER, ODER ENDE", "sagt": "60,02 DM Zinsen. Und nun eines der drei Konten, die bei der Probe aufgefallen sind. Ohne Vorschusszinsen wären es 86,48 DM:", "tippe": "10449671"},
+  {"vor": "^KONTONUMMER, ODER ENDE", "bis": "^Ready", "sagt": "85,58 DM, 90 Pfennig weniger, wie es die Bedingungen verlangen. Das genügt.", "tippe": "ende"},
+  {"vor": "^Ready", "sagt": "Vor dem echten Lauf am 31. Dezember stellen wir den Bestand auf Band sicher; geht etwas schief, fangen wir von vorn an. Die Sparkonten gehen im Oktober in Betrieb. Wir melden uns ab.", "tippe": "cp logoff", "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"}
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 2. November: die Sparkonten im echten Betrieb."
+}

@@ -9,6 +9,7 @@
   const [say,go,again,note]=['p','.w','.v','small'].map(q=>box.querySelector(q));box.querySelector('h2').textContent='Vorführung: '+D.titel;
   let i=0,run=0,active=false;
   const rows=()=>s.text().split('\n'),mode=()=>rows()[23].slice(58).trim().replace(/\s+SIXPACK.*/,''),last=()=>(rows().slice(0,22).filter(x=>x.trim()).pop()||' ').trimEnd();
+  const all=()=>rows().slice(0,22).join('\n');         // the same question may come back: look at the whole screen
   const now=()=>{const l=last();return (l||' ')+'|'+mode()},is=re=>new RegExp(re).test(now()),more=()=>/MORE|HOLDING/.test(mode());
   const show=()=>{const d=i>=L.length;say.textContent=d?D.ende:L[i].sagt;note.textContent=d?'':`Schritt ${i+1} von ${L.length}`+(L[i].tippe&&L[i].tippe[0]!=='@'?`, getippt wird: ${L[i].tippe}`:'');go.disabled=d;go.textContent=!d&&sid&&s&&more()?'Weiter (nächster Bildschirm)':'Weiter'};
   async function line(ok){                              // an old line needs up to a minute to end
@@ -35,13 +36,13 @@
     if(x.drucker){const w=open('about:blank');try{const j=await (await fetch('../state.json')).json(),n=j.devices.find(d=>d.name===x.drucker).jobs;if(w)w.location=new URL(`../${x.drucker}/${n}`,location.href)}catch{if(w)w.close()}i++;show();return}
     if(x.leer){press('CLEAR');await wait(500)}
     if(x.tippe){s.press('HOME');s.press('ERASE');for(const c of x.tippe){s.type(c);draw();await wait(45);if(!ok())return}await wait(250)}
-    const before=last();press('ENTER');return settle({x,before,moved:false,t:Date.now()},me)
+    const before=all();press('ENTER');return settle({x,before,moved:false,t:Date.now()},me)
   }
   let waiting=null;
   async function settle(w,me){
     waiting=w;let calm=0,poke=Date.now();
     while(me===run&&sid){
-      await wait(60);if(last()!==w.before||more())w.moved=true;
+      await wait(60);if(all()!==w.before||more())w.moved=true;
       if(more()){if(w.x.auto){press('CLEAR');await wait(400);continue}say.textContent=!w.told&&w.x.mehr||'Der Bildschirm ist voll. In Ruhe lesen, dann weiter.';w.told=true;go.textContent='Weiter (nächster Bildschirm)';go.disabled=false;return}
       calm=w.moved&&!s.locked&&is(w.x.bis)?calm+1:0;
       if(calm>5){waiting=null;i++;while(i<L.length&&L[i].nur&&!is(L[i].nur))i++;show();return}

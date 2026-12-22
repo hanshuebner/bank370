@@ -44,6 +44,12 @@ your own; `pruefen` finds it in the pack of Eschenhain.
 
 To prepare it: `parallel.py 1974-06 DIR check`, `python3 system/demo/1974-07/deck.py 1974-06-27 DIR > DECK`, read it on CMSUSER, `cobol karte`, `cobol sparbuch`, `cobol tagpruef`.
 
+## 2 September 1974: rehearsal of the yearly interest run
+
+Result of the rehearsal on SPAREN, the run itself for 53,650 accounts, then single accounts. Commands: `type probe bericht`, `zinslauf`, `zinsfrag` (try `10000003` and `10449671`, end with `ende`).
+
+To prepare it: `python3 system/demo/1974-09/deck.py > DECK`, read it on CMSUSER, `cobol zinsen`, `cobol zinsfrag`. The rehearsal on the real accounts: `zinsprob` on SPAREN (writes only to disk C), punch ZINSLIST, `interest_check.py YYYY-MM FILE`.
+
 # Account inquiry, since May 1973
 
 The program KONTO prints a list of 100 real accounts and then answers questions about them
