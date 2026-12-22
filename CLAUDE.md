@@ -38,7 +38,8 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - Decided: 4.5% and daily interest on all savings from 1 January 1974 (`papers/1973-05-30-savings-rules.md`).
 - The terminals DIREKTOR and PROG1 also work in the browser. VM passwords are our own: `system/work/vm-passwords`, never in git.
 - Counter screen: `dial schalter` at a terminal, `system/counter-screen/`. After each month-end load the new balances there.
-- Waiting for the director: does every inquiry at the counter note the staff number (`papers/1973-06-28-counter-screen.md`)?
+- Decided: every inquiry at the counter notes staff number and account, for Internal Audit only (`papers/1973-06-28-counter-screen.md`).
+  Still to do: sign-on and record in the program, written agreement with the Works Council.
 - The machine room is planned: `papers/1973-05-25-machine-room.md`. The power line was applied for on 8 June; answer by the end of August.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.

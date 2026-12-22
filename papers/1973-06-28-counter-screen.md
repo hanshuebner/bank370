@@ -14,6 +14,8 @@ appear. Wrong check digits and closed accounts are refused. PF3 frees the screen
 - An answer takes about a tenth of a second. That is on our trial machine with one screen, not a promise for 50 counters.
 - We do not have IBM's CICS. The part that drives the screen is our own, about 200 lines of assembler. It serves one screen.
 
+**Decided on 2 July 1973: A, with a written agreement with the Works Council.**
+
 ## Decision needed
 
 **Does every inquiry note the staff number and the account?** Today nobody signs on, and anyone at the screen sees every balance.
