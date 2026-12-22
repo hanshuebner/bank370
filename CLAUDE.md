@@ -28,7 +28,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (1 November 1974)
+## Where the story stands (2 December 1974)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
@@ -59,7 +59,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - Network plan: 14 terminals for the head office (5 in December 1974, 9 in July 1975), a small printer per branch in 1976: `papers/1974-02-19-terminals-and-printers.md`. The counter program needs more than four places by December.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, on 2 July. Trainees since 1 November: Krüger, Seidel, Zinn; operators from 1 January: Schäfer, Wolf. From 1 February: Bender (supervisor), Reuter, Mohr (operators), Kuhn, Schulte, Wicke, Huber (keypunch).
 - Year 1973 is closed: loan losses, tax and later the dividend are entries in `sim/finance/entries.csv`. Machine and room are entered in February 1974; the dividend and the reserves in April 1974. The fall of the overdrafts from January to April was a mistake in `tools/movements.py`, corrected from May; new business loans are cheaper from April (`tools/month.py`), look again in summer.
-- Decided (48): production moves to OS/360 MVT as a guest under VM (trial passed 1 August, `system/mvt/README.md`, `papers/1974-08-01-operating-system.md`); around 1977/78 MVS on new hardware. File access and screen control always in their own subprograms. Savings go live in October under CMS as planned; current accounts are written for MVT (`system/giro/`, plan `papers/1974-10-21-current-accounts.md`, decision 51: conversion 31 March 1975, live 1 October 1975), with our own screen monitor and journal. Four more 3330 ordered for December (decision 50). Later: a function for granting loans, limited by the bank's own capital.
+- Decided (48): production moves to OS/360 MVT as a guest under VM (trial passed 1 August, `system/mvt/README.md`, `papers/1974-08-01-operating-system.md`); around 1977/78 MVS on new hardware. File access and screen control always in their own subprograms. Savings go live in October under CMS as planned; current accounts are written for MVT (`system/giro/`, plan `papers/1974-10-21-current-accounts.md`, decision 51: conversion 31 March 1975, live 1 October 1975; the evening run passed its test in November 1974, `system/giro/README.md`), with our own screen monitor and journal. Four more 3330 ordered for December (decision 50). Later: a function for granting loans, limited by the bank's own capital.
 - Technical points still open: DOS/VS printer, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
 

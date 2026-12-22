@@ -1,0 +1,1477 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 11/01/74 *** 08:11:54 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         11/01/74 08:11:41                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1177                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          1154                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 11/01/74 *** 08:11:54 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         11/01/74 08:11:41                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1177                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          1154                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+           XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XX        XX  XXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXX       XX  XXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX            XXXX      XX  XX       XX
+          XX            XX        XX  XX        XX  XX            XX XX     XX  XX        XX
+          XX            XX        XX  XX       XX   XX            XX  XX    XX  XX        XX
+          XX            XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXX      XX   XX   XX  XX        XX
+          XX     XXXXX  XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXX      XX    XX  XX  XX        XX
+          XX     XXXXX  XX        XX  XX       XX   XX            XX     XX XX  XX        XX
+          XX        XX  XX        XX  XX        XX  XX            XX      XXXX  XX        XX
+          XX        XX  XX        XX  XX        XX  XX            XX       XXX  XX       XX
+          XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXX
+           XXXXXXXXXX   XX        XX  XXXXXXXXXXX   XXXXXXXXXXXX  XX         X  XXXXXXXXX
+
+
+
+                                                         XX                                                  XXXXXXXXXX
+                                                        XXX                                                 XXXXXXXXXXXX
+                                                       XXXX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.07.56 JOB    1 -- GABEND   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 11.07.57 JOB    1 IEF403I GABEND   STARTED    TIME=11.07.57
+ 11.07.57 JOB    1 STEP: GABEND   WEG               ET=00.00.00 RC=0000
+ 11.07.57 JOB    1 STEP: GABEND   TEILEN            ET=00.00.00 RC=0000
+ 11.07.59 JOB    1 STEP: GABEND   SORT1             ET=00.00.02 RC=0000
+ 11.08.00 JOB    1 STEP: GABEND   DISPO             ET=00.00.00 RC=0000
+ 11.08.03 JOB    1 STEP: GABEND   SORT2             ET=00.00.02 RC=0000
+ 11.08.05 JOB    1 STEP: GABEND   BUCHEN            ET=00.00.02 RC=0000
+ 11.08.13 JOB    1 STEP: GABEND   SORT3             ET=00.00.07 RC=0000
+ 11.08.14 JOB    1 STEP: GABEND   DRUCK             ET=00.00.00 RC=0000
+ 11.08.14 JOB    1 IEF404I GABEND   ENDED      TIME=11.08.14
+$11.08.14 JOB    1 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      112 CARDS READ
+
+
+
+      865 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.28 MINUTES EXECUTION TIME
+//GABEND   JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    1
+//             MSGLEVEL=(1,1),REGION=1024K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=GIRO.TEIL,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D1       DD DSN=GIRO.TEILS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D2       DD DSN=GIRO.BUCH,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D3       DD DSN=GIRO.BUCHS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D4       DD DSN=GIRO.OFFEN,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D5       DD DSN=GIRO.STAMNEU,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D6       DD DSN=GIRO.AUSZUG,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D7       DD DSN=GIRO.AUSZUGS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D8       DD DSN=GIRO.DIVERSE,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR GABEND   WEG
+IEF237I 159   ALLOCATED TO D0
+IEF237I 159   ALLOCATED TO D1
+IEF237I 159   ALLOCATED TO D2
+IEF237I 159   ALLOCATED TO D3
+IEF237I 159   ALLOCATED TO D4
+IEF237I 158   ALLOCATED TO D5
+IEF237I 159   ALLOCATED TO D6
+IEF237I 158   ALLOCATED TO D7
+IEF237I 159   ALLOCATED TO D8
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.TEIL                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.TEIL                                    DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.TEILS                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.TEILS                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCH                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCH                                    DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCHS                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCHS                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.OFFEN                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.OFFEN                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMNEU                                 DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.AUSZUG                                  DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUSZUGS                                 DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.DIVERSE                                 DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /WEG     / START 34304.1107IEF374I STEP /WEG     / STOP  34304.1107 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:07:57.00   ALLOC START    11:07:57.01   MAIN REGION ---- 1024K                          *
+*   STEP NAME WEG        STEP END TIME  11:07:57.10   PGM START TIME 11:07:57.05   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.10   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0159 ------------ 0       0159 ------------ 0       0159 ------------ 0       0159 ------------ 0    *
+*   0158 ------------ 0       0159 ------------ 0       0158 ------------ 0       0159 ------------ 0                              *
+************************************************************************************************************************************
+
+//TEILEN   EXEC PGM=GIROTEIL
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//AUFTRAG  DD DSN=GIRO.AUFTRAG,DISP=SHR
+//TEIL     DD DSN=GIRO.TEIL,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR GABEND   TEILEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 159   ALLOCATED TO AUFTRAG
+IEF237I 159   ALLOCATED TO TEIL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUFTRAG                                 KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.TEIL                                    CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /TEILEN  / START 34304.1107
+IEF374I STEP /TEILEN  / STOP  34304.1107 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 11:07:57.10   ALLOC START    11:07:57.11   MAIN REGION ---- 1024K                          *
+*   STEP NAME TEILEN     STEP END TIME  11:07:57.60   PGM START TIME 11:07:57.13   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.50   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROTEIL   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0159 ---------- 712       0159 ---------- 710    *
+************************************************************************************************************************************
+
+//SORT1    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.TEIL,DISP=OLD
+//SORTOUT  DD DSN=GIRO.TEILS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)//SYSIN    DD *
+IEF236I ALLOC. FOR GABEND   SORT1
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 159   ALLOCATED TO SORTIN
+IEF237I 159   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000004       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000005       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000006       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.TEIL                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.TEILS                                   CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /SORT1   / START 34304.1107
+IEF374I STEP /SORT1   / STOP  34304.1107 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 11:07:57.60   ALLOC START    11:07:57.61   MAIN REGION ---- 1024K                          *
+*   STEP NAME SORT1      STEP END TIME  11:07:59.92   PGM START TIME 11:07:57.67   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.32   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 1308       0130 --------- 1994       0130 ---------- 657    *
+*   0159 ---------- 712       0159 ---------- 710       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//DISPO    EXEC PGM=GIRODISP,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMM,DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//TEIL     DD DSN=GIRO.TEILS,DISP=SHR
+//BUCHUNG  DD DSN=GIRO.BUCH,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//OFFEN    DD DSN=GIRO.OFFEN,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR GABEND   DISPO
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 159   ALLOCATED TO STAMALT
+IEF237I 159   ALLOCATED TO TEIL
+IEF237I 159   ALLOCATED TO BUCHUNG
+IEF237I 159   ALLOCATED TO OFFEN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMM                                   KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.TEILS                                   KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCH                                    CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.OFFEN                                   CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /DISPO   / START 34304.1107
+IEF374I STEP /DISPO   / STOP  34304.1108 CPU   0MIN 00.00SEC MAIN  66K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 11:07:59.92   ALLOC START    11:07:59.93   MAIN REGION ---- 1024K                          *
+*   STEP NAME DISPO      STEP END TIME  11:08:00.86   PGM START TIME 11:07:59.97   MAIN STORAGE ----- 66K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.94   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODISP   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 4       0722 ------------ 0       0159 ---------- 820       0159 ---------- 712    *
+*   0159 ---------- 813       0159 ------------ 6                                                                                  *
+************************************************************************************************************************************
+
+//SORT2    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.BUCH,DISP=OLD
+//SORTOUT  DD DSN=GIRO.BUCHS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR GABEND   SORT2
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 159   ALLOCATED TO SORTIN
+IEF237I 159   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000011       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000012       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000013       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.BUCH                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCHS                                   CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /SORT2   / START 34304.1108
+IEF374I STEP /SORT2   / STOP  34304.1108 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  005        STEP INIT TIME 11:08:00.87   ALLOC START    11:08:00.88   MAIN REGION ---- 1024K                          *
+*   STEP NAME SORT2      STEP END TIME  11:08:03.42   PGM START TIME 11:08:00.91   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.55   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 1804       0130 --------- 2028       0130 ---------- 562    *
+*   0159 ---------- 815       0159 ---------- 813       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//BUCHEN   EXEC PGM=GIROBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMM,DISP=SHR
+//STAMNEU  DD DSN=GIRO.STAMNEU,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
+//AUSZUG   DD DSN=GIRO.AUSZUG,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(60,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DIVERSE  DD DSN=GIRO.DIVERSE,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DATUMK   DD *
+IEF236I ALLOC. FOR GABEND   BUCHEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 159   ALLOCATED TO STAMALT
+IEF237I 159   ALLOCATED TO STAMNEU
+IEF237I 159   ALLOCATED TO BUCHUNG
+IEF237I 159   ALLOCATED TO AUSZUG
+IEF237I 159   ALLOCATED TO DIVERSE
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMM                                   KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMNEU                                 CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.BUCHS                                   KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUSZUG                                  CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.DIVERSE                                 CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /BUCHEN  / START 34304.1108
+IEF374I STEP /BUCHEN  / STOP  34304.1108 CPU   0MIN 00.00SEC MAIN  82K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  006        STEP INIT TIME 11:08:03.42   ALLOC START    11:08:03.43   MAIN REGION ---- 1024K                          *
+*   STEP NAME BUCHEN     STEP END TIME  11:08:05.53   PGM START TIME 11:08:03.47   MAIN STORAGE ----- 82K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          **   PGM NAME  GIROBUCH   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 6       0722 ------------ 0       0159 ---------- 821       0159 ---------- 819    *
+*   0159 ---------- 815       0159 --------- 2039       0159 ------------ 0       0701 ------------ 2                              *
+************************************************************************************************************************************
+
+//SORT3    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTIN   DD DSN=GIRO.AUSZUG,DISP=OLD
+//SORTOUT  DD DSN=GIRO.AUSZUGS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,(60,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR GABEND   SORT3
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 159   ALLOCATED TO SORTIN
+IEF237I 159   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000019       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000020       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS34304.T110723.RV000.GABEND.R0000021       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.AUSZUG                                  KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUSZUGS                                 CATALOGED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /SORT3   / START 34304.1108
+IEF374I STEP /SORT3   / STOP  34304.1108 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  007        STEP INIT TIME 11:08:05.53   ALLOC START    11:08:05.54   MAIN REGION ---- 1024K                          *
+*   STEP NAME SORT3      STEP END TIME  11:08:13.28   PGM START TIME 11:08:05.59   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:07.75   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 3843       0130 --------- 7488       0130 --------- 3639    *
+*   0159 --------- 2041       0159 --------- 2039       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//DRUCK    EXEC PGM=GIRODRUC,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A//AUSZUG   DD DSN=GIRO.AUSZUGS,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+//
+IEF236I ALLOC. FOR GABEND   DRUCK
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 159   ALLOCATED TO AUSZUG
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 701   ALLOCATED TO GRENZE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUSZUGS                                 KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /DRUCK   / START 34304.1108
+IEF374I STEP /DRUCK   / STOP  34304.1108 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  008        STEP INIT TIME 11:08:13.28   ALLOC START    11:08:13.29   MAIN REGION ---- 1024K                          *
+*   STEP NAME DRUCK      STEP END TIME  11:08:14.03   PGM START TIME 11:08:13.31   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.75   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODRUC   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0159 --------- 2041       0723 ---------- 409    *
+*   0701 ------------ 2                                                                                                            *
+************************************************************************************************************************************
+
+IEF375I  JOB /GABEND  / START 34304.1107
+IEF376I  JOB /GABEND  / STOP  34304.1108 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  GABEND     JOB READ TIME 11:07:00.73   JOB READ DATE 2034.304 2034/10/31 TUESDAY     JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:07:57.00   JOB INIT DATE 1934.304 1934/10/31 WEDNESDAY   JOB ELAPSED TIME  00:00:17.03   *
+*   JOB ID    JOB00001   JOB END TIME  11:08:14.03   JOB END DATE  2034.304 2034/10/31 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+AUFTRAEGE 0056768 SUMME 000005753852688
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  143460
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   56768,OUT   56768
+IER052I - EOJ
+
+BEZAHLT           56.351
+NICHT BEZAHLT        417      126.372,71
+KONTO UNBEKANNT        0
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  143460
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   65033,OUT   65033
+IER052I - EOJ
+
+ALTER BESTAND     40.911   110.301.470,28
+BUCHUNGEN, EIN    65.033    31.667.699,97
+AUSZUEGE, AUS     32.692    33.723.541,16
+IRRLAEUFER, NEU        0   108.245.629,09
+DIFFERENZ                    0,00
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  229860
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN  163109,OUT  163109
+IER052I - EOJ
+
+KONTOAUSZUEGE 0032692 ZEILEN 0163109
+EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10000100  LANDHANDEL OTTO                AUSZUG   1
+          31.10.  ALTER SALDO                        19.423,85
+          31.10.  SCHECKEINREICHUNG 00045580            820,02
+          31.10.  LOHN              00002985          1.186,00-
+          31.10.  UEBERWEISUNG      00045581          1.197,01-
+          31.10.  VERRECHN.-SCHECK  00045582            512,00-
+          31.10.  UEBERWEISUNG      00036110             33,67
+          31.10.  NEUER SALDO                        17.382,53
+
+
+          KONTO 10001875  TEXTILHAUS MAIER               AUSZUG   1
+          31.10.  ALTER SALDO                        28.411,09
+          31.10.  EINZAHLUNG        00045237          1.870,00
+          31.10.  GUTSCHRIFT        00045238            128,52
+          31.10.  GUTSCHRIFT        00045239            141,08
+          31.10.  GUTSCHRIFT        00045240            559,23
+          31.10.  GUTSCHRIFT        00045241            118,82
+          31.10.  LOHN SAMMEL       00045242          5.490,95-
+          31.10.  UEBERWEISUNG      00045243            172,82-
+          31.10.  VERRECHN.-SCHECK  00045244          1.667,63-
+          31.10.  NEUER SALDO                        23.897,34
+
+
+          KONTO 10002375  SCHLOSSEREI GEORG SCHULZE      AUSZUG   1
+          31.10.  ALTER SALDO                        25.382,25
+          31.10.  EINZAHLUNG        00041628            160,00
+          31.10.  LOHN SAMMEL       00041629          2.173,30-
+          31.10.  NEUER SALDO                        23.368,95
+
+
+          KONTO 10005188  KLEIN SCHLOSSEREI GMBH         AUSZUG   1
+          31.10.  ALTER SALDO                        46.164,22
+          31.10.  EINZAHLUNG        00043021            710,00
+          31.10.  GUTSCHRIFT        00043022            653,82
+          31.10.  GUTSCHRIFT        00043023          1.862,73
+          31.10.  LOHN              00032392            747,00-
+          31.10.  LOHN              00034559          1.156,00-
+          31.10.  LOHN SAMMEL       00043024          7.007,48-
+          31.10.  VERRECHN.-SCHECK  00047924            297,77
+          31.10.  NEUER SALDO                        40.778,06
+
+
+          KONTO 10006532  BAUMANN SPEDITION GMBH         AUSZUG   1
+          31.10.  ALTER SALDO                         7.568,44
+          31.10.  GUTSCHRIFT        00040815            417,90
+          31.10.  LOHN              00027948          1.221,00-
+          31.10.  NEUER SALDO                         6.765,34
+
+
+          KONTO 10007547  MALERBETRIEB HARTMANN          AUSZUG   1
+          31.10.  ALTER SALDO                        22.332,41
+          31.10.  LOHN SAMMEL       00039514          1.222,48-
+          31.10.  NEUER SALDO                        21.109,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10008217  DRUCKEREI VOIGT                AUSZUG   1
+          31.10.  ALTER SALDO                        23.961,64
+          31.10.  EINZAHLUNG        00044957            255,00
+          31.10.  AUSLAND EINGANG   00044958            829,50
+          31.10.  AUSLAND EINGANG   00044959            386,31
+          31.10.  LOHN              00000807            893,00-
+          31.10.  LOHN              00004135            702,60-
+          31.10.  LOHN              00005204          1.249,00-
+          31.10.  LOHN              00024281            390,00-
+          31.10.  LOHN SAMMEL       00044960          2.204,47-
+          31.10.  UEBERWEISUNG      00044961            868,10-
+          31.10.  VERRECHN.-SCHECK  00044962            531,57-
+          31.10.  NEUER SALDO                        18.593,71
+
+
+          KONTO 10009191  SCHOMBERG & SOHN, TEXTILHAUS   AUSZUG   1
+          31.10.  ALTER SALDO                        35.660,00
+          31.10.  EINZAHLUNG        00040177            765,00
+          31.10.  LOHN              00022552            392,40-
+          31.10.  VERRECHN.-SCHECK  00040178            517,43-
+          31.10.  NEUER SALDO                        35.515,17
+
+
+          KONTO 10009639  SCHWARZ & SOHN, GAERTNEREI     AUSZUG   1
+          31.10.  ALTER SALDO                        17.180,89-
+          31.10.  EINZAHLUNG        00041257          2.490,00
+          31.10.  LOHN              00003548          1.560,00-
+          31.10.  LOHN              00011384            785,00-
+          31.10.  LOHN              00014300            778,80-
+          31.10.  LOHN              00019999          1.113,00-
+          31.10.  LOHN              00030995          2.110,00-
+          31.10.  LOHN SAMMEL       00041258         24.498,98-
+          31.10.  UEBERWEISUNG      00041259            910,77-
+          31.10.  UEBERWEISUNG      00041260          1.231,43-
+          31.10.  VERRECHN.-SCHECK  00041261            240,70-
+          31.10.  UEBERWEISUNG      00041262            436,43-
+          31.10.  VERRECHN.-SCHECK  00041263          1.391,92-
+          31.10.  UEBERWEISUNG      00041264            441,09-
+          31.10.  NEUER SALDO                        50.189,01-
+
+
+          KONTO 10010815  DACHDECKEREI SCHULTE           AUSZUG   1
+          31.10.  ALTER SALDO                        46.957,70
+          31.10.  GUTSCHRIFT        00042270          1.048,96
+          31.10.  GUTSCHRIFT        00042271            205,09
+          31.10.  LOHN              00008660            393,00-
+          31.10.  LOHN              00017840            994,00-
+          31.10.  LOHN              00025964          1.691,00-
+          31.10.  LOHN              00026741            978,00-
+          31.10.  LOHN              00028240          1.287,00-
+          31.10.  LOHN SAMMEL       00042272         21.489,80-
+          31.10.  UEBERWEISUNG      00042273            305,39-
+          31.10.  VERRECHN.-SCHECK  00048886            155,84
+          31.10.  NEUER SALDO                        21.229,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10011447  BOEHM & SOHN, BAECKEREI        AUSZUG   1
+          31.10.  ALTER SALDO                         8.745,24
+          31.10.  EINZAHLUNG        00040391          2.190,00
+          31.10.  GUTSCHRIFT        00040392            350,05
+          31.10.  LOHN              00004352            655,00-
+          31.10.  LOHN              00016766          1.094,00-
+          31.10.  UEBERWEISUNG      00040393            519,80-
+          31.10.  VERRECHN.-SCHECK  00040394            541,30-
+          31.10.  EC-SCHECK         00005274            300,00
+          31.10.  NEUER SALDO                         8.775,19
+
+
+          KONTO 10012516  GASTHOF DIETRICH               AUSZUG   1
+          31.10.  ALTER SALDO                        13.681,15
+          31.10.  EINZAHLUNG        00040385          2.115,00
+          31.10.  LOHN              00000149            854,00-
+          31.10.  LOHN              00006588            844,00-
+          31.10.  LOHN              00027014            867,00-
+          31.10.  LOHN              00028946            540,60-
+          31.10.  LOHN SAMMEL       00040386         10.388,62-
+          31.10.  VERRECHN.-SCHECK  00040387          1.062,96-
+          31.10.  UEBERWEISUNG      00040388            708,00-
+          31.10.  UEBERWEISUNG      00040389            209,85-
+          31.10.  NEUER SALDO                           321,12
+
+
+          KONTO 10012532  DIETRICH GAERTNEREI GMBH       AUSZUG   1
+          31.10.  ALTER SALDO                         5.592,57-
+          31.10.  EINZAHLUNG        00046548            800,00
+          31.10.  LOHN SAMMEL       00046549          8.944,93-
+          31.10.  VERRECHN.-SCHECK  00046550            449,82-
+          31.10.  NEUER SALDO                        14.187,32-
+
+
+          KONTO 10012575  HERRMANN & SOHN, TISCHLEREI    AUSZUG   1
+          31.10.  ALTER SALDO                       109.025,68
+          31.10.  EINZAHLUNG        00042019            335,00
+          31.10.  LOHN SAMMEL       00042020          3.850,81-
+          31.10.  UEBERWEISUNG      00042021            359,61-
+          31.10.  NEUER SALDO                       105.150,26
+
+
+          KONTO 10013059  DROGERIE RUDOLF HEINRICH       AUSZUG   1
+          31.10.  ALTER SALDO                        28.085,44
+          31.10.  EINZAHLUNG        00044111          2.905,00
+          31.10.  GUTSCHRIFT        00044112             35,00
+          31.10.  LOHN              00037092            532,80-
+          31.10.  LOHN              00037321            968,00-
+          31.10.  UEBERWEISUNG      00044113          2.700,02-
+          31.10.  UEBERWEISUNG      00044114            660,23-
+          31.10.  LASTSCHRIFT       00044115          2.373,43-
+          31.10.  UEBERWEISUNG      00044116            378,20-
+          31.10.  LASTSCHRIFT       00044117          2.246,41-
+          31.10.  UEBERWEISUNG      00044118             83,77-
+          31.10.  EC-SCHECK         00034888            250,63
+          31.10.  NEUER SALDO                        21.333,21EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10014128  SIMON SCHLOSSEREI GMBH         AUSZUG   1
+          31.10.  ALTER SALDO                         2.887,25-
+          31.10.  LOHN SAMMEL       00039915          2.358,76-
+          31.10.  VERRECHN.-SCHECK  00039916            699,97-
+          31.10.  NEUER SALDO                         5.945,98-
+
+
+          KONTO 10014160  SEIDEL AUTOHAUS GMBH           AUSZUG   1
+          31.10.  ALTER SALDO                        15.455,12
+          31.10.  SCHECKEINREICHUNG 00043567          4.816,39
+          31.10.  SCHECKEINREICHUNG 00043568            935,40
+          31.10.  GUTSCHRIFT        00043569            744,92
+          31.10.  LOHN SAMMEL       00043570          4.852,33-
+          31.10.  UEBERWEISUNG      00044215          1.165,32
+          31.10.  NEUER SALDO                        18.264,82
+
+
+          KONTO 10014993  BACHMANN ELEKTRO GMBH          AUSZUG   1
+          31.10.  ALTER SALDO                        58.985,38
+          31.10.  EINZAHLUNG        00044480          3.085,00
+          31.10.  LOHN              00014846            997,00-
+          31.10.  LOHN SAMMEL       00044481          8.692,83-
+          31.10.  VERRECHN.-SCHECK  00044482             58,50-
+          31.10.  VERRECHN.-SCHECK  00044483          1.345,93-
+          31.10.  VERRECHN.-SCHECK  00044484          2.097,84-
+          31.10.  NEUER SALDO                        48.878,28
+
+
+          KONTO 10015612  SCHAEFER & SOHN, BAECKEREI     AUSZUG   1
+          31.10.  ALTER SALDO                        17.281,50
+          31.10.  EINZAHLUNG        00042093            790,00
+          31.10.  LOHN              00001650            887,00-
+          31.10.  LOHN              00005040          1.165,00-
+          31.10.  EC-SCHECK         00004281             49,13
+          31.10.  NEUER SALDO                        16.068,63
+
+
+          KONTO 10016554  FRANK & SOHN, TEXTILHAUS       AUSZUG   1
+          31.10.  ALTER SALDO                        40.234,88
+          31.10.  EINZAHLUNG        00044775          1.670,00
+          31.10.  SCHECKEINREICHUNG 00044776            276,31
+          31.10.  LOHN SAMMEL       00044777          6.650,24-
+          31.10.  UEBERWEISUNG      00044778            373,25-
+          31.10.  VERRECHN.-SCHECK  00019717            208,91
+          31.10.  NEUER SALDO                        35.366,61
+
+
+          KONTO 10017763  ZIEGLER BAUGESCHAEFT GMBH      AUSZUG   1
+          31.10.  ALTER SALDO                        33.262,66
+          31.10.  GUTSCHRIFT        00042964          3.207,44
+          31.10.  LOHN SAMMEL       00042965          7.720,66-
+          31.10.  UEBERWEISUNG      00042966            479,86-
+          31.10.  UEBERWEISUNG      00047633            117,21
+          31.10.  NEUER SALDO                        28.386,79EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10018379  SCHULZE & SOHN, AUTOHAUS       AUSZUG   1
+          31.10.  ALTER SALDO                        47.009,64
+          31.10.  SCHECKEINREICHUNG 00042374          1.558,06
+          31.10.  GUTSCHRIFT        00042375            211,76
+          31.10.  GUTSCHRIFT        00042376            691,26
+          31.10.  LOHN              00036687            968,00-
+          31.10.  LOHN SAMMEL       00042377          1.718,72-
+          31.10.  NEUER SALDO                        46.784,00
+
+
+          KONTO 10018646  SCHULZ SANITAER GMBH           AUSZUG   1
+          31.10.  ALTER SALDO                        15.536,19-
+          31.10.  EINZAHLUNG        00042916            655,00
+          31.10.  SCHECKEINREICHUNG 00042917          1.733,06
+          31.10.  SCHECKEINREICHUNG 00042918          1.074,87
+          31.10.  LOHN              00021067          1.176,00-
+          31.10.  LOHN SAMMEL       00042919          5.007,33-
+          31.10.  UEBERWEISUNG      00042920            585,95-
+          31.10.  UEBERWEISUNG      00032867            101,99
+          31.10.  NEUER SALDO                        18.740,55-
+
+
+          KONTO 10021388  MOELLER & SOHN, SCHLOSSEREI    AUSZUG   1
+          31.10.  ALTER SALDO                        19.488,31
+          31.10.  GUTSCHRIFT        00040216            262,01
+          31.10.  LOHN              00014855          1.366,00-
+          31.10.  LOHN              00024012            570,00-
+          31.10.  LOHN              00025595          1.238,00-
+          31.10.  LOHN SAMMEL       00040217         11.877,98-
+          31.10.  UEBERWEISUNG      00040218          1.031,30-
+          31.10.  UEBERWEISUNG      00040219            587,68-
+          31.10.  LASTSCHRIFT       00040220            547,30-
+          31.10.  NEUER SALDO                         2.532,06
+
+
+          KONTO 10022317  MALERBETRIEB THOMAS ZIMMERMANN AUSZUG   1
+          31.10.  ALTER SALDO                        74.263,05
+          31.10.  GUTSCHRIFT        00040119            200,72
+          31.10.  GUTSCHRIFT        00040120            217,97
+          31.10.  LOHN              00020118          1.467,00-
+          31.10.  UEBERWEISUNG      00040121          1.179,33-
+          31.10.  UEBERWEISUNG      00040122            479,59-
+          31.10.  UEBERWEISUNG      00040123          1.622,29-
+          31.10.  UEBERWEISUNG      00040124            138,79-
+          31.10.  VERRECHN.-SCHECK  00033209             68,61
+          31.10.  VERRECHN.-SCHECK  00046350          1.957,76
+          31.10.  NEUER SALDO                        71.821,11
+
+
+          KONTO 10023313  GASTHOF KAISER                 AUSZUG   1
+          31.10.  ALTER SALDO                         4.351,40
+          31.10.  EINZAHLUNG        00040202            730,00
+          31.10.  UEBERWEISUNG      00040203            322,14-
+          31.10.  NEUER SALDO                         4.759,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10023348  GUENTHER & SOHN, MASCHINENBAU  AUSZUG   1
+          31.10.  ALTER SALDO                        16.842,78
+          31.10.  GUTSCHRIFT        00046734            397,23
+          31.10.  LOHN              00001306          1.422,00-
+          31.10.  UEBERWEISUNG      00046735          1.322,34-
+          31.10.  NEUER SALDO                        14.495,67
+
+
+          KONTO 10023844  DROGERIE KELLER                AUSZUG   1
+          31.10.  ALTER SALDO                         1.956,45
+          31.10.  EINZAHLUNG        00044558          1.015,00
+          31.10.  LOHN              00028723          1.680,00-
+          31.10.  LOHN              00029998          1.684,00-
+          31.10.  LASTSCHRIFT       00044559            131,81-
+          31.10.  NEUER SALDO                           524,36-
+
+
+          KONTO 10024328  VIEHMEIER DROGERIE GMBH        AUSZUG   1
+          31.10.  ALTER SALDO                         3.203,15
+          31.10.  EINZAHLUNG        00045863            480,00
+          31.10.  NEUER SALDO                         3.683,15
+
+
+          KONTO 10025561  BAUGESCHAEFT UMBACH            AUSZUG   1
+          31.10.  ALTER SALDO                        88.871,98
+          31.10.  EINZAHLUNG        00046670            140,00
+          31.10.  GUTSCHRIFT        00046671          2.175,68
+          31.10.  LOHN              00005546          1.265,00-
+          31.10.  LOHN              00013840          1.581,00-
+          31.10.  LOHN              00024759          1.414,00-
+          31.10.  NEUER SALDO                        86.927,66
+
+
+          KONTO 10026479  GROSS GASTHOF GMBH             AUSZUG   1
+          31.10.  ALTER SALDO                        27.374,64-
+          31.10.  EINZAHLUNG        00039894          1.025,00
+          31.10.  LOHN              00024599            716,00-
+          31.10.  LOHN              00027240            643,00-
+          31.10.  LOHN              00030339          1.449,00-
+          31.10.  NEUER SALDO                        29.157,64-
+
+
+          KONTO 10026576  BAECKEREI WILHELM SCHMID       AUSZUG   1
+          31.10.  ALTER SALDO                        11.215,95
+          31.10.  EINZAHLUNG        00040090          1.020,00
+          31.10.  GUTSCHRIFT        00040091             38,61
+          31.10.  LOHN              00014482          1.037,00-
+          31.10.  LOHN SAMMEL       00040092          3.959,48-
+          31.10.  UEBERWEISUNG      00040093            744,64-
+          31.10.  UEBERWEISUNG      00040094            163,78-
+          31.10.  UEBERWEISUNG      00024566            135,27
+          31.10.  EC-SCHECK         00028633             54,79
+          31.10.  NEUER SALDO                         6.559,72EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10029753  SIEBERT HOLZWERK GMBH          AUSZUG   1
+          31.10.  ALTER SALDO                         2.023,44
+          31.10.  EINZAHLUNG        00042453            130,00
+          31.10.  VERRECHN.-SCHECK  00042454            222,51-
+          31.10.  NEUER SALDO                         1.930,93
+
+
+          KONTO 10030115  TISCHLEREI SCHWARZ             AUSZUG   1
+          31.10.  ALTER SALDO                         8.278,63-
+          31.10.  GUTSCHRIFT        00042246            233,59
+          31.10.  GUTSCHRIFT        00042247          2.844,72
+          31.10.  GUTSCHRIFT        00042248            907,24
+          31.10.  LOHN              00006050          1.417,00-
+          31.10.  LOHN              00024846          1.785,00-
+          31.10.  LOHN              00038175          1.263,00-
+          31.10.  LOHN SAMMEL       00042249         17.603,55-
+          31.10.  VERRECHN.-SCHECK  00042250            307,77-
+          31.10.  UEBERWEISUNG      00042251            571,57-
+          31.10.  UEBERWEISUNG      00042252            114,53-
+          31.10.  UEBERWEISUNG      00042253             55,56-
+          31.10.  UEBERWEISUNG      00043782            696,73
+          31.10.  NEUER SALDO                        26.714,33-
+
+
+          KONTO 10031170  MALERBETRIEB FRIEDRICH SCHMIDT AUSZUG   1
+          31.10.  ALTER SALDO                       109.987,29
+          31.10.  GUTSCHRIFT        00043277          1.147,23
+          31.10.  LOHN SAMMEL       00043278          5.077,16-
+          31.10.  UEBERWEISUNG      00043279          1.019,29-
+          31.10.  NEUER SALDO                       105.038,07
+
+
+          KONTO 10032207  REHBEIN & SOHN, GASTHOF        AUSZUG   1
+          31.10.  ALTER SALDO                        12.619,44
+          31.10.  EINZAHLUNG        00044734          1.200,00
+          31.10.  SCHECKEINREICHUNG 00044735             98,65
+          31.10.  GUTSCHRIFT        00044736            236,32
+          31.10.  LOHN              00013095            567,00-
+          31.10.  LOHN              00038975            849,60-
+          31.10.  LOHN SAMMEL       00044737          4.855,03-
+          31.10.  UEBERWEISUNG      00044738            642,25-
+          31.10.  VERRECHN.-SCHECK  00044739          1.200,15-
+          31.10.  EC-SCHECK         00006376            132,00
+          31.10.  EC-SCHECK         00009505             51,20
+          31.10.  EC-SCHECK         00034202             31,77
+          31.10.  NEUER SALDO                         6.255,35
+
+
+          KONTO 10032428  WEISS & SOHN, DROGERIE         AUSZUG   1
+          31.10.  ALTER SALDO                        15.209,05
+          31.10.  EINZAHLUNG        00045235            640,00
+          31.10.  GUTSCHRIFT        00045236             26,07
+          31.10.  LOHN              00017660          1.085,00-
+          31.10.  LOHN              00035309            667,80-
+          31.10.  EC-SCHECK         00018043            104,68
+          31.10.  NEUER SALDO                        14.227,00EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10034994  ZIMMERMANN HOLZWERK GMBH       AUSZUG   1
+          31.10.  ALTER SALDO                        14.546,87
+          31.10.  GUTSCHRIFT        00043522          1.548,79
+          31.10.  LOHN              00032130            510,00-
+          31.10.  LOHN SAMMEL       00043523          2.195,11-
+          31.10.  UEBERWEISUNG      00043524             71,67-
+          31.10.  NEUER SALDO                        13.318,88
+
+
+          KONTO 10035389  BAUER DROGERIE GMBH            AUSZUG   1
+          31.10.  ALTER SALDO                        25.934,48
+          31.10.  EINZAHLUNG        00041429          3.400,00
+          31.10.  GUTSCHRIFT        00041430             51,63
+          31.10.  GUTSCHRIFT        00041431             34,90
+          31.10.  LOHN              00001884            960,00-
+          31.10.  LOHN              00010018          3.021,00-
+          31.10.  LOHN              00016204          1.290,00-
+          31.10.  UEBERWEISUNG      00041432            209,54-
+          31.10.  UEBERWEISUNG      00041433          1.180,65-
+          31.10.  UEBERWEISUNG      00041434            166,90-
+          31.10.  UEBERWEISUNG      00041435            611,78-
+          31.10.  UEBERWEISUNG      00041436            335,48-
+          31.10.  UEBERWEISUNG      00041437          1.152,41-
+          31.10.  VERRECHN.-SCHECK  00041438          3.440,56-
+          31.10.  LASTSCHRIFT       00041439            472,16-
+          31.10.  UEBERWEISUNG      00041440            401,15-
+          31.10.  NEUER SALDO                        16.179,38
+
+
+          KONTO 10038663  KEPPER & SOHN, MASCHINENBAU    AUSZUG   1
+          31.10.  ALTER SALDO                        56.952,58
+          31.10.  EINZAHLUNG        00041983             50,00
+          31.10.  LOHN SAMMEL       00041984          5.398,52-
+          31.10.  VERRECHN.-SCHECK  00041985            429,52-
+          31.10.  NEUER SALDO                        51.174,54
+
+
+          KONTO 10040129  SIEBERT & SOHN, GAERTNEREI     AUSZUG   1
+          31.10.  ALTER SALDO                        20.163,04-
+          31.10.  EINZAHLUNG        00041601            900,00
+          31.10.  GUTSCHRIFT        00041602          1.084,01
+          31.10.  LOHN SAMMEL       00041603         10.341,19-
+          31.10.  NEUER SALDO                        28.520,22-
+
+
+          KONTO 10042911  WERNER TISCHLEREI GMBH         AUSZUG   1
+          31.10.  ALTER SALDO                        39.923,43-
+          31.10.  EINZAHLUNG        00043701            325,00
+          31.10.  LOHN              00003722          1.107,00-
+          31.10.  NEUER SALDO                        40.705,43-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10043594  AUTOHAUS SCHWARZ               AUSZUG   1
+          31.10.  ALTER SALDO                         7.411,77-
+          31.10.  SCHECKEINREICHUNG 00042172          1.406,09
+          31.10.  SCHECKEINREICHUNG 00042173          7.598,32
+          31.10.  GUTSCHRIFT        00042174          1.295,93
+          31.10.  GUTSCHRIFT        00042175            155,73
+          31.10.  UEBERWEISUNG      00042176          1.682,71-
+          31.10.  EC-SCHECK         00013316             11,57
+          31.10.  NEUER SALDO                         1.373,16
+
+
+          KONTO 10043993  LORENZ & SOHN, SPEDITION       AUSZUG   1
+          31.10.  ALTER SALDO                        72.914,51
+          31.10.  GUTSCHRIFT        00044138            313,68
+          31.10.  GUTSCHRIFT        00044139          1.106,40
+          31.10.  LOHN              00006787            815,00-
+          31.10.  LOHN              00027005          1.001,00-
+          31.10.  LOHN              00035819          1.021,00-
+          31.10.  VERRECHN.-SCHECK  00044140          1.849,76-
+          31.10.  UEBERWEISUNG      00044141            195,11-
+          31.10.  VERRECHN.-SCHECK  00044142          1.257,00-
+          31.10.  NEUER SALDO                        68.195,72
+
+
+          KONTO 10044000  BAUGESCHAEFT GUENTHER          AUSZUG   1
+          31.10.  ALTER SALDO                         8.525,47-
+          31.10.  SCHECKEINREICHUNG 00045478          4.208,23
+          31.10.  GUTSCHRIFT        00045479          1.032,61
+          31.10.  GUTSCHRIFT        00045480          2.082,82
+          31.10.  VERRECHN.-SCHECK  00045481          1.061,10-
+          31.10.  UEBERWEISUNG      00045482          3.096,67-
+          31.10.  UEBERWEISUNG      00040397          1.359,54
+          31.10.  UEBERWEISUNG      00052325            721,54
+          31.10.  NEUER SALDO                         3.278,50-
+
+
+          KONTO 10044132  SCHMITT TISCHLEREI GMBH        AUSZUG   1
+          31.10.  ALTER SALDO                        15.990,50-
+          31.10.  EINZAHLUNG        00045943            290,00
+          31.10.  LOHN              00036411          1.129,00-
+          31.10.  LOHN              00038412            780,00-
+          31.10.  NEUER SALDO                        17.609,50-
+
+
+          KONTO 10044493  LANDHANDEL WINTER              AUSZUG   1
+          31.10.  ALTER SALDO                        50.596,87           XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XX        XX  XXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXX       XX  XXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX            XXXX      XX  XX       XX
+          XX            XX        XX  XX        XX  XX            XX XX     XX  XX        XX
+          XX            XX        XX  XX       XX   XX            XX  XX    XX  XX        XX
+          XX            XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXX      XX   XX   XX  XX        XX
+          XX     XXXXX  XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXX      XX    XX  XX  XX        XX
+          XX     XXXXX  XX        XX  XX       XX   XX            XX     XX XX  XX        XX
+          XX        XX  XX        XX  XX        XX  XX            XX      XXXX  XX        XX
+          XX        XX  XX        XX  XX        XX  XX            XX       XXX  XX       XX
+          XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXX
+           XXXXXXXXXX   XX        XX  XXXXXXXXXXX   XXXXXXXXXXXX  XX         X  XXXXXXXXX
+
+
+
+                                                         XX                                                  XXXXXXXXXX
+                                                        XXX                                                 XXXXXXXXXXXX
+                                                       XXXX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1....11.08.14 AM 31 OCT 34....ROOM     ....GABEND  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+           XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX            XX        XX  XX        XX  XX        XX  XX
+          XX            XX        XX  XX        XX  XX        XX  XX
+          XX            XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXX
+          XX     XXXXX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXX
+          XX     XXXXX  XX            XX    XX      XX        XX  XX
+          XX        XX  XX            XX     XX     XX        XX  XX
+          XX        XX  XX            XX      XX    XX        XX  XX
+          XXXXXXXXXXXX  XX            XX       XX   XXXXXXXXXXXX  XX
+           XXXXXXXXXX   XX            XX        XX   XXXXXXXXXX   XX
+
+
+
+                                                     XXXXXXXXXX                                              XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                             XX                                             XXXXXXXXXXXX
+                                                           XX                                               XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                       XX                                                   XX        XX
+                                                     XX                                                     XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.08.21 JOB    2 -- GPRUF    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 11.08.22 JOB    2 IEF403I GPRUF    STARTED    TIME=11.08.22
+ 11.08.22 JOB    2 STEP: GPRUF    PRUEFEN           ET=00.00.00 RC=0000
+$11.08.22 JOB    2 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       10 CARDS READ
+
+
+
+       55 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//GPRUF    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    2
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//PRUEFEN  EXEC PGM=GIROPRUF
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMNEU,DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//SOLL     DD DSN=GIRO.SOLL,DISP=SHR
+//
+IEF236I ALLOC. FOR GPRUF    PRUEFEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 159   ALLOCATED TO STAMALT
+IEF237I 159   ALLOCATED TO SOLL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMNEU                                 KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.SOLL                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /PRUEFEN / START 34304.1108
+IEF374I STEP /PRUEFEN / STOP  34304.1108 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:08:22.00   ALLOC START    11:08:22.00   MAIN REGION ----- 512K                          *
+*   STEP NAME PRUEFEN    STEP END TIME  11:08:22.43   PGM START TIME 11:08:22.02   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.43   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROPRUF   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0159 ---------- 821       0159 ---------- 514    *
+************************************************************************************************************************************
+
+IEF375I  JOB /GPRUF   / START 34304.1108
+IEF376I  JOB /GPRUF   / STOP  34304.1108 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  GPRUF      JOB READ TIME 11:08:21.98   JOB READ DATE 2034.304 2034/10/31 TUESDAY     JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:08:22.00   JOB INIT DATE 1934.304 1934/10/31 WEDNESDAY   JOB ELAPSED TIME  00:00:00.43   *
+*   JOB ID    JOB00002   JOB END TIME  11:08:22.43   JOB END DATE  2034.304 2034/10/31 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+KONTEN VERGLICHEN 0040911 ANDERS 0000000
+           XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX            XX        XX  XX        XX  XX        XX  XX
+          XX            XX        XX  XX        XX  XX        XX  XX
+          XX            XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXX
+          XX     XXXXX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXX
+          XX     XXXXX  XX            XX    XX      XX        XX  XX
+          XX        XX  XX            XX     XX     XX        XX  XX
+          XX        XX  XX            XX      XX    XX        XX  XX
+          XXXXXXXXXXXX  XX            XX       XX   XXXXXXXXXXXX  XX
+           XXXXXXXXXX   XX            XX        XX   XXXXXXXXXX   XX
+
+
+
+                                                     XXXXXXXXXX                                              XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                             XX                                             XXXXXXXXXXXX
+                                                           XX                                               XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                       XX                                                   XX        XX
+                                                     XX                                                     XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.08.22 AM 31 OCT 34....ROOM     ....GPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

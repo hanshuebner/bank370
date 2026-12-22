@@ -195,7 +195,7 @@ def start(everything=False, retry=True):
     for n, d in dev.items():
         if late(d): type_line(f"attach 0{d['addr']} 3270 {n}"); time.sleep(.2); type_line(f"/vary online {d['addr']}"); time.sleep(.3)
     for d in dev.values():                         # the bank's packs hold the disks of SPAREN and others
-        if d['kind'] == 'disks' and not d['cls'].startswith('VM50-'):
+        if d['kind'] == 'disks' and not d['cls'].startswith('VM50-') and not d['where'].startswith('OS/360'):     # OS/360 gets its packs whole
             n = LOG.stat().st_size; type_line(f"/attach {d['addr']} to system as {d['cls']}")
             if not wait_for('ATTACH TO SYSTEM', n, 5): print(f"Pack {d['cls']} was not taken over by VM.")
     # VM opens every terminal. Those at a counter are closed again: they belong to the counter program, or stay dark
@@ -210,8 +210,24 @@ def start(everything=False, retry=True):
                 time.sleep(.25)
             if not retry: sys.exit(f'It happened twice. Check the disks; the log is {LOG}')
             print('Starting once more.'); start(everything, False); return
+    places()
     web_start()
     print(f"VM/370 is up. Date on the machine: {machine_now():%Y-%m-%d %H:%M}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
+
+def places():
+    """Give the terminals at the counters and in the head office to the counter program, as its places 5 to 20."""
+    if 'NOT LOGGED ON' in said('/query schalter', 'SCHALTER'): print('The counter program is not running.'); return
+    fixed = sorted((d for d in config()[1].values() if closed(d)), key=lambda d: d['since'])
+    if len(fixed) > 16: print(f'{len(fixed)} terminals, but the counter program has 16 fixed places.')
+    for i, d in enumerate(fixed[:16]):
+        t = said(f"/query {d['addr']}", 'GRAF')
+        if 'SCHALTER' in t: continue
+        t = said(f"/attach {d['addr']} to schalter as {0xC4 + i:03x}", 'ATTACH')
+        if 'ATTACH TO SCHALTER' not in t: print(f"Terminal {d['addr']} did not reach the counter program: {t.strip()[-80:]}")
+
+def said(command, word, seconds=5):
+    """What VM answers at the operator's console."""
+    n = LOG.stat().st_size; type_line(command); wait_for(word, n + len(command) + 1, seconds); time.sleep(.3); return log(n)
 
 def stop():
     if alive():
@@ -402,6 +418,7 @@ def doings(dev):
         elif m['ta']: owner[m['ta'].lower()] = m['whom'] if m['how'] == 'ATTACH TO' else ''
         elif m['rd']: deck = m['rd']
     now = time.time(); fresh = lambda f, s: f.exists() and now - f.stat().st_mtime < s
+    used = in_use()
     c = json.loads(CLOCK.read_text()) if CLOCK.exists() else {'speed': 1}
     fast = c['speed'] > 1 and now - c['real'] < 60
     for n, d in dev.items():
@@ -409,6 +426,7 @@ def doings(dev):
         if d['kind'] == 'terminals':
             who = person.get(x)
             if who is None: text = 'gesperrt, wartet auf das Schalterprogramm' if closed(d) else 'frei'
+            elif closed(d) and who[:1] == '=': text, busy = 'Kontoauskunft, fest verbunden', d['addr'] in used
             elif who[:1] in ('>', '='): text, busy = 'mit der Kontoauskunft verbunden' if who[1:] == 'SCHALTER' else 'verbunden mit ' + who[1:], True
             else: text, busy = f'angemeldet als {who}' if who else 'besetzt, nicht angemeldet', True
         elif d['kind'] == 'printers':
@@ -516,7 +534,7 @@ def backup():
 
 def main():
     a = sys.argv[1:]
-    one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup, 'demo': demo_seen}
+    one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup, 'demo': demo_seen, 'places': places}
     if a == ['start', '--all']: start(True)
     elif len(a) == 1 and a[0] in one: one[a[0]]()
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())

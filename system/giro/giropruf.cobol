@@ -17,11 +17,11 @@
            02  S-SALDO         PICTURE S9(11)V99.
            02  FILLER          PICTURE X(59).
        WORKING-STORAGE SECTION.
-           COPY GIROKTO.
        77  WAS                 PICTURE X(8).
        77  ZUSTAND             PICTURE 9 VALUE 0.
        77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  ANDERS              PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+           COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT SOLL.

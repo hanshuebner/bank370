@@ -74,6 +74,20 @@ def savings_interest(year, rows, acc):
         w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_pf', 'new_balance_pf']); w.writerows(out)
     print('savings interest:', len(out), 'accounts', dm(sum(o[1] for o in out)))
 
+def machine_interest(month, target):
+    """The year's interest as the machine must work it out: day by day from the single postings. Added to the closed month."""
+    sys.path.insert(0, str(ROOT / 'system/savings')); from interest_check import interest; from daily import month_postings
+    due = interest(month); month_postings.cache_clear(); rows = list(csv.reader(open(target, encoding='utf-8'))); out = []
+    for x in rows[1:]:
+        if x[0] not in due: continue
+        b, z, _ = due[x[0]]; assert b == int(x[5]), x
+        if z: x[1], x[2], x[5] = int(x[1]) + 1, int(x[2]) + z, b + z
+        out.append((x[0], z, x[5]))
+    with open(target, 'w', newline='', encoding='utf-8') as f: csv.writer(f, lineterminator='\n').writerows(rows)
+    with open(BANK / f'closings/{month[:4]}-savings.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_pf', 'new_balance_pf']); w.writerows(out)
+    print('savings interest:', len(out), 'accounts', dm(sum(o[1] for o in out)))
+
 def poisson(r, m):
     if m > 30: return max(0, round(r.gauss(m, math.sqrt(m))))
     l, k, p = math.exp(-m), 0, r.random()
@@ -162,7 +176,7 @@ def main():
         nc, cr, nd, db = flow.get(k, (0, 0, 0, 0)) if month >= '1974-01' and a['product'] in ('GP', 'GB') else movement(r, a['product'], base[k] + d[1] - d[3], int(a['limit_pf']), int(a['original_pf']), days)
         rows.append([k, nc + d[0], cr + d[1], nd + d[2], db + d[3], base[k] + cr + d[1] - db - d[3]])
     if m % 3 == 0: quarter(month, rows, acc)   # before closures and openings
-    if m == 12: savings_interest(y, rows, acc)
+    if m == 12 and y == 1973: savings_interest(y, rows, acc)       # by hand; from 1974 the machine's day-by-day figure, see machine_interest
     shut = []
     if month >= '1973-02':   # January was closed without openings and closures
         o = random.Random(f'{seed}/{month}/openings')
@@ -192,6 +206,7 @@ def main():
     (ROOT / f'sim/journal/{month}-events.json').write_text(json.dumps(result, indent=1) + '\n')
     set_date(next_business_day(last))
     import renumber; print('new account numbers given', renumber.assign())
+    if m == 12 and y > 1973: machine_interest(month, target)
     print(json.dumps(result, indent=1))
 
 if __name__ == '__main__':

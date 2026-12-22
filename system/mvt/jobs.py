@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; SAV = HERE.parent / 'savings'
 def job(name, text, *data):
     """JCL in capitals, 71 columns at most; a line ##N is replaced by the Nth piece of data."""
-    out = [f"//{name:8} JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,",'//             MSGLEVEL=(1,1),REGION=512K,TIME=1440']
+    out = [f"//{name:8} JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,",'//             MSGLEVEL=(1,1),REGION=1024K,TIME=1440']
     for l in text.strip('\n').splitlines():
         if l.startswith('##'): out += data[int(l[2:])].splitlines(); continue
         assert len(l) <= 71, l; out.append(l)

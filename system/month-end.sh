@@ -27,6 +27,7 @@ load SCHALTER "$D/counter" "bericht $OLD"; shows 'BERICHTE FERTIG' && echo "Repo
 load VERWALT "$D/admin"; off; await
 key "logon maint $(pw MAINT)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
 cms "cp autolog schalter $(pw SCHALTER)" 'cp query schalter'; shows 'SCHALTER - DSC' && echo "Counter screen loaded and running."
+$B places
 cms "cp autolog verwalt $(pw VERWALT)" 'cp query verwalt'; shows 'VERWALT  - DSC' && echo "Administration loaded and running."; off; await
 N=$(deck "$D/demo" CMSUSER); key "logon cmsuser $(pw CMSUSER)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
 cms "cp order rdr $N" 'readcard *' 'cobol konto' && echo "Demonstration loaded."; off

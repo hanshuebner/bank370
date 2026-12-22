@@ -29,15 +29,8 @@
            02  T-BETRAG        PICTURE 9(9)V99.
            02  FILLER          PICTURE X(42).
        FD  BUCHUNG LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
-           RECORDING MODE IS F  DATA RECORD IS BSATZ.
-       01  BSATZ.
-           02  B-KONTO         PICTURE X(8).
-           02  B-STUFE         PICTURE X.
-           02  B-BELEG         PICTURE 9(8).
-           02  B-ART           PICTURE XX.
-           02  B-GEGEN         PICTURE X(8).
-           02  B-BETRAG        PICTURE S9(9)V99.
-           02  FILLER          PICTURE X(42).
+           RECORDING MODE IS F  DATA RECORD IS BUCHUNG-AUS.
+       01  BUCHUNG-AUS          PICTURE X(80).
        FD  OFFEN   LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
            RECORDING MODE IS F  DATA RECORD IS OSATZ.
       *    NICHT BEZAHLT. GRUND: D KEINE DECKUNG, K KONTO UNBEKANNT,
@@ -47,7 +40,6 @@
            02  O-GRUND         PICTURE X.
            02  O-REST          PICTURE X(77).
        WORKING-STORAGE SECTION.
-           COPY GIROKTO.
        77  WAS                 PICTURE X(8).
        77  ZUSTAND             PICTURE 9 VALUE 0.
        77  TEIL-ENDE           PICTURE X VALUE 'N'.
@@ -59,6 +51,17 @@
                                VALUE 0.
        77  A-N                 PICTURE ZZZ.ZZ9.
        77  A-S                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+      *    NACH DEM SCHREIBEN GEHOERT DER PUFFER NICHT MEHR UNS, DARUM
+      *    WIRD DER SATZ HIER AUFGEBAUT
+       01  BSATZ.
+           02  B-KONTO         PICTURE X(8).
+           02  B-STUFE         PICTURE X.
+           02  B-BELEG         PICTURE 9(8).
+           02  B-ART           PICTURE XX.
+           02  B-GEGEN         PICTURE X(8).
+           02  B-BETRAG        PICTURE S9(9)V99.
+           02  FILLER          PICTURE X(42).
+           COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT TEIL OUTPUT BUCHUNG OFFEN.
@@ -99,13 +102,13 @@
            MOVE T-GEGEN TO B-GEGEN.
            IF T-STUFE = '1' MOVE T-BETRAG TO B-BETRAG
            ELSE COMPUTE B-BETRAG = 0 - T-BETRAG.
-           WRITE BSATZ.
+           WRITE BUCHUNG-AUS FROM BSATZ.
            IF T-STUFE = '1' OR T-GEGEN = SPACES GO TO NAECHSTER.
            MOVE T-GEGEN TO B-KONTO.
            MOVE T-KONTO TO B-GEGEN.
            MOVE '4' TO B-STUFE.
            MOVE T-BETRAG TO B-BETRAG.
-           WRITE BSATZ.
+           WRITE BUCHUNG-AUS FROM BSATZ.
            GO TO NAECHSTER.
        NICHT-BEZAHLT.
            ADD 1 TO N-NEIN.

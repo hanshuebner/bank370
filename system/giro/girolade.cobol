@@ -23,13 +23,13 @@
            02  C-TAG           PICTURE 9(5).
            02  FILLER          PICTURE X(9).
        WORKING-STORAGE SECTION.
-           COPY GIROKTO.
        77  WAS                 PICTURE X(8).
        77  ZUSTAND             PICTURE 9 VALUE 0.
        77  VORIGE              PICTURE X(8) VALUE LOW-VALUES.
        77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  SUMME               PICTURE S9(13)V99 COMPUTATIONAL-3
                                VALUE 0.
+           COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT KARTEN.

@@ -24,8 +24,8 @@
        77  NEU-OFFEN           PICTURE X VALUE 'N'.
        LINKAGE SECTION.
        77  WAS                 PICTURE X(8).
-       01  KONTO               PICTURE X(120).
        77  ZUSTAND             PICTURE 9.
+       01  KONTO               PICTURE X(120).
        PROCEDURE DIVISION USING WAS KONTO ZUSTAND.
        ANFANG.
            MOVE 0 TO ZUSTAND.

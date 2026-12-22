@@ -37,19 +37,13 @@
            02  FILLER          PICTURE X(42).
       *    ORDNUNG FUER DEN DRUCK: STELLE, KONTO, ZEILE
        FD  AUSZUG  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
-           RECORDING MODE IS F  DATA RECORD IS ZSATZ.
-       01  ZSATZ.
-           02  Z-STELLE        PICTURE 99.
-           02  Z-KONTO         PICTURE X(8).
-           02  Z-ZEILE         PICTURE 9(5).
-           02  Z-VORSCHUB      PICTURE X.
-           02  Z-TEXT          PICTURE X(64).
+           RECORDING MODE IS F  DATA RECORD IS AUSZUG-AUS.
+       01  AUSZUG-AUS          PICTURE X(80).
       *    GELD, DESSEN EMPFAENGER ES NICHT GIBT
        FD  DIVERSE LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
            RECORDING MODE IS F  DATA RECORD IS VSATZ.
        01  VSATZ               PICTURE X(80).
        WORKING-STORAGE SECTION.
-           COPY GIROKTO.
        77  WAS                 PICTURE X(8).
        77  ZUSTAND             PICTURE 9 VALUE 0.
        77  HEUTE               PICTURE S9(5) COMPUTATIONAL-3.
@@ -111,6 +105,15 @@
            02  P-BELEG         PICTURE X(10).
            02  P-BETRAG        PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
            02  FILLER          PICTURE X(11) VALUE SPACES.
+      *    NACH DEM SCHREIBEN GEHOERT DER PUFFER NICHT MEHR UNS, DARUM
+      *    WIRD DER SATZ HIER AUFGEBAUT
+       01  ZSATZ.
+           02  Z-STELLE        PICTURE 99.
+           02  Z-KONTO         PICTURE X(8).
+           02  Z-ZEILE         PICTURE 9(5).
+           02  Z-VORSCHUB      PICTURE X.
+           02  Z-TEXT          PICTURE X(64).
+           COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT DATUMK BUCHUNG OUTPUT AUSZUG DIVERSE.
@@ -187,7 +190,7 @@
            MOVE ZNR TO Z-ZEILE.
            MOVE SPACE TO Z-VORSCHUB.
            IF ZNR = 1 MOVE '-' TO Z-VORSCHUB.
-           WRITE ZSATZ.
+           WRITE AUSZUG-AUS FROM ZSATZ.
        BUCHUNG-LESEN.
            READ BUCHUNG AT END MOVE 'J' TO BUCHUNG-ENDE.
        IRRLAEUFER.

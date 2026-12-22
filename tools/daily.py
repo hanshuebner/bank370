@@ -29,7 +29,7 @@ def month_postings(month):
         p = [low + int(rest * x / sum(w)) for x in w]; p[0] += total - sum(p); return p
     # until February 1974 the counters forgot what was taken out the month before; the machine found four such withdrawals
     carried = taken(str(dt.date(y, m, 1) - dt.timedelta(1))[:7]) if month >= '1974-03' and m > 1 else {}; base = (m - 1) * 30
-    out = []; interest = {x['account']: int(x['interest_pf']) for x in read(BANK / f'closings/{y}-savings.csv')} if m == 12 else {}
+    out = []; interest = {x['account']: int(x['interest_pf']) for x in read(BANK / f'closings/{y}-savings.csv')} if m == 12 and (BANK / f'closings/{y}-savings.csv').exists() else {}
     for x in read(BANK / f'months/{month}.csv'):
         k = x['account']; a = acc[k]
         if a['product'] != 'SP': continue
@@ -38,6 +38,7 @@ def month_postings(month):
         if z: nc -= 1; cr -= z
         if k not in before:                             # opened this month
             d = next((d for d in days if str(d) >= a['opened']), days[-1]); out.append((d, k, 'N', cr))
+            if z: out.append((days[-1], k, 'Z', z))
             assert (nc, nd) == (1, 0), k; continue
         end = r.choice(days[len(days) // 2:]) if k in gone else None; pool = [d for d in days if not end or d < end]
         moves = [(r.choice(pool), 'E', v) for v in split(cr, nc)]

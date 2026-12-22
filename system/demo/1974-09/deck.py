@@ -5,6 +5,8 @@ import contextlib, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; SAVE = HERE.parent.parent / 'savings'; sys.path.insert(0, str(SAVE)); sys.argv = ['x', '1974-08']
 with contextlib.redirect_stdout(sys.stderr): from interest_check import *
+acc = accounts(); num = {x['account']: x['new_number'] for x in read(BANK / 'new-numbers.csv')}; due = interest('1974-08')
+want = {num[k]: (z, b + z) for k, (b, z, _) in due.items()}; raw = {num[k]: (k, b, f) for k, (b, _, f) in due.items()}
 off = [o['office'] for o in read(BANK / 'offices.csv')]
 def put(name, text): print(f':READ {name} A1'); print(text.rstrip('\n'))
 for p in (SAVE / 'zinsen.cobol', HERE / 'zinsfrag.cobol', HERE / 'zinslauf.exec', HERE / 'zinsfrag.exec'): put(f"{p.stem.upper()} {p.suffix[1:].upper()}", p.read_text())
