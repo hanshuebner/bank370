@@ -28,7 +28,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (2 January 1974)
+## Where the story stands (1 February 1974)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
@@ -45,7 +45,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - From January 1974 current accounts move by single postings: `tools/movements.py`, `docs/09-money-model.md`. Other customers' numbers are not used for tests on the live machine, only the visitor's and 0261.
 - Decided: every inquiry at the counter notes staff number and account, for Internal Audit only. Agreement with the Works Council
   signed on 20 July (`papers/1973-07-20-works-council-agreement.md`). Never print the record on DRUCK1. Guests of the page use the visitor's number 9999.
-- The machine room is planned: `papers/1973-05-25-machine-room.md`. The power line is approved for 11 January 1974; 2,500 DM of the reserve are left.
+- The machine room: `papers/1973-05-25-machine-room.md`. Finished and accepted by IBM on 29 January 1974, for 279,800 DM. The machine comes on 4 February; the director is invited to start it.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.
 - The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH, a new rate during the year (SATZNEU) the yearly interest run ZINSEN and the conversion STAPEL, ABGLEICH (`system/savings/`); conversion plan `papers/1973-10-12-conversion.md`, the check digit

@@ -106,10 +106,15 @@ def month_items(month, base, acc, cust, gone, loans, seed):
             if v < 500: break
             spend -= v; f = some_firm(r.random()) if r.random() < .45 else ''; bills[f] += v; add(some(), k, f, v, 'UEBERWEISUNG')
         if m in (6, 7, 8) and r.random() < .12 and spend > 30000: v = round(min(spend * .5, r.lognormvariate(math.log(350), .5) * 100)); spend -= v; add(some(), k, '', v, 'REISEZAHLUNG')
-        n = h['cash'] if h['work'] != 'youth' else 1
+        n = h['cash'] if h['work'] != 'youth' else 1; been = set()
         for i in range(n):
             v = round(spend / n * r.uniform(.6, 1.4) / 1000) * 1000
-            if v >= 1000: add(r.choice(near) if r.random() < .6 else some(), k, '', v, 'AUSZAHLUNG')
+            if v < 1000: continue
+            day = r.choice(near) if r.random() < .6 else some()
+            for _ in range(9 if month >= '1974-02' else 0):     # January 1974 is closed with several withdrawals on one day
+                if day not in been: break
+                day = some()
+            been.add(day); add(day, k, '', v, 'AUSZAHLUNG')
     weekdays = {d: 1.6 if d.weekday() == 0 else 1.3 if d.weekday() == 4 else .8 for d in days}
     for k in firms:
         h = H[k]; t = TRADE[h['trade']]; season = int(t[4].split()[m - 1]) / 100; sales = h['sales'] * season * prices * r.uniform(.92, 1.08) * DM; b = base[k]

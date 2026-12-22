@@ -17,8 +17,8 @@ mainframe (Hercules).
 | [docs/08-machine-readable-forms.md](docs/08-machine-readable-forms.md) | Checks and transfer forms a machine can read |
 | [docs/09-money-model.md](docs/09-money-model.md) | How money moves on current accounts: wages, rent, shops, checks, foreign payments |
 
-**Simulated date: 2 January 1974.** Start with the
-[report for December](papers/1973-12-31-monthly-report.md).
+**Simulated date: 1 February 1974.** Start with the
+[report for January](papers/1974-01-31-monthly-report.md).
 
 | Path | Contents |
 |---|---|

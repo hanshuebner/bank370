@@ -36,7 +36,7 @@ A transfer, direct debit or check beyond the overdraft limit is not carried out.
 
 ## A normal month
 
-About 654,000 postings in January 1974: 80,000 on the busiest day, 20,000 on the quietest. 20,500 items are not paid in January and about 6,000 in other months;
+About 655,000 postings in January 1974, 680,000 in February: 80,000 on the busiest day, 20,000 on the quietest. 20,800 items were not paid in January and about 6,000 to 7,000 in other months;
 January is higher because the new habits start on balances that did not know them.
 
 ## Not modelled
