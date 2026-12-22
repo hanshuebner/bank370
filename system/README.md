@@ -27,7 +27,7 @@ For a server with Ansible, systemd and Caddy, and all requirements, see [INSTALL
 | Watch or use the machine's console | `./system/bankctl console` (leave with Ctrl-B, then D) |
 | Switch off properly | `./system/bankctl stop` |
 
-At a terminal press Enter, then `logon cmsuser cmsuser`. When the corner says `MORE...`,
+At a terminal press Enter first, so that the picture goes away, then `logon cmsuser cmsuser`. When the corner says `MORE...`,
 press Clear (Pause in x3270, Ctrl-C in c3270). `cp logoff` ends the session.
 
 To print: `print FN FT`, then `cp close 00e`. `cp spool 00e class d` first sends it to
