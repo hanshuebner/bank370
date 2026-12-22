@@ -2,6 +2,7 @@
 """Write the month-end balance sheet. Usage: ledger.py YYYY-MM project_cost_dm
 
 Monthly results accumulate in sim/finance/result.csv.
+sim/finance/entries.csv holds single entries of Accounting: loan losses, tax, dividend, purchases (month, item, amount, note).
 Simplifications: income and cost are one twelfth of 1972; loan losses are booked
 at year-end; cash and bank balances take up the difference. New rates of October 1973
 change the income; unpaid interest is not shown as a liability.
@@ -18,6 +19,7 @@ M = 10**8
 res = ROOT / 'sim/finance/result.csv'
 rows = [r for r in csv.reader(open(res))][1:] if res.exists() else []
 rows = [r for r in rows if r[0] < month]
+Y = month[:4]; own = [(e['month'], e['item'], int(e['amount_pf'])) for e in read(ROOT / 'sim/finance/entries.csv') if e['month'] <= month]
 inc, staff, other = round(20.5 * M / 12), round(7.0 * M / 12), round(5.0 * M / 12)
 if month >= '1973-10':       # decided on 3 September 1973: savings 5.5% (Rodenau had 4.25%), business loans and overdrafts +1%
     sp = collections.Counter()
@@ -27,10 +29,17 @@ if month >= '1973-10':       # decided on 3 September 1973: savings 5.5% (Rodena
 rows.append([month, inc, staff, other, project, inc - staff - other - project])
 with open(res, 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['month', 'income_pf', 'staff_pf', 'other_pf', 'project_pf', 'result_pf']); w.writerows(rows)
-year = sum(int(r[5]) for r in rows)
+year = sum(int(r[5]) for r in rows if r[0][:4] == Y); before = sum(int(r[5]) for r in rows if r[0][:4] < Y)
 L = {'Current accounts': t['CA'], 'Term deposits': t['TD'], 'Savings deposits': t['SP'], 'Due to banks': 64 * M, 'Other liabilities': 20 * M,
-     'Share capital and reserves': 42 * M, 'Result for the year to date': year}
+     'Share capital and reserves': 42 * M, 'Result of the last year': before, 'Result for the year to date': year, 'Provision for loan losses': 0, 'Provision for tax': 0}
 A = {'Securities': 75 * M, 'Business loans and overdrafts': -t['BL'], 'Personal loans': -t['PL'], 'Mortgage loans': -t['ML'], 'Premises and other': 20 * M}
+for m, item, v in own:
+    if item == 'Result' and m[:4] == Y: L['Result for the year to date'] += v
+    elif item == 'Result': L['Result of the last year'] += v
+    elif item in L: L[item] += v
+    elif item in A: A[item] += v
+    else: sys.exit(f'unknown item in entries.csv: {item}')
+L = {k: v for k, v in L.items() if v or not k.startswith(('Prov', 'Result of'))}
 A = {'Cash, Bundesbank and other banks': sum(L.values()) - sum(A.values()), **A}
 with open(ROOT / f'sim/finance/balance-{month}.csv', 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['side', 'item', 'amount_pf'])

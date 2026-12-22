@@ -39,6 +39,8 @@
 | 35 | Rights on the screens (16 Nov 1973) | By department; the menu shows only what is allowed. The Management Board has everything except the inquiry record ([paper](../papers/1973-11-16-rights.md)) |
 | 36 | Second signature (16 Nov 1973) | Changes of rates, limits, rights and blocked checks need another person's signature, also when the first is the director's |
 | 37 | Current accounts from January 1974 | Every posting exists singly, for private and business customers, with checks and foreign payments ([model](09-money-model.md)) |
+| 38 | Year 1973 (31 Dec 1973) | Loan losses 2.7 million DM, tax estimated at 2.9; dividend proposed: 1.6 million ([report](../papers/1973-12-31-monthly-report.md)) |
+| 39 | People for the machine (Dec 1973) | Supervisor Bender, operators Reuter and Mohr from outside, keypunch operators Kuhn, Schulte, Wicke, Huber from bookkeeping; all from 1 February 1974 |
 
 ## Assumptions made by the chief engineer
 

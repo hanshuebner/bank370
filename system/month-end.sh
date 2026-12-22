@@ -21,7 +21,7 @@ $B console '/purge maint rdr class m' > /dev/null      # one measurement file a 
 free; tmux kill-session -t $T 2>/dev/null; tmux new-session -d -s $T -x 90 -y 30 "$B terminal SYSPROG"; sleep 1; await
 $B console '/force schalter' > /dev/null; N=$(deck "$D/counter" SCHALTER)
 key "logon schalter $(pw SCHALTER) noipl" Enter; sleep 1.5; key 'ipl cms' Enter; sleep 1.5; key 'access (noprof' Enter; sleep 1.2
-[ -n "$N" ] || { echo "The deck did not arrive."; exit 1; }; cms "cp order rdr $N" 'readcard *' bericht; off; await
+[ -n "$N" ] || { echo "The deck did not arrive."; exit 1; }; cms "cp order rdr $N" 'readcard *' bericht; shows 'BERICHTE FERTIG' && echo "Reports for the departments made."; off; await
 key "logon maint $(pw MAINT)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
 cms "cp autolog schalter $(pw SCHALTER)" 'cp query schalter'; shows 'SCHALTER - DSC' && echo "Counter screen loaded and running."; off; await
 N=$(deck "$D/demo" CMSUSER); key "logon cmsuser $(pw CMSUSER)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
