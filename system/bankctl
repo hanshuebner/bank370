@@ -220,7 +220,7 @@ def tape(a):
 def in_use():
     """Terminal addresses with somebody sitting at them, from the machine log."""
     used = {}
-    for m in re.finditer(r'HHCTE009I Client (\S+) connected to \S+ device 0:(\w{4})|HHCTE\S+ .*?0:(\w{4})\b.*(?:disconnect|closed)', log()):
+    for m in re.finditer(r'HHCTE009I Client (\S+) connected to \S+ device 0:(\w{4})|HHCTE007I \S+ device (?:\d:)?(\w{4})\b', log()):
         if m[2]: used[m[2][1:]] = m[1]
         else: used.pop(m[3][1:], None)
     return used
