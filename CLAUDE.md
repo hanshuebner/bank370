@@ -24,10 +24,11 @@ then `docs/01` to `docs/07`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (2 April 1973)
+## Where the story stands (4 April 1973)
 
-- The board meets on 4 April. The director agreed on 2 April to propose purchase of a Model 145,
-  written off over five years: `papers/1973-03-30-board-proposal.md`. The meeting is next.
+- The board meeting of 4 April is in session; the director is answering the first questions
+  (`sim/journal/1973-04.md`). No vote yet. The director agreed on 2 April to propose purchase of a Model 145,
+  written off over five years: `papers/1973-03-30-board-proposal.md`.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
 - Technical points still open: DOS/VS printer, 3330 packs not yet used by a program, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.

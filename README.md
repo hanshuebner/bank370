@@ -13,7 +13,7 @@ mainframe (Hercules).
 | [docs/04-framework-and-plan.md](docs/04-framework-and-plan.md) | How time and records work, technical direction, phases, demonstrations |
 | [docs/05-decisions.md](docs/05-decisions.md) | What the director has decided, and assumptions still open to objection |
 
-**Simulated date: 2 April 1973.** Start with the
+**Simulated date: 4 April 1973.** Start with the
 [report for March](papers/1973-03-30-monthly-report.md).
 
 | Path | Contents |
