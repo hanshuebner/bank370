@@ -27,7 +27,7 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (1 June 1973)
+## Where the story stands (2 July 1973)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
@@ -37,13 +37,14 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
   (`system/forms.html`, page `/forms`) agree with the guidelines of 2016; the edition of 1970 is missing.
 - Decided: 4.5% and daily interest on all savings from 1 January 1974 (`papers/1973-05-30-savings-rules.md`).
 - The terminals DIREKTOR and PROG1 also work in the browser. VM passwords are our own: `system/work/vm-passwords`, never in git.
-- Bank staff will use full-screen forms at the counter, not CMS. No CICS: a small monitor of our own.
-- The machine room is planned: `papers/1973-05-25-machine-room.md`. Apply for the power line in June.
+- Counter screen: `dial schalter` at a terminal, `system/counter-screen/`. After each month-end load the new balances there.
+- Waiting for the director: does every inquiry at the counter note the staff number (`papers/1973-06-28-counter-screen.md`)?
+- The machine room is planned: `papers/1973-05-25-machine-room.md`. The power line was applied for on 8 June; answer by the end of August.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.
-- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM (`system/savings/`), the check digit
+- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM and the evening posting run SPARBUCH (`system/savings/`), the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
-- Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
+- Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 2 July.
 - Technical points still open: DOS/VS printer, 3330 packs used only on a test copy so far, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
 

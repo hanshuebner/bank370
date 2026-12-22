@@ -1,0 +1,120 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SCHALTER.
+       REMARKS. KONTOAUSKUNFT FUER DEN SCHALTER ALS FORMULAR.
+                BILD ZEIGT DAS FORMULAR UND LIEST VON DER PLATTE.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-360.
+       OBJECT-COMPUTER. IBM-360.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       77  DATEI           PICTURE S9(9) COMPUTATIONAL.
+       77  SATZNR          PICTURE S9(9) COMPUTATIONAL.
+       77  KODE            PICTURE S9(9) COMPUTATIONAL.
+       77  UNTEN           PICTURE S9(9) COMPUTATIONAL.
+       77  OBEN            PICTURE S9(9) COMPUTATIONAL.
+       77  ANZAHL1         PICTURE S9(9) COMPUTATIONAL.
+       77  ANZAHL2         PICTURE S9(9) COMPUTATIONAL.
+       77  GRENZE          PICTURE X(8).
+       77  I               PICTURE S9(4) COMPUTATIONAL.
+       77  GEWICHT         PICTURE S9(3) COMPUTATIONAL-3.
+       77  SUMME           PICTURE S9(5) COMPUTATIONAL-3.
+       77  QUOTIENT        PICTURE S9(5) COMPUTATIONAL-3.
+       77  REST            PICTURE S9(5) COMPUTATIONAL-3.
+       01  FORMULAR.
+           02  F-TASTE     PICTURE X.
+           02  F-NUMMER.
+               03  ZIFFER  PICTURE 9 OCCURS 8 TIMES.
+           02  F-STAND     PICTURE X(10).
+           02  F-ANTWORT.
+               03  F-KONTO     PICTURE X(8).
+               03  F-NAME      PICTURE X(23).
+               03  F-KUNDE     PICTURE X(6).
+               03  F-ART       PICTURE X(11).
+               03  F-STELLE    PICTURE X(14).
+               03  F-ALT       PICTURE X(7).
+               03  F-SALDO     PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+               03  F-MELDUNG   PICTURE X(60).
+       01  SATZ.
+           02  K-NUMMER    PICTURE X(8).
+           02  K-NAME      PICTURE X(23).
+           02  K-KUNDE     PICTURE X(6).
+           02  K-ART       PICTURE X(11).
+           02  K-STELLE    PICTURE X(14).
+           02  K-ALT       PICTURE X(7).
+           02  K-SALDO     PICTURE S9(9)V99.
+       01  VORSATZ REDEFINES SATZ.
+           02  FILLER      PICTURE X(8).
+           02  V-STAND     PICTURE X(10).
+           02  V-ANZAHL1   PICTURE 9(6).
+           02  V-ANZAHL2   PICTURE 9(6).
+           02  V-GRENZE    PICTURE X(8).
+           02  FILLER      PICTURE X(42).
+       PROCEDURE DIVISION.
+       ANFANG.
+           MOVE 1 TO DATEI SATZNR.
+           CALL 'LIES' USING DATEI SATZNR SATZ KODE.
+           IF KODE NOT = ZERO STOP RUN.
+           MOVE V-STAND TO F-STAND.
+           MOVE V-ANZAHL1 TO ANZAHL1.
+           MOVE V-ANZAHL2 TO ANZAHL2.
+           MOVE V-GRENZE TO GRENZE.
+       NEUER-ANRUF.
+           MOVE SPACES TO F-ANTWORT.
+           MOVE 'BITTE KONTONUMMER EINGEBEN' TO F-MELDUNG.
+       ZEIGEN.
+           CALL 'DIALOG' USING FORMULAR.
+           IF F-TASTE = '3'
+               CALL 'TRENNE'
+               GO TO NEUER-ANRUF.
+           IF F-TASTE NOT = 'E' GO TO NEUER-ANRUF.
+           IF F-NUMMER = SPACES GO TO NEUER-ANRUF.
+           MOVE SPACES TO F-ANTWORT.
+           MOVE F-NUMMER TO F-KONTO.
+           IF F-NUMMER NOT NUMERIC
+               MOVE 'BITTE ACHT ZIFFERN EINGEBEN' TO F-MELDUNG
+               GO TO ZEIGEN.
+           MOVE ZERO TO SUMME.
+           PERFORM ADDIEREN VARYING I FROM 1 BY 1 UNTIL I GREATER 7.
+           DIVIDE 11 INTO SUMME GIVING QUOTIENT.
+           COMPUTE REST = SUMME - QUOTIENT * 11.
+           IF REST NOT = ZERO COMPUTE REST = 11 - REST.
+           IF REST NOT = ZIFFER (8)
+               MOVE 'PRUEFZIFFER FALSCH - BITTE NUMMER VERGLEICHEN'
+                   TO F-MELDUNG
+               GO TO ZEIGEN.
+           MOVE 1 TO DATEI.
+           MOVE 2 TO UNTEN.
+           MOVE ANZAHL1 TO OBEN.
+           IF F-NUMMER GREATER GRENZE
+               MOVE 2 TO DATEI
+               MOVE 1 TO UNTEN
+               MOVE ANZAHL2 TO OBEN.
+       SUCHEN.
+           IF UNTEN GREATER OBEN
+               MOVE 'KEIN OFFENES KONTO MIT DIESER NUMMER' TO F-MELDUNG
+               GO TO ZEIGEN.
+           COMPUTE SATZNR = (UNTEN + OBEN) / 2.
+           CALL 'LIES' USING DATEI SATZNR SATZ KODE.
+           IF KODE NOT = ZERO
+               MOVE 'LESEFEHLER AUF DER PLATTE - BITTE EDV RUFEN'
+                   TO F-MELDUNG
+               GO TO ZEIGEN.
+           IF K-NUMMER LESS F-NUMMER
+               COMPUTE UNTEN = SATZNR + 1
+               GO TO SUCHEN.
+           IF K-NUMMER GREATER F-NUMMER
+               COMPUTE OBEN = SATZNR - 1
+               GO TO SUCHEN.
+           MOVE K-NAME TO F-NAME.
+           MOVE K-KUNDE TO F-KUNDE.
+           MOVE K-ART TO F-ART.
+           MOVE K-STELLE TO F-STELLE.
+           MOVE K-ALT TO F-ALT.
+           MOVE K-SALDO TO F-SALDO.
+           GO TO ZEIGEN.
+       ADDIEREN.
+           COMPUTE GEWICHT = 9 - I.
+           COMPUTE SUMME = SUMME + ZIFFER (I) * GEWICHT.

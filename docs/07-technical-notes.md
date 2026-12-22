@@ -56,9 +56,16 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
   are given with `/`.
 - `bankctl` runs it in a tmux session named `bank370`; its log is `system/work/machine.log`.
 
+- A terminal typed `DIAL user` belongs to a program in that virtual machine, which drives it with its own channel programs
+  (`system/counter-screen/bild.assemble`). The instruction `STNSM` is not available there; `SSM` is.
+- COBOL starts a new page only with `WRITE ... AFTER POSITIONING 0 LINES`. A control character that the program
+  puts into the line itself is printed as text.
+- `readcard *` takes the oldest file. `cp order rdr NUMBER` first brings the right one to the front.
+
 ## Planned next
 
 1. Find the form guidelines of 1970; ask printers for prices.
-2. Savings system: the evening posting run, first with invented postings.
-3. Own VM user IDs for the staff in place of the distribution's.
+2. Savings system: evening postings of several days in a row, then the interest run with daily interest.
+3. Own VM user IDs for the staff in place of the distribution's. SCHALTER is the first.
+5. Counter screen: serve several terminals from one program; staff number at sign-on.
 4. A test script for SPARSUM; the steps are in `system/savings/README.md`.

@@ -7,15 +7,7 @@ sys.path.insert(0, str(HERE.parent.parent / 'tools'))
 from books import *
 acc, cust, bal = accounts(), customers(), {x['account']: int(x['closing_pf']) for x in read(months()[-1])}
 gone = closed(); office = {o['office']: o['name'] for o in read(BANK / 'offices.csv')}
-KIND = dict(GP='PRIVATGIRO', GB='GESCH.GIRO', SP='SPARKONTO', TD='FESTGELD', PL='PRIVATDARL.', BL='GESCH.DARL.', ML='HYPOTHEK')
-def text(s, n):
-    s = s.replace('ß', 'ss').upper()
-    for a, b in (('Ä', 'AE'), ('Ö', 'OE'), ('Ü', 'UE')): s = s.replace(a, b)
-    return s.encode('ascii', 'replace').decode()[:n].ljust(n)
-def punch(b):
-    """Eleven digits; a minus is punched over the last one, as COBOL expects it."""
-    d = f'{abs(b):011d}'
-    return d[:10] + '}JKLMNOPQR'[int(d[10])] if b < 0 else d
+from deck_text import text, punch, KIND
 new = [x for x in read(BANK / 'new-numbers.csv') if x['account'] not in gone and x['account'] in bal]
 new = new[7::len(new) // 100][:100]
 rows = []

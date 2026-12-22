@@ -17,3 +17,13 @@ To repeat it on a machine started with `bankctl start --all`:
 6. `global txtlib cob360r`, `filedef sysout terminal`,
    `filedef sparkto disk sparkto daten b1 (recfm f lrecl 80 block 80`.
 7. `load sparsum (clear nomap`, `start`.
+
+## SPARBUCH, the evening posting run
+
+Old balances and the day's sorted postings give new balances, the postings list and the control totals. Refused: wrong check digit, no open
+savings account, bad amount or kind, more than the balance, and more than 2,000 DM without notice.
+The limit counts withdrawals since the file began; resetting it after 30 days is still to be written.
+
+**Tested in June 1973** with an invented evening: 1,193 deposits, 772 withdrawals, 26 planted mistakes. All totals agree with the
+calculation in `posting_deck.py`. Run it again on CMSUSER with `buchen`; to load it, `posting_deck.py > DECK`, `bankctl read DECK CMSUSER`,
+`readcard *`, `cobol sparbuch`.

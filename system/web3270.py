@@ -6,13 +6,14 @@ which terminal it is, so that a browser cannot ask for another one.
 import secrets, socket, threading, time
 IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
 BINARY, TTYPE, OPT_EOR = 0, 24, 25
+FORM = 'PF3 = BILDSCHIRM FREIGEBEN'.encode('cp037')      # stands on every form of the counter
 GONE, IDLE = 60, 30 * 60          # seconds without a browser, and without a key pressed
 
 class Line:
     def __init__(self, port, name):
         self.name, self.sid = name, secrets.token_urlsafe(24)
         self.sock = socket.create_connection(('127.0.0.1', port), 5); self.sock.settimeout(5)
-        self.records, self.first, self.open, self.why = [], 0, True, ''
+        self.records, self.first, self.open, self.why, self.form = [], 0, True, '', False
         self.news = threading.Condition(); self.seen = self.key = time.monotonic()
         threading.Thread(target=self.listen, daemon=True).start()
 
@@ -34,6 +35,7 @@ class Line:
                         state = 'data'
                         if b == IAC: rec.append(b)
                         elif b == EOR:
+                            if rec[:1] and rec[0] in (0xF5, 0x05, 0x7E, 0x0D): self.form = FORM in rec
                             with self.news: self.records.append(bytes(rec)); self.news.notify_all()
                             rec.clear()
                         elif b in (DO, DONT, WILL, WONT): cmd, state = b, 'option'
@@ -56,8 +58,12 @@ class Line:
 
     def close(self, why=''):
         with self.news:
-            if self.open: self.open, self.why = False, why
+            was, self.open = self.open, False
+            if was: self.why = why
             self.news.notify_all()
+        if was and self.form:         # nobody hung up: VM would keep the line to the counter program busy
+            try: self.sock.sendall(bytes((0xF3, 0x40, 0x40, IAC, EOR))); time.sleep(0.5)
+            except OSError: pass
         try: self.sock.shutdown(socket.SHUT_RDWR)
         except OSError: pass
         self.sock.close()

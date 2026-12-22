@@ -10,19 +10,19 @@ Counted from our books for January to March 1973. Record sizes are my estimates.
 | Data | Records | Size | 3330 packs |
 |---|---:|---:|---:|
 | Accounts, 400 characters each | 109,444 | 44 MB | 0.5 |
-| Customers, 300 characters each | about 73,000 | 22 MB | 0.25 |
-| Postings of one quarter, 100 characters each | 1.9 million | 191 MB | 2 |
-| Postings of one year | 7.6 million | 764 MB | 8 |
+| Customers, 300 characters each | about 73,000 | 22 MB | 0.3 |
+| Postings of one quarter, 100 characters each | 1.9 million | 191 MB | 2.2 |
+| Postings of one year | 7.6 million | 764 MB | 9 |
 
-One 3330 pack holds 100 MB when full, and about 95 MB with our block size. Ten years of
-postings would need about 80 packs. We could buy a few more drives, but not that many.
+One 3330 pack holds 100 MB when full. With the 800-character blocks of CMS it holds 86 MB, measured in May 1973. Ten years of
+postings would need about 90 packs. We could buy a few more drives, but not that many.
 
 ## Equipment
 
 | Item | From | Use |
 |---|---|---|
 | 4 disk drives 3330 | Feb 1974 | Accounts and customers; savings postings; sorting; test |
-| 2 more 3330 | Dec 1974 | Postings of current accounts, before those are converted |
+| 3 more 3330 | Dec 1974 | Postings of current accounts, before those are converted. Two would be full in the first quarter |
 | 4 tape drives 3420, 1600 bpi | Feb 1974 | Backup, archive, and sorting large files |
 
 The packs are removable, so a failed drive does not stop us: the pack moves to another one.
@@ -64,8 +64,11 @@ statements, on microfilm later. Fetching a tape is the last resort and takes unt
   the 3330 disk and 3420 tape systems for the Model 145. The same source gives 512 KB as
   its largest storage; our emulator needs at least 2 MB.
 - **3330 packs in VM:** the packs are formatted and VM sees them. On a test copy, all savings
-  accounts were read from one (`system/savings/README.md`). CMS formats 246 cylinders of a pack, 52 MB with its
-  blocks of 800 characters, not the 95 MB assumed above. The plan must be checked against that.
+  accounts were read from one (`system/savings/README.md`). One CMS disk can have at most 246 of
+  the 404 cylinders (52 MB), so each pack is divided into two.
+- **A CMS file holds at most 65,535 records.** The accounts need two files, and postings get a file for each day.
+- **More drives:** the network plan (`machine.conf`) still shows two for December 1974. Ask IBM about the third, and whether
+  3330 drives come only in pairs.
 
 ## Tested
 

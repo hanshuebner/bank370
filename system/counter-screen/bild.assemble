@@ -1,0 +1,241 @@
+* BILD - BILDSCHIRMFORMULAR UND PLATTENZUGRIFF FUER SCHALTER
+* 
+* CALL 'DIALOG' USING FORMULAR  ZEIGT DAS FORMULAR AM BILDSCHIRM 0C0
+*    UND WARTET, BIS DER ANGESTELLTE EINE TASTE DRUECKT.
+* CALL 'TRENNE'                 GIBT DEN BILDSCHIRM FREI.
+* CALL 'LIES' USING DATEI NUMMER SATZ CODE
+*    LIEST EINEN SATZ AUS KONTEN1 ODER KONTEN2 NACH SEINER NUMMER.
+BILD     CSECT
+         ENTRY DIALOG,TRENNE,LIES
+         USING *,15
+DIALOG   STM   14,12,12(13)
+         LA    12,DIALOG
+         DROP  15
+         USING DIALOG,12
+         ST    13,SAVE+4
+         LA    13,SAVE
+         L     8,0(1)                    R8 = FORMULAR IN COBOL
+         USING FORMULAR,8
+         MVC   S@STAND,F@STAND
+         MVC   S@KONTO,F@KONTO
+         MVC   S@NAME,F@NAME
+         MVC   S@KUNDE,F@KUNDE
+         MVC   S@ART,F@ART
+         MVC   S@STELL,F@STELL
+         MVC   S@ALT,F@ALT
+         MVC   S@SALDO,F@SALDO
+         MVC   S@MELD,F@MELD
+         MVC   F@NUMMER,=CL8' '
+         LA    6,X'0C0'                  ADRESSE DES BILDSCHIRMS
+         SSM   =X'00'                    KEINE UNTERBRECHUNGEN
+         SPKA  0                         SCHLUESSEL 0
+         MVC   OLDNEW,120
+         MVC   120(8),NEWPSW
+* FORMULAR AUSGEBEN
+         LA    1,CCWOUT
+         BAL   14,EINAUS
+         LTR   15,15
+         BZ    WARTEN
+* NIEMAND AM BILDSCHIRM: AUF DEN NAECHSTEN ANRUF WARTEN
+         BAL   14,PAUSE
+         B     NEU
+WARTEN   BAL   14,PAUSE
+         TM    STATUS,X'80'              TASTE GEDRUECKT
+         BZ    NEU
+         MVI   PUFFER,X'60'
+         LA    1,CCWIN
+         BAL   14,EINAUS
+         LTR   15,15
+         BNZ   NEU
+         MVI   F@TASTE,C'E'
+         CLI   PUFFER,X'7D'              DATENFREIGABE
+         BE    DATEN
+         MVI   F@TASTE,C'3'
+         CLI   PUFFER,X'F3'              PF3
+         BE    FERTIG
+         MVI   F@TASTE,C'L'
+         CLI   PUFFER,X'60'              KEINE TASTE: NEUER ANRUF
+         BNE   FERTIG
+NEU      MVI   F@TASTE,C'N'
+         B     FERTIG
+* NACH TASTE, SCHREIBMARKE UND FELDADRESSE FOLGEN DIE ZIFFERN
+DATEN    LH    7,LAENGE
+         SH    7,=H'7'
+         BM    FERTIG                    FELD IST LEER
+         CLC   PUFFER+3(3),FELD          WIRKLICH AUS UNSEREM FELD
+         BNE   NEU
+         LA    0,7
+         CR    7,0
+         BNH   KOPIE
+         LR    7,0
+KOPIE    EX    7,MOVE
+FERTIG   MVC   120(8),OLDNEW
+         SPKA  X'E0'
+         SSM   OLDMASK
+         L     13,SAVE+4
+         LM    14,12,12(13)
+         SR    15,15
+         BR    14
+MOVE     MVC   F@NUMMER(0),PUFFER+6
+* 
+* EIN KANALPROGRAMM AUSFUEHREN; R15 = 0 WENN ES GELUNGEN IST
+EINAUS   ST    1,72
+         MVI   STATUS,X'00'
+         LA    9,50
+START    SIO   0(6)
+         BC    8,PRUEFEN
+         BC    1,FEHLER
+         BC    2,RAEUMEN
+         TM    68,X'02'                  UNIT CHECK
+         BO    FEHLER
+RAEUMEN  TIO   0(6)                      ALTE UNTERBRECHUNG ABHOLEN
+         BC    2,RAEUMEN
+         BCT   9,START
+         B     FEHLER
+PRUEFEN  TIO   0(6)
+         BC    2,PRUEFEN
+         BC    1,FEHLER
+         BC    8,GUT
+         OC    STATUS,68
+         TM    68,X'08'                  CHANNEL END
+         BZ    *+10
+         MVC   REST,70
+         TM    68,X'02'
+         BO    FEHLER
+         TM    STATUS,X'04'              DEVICE END
+         BZ    PRUEFEN
+GUT      LA    0,512
+         SH    0,REST
+         STH   0,LAENGE
+         SR    15,15
+         BR    14
+FEHLER   LA    15,8
+         BR    14
+* 
+* AUF EINE UNTERBRECHUNG VOM BILDSCHIRM WARTEN
+PAUSE    LPSW  WAITPSW
+WECKER   CLC   58(2),=X'00C0'
+         BNE   PAUSE
+         MVC   STATUS,68
+         BR    14
+* 
+* BILDSCHIRM FREIGEBEN
+         USING *,15
+TRENNE   STM   14,12,12(13)
+         LA    1,BEFEHL
+         LA    2,L'BEFEHL
+         DC    X'83120008'               DIAGNOSE: BEFEHL AN CP
+         LM    14,12,12(13)
+         SR    15,15
+         BR    14
+BEFEHL   DC    C'RESET 0C0'
+         DROP  15
+* 
+* EINEN SATZ LESEN
+         CNOP  0,4
+         USING *,15
+LIES     STM   14,12,12(13)
+         LA    12,LIES
+         DROP  15
+         USING LIES,12
+         ST    13,SAVE2+4
+         LA    13,SAVE2
+         LM    2,5,0(1)
+         L     6,0(2)
+         L     7,0(3)
+         LA    8,KONTEN1
+         C     6,=F'1'
+         BE    HOLEN
+         LA    8,KONTEN2
+HOLEN    FSREAD FSCB=(8),BUFFER=(4),BSIZE=80,RECNO=(7),ERROR=LESEND
+LESEND   ST    15,0(5)
+         L     13,SAVE2+4
+         LM    14,12,12(13)
+         SR    15,15
+         BR    14
+KONTEN1  FSCB  'KONTEN1 DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+KONTEN2  FSCB  'KONTEN2 DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+SAVE2    DC    18F'0'
+         LTORG
+         DROP  12
+* 
+* KONSTANTEN
+SAVE     DC    18F'0'
+         DS    0D
+WAITPSW  DC    X'80020000',A(0)
+NEWPSW   DC    X'00000000',A(WECKER)
+OLDNEW   DS    D
+CCWOUT   CCW   X'05',MASKE,X'20',MASKEND-MASKE
+CCWIN    CCW   X'06',PUFFER,X'20',512
+REST     DC    H'0'
+LAENGE   DC    H'0'
+STATUS   DC    X'00'
+OLDMASK  DC    X'FF'
+PUFFER   DS    CL512
+FELD     DC    X'11C4C3'                 ADRESSE DES EINGABEFELDS
+* 
+* DAS FORMULAR: BILDSCHIRMADRESSE, ART DES FELDES, TEXT
+MASKE    DS    0C
+WCC      DC    X'C3'
+         DC    X'1140C11DF8'             ZEILE 1, SPALTE 2
+         DC    C'EBERSBRUECKER BANK AG'
+         DC    X'1140611DF0'             ZEILE 1, SPALTE 34
+         DC    C'KONTOAUSKUNFT'
+         DC    X'11407E1DF0'             ZEILE 1, SPALTE 63
+         DC    C'STAND'
+         DC    X'11C1C41DF0'             ZEILE 1, SPALTE 69
+S@STAND  DC    CL10' '
+         DC    X'11C1D11DF0'
+         DC    76C'-'
+         DC    X'11C3F11DF0'             ZEILE 4, SPALTE 2
+         DC    C'KONTONUMMER ===>'
+         DC    X'11C4C21DD813'           EINGABEFELD
+         DC    XL8'00'
+         DC    X'1DF0'
+         DC    X'11C7611DF0'             ZEILE 7, SPALTE 2
+         DC    C'KONTO'
+         DC    X'11C7F41DF8'             ZEILE 7, SPALTE 21
+S@KONTO  DC    CL8' '
+         DC    X'11C8F11DF0'             ZEILE 8, SPALTE 2
+         DC    C'INHABER'
+         DC    X'11C9C41DF8'             ZEILE 8, SPALTE 21
+S@NAME   DC    CL23' '
+         DC    X'114AC11DF0'             ZEILE 9, SPALTE 2
+         DC    C'KUNDE'
+         DC    X'114AD41DF8'             ZEILE 9, SPALTE 21
+S@KUNDE  DC    CL6' '
+         DC    X'114BD11DF0'             ZEILE 10, SPALTE 2
+         DC    C'KONTOART'
+         DC    X'114BE41DF8'             ZEILE 10, SPALTE 21
+S@ART    DC    CL11' '
+         DC    X'114C611DF0'             ZEILE 11, SPALTE 2
+         DC    C'GESCHAEFTSSTELLE'
+         DC    X'114CF41DF8'             ZEILE 11, SPALTE 21
+S@STELL  DC    CL14' '
+         DC    X'114DF11DF0'             ZEILE 12, SPALTE 2
+         DC    C'ALTE NUMMER'
+         DC    X'114EC41DF8'             ZEILE 12, SPALTE 21
+S@ALT    DC    CL7' '
+         DC    X'1150D11DF0'             ZEILE 14, SPALTE 2
+         DC    C'SALDO DM'
+         DC    X'1150E41DF8'             ZEILE 14, SPALTE 21
+S@SALDO  DC    CL17' '
+         DC    X'11D9C11DF8'             ZEILE 21, SPALTE 2
+S@MELD   DC    CL60' '
+         DC    X'115B611DF0'             ZEILE 23, SPALTE 2
+         DC    C'EINGABE = SUCHEN     PF3 = BILDSCHIRM FREIGEBEN'
+MASKEND  EQU   *
+         LTORG
+FORMULAR DSECT
+F@TASTE  DS    CL1
+F@NUMMER DS    CL8
+F@STAND  DS    CL10
+F@KONTO  DS    CL8
+F@NAME   DS    CL23
+F@KUNDE  DS    CL6
+F@ART    DS    CL11
+F@STELL  DS    CL14
+F@ALT    DS    CL7
+F@SALDO  DS    CL17
+F@MELD   DS    CL60
+         END
