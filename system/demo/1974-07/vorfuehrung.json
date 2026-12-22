@@ -1,0 +1,19 @@
+{
+ "titel": "Karten prüfen, bevor gebucht wird",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {"vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$", "sagt": "Vorführung vom 2. Juli 1974. Zwei Monate Parallellauf sind vorbei, und er hat gezeigt, wo die Fehler entstehen: beim Lochen. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.", "bis": "CP READ$", "wieder": true},
+  {"vor": "CP READ$", "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.", "tippe": "logon cmsuser", "bis": "PASSWORD"},
+  {"vor": "PASSWORD", "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.", "tippe": "@kennwort", "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$", "auto": true},
+  {"nur": "RECONNECTED|CP READ$", "vor": ".", "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.", "tippe": "#cp ipl cms", "bis": "VM READ$|^CMS", "auto": true},
+  {"vor": "VM READ$|^CMS|LOGON|RUNNING$", "sagt": "Angemeldet. Noch einmal die Eingabetaste.", "bis": "^Ready", "auto": true, "wieder": true},
+  {"vor": "^Ready", "sagt": "Zuerst die Bilanz der beiden Monate: wie viele Karten, welche Lochfehler, und ob am Monatsende jedes Konto mit den Papierbüchern übereinstimmt.", "tippe": "type ergebnis bericht", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "In beiden Monaten kein Pfennig Abweichung am Ende. Aber nur jeden dritten Fehler fand die Maschine allein, den Rest die Buchhaltung am nächsten Tag. Das neue Programm findet alle, und zwar bevor gebucht wird. Nehmen wir den Abend des 27. Juni, mit den Karten so, wie sie gelocht wurden:", "tippe": "karten", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Jede Geschäftsstelle legt jetzt eine Kopfkarte vor ihr Paket: Anzahl der Belege, Summe der Ein- und der Auszahlungen. Die Maschine rechnet nach.", "tippe": "pruefen", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Fünf Geschäftsstellen haben einen Fehler im Paket, und die Maschine sagt, welchen. Schön ist Mühlenstraße: 0,09 DM Unterschied. Vertauschte Ziffern ergeben immer eine Differenz, die durch 9 teilbar ist. Die Geschäftsstellen sehen auf ihren Belegen nach, die falschen Karten werden neu gelocht.", "tippe": "richtig", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Noch einmal prüfen. Wer die Maschine auf die Probe stellen will, tippt vorher selbst karte und legt eine eigene Karte dazu, sie landet im Paket von Eschenhain. Mit richtig kommt sie wieder heraus.", "tippe": "pruefen", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Alles stimmt, es darf gebucht werden. Der Abendlauf für 53.717 Sparkonten:", "tippe": "abend", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Kein einziger Posten abgewiesen, und der neue Bestand ist genau der der Papierbücher vom selben Abend: 260.544.097,92 DM. Ab Juli läuft jeder Abend so. Das war es, wir melden uns ab.", "tippe": "cp logoff", "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"}
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 2. September: der Zinslauf für das ganze Jahr als Probe."
+}

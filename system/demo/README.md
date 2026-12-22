@@ -7,7 +7,7 @@ The Management Board sees the new functions at least every two months: [plan](..
 **https://bank370.netmbx.org/demo** opens the terminal DIREKTOR with a panel above it. Each click on **Weiter** types the next step, and the panel explains it in German. You can type yourself at any time; the next click finds the
 step that fits the screen. **Von vorn** starts again.
 
-The steps are in `vorfuehrung.json`: `sagt` is the text, `vor` what must be on the last line of the screen (then `|` and the corner), `tippe` what is typed, `bis` what to wait for. The player is `system/vorfuehrung.js`.
+Each demonstration has its own directory, `YYYY-MM`; the page shows the latest one up to the simulated month. The steps are in its `vorfuehrung.json`: `sagt` is the text, `vor` what must be on the last line of the screen (then `|` and the corner), `tippe` what is typed, `bis` what to wait for. The player is `system/vorfuehrung.js`.
 The server puts in the password of CMSUSER; the browser never gets it. So everybody who is invited to the page can use CMSUSER through the demonstration, a user without rights over the bank's accounts.
 `./system/bankctl demo` says when it was opened last.
 
@@ -34,8 +34,15 @@ Without your cards the new total is 258.840.062,82 DM, as in the books. With `ka
 
 Afterwards the counter screen: type `dial schalter` at a free terminal and sign on with your own staff number. The menu shows what the Board may do.
 
-To prepare it: `python3 system/demo/abend_deck.py > DECK`, `./system/bankctl read DECK CMSUSER`, then `readcard *`, `cobol karte`, `cobol meine`, `cobol sparbuch`, `cobol tagliste`.
+To prepare it: `python3 system/demo/1974-05/abend_deck.py > DECK`, `./system/bankctl read DECK CMSUSER`, then `readcard *`, `cobol karte`, `cobol meine`, `cobol sparbuch`, `cobol tagliste`.
 What an account took out earlier in the month is not in this copy, and interest counts only from that evening.
+
+## 2 July 1974: checking the cards before posting
+
+What two months of parallel run have found, then the 2,089 cards of 27 June as they were punched. Commands: `type ergebnis bericht`, `karten`, `pruefen` (five packs go back), `richtig`, `pruefen`, `abend`. With `karte` you can slip in a card of
+your own; `pruefen` finds it in the pack of Eschenhain.
+
+To prepare it: `parallel.py 1974-06 DIR check`, `python3 system/demo/1974-07/deck.py 1974-06-27 DIR > DECK`, read it on CMSUSER, `cobol karte`, `cobol sparbuch`, `cobol tagpruef`.
 
 # Account inquiry, since May 1973
 

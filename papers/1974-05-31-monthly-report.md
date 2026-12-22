@@ -28,7 +28,7 @@ That is 42 in 43,131 cards, all put right on the next evening (the mistakes are 
 
 | | 30 Apr | 31 May |
 |---|---:|---:|
-| Accounts | 116,985 | 117,662 |
+| Accounts | 116,985 | 116,890 |
 | Current accounts (million DM) | 136.9 | 140.6 |
 | Savings (million DM) | 258.8 | 259.7 |
 | Loans and overdrafts (million DM) | 348.7 | 350.7 |
@@ -36,7 +36,7 @@ That is 42 in 43,131 cards, all put right on the next evening (the mistakes are 
 
 Profit is 0.55 million DM, as in April, before loan losses and before writing off the machine. The project cost 38,600 DM.
 
-**Loans grow again, by 2 million DM.** 0.7 million of it is overdrafts, partly the corrected model. Business loans grew by 1.4 million: twenty new ones a month instead of fifteen (assumption). Personal loans still shrink a little.
+**Loans grow again, by 2 million DM.** 0.7 million of it is overdrafts, partly the corrected model. Business loans grew by 1.4 million: twenty new ones a month instead of fifteen (assumption). Personal loans still shrink a little, and 772 of them were paid off for good and closed; that is why there are fewer accounts.
 
 ## Next: June
 

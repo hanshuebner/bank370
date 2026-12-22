@@ -374,7 +374,7 @@ font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeatin
 NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
 TYPES = {'2821': 'Steuereinheit', '3830': 'Plattensteuerung', '3803': 'Bandsteuerung', '3272': 'Bildschirmsteuerung', '3271': 'Bildschirmsteuerung', '3705': 'Datenfernverarbeitungssteuerung',
          'Line': 'Standleitung', 'Channel': 'Kanal', '1403': 'Schnelldrucker', '3284': 'Terminaldrucker, 40 Zeichen je Sekunde', '3277': 'Bildschirmgerät', '3505': 'Kartenleser', '3525': 'Kartenstanzer', '3420': 'Bandeinheit', '3330': 'Plattenlaufwerk, 100 MB', '3350': 'Plattenlaufwerk'}
-def demo(): return json.loads((SYS / 'demo/vorfuehrung.json').read_text(encoding='utf-8'))
+def demo(): return json.loads(max(p for p in (SYS / 'demo').glob('19*/vorfuehrung.json') if p.parent.name <= sim_date()[:7]).read_text(encoding='utf-8'))     # the latest one up to the simulated month
 def demo_password(): return next(l.split()[1] for l in (WORK / 'vm-passwords').read_text().splitlines() if l.split()[:1] == ['CMSUSER'])
 SEEN = {}                                    # the service of the page may not write to the disk, so it remembers until it is started again
 def demo_seen():

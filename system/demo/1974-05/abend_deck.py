@@ -4,8 +4,8 @@ postings with three planted mistakes, and the programs. Usage: abend_deck.py > D
 What an account took out earlier in the month is not in it, and interest counts only from that evening."""
 import sys
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; SAVE = HERE.parent / 'savings'
-sys.path.insert(0, str(HERE.parent.parent / 'tools'))
+HERE = Path(__file__).resolve().parent; DEMO = HERE.parent; SAVE = DEMO.parent / 'savings'
+sys.path.insert(0, str(DEMO.parent.parent / 'tools'))
 from books import *
 from daily import month_postings
 month = months()[-1].stem; m = int(month[5:]); acc = accounts(); RATE = 550
@@ -25,7 +25,7 @@ cards += [f'{bad}E{10000:09d}800001{day}', f'{low}A{50000:09d}800002{day}', f'{h
 def put(name, text): print(f':READ {name} A1'); print(text.rstrip('\n'))
 if __name__ == '__main__':
     fill = lambda p: p.read_text().replace('@DATUM@', f'{last:%d.%m.%Y}').replace('@TAG@', day)
-    for p in (HERE / 'karte.cobol', HERE / 'meine.cobol', SAVE / 'sparbuch.cobol', SAVE / 'tagliste.cobol', HERE / 'karte.exec', HERE / 'abend.exec', HERE / 'listen.exec', SAVE / 'stellen.daten'):
+    for p in (DEMO / 'karte.cobol', HERE / 'meine.cobol', SAVE / 'sparbuch.cobol', SAVE / 'tagliste.cobol', DEMO / 'karte.exec', HERE / 'abend.exec', HERE / 'listen.exec', SAVE / 'stellen.daten'):
         put(f"{p.stem.upper()} {p.suffix[1:].upper()}", fill(p))
     put('ZINSSATZ DATEN', f'0101{RATE:04d}'); put('TAG DATEN', '\n'.join(cards))
     put('SPARANF DATEN', '\n'.join(f"{n}{branch(k):02d}{acc[k]['customer'][:6]:6}{v:011d}{0:09d}000000000{v * left * RATE:015d}{0:012d}" for n, k, v in sorted((num[k], k, v) for k, v in start.items())))
