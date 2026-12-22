@@ -1,7 +1,9 @@
 #!/bin/bash
 # The parallel run on the bank's machine: parallel.sh YYYY-MM DIRECTORY [FIRST-DAY [LAST-DAY]]
 # DIRECTORY comes from parallel.py. Every evening at 18:00: read the day's cards, TAGLAUF (posting, branch lists), compare the new total with the
-# expected one. On Fridays all of SPAREN's disk goes to tape. After the last evening every account is compared with the paper books.
+# expected one. On Fridays all of SPAREN's disk goes to tape, kept five weeks; from October 1974, when the machine is in charge, the accounts and the day's
+# cards go to tape on every other evening too (kept eight days, the last evening of a month 13 months). After the last evening every account is compared with
+# the books of the simulation, and the balance lists for the branches are printed.
 # Uses SYSPROG; throws nobody out, waits up to 20 minutes for a free terminal. Stops at the first surprise; to go on, name the next day.
 cd "$(dirname "$0")/../.." || exit 1
 M=$1; P=$2; FROM=${3:-0}; TO=${4:-9}; B=./system/bankctl; T=parallel; REC=sim/bank/parallel/$M-evenings.csv; PUNCH=system/work/cards/STANZER1.punched
@@ -37,19 +39,23 @@ while IFS=, read -r d cards refused paper want <&3; do
   got=$(pick 'NEUER BESTAND' | sed 's/^NEUERBESTAND//'); n=$(pick 'ABGEWIESENE POSTEN' | sed 's/.*POSTEN//; s/0,00$//'); [ -n "$n" ] || n=0
   w=$(printf '%d,%02d' $((want / 100)) $((want % 100))); volume=
   if [[ "$got" != *"$w" ]] || [ "$n" != "$wrong" ] || ! grep -q TAGESLISTE "$P/$d.out"; then echo "$d: machine $got refused $n, expected $w refused $wrong"; tail -30 "$P/$d.out"; exit 1; fi
-  if [ "$(date -d "$d" +%u)" = 5 ]; then
+  kind=; what="sparalt daten a;tag daten a"; keep=8; [[ "$d" > 1974-10 ]] && kind='daily copy'
+  if [ "$(date -d "$d" +%u)" = 5 ]; then kind='Friday copy'; what='* * a'; keep=35; fi
+  if [ "$d" = "$LAST" ] && [[ "$d" > 1974-10 ]]; then kind='month-end copy'; what='* * a'; keep=396; fi
+  if [ -n "$kind" ]; then dumps=(); IFS=';' read -ra W <<< "$what"; for x in "${W[@]}"; do dumps+=("tape dump $x"); done
     volume=$(python3 - "$d" <<'PY'
 import csv, sys
 rows = list(csv.DictReader(open('sim/tapes/catalogue.csv', encoding='utf-8')))
-print(next((r['volume'] for r in rows if r['contents'] == 'scratch'), None) or next(r['volume'] for r in rows if 'Friday copy' in r['contents'] and r['keep_until'] < sys.argv[1]))
+print(next((r['volume'] for r in rows if r['contents'] == 'scratch'), None) or next(r['volume'] for r in rows if ' copy of ' in r['contents'] and r['keep_until'] < sys.argv[1]))
 PY
 )
     grep -q "^$volume,.*Machine room" sim/tapes/catalogue.csv || $B tape note "$volume" 'scratch' "$(date -d "$d - 1 day" +%F)" 'Machine room'; $B tape mount BAND1 "$volume" ring && $B console '/attach 480 to sparen as 181' > /dev/null; sleep 1.5
-    cms 'tape rew' 'tape dump * * a' 'tape wtm 2' 'tape rew' 'tape load sparalt daten c' 'compare sparalt daten a sparalt daten c' 'tape rew' 'cp detach 181' > "$P/$d.tape" || exit 1
+    cms 'tape rew' "${dumps[@]}" 'tape wtm 2' 'tape rew' 'tape load sparalt daten c' 'compare sparalt daten a sparalt daten c' 'tape rew' 'cp detach 181' > "$P/$d.tape" || exit 1
     grep -q 'COMPARING' "$P/$d.tape" && ! grep -qi 'DMS[A-Z]*[0-9]*[ES]\|do not compare\|not found' "$P/$d.tape" || { cat "$P/$d.tape"; exit 1; }
-    $B tape unmount BAND1 > /dev/null; $B tape note "$volume" "Savings accounts, Friday copy of $d" "$(date -d "$d + 35 days" +%F)" "Bahnhofstraße vault"
+    $B tape unmount BAND1 > /dev/null; $B tape note "$volume" "Savings accounts, $kind of $d" "$(date -d "$d + $keep days" +%F)" "Bahnhofstraße vault"
   fi
-  if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null; fi
+  if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null
+    [[ "$d" > 1974-09-27 ]] && { cms bestlist > "$P/bestlist.out" && [[ "$(grep 'ALLE GESCHAEFTSSTELLEN' "$P/bestlist.out" | tail -1 | tr -d '. ')" == *"$w"* ]] || { cat "$P/bestlist.out"; echo "$d: the balance lists do not agree"; exit 1; }; }; fi
   off; echo "$d,$cards,$refused,$paper,$want,$((want - paper)),$volume" >> "$REC"; echo "$d: $cards cards, $refused refused, as expected; off the paper books by $((want - paper)) pf ${volume:+, tape $volume}"
   if [ "$d" = "$LAST" ]; then
     for i in $(seq 60); do a=$(wc -l < $PUNCH); sleep 2; [ "$a" -gt 50000 ] && [ "$a" = "$(wc -l < $PUNCH)" ] && break; done

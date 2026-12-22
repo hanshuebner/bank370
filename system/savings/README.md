@@ -78,6 +78,13 @@ prints the branch lists, writes a tape every Friday, and compares every account 
 **TAGPRUEF, from July:** the cards come in packs by branch behind a head card with number and totals of the vouchers. The program compares before anything is posted and says what is wrong: check digit, card missing, card twice, digits of an amount
 swapped (the difference can be divided by 9). Tested with the cards of 6 May: all four mistakes found. `pruefen`, then `taglauf`.
 
+## In charge since 1 October 1974
+
+- **Restart:** `taglauf` keeps the cards of the last posted day in `LETZTER DATEN`. After a crash enter `taglauf` again: it starts from the beginning or finishes the renaming. The same day twice is refused, by TAGPRUEF by date and by TAGLAUF by comparing the cards.
+  Tested on SPTEST on 30 September with `cp force` during posting, during the lists and with the renaming half done.
+- **BESTLIST** (`bestlist`): balance list per branch, three accounts per line, on DRUCK2 after the last evening of a month. It replaces the ledger cards.
+- `parallel.sh` stays the evening run. From October it writes a tape every evening. Its comparison with the books at the month's end is a check of the simulation, not of the bank: the bank has no second books any more.
+
 ## Conversion: from the ledger cards into the machine
 
 1. **STAPEL** reads the punched cards in batches of 200. Each batch has a head card with number of cards and the total added up by hand at the branch. A batch with

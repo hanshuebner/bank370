@@ -77,4 +77,7 @@ On the emulated machine a file was dumped to tape, the tape was dismounted, the 
 erased and then restored from the tape. It was identical to the original. Writing to the
 protected tape was refused.
 
+**Restore test on 30 September 1974:** all of SPAREN's disk from tape B00006 (27 September) onto the test disk, then the cards of 30 September posted, with a crash on purpose. Total equal to the live accounts. Next test in December.
+Since October 1974 the evening run writes a tape every day: the accounts and the day's cards, on Fridays and at the month's end the whole disk.
+
 First real backup on 4 March 1974: tape B00001 holds everything on SPAREN's accounts disk. The accounts were loaded onto another pack and compared: no difference.

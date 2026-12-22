@@ -15,6 +15,7 @@
            SELECT KARTEN ASSIGN TO UT-S-KARTEN.
            SELECT STELLDAT ASSIGN TO UT-S-STELLDAT.
            SELECT GUTDAT ASSIGN TO UT-S-GUTDAT.
+           SELECT LETZTER ASSIGN TO UT-S-LETZTER.
        DATA DIVISION.
        FILE SECTION.
        FD  KARTEN  LABEL RECORDS ARE OMITTED
@@ -44,6 +45,13 @@
        FD  GUTDAT  LABEL RECORDS ARE OMITTED
            RECORDING MODE IS F  DATA RECORD IS GSATZ.
        01  GSATZ               PICTURE X(80).
+      *    DIE KARTEN DES LETZTEN GEBUCHTEN TAGES. NUR DAS DATUM ZAEHLT.
+       FD  LETZTER LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS LSATZ.
+       01  LSATZ.
+           02  FILLER          PICTURE X(24).
+           02  L-DATUM         PICTURE X(6).
+           02  FILLER          PICTURE X(50).
        WORKING-STORAGE SECTION.
        77  I               PICTURE S9(4) COMPUTATIONAL.
        77  GEWICHT         PICTURE S9(3) COMPUTATIONAL-3.
@@ -70,6 +78,16 @@
        77  A-DIFF          PICTURE ----.---.--9,99.
        77  A-SUMME1        PICTURE Z.ZZZ.ZZZ.ZZ9,99.
        77  A-SUMME2        PICTURE Z.ZZZ.ZZZ.ZZ9,99.
+       77  SCHON           PICTURE X VALUE 'N'.
+       01  DATUM.
+           02  D-TT            PICTURE XX.
+           02  D-MM            PICTURE XX.
+           02  D-JJ            PICTURE XX.
+       01  GEDREHT.
+           02  G-JJ            PICTURE XX.
+           02  G-MM            PICTURE XX.
+           02  G-TT            PICTURE XX.
+       01  ZULETZT             PICTURE X(6) VALUE LOW-VALUES.
        01  KOPF.
            02  H-STELLE        PICTURE 99 VALUE ZERO.
            02  H-ANZAHL        PICTURE 9(4) VALUE ZERO.
@@ -79,6 +97,12 @@
            02  S-NAME OCCURS 15 TIMES PICTURE X(20).
        PROCEDURE DIVISION.
        ANFANG.
+           OPEN INPUT LETZTER.
+           READ LETZTER AT END MOVE '010100' TO L-DATUM.
+           MOVE L-DATUM TO DATUM.
+           PERFORM DREHEN.
+           MOVE GEDREHT TO ZULETZT.
+           CLOSE LETZTER.
            OPEN INPUT KARTEN STELLDAT  OUTPUT GUTDAT.
            MOVE ALL '-' TO STELLEN.
        STELLEN-LESEN.
@@ -116,6 +140,9 @@
                DISPLAY 'KOPFKARTE NICHT LESBAR'
                MOVE 'J' TO STELLE-FALSCH
                GO TO LESEN.
+           MOVE B-DATUM TO DATUM.
+           PERFORM DREHEN.
+           IF GEDREHT NOT GREATER ZULETZT MOVE 'J' TO SCHON.
            MOVE B-STELLE TO H-STELLE.
            MOVE B-ANZAHL TO H-ANZAHL.
            MOVE B-EIN TO H-EIN.
@@ -123,6 +150,10 @@
            MOVE 'J' TO OFFEN.
            ADD 1 TO N-STELLEN.
            GO TO LESEN.
+       DREHEN.
+           MOVE D-TT TO G-TT.
+           MOVE D-MM TO G-MM.
+           MOVE D-JJ TO G-JJ.
        NUMMER-PRUEFEN.
            IF K-NUMMER NOT NUMERIC GO TO NUMMER-FALSCH.
            MOVE ZERO TO SUMME.
@@ -190,7 +221,9 @@
            DISPLAY 'GESCHAEFTSSTELLEN     ' A-ANZAHL.
            MOVE N-FALSCH TO A-ANZAHL.
            DISPLAY 'DAVON MIT DIFFERENZ   ' A-ANZAHL.
-           IF N-FALSCH = ZERO AND N-STELLEN = 15
+           IF SCHON = 'J'
+               DISPLAY '*** DIESER TAG IST SCHON GEBUCHT'.
+           IF N-FALSCH = ZERO AND N-STELLEN = 15 AND SCHON = 'N'
                DISPLAY 'ALLES STIMMT, ES KANN GEBUCHT WERDEN'
            ELSE
                DISPLAY 'NICHT BUCHEN'
