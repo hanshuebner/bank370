@@ -4,6 +4,8 @@
   bankctl setup              check programs, fetch VM/370 (once)
   bankctl start | stop       power on and IPL VM/370 | shut VM down and power off
   bankctl start --all        the same with planned devices too, to try out the future network
+  bankctl advance [SPEED]    let the machine live up to the simulated date, its clock running SPEED times
+                             as fast (default 10000; at 100 it still has the power of a real 145)
   bankctl status             what is running, which terminals are in use
   bankctl terminal NAME      sit down at a terminal (needs x3270 or c3270)
   bankctl console [COMMAND]  open the machine's own console, or type one line on it
@@ -59,6 +61,48 @@ def wait_for(text, start, seconds):
         time.sleep(.25)
     return False
 
+# ---- the machine's clock ----
+# It runs without a break and is never set. To follow the story it runs faster for a while.
+CLOCK = WORK / 'machine-clock.json'                # when we last looked: real time, time in VM, speed
+def vm_time():
+    """Ask VM for its date and time."""
+    n = LOG.stat().st_size; type_line('/cp query time')
+    for _ in range(40):
+        t = re.findall(r'TIME IS (\d\d:\d\d:\d\d) \S+ \S+ (\d\d/\d\d/\d\d)[\s\S]*?CONNECT=', log(n))
+        if t: return dt.datetime.strptime(' '.join(t[-1]), '%H:%M:%S %m/%d/%y')
+        time.sleep(.1)
+    sys.exit('VM does not answer.')
+def note_clock(now, speed=1): CLOCK.write_text(json.dumps(dict(real=time.time(), vm=str(now), speed=speed)))
+def machine_now():
+    if not CLOCK.exists(): return dt.datetime.fromisoformat(sim_date() + ' 07:30:00')
+    c = json.loads(CLOCK.read_text())
+    return dt.datetime.fromisoformat(c['vm']) + dt.timedelta(seconds=(time.time() - c['real']) * c['speed'])
+
+def advance(speed=10000):
+    if not alive(): sys.exit('The machine is off.')
+    if not 1 < speed <= 10000: sys.exit('The speed is between 2 and 10000.')
+    if in_use(): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in in_use()))
+    goal = dt.datetime.fromisoformat(sim_date() + ' 07:30:00'); first = now = vm_time()
+    if now >= goal: print(f'The machine is already at {now}.'); return
+    began = time.time(); seen = LOG.stat().st_size
+    try:
+        while (left := (goal - now).total_seconds()) > 0:
+            v = min(speed, max(2, left / 2))       # brake before the goal
+            v = v if left / v > 1 else left
+            type_line(f'toddrag {1 / v:.8f}'); note_clock(now, v)
+            time.sleep(min(20, max(.5, left * .9 / v if left > 60 else left / v)))
+            now = vm_time()
+    finally:
+        type_line('toddrag 1'); time.sleep(.3); now = vm_time(); note_clock(now)
+    text = log(seen)
+    print(f"The machine lived from {first} to {now}, {(now.date() - first.date()).days} midnights, in {time.time() - began:.0f} seconds.")
+    told = len(re.findall(r'(?m)TIME IS 00:\d\d:\d\d \S+ \S+ \S+ *$(?![\s\S]{0,60}CONNECT)', text))   # VM says so itself, sometimes a little late
+    if told != (now.date() - first.date()).days: print(f'VM announced {told} midnights.')
+    bad = [l for l in text.splitlines() if re.search(r'DMK\w+[EW]\b|Disabled wait', l)]
+    if bad: print('Messages to look at:\n' + '\n'.join(bad[-10:]))
+    if [n for n, d in config()[1].items() if d['kind'] != 'controllers' and str(first.date()) < d['since']]:
+        print('New devices were installed meanwhile; they are connected at the next start.')
+
 def fetch(what, script):
     print(f'Fetching {what} ...')
     r = run(str(SYS / 'vm' / script))
@@ -86,7 +130,7 @@ def generate():
         if d['kind'] == 'terminals': out.append(f"0{d['addr']} 3270 {n}")
         if d['kind'] == 'printers':
             w = WORK / f'bin/{n}'
-            w.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{SYS}/bankctl" _spool {n}\n'); w.chmod(0o755)
+            w.write_text(f'#!/bin/sh\nexec env -u LD_PRELOAD -u FAKETIME "{sys.executable}" "{SYS}/bankctl" _spool {n}\n'); w.chmod(0o755)
             out.append(f"0{d['addr']} 1403 \"|{w}\"")
         if d['kind'] == 'tapes': out.append(f"0{d['addr']} 3420 *")
         if d['type'] == '3505': (WORK / 'cards/empty').touch(); out.append(f"0{d['addr']} 3505 \"{WORK}/cards/empty\" ascii eof trunc")
@@ -132,13 +176,15 @@ def start(everything=False, retry=True):
         s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try: s.bind((m['listen'], int(m['terminal_port'])))
         except OSError as e: sys.exit(f"Terminal port {m['terminal_port']} is not free: {e}")
+    ran = LOG.stat().st_mtime if LOG.exists() else 0
     if LOG.exists(): LOG.rename(WORK / 'machine.log.old')
-    date = sim_date()
-    clock = '07:30:00'                             # never run time backwards on the same day
-    last = re.findall(r'(?m)^(\d\d:\d\d:\d\d) ', (WORK / 'machine.log.old').read_text('latin-1')[-4000:]) if (WORK / 'machine.log.old').exists() else []
-    if last and (WORK / 'last-date').exists() and (WORK / 'last-date').read_text() == date: clock = max(clock, last[-1])
-    (WORK / 'last-date').write_text(date)
-    cmd = f'cd "{WORK}" && TZ=UTC HERCULES_RC=start.rc faketime -f "@{date} {clock}" hercules -f hercules.cnf > machine.log'
+    # time never runs backwards: go on from where the machine stopped, or from the simulated day if that is later
+    begin = dt.datetime.fromisoformat(sim_date() + ' 07:30:00')
+    if CLOCK.exists():                             # after a power cut the log tells how long it still ran
+        c = json.loads(CLOCK.read_text())
+        begin = max(begin, (dt.datetime.fromisoformat(c['vm']) + dt.timedelta(seconds=max(0, ran - c['real']) * c['speed'])).replace(microsecond=0))
+    note_clock(begin)
+    cmd = f'cd "{WORK}" && TZ=UTC HERCULES_RC=start.rc faketime -f "@{begin}" hercules -f hercules.cnf > machine.log'
     subprocess.run(['tmux', 'new-session', '-d', '-s', SESSION, '-x', '132', '-y', '40', cmd], check=True)
     if not ipl(): sys.exit(f'VM/370 did not start; see {LOG}. Switch off with ./system/bankctl stop')
     _, dev = config()
@@ -154,10 +200,11 @@ def start(everything=False, retry=True):
             if not retry: sys.exit(f'It happened twice. Check the disks; the log is {LOG}')
             print('Starting once more.'); start(everything, False); return
     web_start()
-    print(f"VM/370 is up. Date on the machine: {date}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
+    print(f"VM/370 is up. Date on the machine: {machine_now():%Y-%m-%d %H:%M}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
 
 def stop():
     if alive():
+        if CLOCK.exists(): note_clock(machine_now())
         n = LOG.stat().st_size
         type_line('/cp shutdown')
         ok = wait_for('System Shutdown Complete', n, 20) or wait_for('CP ENTERED; DISABLED WAIT', n, 1) or 'HHCCP011I' in log(n)
@@ -227,7 +274,7 @@ def in_use():
 
 def status():
     m, dev = config(); used = in_use() if alive() else {}
-    print('Machine is', 'ON' if alive() else 'OFF', '- simulated date', sim_date())
+    print('Machine is', 'ON' if alive() else 'OFF', '- simulated date', sim_date() + (f', on the machine {machine_now():%Y-%m-%d %H:%M}' if alive() else ''))
     for n, d in dev.items():
         if d['kind'] == 'controllers': continue
         x = 'in use from ' + used[d['addr']] if d['addr'] in used else f'{len(jobs(n))} print jobs' if d['kind'] == 'printers' else ''
@@ -276,7 +323,7 @@ def spool(name):
             with open(d / 'index.csv', 'a', newline='') as f:
                 w = csv.writer(f, lineterminator='\n')
                 if new: w.writerow(['job', 'machine_date', 'lines', 'pages'])
-                w.writerow([n, dt.datetime.now().strftime('%Y-%m-%d %H:%M'), lines, max(1, buf.count(b'\f'))])
+                w.writerow([n, machine_now().strftime('%Y-%m-%d %H:%M'), lines, max(1, buf.count(b'\f'))])
         if not data: buf = b''
         if ready and not data: return
 
@@ -324,7 +371,7 @@ def state():
         inst = d['since'] <= today
         live = on and d['addr'] != '-' and (inst or up)
         out.append({**d, 'name': n, 'installed': inst, 'live': live, 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], '')})
-    return dict(date=today, on=on, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
+    return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
 
 class Web(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -369,6 +416,7 @@ def main():
     if a == ['start', '--all']: start(True)
     elif len(a) == 1 and a[0] in one: one[a[0]]()
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())
+    elif a[:1] == ['advance'] and len(a) <= 2 and all(x.isdigit() for x in a[1:]): advance(*map(int, a[1:]))
     elif a[:1] == ['console']: console(a[1:])
     elif a[:1] == ['read'] and len(a) == 3: read_deck(a[1], a[2].upper())
     elif a[:1] == ['tape']: tape(a[1:])

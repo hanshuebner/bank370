@@ -63,7 +63,15 @@ defaults, so do this only on a network you trust.
 
 ## Good to know
 
-- The machine's date is the simulated date from `sim/clock.json`, from 07:30 onwards.
+- The machine runs without a break. Its clock is never set, but it can run fast: after the
+  simulated date moves on, `bankctl advance` lets the machine live through the days until it
+  reaches 07:30 of the new date. A month takes about five minutes at 10,000 times speed.
+- `bankctl advance 100` is for days on which programs have work to do. At 100 times speed the
+  emulator still does as much in a virtual second as a real Model 145; a month then takes seven hours.
+- It refuses while somebody is at a terminal. In between, the clock runs at normal speed, so the
+  machine can be ahead of the story. It never goes back.
+- A restart is needed only after a fault, for the nightly backup, and to connect new devices. The
+  clock goes on from where it stopped.
 - Disks live in `system/work/disks` and are not in git. `bankctl backup` copies them.
 - Print history is in `runs/prints/`, one folder for each printer.
 - `test/run.sh` and `test/run-dos.sh` prove COBOL under VM and DOS/VS under VM. The second

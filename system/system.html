@@ -63,7 +63,7 @@ function draw(s){
   const opts=`<option value="">today, ${day(s.date)}</option>`+dates.map(x=>`<option value="${x}">${day(x)} (plan)</option>`).join('');
   if($('when').dataset.o!==opts){$('when').innerHTML=opts;$('when').dataset.o=opts;$('when').value=dates.includes(chosen)?chosen:chosen='';}
   const at=chosen||s.date,t=s.devices.filter(d=>d.kind==='terminals');
-  $('facts').textContent=`Simulated date ${day(s.date)}. The machine is ${s.on?'on':'off'}${s.on&&s.all?', with planned devices switched on for a trial':''}. ${t.filter(d=>d.since<=at).length} of ${t.length} terminals installed${chosen?' by '+day(at):''}, ${t.filter(d=>d.user).length} in use.`;
+  $('facts').textContent=`Simulated date ${day(s.date)}. The machine is ${s.on?'on, its clock shows '+day(s.clock.slice(0,10))+', '+s.clock.slice(11):'off'}${s.on&&s.all?', with planned devices switched on for a trial':''}. ${t.filter(d=>d.since<=at).length} of ${t.length} terminals installed${chosen?' by '+day(at):''}, ${t.filter(d=>d.user).length} in use.`;
   $('system').innerHTML=`<ul class="tree"><li><div class="cpu"><b>IBM System/370 Model 145</b><br>${at<s.own?'Rented time at IBM\'s data centre. Our own machine is planned for '+day(s.own)+'.':'Machine room, Marktplatz'}<br>VM/370</div>${branch('CPU',s,at)}</li></ul>`;
 }
 let last=null;

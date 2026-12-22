@@ -20,7 +20,8 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - The story is worked on in one place only: the permanent Claude Code session on the server
   `netmbx`, account `bank370`, checkout `~/bank370`. This checkout is the bank; keep no second one.
 - There the machine and its page are services. Use `systemctl start|stop|restart bank370` (and
-  `bank370-web`), not `bankctl start|stop`. Restart `bank370` after the simulated date changes.
+  `bank370-web`), not `bankctl start|stop`. After the simulated date
+  changes, run `./system/bankctl advance` and not a restart: the machine lives through the days with a fast clock.
 - The page is https://bank370.netmbx.org, for invited people. It shows what is in the checkout.
 - Every night at 04:15 the machine is off for a moment for the backup.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository

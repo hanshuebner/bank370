@@ -53,7 +53,7 @@ says so in the journal. `bank370-web` runs even when the mainframe is off. With 
 installed, use `systemctl start|stop bank370` rather than `bankctl start|stop`, or systemd
 will show the wrong state.
 
-The simulated date is read at start. Restart `bank370` after the story moves to a new day.
+After the story moves to a new day, run `./system/bankctl advance`. No restart is needed.
 
 ## Caddy
 

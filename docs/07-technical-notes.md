@@ -44,6 +44,13 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 
 ## Hercules
 
+- `toddrag 0.0001` makes the machine's clock run 10,000 times as fast, the most it accepts; `toddrag 1` is
+  normal. VM passes every midnight correctly. CPU times shown by VM grow with the speed.
+- Power, measured with a COBOL loop: at least 44 million instructions a second. A real Model 145 did
+  about 0.3 million (from memory). So up to about 100 times clock speed nothing is lost.
+- Test on a copy: 4 May to 4 June 1973 in 269 seconds, 31 midnights, no errors.
+- Open: VM measures itself every day from 9:00 to 17:00 and leaves one spool file a day for `MAINT`.
+  Somebody must delete these from time to time, or the spool space fills up.
 - It accepts at least 2 MB of memory. In a start file `#` begins a comment, so commands to VM
   are given with `/`.
 - `bankctl` runs it in a tmux session named `bank370`; its log is `system/work/machine.log`.
