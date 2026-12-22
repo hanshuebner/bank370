@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Card deck for a rehearsal of the conversion: programs, the list of all open savings accounts, and one punched card
 per ledger card in batches of 200 with the total added up by hand at the branch. Mistakes are planted. What the machine must
-find goes to the error output."""
+find goes to the error output. Usage: conversion_deck.py [YYYY-MM] [clean], the month-end whose balances are punched (default: the last one); clean plants no mistakes: the cards after all corrections."""
 import collections, random, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'tools'))
 from books import *
-R = random.Random('conversion 1973-10')
-acc, gone, off = accounts(), closed(), [o['office'] for o in read(BANK / 'offices.csv')]
-bal = {x['account']: int(x['closing_pf']) for x in read(months()[-1])}
+MONTH = sys.argv[1] if len(sys.argv) > 1 else months()[-1].stem
+R = random.Random('conversion ' + MONTH)
+acc, gone, off = accounts(), {c['account'] for c in read(BANK / 'closures.csv') if c['month'] <= MONTH}, [o['office'] for o in read(BANK / 'offices.csv')]
+bal = {x['account']: int(x['closing_pf']) for x in read(BANK / f'months/{MONTH}.csv')}
 rows = [(off.index(acc[x['account']]['office']) + 1, x['old_number'], x['new_number'], acc[x['account']]['customer'][:6], bal[x['account']])
         for x in read(BANK / 'new-numbers.csv') if x['account'] not in gone and x['account'] in bal and acc[x['account']]['product'] == 'SP']
 rows.sort()                                             # the drawers are in the order of the old numbers
@@ -19,7 +20,8 @@ for b in range(1, 16):
 def digit(n):
     r = sum(int(c) * w for c, w in zip(n, range(8, 1, -1))) % 11
     return None if r == 1 else str((11 - r) % 11)
-bad, kind = R.sample(range(len(batches)), 40), ['swap', 'amount', 'lost', 'twice', 'branch']
+CLEAN = 'clean' in sys.argv[2:]
+bad, kind = [] if CLEAN else R.sample(range(len(batches)), 40), ['swap', 'amount', 'lost', 'twice', 'branch']
 said, cards, good, returned = collections.Counter(), [], [], 0
 for i, r in enumerate(batches):
     head = f"B{i + 1:04d}{r[0][0]:02d}{len(r):03d}{sum(x[4] for x in r):011d}"
