@@ -1,7 +1,7 @@
-# Demonstration for the director, 1 August 1973
+# Demonstration for the director, 3 September 1973
 
 The program KONTO prints a list of 100 real accounts and then answers questions about them
-at the terminal. Balances are those of 31 July. It is a demonstration, not part of the savings system.
+at the terminal. Balances are those of 31 August. It is a demonstration, not part of the savings system.
 
 It is ready on the user ID CMSUSER. To prepare it again:
 

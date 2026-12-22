@@ -70,7 +70,7 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 ## Planned next
 
 1. Find the form guidelines of 1970; ask printers for prices.
-2. Savings system: accounts opened and closed during the year, notice, corrections.
+2. Savings system: a table of interest rates with dates.
 3. Own VM user IDs for the staff in place of the distribution's. SCHALTER is the first.
-5. Counter screen: monthly change of the record, sign-off after a pause.
+5. Counter screen: erase record files after a year.
 4. A test script for SPARSUM; the steps are in `system/savings/README.md`.
