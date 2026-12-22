@@ -4,7 +4,8 @@ What we learned while getting the machine to run. For whoever works on it next.
 
 ## VM/370
 
-- User IDs of the distribution, password the same as the ID unless noted: `CMSUSER`,
+- User IDs of the distribution. On fresh disks the password is the same as the ID unless noted; the bank's machine
+  has its own (`system/README.md`, Passwords): `CMSUSER`,
   `GCCCMS`, and `MAINT` with password `CPCMS`. `OPERATOR` is logged on at the console, 0009.
 - Device addresses must exist in VM's own table (module DMKRIO). The usable ones are:
 

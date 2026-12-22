@@ -363,6 +363,7 @@ font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeatin
 NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
 TYPES = {'2821': 'control unit', '3830': 'disk control', '3803': 'tape control', '3272': 'cluster controller', '3271': 'cluster controller', '3705': 'communications controller',
          'Line': 'leased line', 'Channel': 'channel', '1403': 'line printer', '3277': 'display terminal', '3505': 'card reader', '3525': 'card punch', '3420': 'tape drive', '3330': 'disk drive, 100 MB', '3350': 'disk drive'}
+def open_terminals(): return config(True)[0].get('web_terminals', '').split()
 def state():
     """Everything the system page shows, as data."""
     m, dev = config(True); today = sim_date(); on = alive(); used = in_use() if on else {}; up = powered_all()
@@ -370,19 +371,52 @@ def state():
     for n, d in dev.items():
         inst = d['since'] <= today
         live = on and d['addr'] != '-' and (inst or up)
-        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], '')})
+        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'web': live and n in open_terminals(), 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], '')})
     return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
 
 class Web(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def reply(self, data, kind='text/html; charset=utf-8'):
         self.send_response(200); self.send_header('Content-Type', kind); self.send_header('Content-Length', str(len(data))); self.send_header('Cache-Control', 'no-store'); self.end_headers(); self.wfile.write(data)
+    def answer(self, code, data):
+        body = json.dumps(data).encode()
+        self.send_response(code); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.send_header('Cache-Control', 'no-store'); self.end_headers()
+        try: self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError): pass    # the page was closed while it waited
+    def line(self, name, what):
+        """The browser's side of a terminal. The extra header keeps other web sites from using it."""
+        import web3270
+        m, dev = config()
+        if name not in open_terminals() or self.headers.get('X-Terminal') != '1': self.answer(403, {'error': 'Not allowed.'}); return
+        if what == 'open' and self.command == 'POST':
+            if name not in dev or not alive(): self.answer(503, {'error': 'The machine is off.'}); return
+            try: l = web3270.sit_down(int(m['terminal_port']), name, lambda: dev[name]['addr'] in in_use())
+            except OSError: self.answer(503, {'error': 'The machine does not answer.'}); return
+            self.answer(200, {'sid': l.sid, 'where': dev[name]['where']}) if l else self.answer(409, {'error': 'Somebody is sitting at this terminal.'}); return
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+        l = web3270.find(name, q.get('sid', [''])[0])
+        if not l: self.answer(404, {'error': 'No such line.'})
+        elif what == 'receive' and self.command == 'GET':
+            n = q.get('n', ['0'])[0]; self.answer(200, l.receive(int(n) if n.isdecimal() else 0))
+        elif what == 'send' and self.command == 'POST':
+            size = self.headers.get('Content-Length', '')
+            if not size.isdecimal() or not 0 < int(size) <= 8192: self.answer(400, {'error': 'Bad length.'}); return
+            l.send(self.rfile.read(int(size))); self.answer(200, {})
+        elif what == 'close' and self.command == 'POST': l.close(); self.answer(200, {})
+        else: self.answer(404, {'error': 'Unknown.'})
+    def do_POST(self):
+        part = self.path.split('?')[0].strip('/').split('/')
+        if len(part) == 3 and part[0] == 'terminal': self.line(part[1], part[2])
+        else: self.send_error(404)
     def do_GET(self):
         part = [urllib.parse.unquote(x) for x in self.path.split('?')[0].strip('/').split('/') if x]
         _, dev = config(True); names = printers(); e = html.escape
         if not part: self.reply((SYS / 'system.html').read_bytes()); return
         if len(part) == 2 and part[0] == 'photos' and part[1] in {p.name for p in (SYS / 'photos').glob('*.jpg')}:
             self.reply((SYS / 'photos' / part[1]).read_bytes(), 'image/jpeg'); return
+        if len(part) == 3 and part[0] == 'terminal': self.line(part[1], part[2]); return
+        if len(part) == 2 and part[0] == 'terminal' and part[1] in open_terminals(): self.reply((SYS / 'terminal.html').read_bytes()); return
+        if part == ['terminal.js']: self.reply((SYS / 'terminal.js').read_bytes(), 'text/javascript; charset=utf-8'); return
         if part == ['forms']: self.reply((SYS / 'forms.html').read_bytes()); return
         if part == ['state.json']: self.reply(json.dumps(state()).encode(), 'application/json'); return
         if part == ['prints']:

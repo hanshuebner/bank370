@@ -39,7 +39,7 @@ code{background:#e4e7e1;padding:.1rem .3rem}
 <div class="bar"><label>Show the system as of <select id="when"></select></label>
 <div class="key"><span><i class="live"></i>switched on</span><span><i class="use"></i>somebody is connected</span><span><i></i>installed, off</span><span><i class="shown"></i>shown only, not emulated</span><span><i class="plan"></i>planned</span></div></div>
 <div id="system"></div>
-<p>To sit at a terminal: <code id="how">./system/bankctl terminal NAME</code></p>
+<p>To sit at a terminal: choose <a href="terminal/DIREKTOR">DIREKTOR</a> or <a href="terminal/PROG1">PROG1</a>. The others are used on the server: <code id="how">./system/bankctl terminal NAME</code></p>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=s=>s.split('-').reverse().map((x,i)=>i<2?+x:x).join('.');
@@ -50,6 +50,7 @@ function box(d,at){
   const l2=ctl?`${/^\d/.test(d.type)?d.type+' ':''}${d.what}`:`${d.type} ${d.what}, ${d.addr}`;
   let l3=plan?'from '+day(d.since):d.user?'in use from '+esc(d.user):d.kind==='printers'?`class ${d.cls}, ${d.jobs} print job${d.jobs===1?'':'s'}`:d.kind==='disks'?'volume '+esc(d.cls):'';
   const inner=`<b>${d.name}</b><small>${esc(l2)}</small><small>${esc(d.where)}</small>${l3?`<small>${l3}</small>`:''}`;
+  if(d.web&&!d.user)return `<a class="${c}" href="terminal/${d.name}">${inner}<small><u>Sit down here</u></small></a>`;
   return d.kind==='printers'?`<a class="${c}" href="prints#${d.name}">${inner}</a>`:`<div class="${c}">${inner}</div>`;
 }
 function branch(parent,s,at){

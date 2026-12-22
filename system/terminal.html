@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Terminal</title>
+<style>
+:root{--glass:#0b120d;--green:#6fe08a;--bright:#d9ffe1;--ink:#20261f;--soft:#5d665b}
+*{box-sizing:border-box}body{margin:0;padding:1.5rem 2rem 3rem;background:#f4f4f1;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+nav a{margin-right:1.5rem;color:#14532d}h1{font-size:1.6rem;margin:.6rem 0 .2rem}p{margin:.2rem 0 1rem;max-width:75ch}#where{color:var(--soft)}
+#set{position:relative;width:fit-content;max-width:100%;background:var(--glass);border:14px solid #cfd0c6;border-radius:14px;padding:.8rem 1rem .4rem}
+#set:focus-within{outline:3px solid #1d7a3e;outline-offset:2px}
+#glass{margin:0;color:var(--green);font:clamp(6px,calc((100vw - 7.8rem)/48.6),17px)/1.25 "DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;white-space:pre;cursor:text}
+#glass b{color:var(--bright);font-weight:400}#glass i{font-style:normal;background:var(--green);color:var(--glass)}
+#line{border-top:1px solid #2f5a3a;margin-top:.4rem;padding-top:.3rem;color:var(--green);font:13px/1.4 ui-monospace,monospace;display:flex;justify-content:space-between;gap:1rem;min-height:1.7rem}
+#in{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
+#keys{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}button{font:inherit;padding:.35rem .8rem;border:1px solid #9aa397;border-radius:4px;background:#fff;cursor:pointer}button:hover{background:#eef5ee}
+table{border-collapse:collapse}td{padding:.25rem 1.5rem .25rem 0;border-bottom:1px solid #ccc}code{background:#e4e7e1;padding:.1rem .3rem}
+@media(max-width:600px){body{padding:1rem .6rem}#set{border-width:6px;padding:.4rem}#glass{font-size:calc((100vw - 3.2rem)/48.6)}}
+</style>
+<nav><a href="../">System</a> <a href="../prints">Print history</a> <a href="../forms">New forms</a></nav>
+<h1 id="name">Terminal</h1><p id="where"></p>
+<div id="set"><pre id="glass" aria-label="Screen of the terminal"></pre><div id="line"><span id="state" role="status">Connecting…</span><span id="pos"></span></div>
+<textarea id="in" aria-label="Keyboard of the terminal" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div id="keys"></div>
+<table>
+<tr><td>To begin<td>Press Enter with nothing typed. The VM/370 picture goes away. Then log on.
+<tr><td>The corner says <code>MORE...</code><td>Press Clear (Esc) for the next screen
+<tr><td>The corner says <code>CP READ</code><td>Before logon: VM waits for <code>logon</code>
+<tr><td>To leave<td><code>cp logoff</code>. If you only close the page, you stay logged on for a while.
+<tr><td>Keys<td>F1 to F12 are PF1 to PF12, with Shift PF13 to PF24. End erases to the end of the field.
+</table>
+<script src="../terminal.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),NAME=location.pathname.split('/').filter(Boolean).pop(),H={'X-Terminal':'1'};
+const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c;
+let sid='',s=null,bell=0,busy=Promise.resolve(),message='Connecting…';
+$('name').textContent='Terminal '+NAME;document.title=NAME;
+const url=(what,q='')=>`${NAME}/${what}?sid=${sid}${q}`;
+function draw(){
+  let h='';
+  if(s)for(let p=0;p<1920;p++){
+    if(p&&p%80===0)h+='\n';
+    const a=s.attr(p),c=s.at[p]>=0||(a&12)===12?' ':esc(EBCDIC[s.ch[p]]);
+    h+=p===s.cur&&sid?`<i>${c}</i>`:(a&12)===8&&c!==' '?`<b>${c}</b>`:c;
+  }else h=('\n').repeat(23);
+  $('glass').innerHTML=h;
+  $('state').textContent=message||(s.locked?'X  The machine is working':s.insert?'Insert':'Ready to type');
+  $('pos').textContent=s&&sid?`${NAME}  ${String((s.cur/80|0)+1).padStart(2,'0')}/${String(s.cur%80+1).padStart(2,'0')}`:'';
+  if(s&&s.bell!==bell){bell=s.bell;$('set').animate([{filter:'brightness(1.6)'},{filter:'none'}],180)}
+}
+function send(rec){const id=sid;busy=busy.then(()=>fetch(url('send'),{method:'POST',headers:H,body:rec})).then(r=>{if(!r.ok&&id===sid)end('The line is closed.')}).catch(()=>{if(id===sid)end('The page cannot reach the bank.')})}
+function end(why){sid='';message=why+' Press Enter to connect again.';draw()}
+async function connect(){
+  if(connect.on)return;connect.on=true;message='Connecting…';draw();
+  try{
+    const r=await fetch(`${NAME}/open`,{method:'POST',headers:H}),j=await r.json();
+    if(!r.ok){end(j.error);return}
+    s=new Screen(send);bell=0;sid=j.sid;message='';$('where').textContent=j.where;draw();listen(sid);
+  }catch{end('The page cannot reach the bank.')}finally{connect.on=false}
+}
+async function listen(id){
+  let n=0,bad=0;
+  while(id===sid){
+    try{
+      const r=await fetch(url('receive','&n='+n),{headers:H});if(id!==sid)return;
+      if(r.status===404){end('The line is closed.');return}
+      if(!r.ok)throw 0;
+      const j=await r.json();if(id!==sid)return;
+      for(const x of j.records)s.receive(Uint8Array.from(x.match(/../g)||[],b=>parseInt(b,16)));
+      n=j.next;bad=0;if(!j.open){end(j.why||'The line is closed.');return}draw();
+    }catch{if(id!==sid)return;if(++bad>5){end('The page cannot reach the bank.');return}await new Promise(f=>setTimeout(f,1000))}
+  }
+}
+function press(k){if(!sid){if(k==='ENTER')connect();return}s.press(k);draw()}
+const MAP={Enter:'ENTER',Escape:'CLEAR',Pause:'CLEAR',Backspace:'BACKSPACE',Delete:'DELETE',Insert:'INSERT',Home:'HOME',End:'ERASE',ArrowLeft:'LEFT',ArrowRight:'RIGHT',ArrowUp:'UP',ArrowDown:'DOWN'};
+$('in').addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  const f=/^F(\d+)$/.exec(e.key),k=f?'PF'+(+f[1]+(e.shiftKey?12:0)):e.key==='Tab'?(e.shiftKey?'BACKTAB':'TAB'):MAP[e.key];
+  if(k){e.preventDefault();press(k)}
+});
+$('in').addEventListener('input',e=>{if(e.isComposing)return;const t=$('in').value;$('in').value='';if(!sid||!s)return;for(const c of t.replace(/\r/g,''))s.type(c);draw()});
+$('in').addEventListener('compositionend',()=>{const t=$('in').value;$('in').value='';if(sid&&s){for(const c of t)s.type(c);draw()}});
+$('set').addEventListener('mouseup',()=>{if(!String(getSelection()))$('in').focus({preventScroll:true})});
+for(const [t,k] of [['Enter','ENTER'],['Clear','CLEAR'],['PA1','PA1'],['PA2','PA2'],['Tab','TAB'],['Erase to end','ERASE'],['Reset','RESET'],...[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>['PF'+n,'PF'+n])]){
+  const b=document.createElement('button');b.textContent=t;b.onclick=()=>{press(k);$('in').focus({preventScroll:true})};$('keys').append(b)}
+addEventListener('pagehide',()=>{if(sid){const u=url('close');sid='';fetch(u,{method:'POST',headers:H,keepalive:true})}});
+addEventListener('pageshow',e=>{if(e.persisted)connect()});
+connect();$('in').focus({preventScroll:true});
+</script>
+</html>

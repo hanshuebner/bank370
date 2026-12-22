@@ -35,7 +35,9 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - Every open account has a new number with a check digit (`sim/bank/new-numbers.csv`,
   `tools/renumber.py`). Internal Audit approved the list. Not in use yet: the form drafts
   (`system/forms.html`, page `/forms`) agree with the guidelines of 2016; the edition of 1970 is missing.
-- Waiting for the director: one savings rule for all from 1 January 1974 (`papers/1973-05-30-savings-rules.md`).
+- Decided: 4.5% and daily interest on all savings from 1 January 1974 (`papers/1973-05-30-savings-rules.md`).
+- The terminals DIREKTOR and PROG1 also work in the browser. VM passwords are our own: `system/work/vm-passwords`, never in git.
+- Bank staff will use full-screen forms at the counter, not CMS. No CICS: a small monitor of our own.
 - The machine room is planned: `papers/1973-05-25-machine-room.md`. Apply for the power line in June.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.

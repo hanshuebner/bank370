@@ -29,6 +29,8 @@
 | 25 | Account numbers (18 Apr 1973) | Plain running number of seven digits and a modulus 11 check digit; says nothing about bank, branch or kind of account |
 | 26 | Branches (2 May 1973) | Public promise: no branch closes because of the computer before 31 December 1976 ([text](../papers/1973-05-02-branch-promise.md)) |
 | 27 | Machine time | The machine runs without a break and lives through every simulated day; its clock is never set, only run faster |
+| 28 | Savings rules | 4.5% and daily interest for all savings accounts from 1 January 1974 |
+| 29 | Terminals in the browser | DIREKTOR and PROG1 can be used on the page; the VM passwords are our own |
 
 ## Assumptions made by the chief engineer
 

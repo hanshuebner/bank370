@@ -4,6 +4,8 @@
 
 *The rules of the three banks and their rates are invented for the simulation.*
 
+**Decided on 1 June 1973: A, 4.5% and daily interest for all from 1 January 1974.**
+
 **The three banks pay different interest. One program needs one rule. We propose the rule that is
 best for the customer, from 1 January 1974. It costs about 265,000 DM a year.**
 

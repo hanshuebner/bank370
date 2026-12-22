@@ -27,7 +27,7 @@ For a server with Ansible, systemd and Caddy, and all requirements, see [INSTALL
 | Watch or use the machine's console | `./system/bankctl console` (leave with Ctrl-B, then D) |
 | Switch off properly | `./system/bankctl stop` |
 
-At a terminal press Enter first, so that the picture goes away, then `logon cmsuser cmsuser`. When the corner says `MORE...`,
+At a terminal press Enter first, so that the picture goes away, then `logon cmsuser`; VM asks for the password (`system/work/vm-passwords`). When the corner says `MORE...`,
 press Clear (Pause in x3270, Ctrl-C in c3270). `cp logoff` ends the session.
 
 To print: `print FN FT`, then `cp close 00e`. `cp spool 00e class d` first sends it to
@@ -58,8 +58,29 @@ write ring until its keep date has passed. What we keep and for how long is in
 [the storage plan](../docs/06-storage-and-backup.md).
 
 To use terminals from other computers set `listen = 0.0.0.0`, or better, use an SSH tunnel. The traffic is not
-encrypted, and the VM passwords are the well-known
-defaults, so do this only on a network you trust.
+encrypted, so do this only on a network you trust.
+
+## Terminals on the page
+
+`/terminal/DIREKTOR` and `/terminal/PROG1` are real 3270 screens in the browser, for everybody who is let in to
+the page. `web_terminals` in `config/machine.conf` lists them. The browser draws the screen
+(`terminal.html`, `terminal.js`); `web3270.py` holds the line to the machine and fixes which terminal it is. A line
+ends when the page is closed, or when nobody has typed for half an hour.
+
+## Passwords
+
+Since 1 June 1973 the VM passwords are our own. They are in `system/work/vm-passwords`, not in git; lines with
+`disk` are for linking to other users' disks. The night backup includes that file. To change them again: move
+the list away, then
+
+1. As MAINT: `cp spool 00d off class p cont`, `punch sixpack direct a`, `cp link autolog1 191 391 rr` (the disk
+   password for reading; in the first list it is called ALL), `access 391 z`, `punch profile exec z`, `cp spool 00d nocont close`, `release z (det`.
+2. `python3 system/vm-passwords.py system/work/cards/STANZER1.punched DECK`, then `bankctl read DECK MAINT`.
+3. As MAINT: `cp order rdr NUMBER`, `readcard *`, `direct newpass (edit` as a check, link AUTOLOG1's 191 for writing and copy
+   `autoprof exec a` over `profile exec z`, copy `newpass direct a` over `sixpack direct a`, `direct newpass`.
+   Erase NEWPASS and AUTOPROF. Without AUTOLOG1's new file, CPWATCH and CMSBATCH do not start.
+
+Empty `STANZER1.punched` of old lists before step 1. The test suites use fresh disks with the passwords of the distribution.
 
 ## Good to know
 
@@ -87,4 +108,4 @@ defaults, so do this only on a network you trust.
 
 - DOS/VS starts and runs a job under VM, but cannot use its printer yet.
 - We have a COBOL compiler for CMS and none for DOS.
-- User IDs and passwords are still those of the VM distribution.
+- User IDs are still those of the VM distribution.
