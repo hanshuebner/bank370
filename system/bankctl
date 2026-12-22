@@ -28,12 +28,13 @@ TAPES, CATALOGUE = WORK / 'tapes', ROOT / 'sim/tapes/catalogue.csv'
 TAPE_HEAD = ['volume', 'last_written', 'contents', 'keep_until', 'location']
 
 def sim_date(): return json.loads((ROOT / 'sim/clock.json').read_text())['date']
+def closed(d): return d['kind'] == 'terminals' and d['where'].startswith(('Counter', 'Head office'))     # belong to the counter program, never to VM
 def config(all_devices=False):
     """The machine section and the devices: those installed by the simulated date, or all."""
     c = configparser.ConfigParser(inline_comment_prefixes=(';',)); c.optionxform = str
     c.read(SYS / 'config/machine.conf')
     dev = {}
-    for kind in ('controllers', 'terminals', 'printers', 'cards', 'tapes', 'disks'):
+    for kind in ('controllers', 'terminals', 'hardcopy', 'printers', 'cards', 'tapes', 'disks'):
         for name, v in c[kind].items():
             addr, typ, since, parent, where = v.split(None, 4); cls = ''
             if kind in ('printers', 'disks'): cls, where = where.split(None, 1)
@@ -100,7 +101,7 @@ def advance(speed=10000):
     if told != (now.date() - first.date()).days: print(f'VM announced {told} midnights.')
     bad = [l for l in text.splitlines() if re.search(r'DMK\w+[EW]\b|Disabled wait', l)]
     if bad: print('Messages to look at:\n' + '\n'.join(bad[-10:]))
-    if [n for n, d in config()[1].items() if d['kind'] != 'controllers' and str(first.date()) < d['since']]:
+    if [n for n, d in config()[1].items() if d['addr'] != '-' and str(first.date()) < d['since']]:
         print('New devices were installed meanwhile; they are connected at the next start.')
 
 def fetch(what, script):
@@ -189,7 +190,7 @@ def start(everything=False, retry=True):
     if not ipl(): sys.exit(f'VM/370 did not start; see {LOG}. Switch off with ./system/bankctl stop')
     _, dev = config()
     # VM opens every terminal. Those at a counter are closed again: they belong to the counter program, or stay dark
-    for c in ['enable all'] + [f"disable {d['addr']}" for d in dev.values() if d['kind'] == 'terminals' and d['where'].startswith('Counter')] + ['start 00c', 'start 00d'] + [f"start {d['addr']} class {d['cls']}" for d in dev.values() if d['kind'] == 'printers']:
+    for c in ['enable all'] + [f"disable {d['addr']}" for d in dev.values() if closed(d)] + ['start 00c', 'start 00d'] + [f"start {d['addr']} class {d['cls']}" for d in dev.values() if d['kind'] == 'printers']:
         n = LOG.stat().st_size; type_line('/' + c)
         if not wait_for('COMMAND COMPLETE' if 'able ' in c else 'STARTED', n, 5) and 'Disabled wait state' in log():
             # seen once: VM came up and stopped a second later with paging errors, although the disks were sound
@@ -277,7 +278,7 @@ def status():
     m, dev = config(); used = in_use() if alive() else {}
     print('Machine is', 'ON' if alive() else 'OFF', '- simulated date', sim_date() + (f', on the machine {machine_now():%Y-%m-%d %H:%M}' if alive() else ''))
     for n, d in dev.items():
-        if d['kind'] == 'controllers': continue
+        if d['addr'] == '-': continue
         x = 'in use from ' + used[d['addr']] if d['addr'] in used else f'{len(jobs(n))} print jobs' if d['kind'] == 'printers' else ''
         print(f"  {n:9}{d['addr']}  {d['type']}  {d['where']:48}{x}")
 
@@ -363,7 +364,7 @@ font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeatin
 # Links are relative, so that the pages also work below a path behind a proxy.
 NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
 TYPES = {'2821': 'Steuereinheit', '3830': 'Plattensteuerung', '3803': 'Bandsteuerung', '3272': 'Bildschirmsteuerung', '3271': 'Bildschirmsteuerung', '3705': 'Datenfernverarbeitungssteuerung',
-         'Line': 'Standleitung', 'Channel': 'Kanal', '1403': 'Schnelldrucker', '3277': 'Bildschirmgerät', '3505': 'Kartenleser', '3525': 'Kartenstanzer', '3420': 'Bandeinheit', '3330': 'Plattenlaufwerk, 100 MB', '3350': 'Plattenlaufwerk'}
+         'Line': 'Standleitung', 'Channel': 'Kanal', '1403': 'Schnelldrucker', '3284': 'Terminaldrucker, 40 Zeichen je Sekunde', '3277': 'Bildschirmgerät', '3505': 'Kartenleser', '3525': 'Kartenstanzer', '3420': 'Bandeinheit', '3330': 'Plattenlaufwerk, 100 MB', '3350': 'Plattenlaufwerk'}
 def open_terminals(): return config(True)[0].get('web_terminals', '').split()
 def doings(dev):
     """What every device is doing right now: (text in German for the page, busy). Terminals, cards and tapes tell it in the machine log; printers by their last job."""
@@ -390,7 +391,7 @@ def doings(dev):
         x = d['addr'].upper(); text, busy = '', False
         if d['kind'] == 'terminals':
             who = person.get(x)
-            if who is None: text = 'gesperrt, wartet auf das Schalterprogramm' if d['where'].startswith('Counter') else 'frei'
+            if who is None: text = 'gesperrt, wartet auf das Schalterprogramm' if closed(d) else 'frei'
             elif who[:1] in ('>', '='): text, busy = 'mit der Kontoauskunft verbunden' if who[1:] == 'SCHALTER' else 'verbunden mit ' + who[1:], True
             else: text, busy = f'angemeldet als {who}' if who else 'besetzt, nicht angemeldet', True
         elif d['kind'] == 'printers':

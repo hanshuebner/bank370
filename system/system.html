@@ -5,12 +5,14 @@
 :root{--ink:#20261f;--soft:#5d665b;--line:#9aa397;--paper:#f0f1ec;--card:#fff;--on:#1d7a3e;--use:#c2570c;--u:clamp(28px,min(2.8vw,4.6vh),54px)}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.35 system-ui,sans-serif;display:flex;flex-direction:column}
 a{color:#14532d}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.4rem;padding:.6rem 1.2rem .5rem;background:var(--ink);color:#fff}
-header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#facts{margin:0;color:#cdd3ca;flex:1 1 24rem}
+header h1{font-size:1.15rem;margin:0}header nav{flex:1 0 100%}header a{color:#cfe8d5;margin-right:1rem}#facts{margin:0;color:#cdd3ca;flex:1 1 24rem}
 .bar{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;padding:.45rem 1.2rem 0;color:var(--soft)}select{font:inherit;padding:.1rem .3rem}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 .3rem 0 .9rem;background:var(--c)}
-#map{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 2.6rem;padding:.5rem 1.2rem .8rem}
+#map{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.9rem 2rem;padding:.5rem 1.2rem .8rem}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#wires path{fill:none;stroke:#b3bbb0;stroke-width:2}#wires path.plan{stroke-dasharray:4 4;opacity:.75}#wires path.lit{stroke:var(--on);stroke-width:3;opacity:1}
-.zone{background:#e6e9e1;border-radius:10px;padding:.5rem .8rem .7rem;display:flex;flex-direction:column;min-height:0}.zone h2{font-size:.95rem;margin:0}
+.zone,.sites .branch{background:#e6e9e1;border:1.5px solid #b9c1b4;border-radius:10px}.zone{padding:.5rem .8rem .7rem;display:flex;flex-direction:column;min-height:0}.zone h2{font-size:.95rem;margin:0}
+.admin{grid-column:1/-1}.sites{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;min-width:0}.sites .linerow{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.7rem}.sites .branch{padding:.2rem .3rem .3rem}.sites .branch b{font-size:12px;text-align:left;padding-left:.2rem}.sites .row{background:var(--card);border-radius:6px;margin-top:.1rem;padding:.1rem 0}#local .branch{grid-column:2/span 2;justify-self:start;padding-right:.6rem}
+.depts{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem}.pair{display:flex;gap:1rem}
 .head{display:flex;justify-content:center;margin-top:-1rem}.cols{flex:1;display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:1.2rem;margin-top:.9rem;min-height:0}
 .chan{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.units{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.4rem;padding-left:1.5rem;width:100%}
 .unit{position:relative;z-index:2;display:flex;max-width:100%;align-self:flex-start;align-items:flex-start;background:var(--card);border-radius:8px;padding:.35rem .3rem .2rem}.unit>.row{border-left:1px solid #dde1da;margin-left:.2rem;padding-left:.2rem}
@@ -18,22 +20,24 @@ header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#f
 .branch{position:relative;z-index:2;background:var(--card);border-radius:8px;padding:.15rem .3rem .1rem;text-align:center}.branch b{font-weight:600;font-size:11px;display:block}
 .d{all:unset;box-sizing:border-box;position:relative;z-index:2;cursor:pointer;display:block;width:calc(var(--u) + 18px);text-align:center;border-radius:6px;color:var(--c);padding:1px 0}
 .d svg{width:var(--u);height:var(--u);display:block;margin:auto}.d span{display:block;font-size:10px;line-height:1.15;color:var(--ink);white-space:nowrap}
-.branch .row{justify-content:center}.branch .d{width:calc(var(--u)*.7 + 9px)}.branch .d svg{width:calc(var(--u)*.72);height:calc(var(--u)*.72)}.branch .d span{font-size:9.5px}.big{width:auto;display:flex;align-items:center;gap:.6rem;background:var(--card);padding:.3rem 1rem;border-radius:8px}.big svg{width:calc(var(--u)*1.5);height:calc(var(--u)*1.3)}.big span{font-size:13px;text-align:left}
+.branch .row{display:flex;justify-content:center}.branch .d{width:max(calc(var(--u)*.7 + 6px),29px)}.depts .branch .d{width:max(calc(var(--u)*.7 + 9px),47px)}.branch .d svg{width:calc(var(--u)*.72);height:calc(var(--u)*.72)}.branch .d span{font-size:9.5px}.big{width:auto;display:flex;align-items:center;gap:.6rem;background:var(--card);padding:.3rem 1rem;border-radius:8px}.big svg{width:calc(var(--u)*1.5);height:calc(var(--u)*1.3)}.big span{font-size:13px;text-align:left}
 .d em{position:absolute;left:50%;top:calc(var(--h,var(--u)) - 15px);transform:translateX(-50%);background:var(--use);color:#fff;font:600 9px/1.35 system-ui,sans-serif;padding:0 .35em;border-radius:3px}.branch .d{--h:calc(var(--u)*.72)}.d.use svg{animation:p 1.6s ease-in-out infinite alternate}@keyframes p{to{opacity:.55}}@media(prefers-reduced-motion:reduce){.d.use svg{animation:none}}
-.live{--c:var(--on)}.use{--c:var(--use)}.off{--c:#6b7468}.plan{--c:#a3aaa0}.unit:has(>.plan),.branch:not(:has(.d:not(.plan))){background:#eceee9}.unit:has(>.plan) .o,.branch:not(:has(.d:not(.plan))) .o{fill:#eceee9}.branch:not(:has(.d:not(.plan))) b{color:#8b9288}.d.plan svg .o{stroke-dasharray:3 2.5}.d.plan span{color:#8b9288}
+.live{--c:var(--on)}.use{--c:var(--use)}.off{--c:#6b7468}.plan{--c:#a3aaa0}.unit:has(>.plan),.branch:not(:has(.d:not(.plan))),.sites .branch:not(:has(.d:not(.plan))) .row{background:#eceee9}.sites .branch:not(:has(.d:not(.plan))){border-color:#d3d8cf}.unit:has(>.plan) .o,.branch:not(:has(.d:not(.plan))) .o{fill:#eceee9}.branch:not(:has(.d:not(.plan))) b{color:#8b9288}.d.plan svg .o{stroke-dasharray:3 2.5}.d.plan span{color:#8b9288}
 .d:hover,.d:focus-visible,.d.sel{background:#dcebdf;outline:2px solid var(--on)}
 #pop{position:fixed;z-index:9;width:300px;background:var(--card);border-radius:10px;box-shadow:0 8px 30px rgba(20,30,20,.35);overflow:hidden}#pop[hidden]{display:none}
 #pop img{display:block;width:100%;height:170px;object-fit:cover;background:#e4e7e1}#pop .two{display:grid;grid-template-columns:3fr 2fr;gap:2px}#pop .t{padding:.6rem .8rem .7rem}#pop h3{margin:0;font-size:1.05rem}#pop p{margin:.25rem 0}
 #pop small{color:var(--soft);display:block}#pop dl{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;margin:.4rem 0}#pop dt{color:var(--soft)}#pop dd{margin:0}
 #pop .go{display:inline-block;margin-top:.3rem;background:var(--on);color:#fff;text-decoration:none;padding:.3rem .8rem;border-radius:6px}
-@media(max-width:1000px),(max-height:560px){html,body{height:auto}#map{grid-template-columns:1fr;gap:1rem}#wires{display:none}.cols{grid-template-columns:1fr}.units{padding-left:0}.head{margin-top:.3rem}.linerow{flex-wrap:wrap}:root{--u:38px}}
-@media(max-width:1000px){.cols,.lines{gap:.8rem}.zone{padding:.5rem .5rem}#map{padding:.5rem}}
+@media(max-height:700px){:root{--u:25px}.head{margin-top:-1.2rem}.cols{margin-top:.6rem}}
+@media(max-width:1000px),(max-height:560px){html,body{height:auto}#map{grid-template-columns:1fr;grid-template-rows:none;gap:1rem}.depts,.pair{flex-wrap:wrap;justify-content:flex-start}#wires{display:none}.cols{grid-template-columns:1fr}.units{padding-left:0}.head{margin-top:.3rem}.sites .linerow{grid-template-columns:1fr 1fr}.sites .branch,#local .branch{grid-column:auto;justify-self:stretch}#local i{display:none}:root{--u:38px}}
+@media(max-width:1000px){.cols,.sites{gap:.8rem}.zone{padding:.5rem .5rem}#map{padding:.5rem}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="i-cpu"><path class="o" d="M3 9h26v26H3zM31 14h14v21H31z"/><path d="M3 17h26M31 20h14M8 40h34" /><path class="f" d="M6 11.5h2v2H6zM10 11.5h2v2h-2zM14 11.5h2v2h-2zM18 11.5h2v2h-2zM22 11.5h2v2h-2zM6 20h2v2H6zM10 20h2v2h-2zM14 20h2v2h-2zM18 20h2v2h-2zM6 24h2v2H6zM14 24h2v2h-2zM22 24h2v2h-2z"/><circle cx="24" cy="30" r="2"/><path d="M34 16.5h8M3 35v5h42v-5"/></g>
 <g id="i-disk"><path class="o" d="M7 20h34v22H7z"/><path d="M7 27h34M12 31h8"/><ellipse cx="24" cy="8" rx="12" ry="3.5"/><path d="M12 8v3c0 2 5.400 3.500 12 3.500S36 13 36 11V8M12 11.500v3c0 2 5.400 3.500 12 3.500s12-1.500 12-3.500v-3"/></g>
 <g id="i-tape"><path class="o" d="M10 3h28v42H10z"/><circle cx="24" cy="12.500" r="6.500"/><circle cx="24" cy="27" r="6.500"/><circle class="f" cx="24" cy="12.500" r="2"/><circle class="f" cx="24" cy="27" r="2"/><path d="M10 36h28M14 40h9"/></g>
 <g id="i-print"><path class="o" d="M5 16h38v17H5z"/><path d="M12 16V5h24v11M12 28h24v15H12zM16 33h16M16 37.500h16M16 9.500h16"/><path class="f" d="M38 19h2.500v2.500H38z"/></g>
+<g id="i-small"><path class="o" d="M8 19h32v15H8z"/><path d="M15 19V7h18v12M15 13h18M13 34v7M35 34v7M9 41h30M14 27h14"/><path class="f" d="M33 25h3v3h-3z"/></g>
 <g id="i-read"><path class="o" d="M5 22h38v20H5z"/><path d="M12 22V6h20l4 4v12M16 11h2M21 11h2M26 11h2M16 16h2M21 16h2M31 16h2M10 29h28M10 33h28"/></g>
 <g id="i-punch"><path class="o" d="M5 6h38v20H5z"/><path d="M12 26v16h24V30l-4-4M10 13h28M24 17v5"/><path class="f" d="M16 31h2v4h-2zM22 31h2v4h-2zM28 35h2v4h-2zM19 36h2v3h-2z"/></g>
 <g id="i-term"><path class="o" d="M7 6h34v25H7z"/><path d="M12 11h24v15H12zM16 15h9M16 19h14M5 42l4-8h30l4 8zM13 38h22"/></g>
@@ -49,24 +53,25 @@ header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#f
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=s=>s.split('-').reverse().map((x,i)=>i<2?+x:x).join('.');
-const ICON={CPU:'cpu','3330':'disk','3350':'disk','3420':'tape','1403':'print','3505':'read','3525':'punch','3277':'term',Channel:'chan',Line:'line','3705':'net'};
+const ICON={CPU:'cpu','3330':'disk','3350':'disk','3420':'tape','1403':'print','3284':'small','3505':'read','3525':'punch','3277':'term',Channel:'chan',Line:'line','3705':'net'};
 const WEBER='Foto: <a href="https://commons.wikimedia.org/wiki/Category:IBM_System/370">Jean Weber, CNRZ, Frankreich</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, verkleinert. ';
 const PHOTO={CPU:[['console','Bedienfeld einer IBM System/370 Modell 145 mit Lampen und Drehschaltern'],['operator','Bedienungsplatz einer IBM System/370 Modell 145']],'3330':[['disks','Reihe von Plattenlaufwerken IBM 3330 mit Plattenstapeln unter durchsichtigen Hauben']],'3350':[['disks','Reihe von Plattenlaufwerken IBM 3330']],'3420':[['tapes','Reihe von Bandeinheiten IBM 3420 neben Regalen mit Bandspulen']],'1403':[['printer','Schnelldrucker IBM 1403 mit Endlospapier']]};
 const CREDIT={CPU:WEBER+'Bedienungsplatz, 1974: <a href="https://commons.wikimedia.org/wiki/File:IBM_System370_model_145_(1).jpg">Urheber unbekannt</a>, CC0.','3350':WEBER+'Es zeigt die ältere 3330.'};
+const DEPT=[['Management Board','Direktorat'],['EDV office','EDV-Büro'],['Accounting','Rechnungswesen'],['Savings and payments','Sparen, Zahlungsverkehr'],['Lending','Kreditabteilung'],['Foreign department','Auslandsabteilung'],['Internal Audit','Revision'],['Personnel','Personal']];
 // machine.conf describes the places in English, for the other pages too
 const WO=[['IBM\'s data centre','Rechenzentrum der IBM, gemietete Zeit'],['Machine room, second display for the operator','Maschinenraum, zweiter Bildschirm der Bedienung'],['Machine room, general output','Maschinenraum, allgemeine Ausgabe'],['Machine room, bank production','Maschinenraum, Produktion der Bank'],
-['EDV office, program development','EDV-Büro, Programmentwicklung'],['Machine room, card reader','Maschinenraum'],['Machine room, card punch','Maschinenraum'],['Machine room','Maschinenraum'],['EDV office, systems programmer','EDV-Büro, Systemprogrammierer'],['EDV office, programmers','EDV-Büro, Programmierung'],['Director\'s office, for demonstrations','Büro des Direktors, für Vorführungen'],
-['Counter','Schalter'],['Byte multiplexer channel','Byte-Multiplexkanal'],['Block multiplexer channel','Block-Multiplexkanal'],['Selector channel','Selektorkanal'],['Control unit for cards and printers','für Karten und Drucker'],['Second control unit for printers','zweite Steuereinheit für Drucker'],['Disk control unit, VM system','für die Platten des VM-Systems'],['Disk control unit, bank data','für die Platten mit den Daten der Bank'],['Tape control unit','für die vier Bandeinheiten'],['Local terminal cluster controller','für die Terminals im Haus'],
+['Machine room, program development','Maschinenraum, Programmentwicklung'],['Second local cluster controller, head office','für die Terminals der Hauptverwaltung'],['Counter printer','Schalterdrucker'],['Machine room, card reader','Maschinenraum'],['Machine room, card punch','Maschinenraum'],['Machine room','Maschinenraum'],['EDV office, systems programmer','EDV-Büro, Systemprogrammierer'],['EDV office, programmers','EDV-Büro, Programmierung'],['Director\'s office, for demonstrations','Büro des Direktors, für Vorführungen'],
+['Head office','Hauptverwaltung'],['Counter','Schalter'],['Byte multiplexer channel','Byte-Multiplexkanal'],['Block multiplexer channel','Block-Multiplexkanal'],['Selector channel','Selektorkanal'],['Control unit for cards and printers','für Karten und Drucker'],['Second control unit for printers','zweite Steuereinheit für Drucker'],['Disk control unit, VM system','für die Platten des VM-Systems'],['Disk control unit, bank data','für die Platten mit den Daten der Bank'],['Tape control unit','für die vier Bandeinheiten'],['Local terminal cluster controller','für die Terminals im Haus'],
 ['Communications controller for the branch lines','für die Leitungen zu den Geschäftsstellen'],['Leased line with modems','mit Modems'],['city centre','Innenstadt'],['city north','Stadt Nord'],['city west','Stadt West'],['district','Landkreis'],['Remote cluster controller','Geschäftsstelle'],
 ['VM system residence','Systemplatte von VM/370'],['VM system','VM/370'],['VM users','Platten der VM-Benutzer'],['Accounts and customers, production','Konten und Kunden, Produktion'],['Postings of the open quarter, savings','Umsätze des laufenden Quartals, Sparkonten'],['Postings of the open quarter, current accounts','Umsätze des laufenden Quartals, Girokonten'],['Sorting and work space','Sortieren und Arbeitsbereich'],['Test data and programs','Testdaten und Programme']];
-const wo=d=>{let t=d.where;for(const [a,b] of WO)if(t.startsWith(a)){t=b+t.slice(a.length);break}for(const [a,b] of WO.slice(-20))t=t.replace(', '+a,', '+b);return t};
+const wo=d=>{let t=d.where;if(/^Head/.test(t))return 'Hauptverwaltung, '+(DEPT.find(x=>x[0]===dept(d))||[,dept(d)])[1];for(const [a,b] of WO)if(t.startsWith(a)){t=b+t.slice(a.length);break}for(const [a,b] of WO.slice(-20))t=t.replace(', '+a,', '+b);return t};
 let chosen='',old='',last=null,at='',by={},open='',touch=false,timer;
 const state=d=>d.since>at&&!d.live?'plan':d.busy?'use':d.live||d.addr==='-'&&last.on?'live':'off';
 // two words for the map, the whole sentence is in the pop-up
 const brief=d=>!d.busy?'':d.kind==='terminals'?(/Kontoauskunft/.test(d.doing)?'Auskunft':/ als /.test(d.doing)?d.doing.split(' als ')[1]:'besetzt'):d.kind==='tapes'?d.doing.split(/[ ,]/)[1]:d.doing.split(' ')[0];
 const icon=(d,label,big)=>`<button class="d ${state(d)}${big?' big':''}" data-n="${d.name}" aria-label="${esc(d.name+', '+wo(d))}"><svg viewBox="0 0 48 48"><use href="#i-${ICON[d.type]||'unit'}"/></svg><span>${label??d.name}${brief(d)?`<em>${esc(brief(d))}</em>`:''}</span></button>`;
-const kids=n=>last.devices.filter(d=>d.parent===n),counter=d=>/^Counter \d+, /.test(d.where),site=d=>d.where.replace(/^[^,]*, /,'');
-function unit(u){return `<div class="unit">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)))}</div>`}
+const kids=n=>last.devices.filter(d=>d.parent===n),counter=d=>/^Counter (\d+|printer), /.test(d.where),dept=d=>d.kind!=='terminals'&&d.kind!=='hardcopy'?'':/^Head office, /.test(d.where)?d.where.slice(13):/^EDV/.test(d.where)?'EDV office':/^Director/.test(d.where)?'Management Board':'',site=d=>d.where.replace(/^[^,]*, /,'');
+function unit(u){return `<div class="unit">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)&&!dept(d)))}</div>`}
 function row_(l){return `<div class="row" style="--k:${l.length===4?2:Math.min(3,l.length)||1}">${l.map(d=>icon(d)).join('')}</div>`}
 function branch(name,ctl,terms){return `<div class="branch"><b>${esc(name)}</b><div class="row">${ctl?icon(ctl):''}${terms.map(t=>icon(t,t.name)).join('')}</div></div>`}
 function draw(s){
@@ -79,24 +84,28 @@ function draw(s){
   by=Object.fromEntries(s.devices.map(d=>[d.name,d]));by.CPU=cpu;
   const chans=kids('CPU').sort((a,b)=>(a.name==='KANAL4'?0:a.name==='KANAL1'?1:2)-(b.name==='KANAL4'?0:b.name==='KANAL1'?1:2));
   const last_=u=>u.type==='3272'||u.type==='3705'?1:0;
-  const cols=chans.map(c=>`<div class="chan">${icon(c)}<div class="units">${kids(c.name).sort((a,b)=>last_(a)-last_(b)).map(unit).join('')}</div></div>`).join('');
+  const cols=chans.map(c=>`<div class="chan">${icon(c)}<div class="units">${kids(c.name).sort((a,b)=>last_(a)-last_(b)).map(unit).join('').replace(/(<div class="unit"><button[^>]*data-n="LOKAL1".*)$/,'<div class="pair">$1</div>')}</div></div>`).join('');
   const lines=s.devices.filter(d=>d.type==='Line').map(l=>`<div class="linerow">${icon(l)}${kids(l.name).map(c=>branch(site(c),c,kids(c.name))).join('')}</div>`).join('');
+  const depts=DEPT.map(([k,t])=>branch(t,null,s.devices.filter(d=>dept(d)===k))).join('');
   const local=s.devices.filter(d=>counter(d)&&by[d.parent].parent.startsWith('KANAL'));
   $('map').innerHTML=`<svg id="wires"></svg><section class="zone"><h2>${at<s.own?'Rechenzentrum der IBM (gemietete Zeit)':'Rechenzentrum'}</h2><div class="head">${icon(cpu,'<b>IBM System/370 Modell 145</b><br>VM/370',true)}</div><div class="cols">${cols}</div></section>`
-   +`<section class="zone"><h2>Geschäftsstellen</h2><div class="lines">${lines}<div class="linerow" id="local">${branch(site(local[0]||{where:', Marktplatz'})+', über Hauskabel',null,local)}</div></div></section>`;
+   +`<section class="sites" aria-label="Geschäftsstellen">${lines}<div class="linerow" id="local"><i style="width:calc(var(--u) + 18px)"></i>${branch(site(local[0]||{where:', Marktplatz'})+', über Hauskabel',null,local)}</div></section>`
+   +`<section class="zone admin"><h2>Hauptverwaltung</h2><div class="depts">${depts}</div></section>`;
   wires();if(open)show(open);
 }
 function wires(){
   const m=$('map').getBoundingClientRect(),el=n=>document.querySelector(`.d[data-n="${n}"]`),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,x:(r.left+r.right)/2-m.left,y:(r.top+r.bottom)/2-m.top}};
   const lit=new Set();for(let n=open;n&&by[n];n=by[n].parent)lit.add(n);
-  const path=(n,d)=>`<path data-n="${n}" class="${by[n]&&state(by[n])==='plan'?'plan ':''}${lit.has(n)?'lit':''}" d="${d}"/>`;let h='';
-  const zones=[...document.querySelectorAll('.zone')].map(box),gut=(zones[0].r+zones[1].l)/2,c=box(el('CPU')),bus=c.b+7;
+  const path=(n,d)=>`<path data-w="${n}" class="${by[n]&&state(by[n])==='plan'?'plan ':''}${lit.has(n)?'lit':''}" d="${d}"/>`;let h='';
+  const zones=[...document.querySelectorAll('.zone')].map(box),gut=(zones[0].r+box(document.querySelector('.sites')).l)/2,c=box(el('CPU')),bus=c.b+7;
   for(const d of last.devices){const e=el(d.name);if(!e)continue;const b=box(e);
     if(d.parent==='CPU')h+=path(d.name,`M${c.x} ${c.b}V${bus}H${b.x}V${b.t}`);
     else if(d.type==='Line'){const p=box(el(d.parent).parentNode);h+=path(d.name,`M${p.r} ${p.y}H${gut}V${b.y}H${b.l}`)}
     else if(by[d.parent].type==='Channel'){const p=box(el(d.parent)),u=box(e.parentNode),x=p.l+10;h+=path(d.name,`M${x} ${p.b}V${u.y}H${u.l}`)}
     else if(by[d.parent].type==='Line'){const p=box(el(d.parent)),u=box(e.closest('.branch'));h+=path(d.name,`M${p.r} ${p.y}H${u.l}`)}
   }
+  for(const [i,e] of [...document.querySelectorAll('.depts .branch')].entries())for(const c of new Set([...e.querySelectorAll('.d')].map(x=>by[x.dataset.n].parent))){
+    const ns=[...e.querySelectorAll('.d')].map(x=>x.dataset.n).filter(n=>by[n].parent===c),n=ns.find(n=>lit.has(n))||ns.find(n=>state(by[n])!=='plan')||ns[0],u=box(el(c).parentNode),b=box(e),k=c==='LOKAL1'?0:1,x=b.x+(k?6:-6);h+=path(n,`M${u.x} ${u.b}V${b.t-(k?5:10)}H${x}V${b.t}`)}
   const l=document.querySelector('#local .branch'),t=last.devices.find(d=>counter(d)&&by[d.parent].type==='3272');
   if(l&&t){const u=box(el(t.parent).parentNode),b=box(l),y=Math.min(zones[0].b-5,Math.max(u.b+8,b.y));h+=path(t.name,`M${u.x} ${u.b}V${y}H${gut+10}V${b.y}H${b.l}`)}
   $('wires').innerHTML=h;for(const p of [...$('wires').querySelectorAll('.lit')])$('wires').append(p);

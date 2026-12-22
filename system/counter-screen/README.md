@@ -36,13 +36,13 @@ Tested in November 1973 on a copy: twelve people from eleven groups, each with e
 
 The branches get their terminals from June 1976 (`system/config/machine.conf`). They do not dial: the terminal is attached to SCHALTER as one of its places, so VM never listens to it.
 
-- `bankctl start` closes every terminal whose description begins with `Counter` (VM opens all of them by itself). Closed, it shows no VM screen and takes no logon. For about two seconds at each start it is still open.
+- `bankctl start` closes every terminal whose description begins with `Counter` or `Head office` (VM opens all of them by itself). Closed, it shows no VM screen and takes no logon. For about two seconds at each start it is still open.
 - The operator attaches it: `/attach 2ca to schalter as 0c2`. The place must not be defined for dialling in `profile.exec`. If SCHALTER stops, VM takes the terminal back, and it is still closed.
 - PF3 at the end shows the sign-on again instead of giving the terminal back.
 
 Tested in February 1974 on a copy with the terminal E1K1: every key and button of the browser terminal, `logon` and `#cp` typed; CP never appeared. After a restart it was closed.
 
-Still to do before June 1976: more places than four in the program, attaching by itself after each start and each month-end (`DEDICATE` in the VM directory), a terminal that runs from the start.
+Still to do before December 1974, when the head office gets its first five terminals: more places than four in the program, attaching by itself after each start and each month-end (`DEDICATE` in the VM directory), a terminal that runs from the start.
 
 PF12 signs off at once from anywhere. The page presses it when somebody closes the browser; from 23 November to 18 February it did not recognise the new forms, and the next person could have found
 the old one signed on for up to five minutes.
