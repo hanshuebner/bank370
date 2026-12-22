@@ -68,6 +68,16 @@ CPU time 66 seconds for the month, about 3 for an evening. Interest paid out at 
 After the posting run, `tagliste` sorts the postings list by branch and prints it on DRUCK2, each branch on its own pages with its totals. Refused cards without a branch come on a page of their own, `UNKLAR, NICHT GEBUCHT`.
 **Run on 30 April 1974:** 2,045 items on 46 pages, 225.728,49 DM in and 222.114,67 DM out, equal to the posting run.
 
+## The parallel run, since 2 May 1974
+
+`parallel.py YYYY-MM DIR` makes the cards of every evening, with invented punching mistakes and their correction the next evening; `parallel.sh YYYY-MM DIR` posts them on the bank's machine at 18:00 of each day with `taglauf`,
+prints the branch lists, writes a tape every Friday, and compares every account after the last evening. Records: `sim/bank/parallel/`.
+
+**May 1974:** 21 evenings, 43,131 cards, 42 mistakes. All 53,710 accounts equal the books of 31 May, 259.733.049,88 DM.
+
+**TAGPRUEF, from July:** the cards come in packs by branch behind a head card with number and totals of the vouchers. The program compares before anything is posted and says what is wrong: check digit, card missing, card twice, digits of an amount
+swapped (the difference can be divided by 9). Tested with the cards of 6 May: all four mistakes found. `pruefen`, then `taglauf`.
+
 ## Conversion: from the ledger cards into the machine
 
 1. **STAPEL** reads the punched cards in batches of 200. Each batch has a head card with number of cards and the total added up by hand at the branch. A batch with

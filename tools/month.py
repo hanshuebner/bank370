@@ -16,6 +16,10 @@ EVENTS = [('posting_machine_failure', .30), ('operations_resignation', .25), ('i
 OPEN = {'GP': (150, 600, .8), 'GB': (18, 5000, 1), 'SP': (210, 700, 1.1), 'TD': (45, 33000, .9), 'PL': (340, 5000, .5), 'BL': (15, 150000, .9), 'ML': (11, 40000, .5)}
 if len(sys.argv) > 1 and sys.argv[1] >= '1974-04': OPEN.update(PL=(440, 5000, .5), BL=(20, 150000, .9))     # decided on 29 March 1974: quicker answers and half a percent less for new business loans (effect assumed)
 CLOSE = {'GP': 60, 'GB': 9, 'SP': 110, 'TD': 38}
+# Herstatt of Cologne was closed on 26 June 1974; for a while people take money out of private banks (size of the effect assumed)
+if len(sys.argv) > 1 and sys.argv[1] == '1974-06': CLOSE.update(TD=52)
+if len(sys.argv) > 1 and sys.argv[1] == '1974-07': CLOSE.update(TD=105, SP=240); OPEN.update(TD=(22, 33000, .9), SP=(150, 700, 1.1))
+if len(sys.argv) > 1 and sys.argv[1] == '1974-08': CLOSE.update(TD=60, SP=150); OPEN.update(TD=(34, 33000, .9), SP=(190, 700, 1.1))
 LOANS = ('PL', 'BL', 'ML')
 # quarterly closing of current accounts; all rates are assumptions to be sourced
 DEBIT_RATE, CREDIT_RATE = (.11 if len(sys.argv) > 1 and sys.argv[1] >= '1973-10' else .10), .005            # yearly, on the average of the month-end balances

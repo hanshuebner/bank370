@@ -4,7 +4,8 @@
   bankctl setup              check programs, fetch VM/370 (once)
   bankctl start | stop       power on and IPL VM/370 | shut VM down and power off
   bankctl start --all        the same with planned devices too, to try out the future network
-  bankctl advance [SPEED]    let the machine live up to the simulated date, its clock running SPEED times
+  bankctl advance [HH:MM]    let the machine live up to that hour of the simulated date (07:30 without it)
+  bankctl advance [SPEED]    the same, its clock running SPEED times
                              as fast (default 10000; at 100 it still has the power of a real 145)
   bankctl status             what is running, which terminals are in use
   bankctl terminal NAME      sit down at a terminal (needs x3270 or c3270)
@@ -81,11 +82,11 @@ def machine_now():
     c = json.loads(CLOCK.read_text())
     return dt.datetime.fromisoformat(c['vm']) + dt.timedelta(seconds=(time.time() - c['real']) * c['speed'])
 
-def advance(speed=10000):
+def advance(speed=10000, hour='07:30'):
     if not alive(): sys.exit('The machine is off.')
     if not 1 < speed <= 10000: sys.exit('The speed is between 2 and 10000.')
     if in_use(): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in in_use()))
-    goal = dt.datetime.fromisoformat(sim_date() + ' 07:30:00'); first = now = vm_time()
+    goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); first = now = vm_time()
     if now >= goal: print(f'The machine is already at {now}.'); return
     began = time.time(); seen = LOG.stat().st_size
     try:
@@ -519,6 +520,7 @@ def main():
     if a == ['start', '--all']: start(True)
     elif len(a) == 1 and a[0] in one: one[a[0]]()
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())
+    elif a[:1] == ['advance'] and len(a) == 2 and re.fullmatch(r'[012]\d:[0-5]\d', a[1]): advance(hour=a[1])
     elif a[:1] == ['advance'] and len(a) <= 2 and all(x.isdigit() for x in a[1:]): advance(*map(int, a[1:]))
     elif a[:1] == ['console']: console(a[1:])
     elif a[:1] == ['read'] and len(a) == 3: read_deck(a[1], a[2].upper())

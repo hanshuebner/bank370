@@ -1,0 +1,61 @@
+#!/bin/bash
+# The parallel run on the bank's machine: parallel.sh YYYY-MM DIRECTORY [FIRST-DAY [LAST-DAY]]
+# DIRECTORY comes from parallel.py. Every evening at 18:00: read the day's cards, TAGLAUF (posting, branch lists), compare the new total with the
+# expected one. On Fridays all of SPAREN's disk goes to tape. After the last evening every account is compared with the paper books.
+# Uses SYSPROG; throws nobody out, waits up to 20 minutes for a free terminal. Stops at the first surprise; to go on, name the next day.
+cd "$(dirname "$0")/../.." || exit 1
+M=$1; P=$2; FROM=${3:-0}; TO=${4:-9}; B=./system/bankctl; T=parallel; REC=sim/bank/parallel/$M-evenings.csv; PUNCH=system/work/cards/STANZER1.punched
+trap 'tmux kill-session -t =$T 2>/dev/null' EXIT; [ -s "$REC" ] || echo "date,cards,refused,paper_pf,machine_pf,difference_pf,tape" > "$REC"
+pw(){ awk -v k="$1" 'NF==2&&$1==k{print $2}' system/work/vm-passwords; }
+key(){ tmux send-keys -t $T "$@"; }; scr(){ tmux capture-pane -p -t $T | grep -v '^ *$'; }
+free(){ for i in $(seq 400); do $B status | grep -q "in use" || return 0; sleep 3; done; echo "Somebody is still at a terminal."; exit 1; }
+cms(){ for c in "$@"; do key C-c; sleep .3; key -l "$c"; key Enter; local ok=
+  for i in $(seq 1800); do sleep .1; X=$(scr); if grep -q 'MORE\.\.\.\|HOLDING' <<< "$X"; then echo "$X"; key C-c; sleep .3; continue; fi
+    tail -4 <<< "$X" | grep -q '^ *Ready' && { ok=1; break; }; done
+  echo "$X"; [ -n "$ok" ] || { echo "No answer to: $c"; return 1; }; done; }
+till(){ for i in $(seq ${2:-80}); do scr | grep -q "$1" && return 0; sleep .1; done; return 1; }        # wait for a text, not for a time
+on(){ free; tmux kill-session -t =$T 2>/dev/null; tmux new-session -d -s $T -x 90 -y 30 "$B terminal SYSPROG"
+  for i in $(seq 25); do till 'CP READ' 6 && break; key Enter; done
+  key "logon sparen $(pw SPAREN) noipl" Enter; till 'LOGON AT\|RECONNECTED' || { scr; echo "No logon."; exit 1; }; sleep .3
+  key C-c; sleep .3; key 'cp define storage 12m' Enter; till 'STORAGE =' ; key 'cp ipl cms' Enter; till '^ *VM/370 CMS\|^ *CMS' ; sleep .3; key Enter; till 'Ready' || { scr; echo "CMS does not answer."; exit 1; }; }
+off(){ key C-c; sleep .3; key 'cp logoff' Enter; till 'LOGOFF AT' 30; tmux kill-session -t =$T 2>/dev/null; }
+deck(){ $B console '/purge sparen rdr all' > /dev/null; local n; n=$(wc -c < system/work/machine.log); $B read "$1" SPAREN > /dev/null
+  for i in $(seq 60); do tail -c +$n system/work/machine.log | grep -q 'INPUT FOR SPAREN' && return; sleep .5; done; echo "The deck did not arrive."; exit 1; }
+LAST=$(tail -1 "$P/plan.csv" | cut -d, -f1)
+while IFS=, read -r d cards refused paper want <&3; do
+  [ "$d" = date ] && continue; [[ "$d" < "$FROM" || "$d" > "$TO" ]] && continue
+  python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$d')"; free; $B advance 18:00 | tail -1
+  on; deck "$P/$d.deck"; : > "$P/$d.pruef"
+  if [ -f "$P/$d-gut.deck" ]; then             # packs with head cards: check, put right, check again, and only then post
+    cms 'readcard *' pruefen > "$P/$d.pruef" || exit 1; bad=$(grep 'DAVON MIT DIFFERENZ' "$P/$d.pruef" | tail -1 | tr -dc 0-9)
+    [ "$bad" = "$refused" ] || { cat "$P/$d.pruef"; echo "$d: $bad branches with a difference, expected $refused"; exit 1; }
+    [ "$bad" = 0 ] || { deck "$P/$d-gut.deck"; cms 'readcard *' pruefen >> "$P/$d.pruef" || exit 1; }
+    grep -q 'ES KANN GEBUCHT WERDEN' "$P/$d.pruef" || { cat "$P/$d.pruef"; exit 1; }; wrong=0
+    cms taglauf > "$P/$d.out" || { cat "$P/$d.out"; exit 1; }
+  else wrong=$refused; cms 'readcard *' taglauf > "$P/$d.out" || { cat "$P/$d.out"; exit 1; }; fi
+  pick(){ grep "$1" "$P/$d.out" | tail -1 | tr -d '. ' ; }
+  got=$(pick 'NEUER BESTAND' | sed 's/^NEUERBESTAND//'); n=$(pick 'ABGEWIESENE POSTEN' | sed 's/.*POSTEN//; s/0,00$//'); [ -n "$n" ] || n=0
+  w=$(printf '%d,%02d' $((want / 100)) $((want % 100))); volume=
+  if [[ "$got" != *"$w" ]] || [ "$n" != "$wrong" ] || ! grep -q TAGESLISTE "$P/$d.out"; then echo "$d: machine $got refused $n, expected $w refused $wrong"; tail -30 "$P/$d.out"; exit 1; fi
+  if [ "$(date -d "$d" +%u)" = 5 ]; then
+    volume=$(awk -F, 'NR>1 && $3=="scratch"{print $1; exit}' sim/tapes/catalogue.csv); $B tape mount BAND1 "$volume" ring && $B console '/attach 480 to sparen as 181' > /dev/null; sleep 1.5
+    cms 'tape rew' 'tape dump * * a' 'tape wtm 2' 'tape rew' 'tape load sparalt daten c' 'compare sparalt daten a sparalt daten c' 'tape rew' 'cp detach 181' > "$P/$d.tape" || exit 1
+    grep -q 'COMPARING' "$P/$d.tape" && ! grep -qi 'DMS[A-Z]*[0-9]*[ES]\|do not compare\|not found' "$P/$d.tape" || { cat "$P/$d.tape"; exit 1; }
+    $B tape unmount BAND1 > /dev/null; $B tape note "$volume" "Savings accounts, Friday copy of $d" "$(date -d "$d + 35 days" +%F)" "Bahnhofstraße vault"
+  fi
+  if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null; fi
+  off; echo "$d,$cards,$refused,$paper,$want,$((want - paper)),$volume" >> "$REC"; echo "$d: $cards cards, $refused refused, as expected; off the paper books by $((want - paper)) pf ${volume:+, tape $volume}"
+  if [ "$d" = "$LAST" ]; then
+    for i in $(seq 60); do a=$(wc -l < $PUNCH); sleep 2; [ "$a" -gt 50000 ] && [ "$a" = "$(wc -l < $PUNCH)" ] && break; done
+    python3 - "$P/end.bal" $PUNCH <<'PY' || exit 1
+import sys
+want = {a: int(b) for a, b in (l.split() for l in open(sys.argv[1]))}; got = {}
+for l in open(sys.argv[2], encoding='latin-1'):
+    l = l.rstrip('\r\n').lstrip('\f')
+    if l[:8].isdigit() and len(l) >= 27: s = l[16:27]; c = '{ABCDEFGHI'.find(s[-1]); got[l[:8]] = int(s if c < 0 else s[:-1] + str(c))
+bad = [k for k in want if got.get(k) != want[k]] + [k for k in got if got[k] and k not in want]
+print(f'Every account compared: {len(want)} open, {sum(want.values()) / 100:.2f} DM in the books, {sum(got.values()) / 100:.2f} on the machine, {len(bad)} different', bad[:5]); sys.exit(bool(bad))
+PY
+    : > $PUNCH
+  fi
+done 3< "$P/plan.csv"
