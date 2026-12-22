@@ -51,6 +51,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The Management Board sees the new functions **at least every two months** (`papers/1974-04-30-board-demonstrations.md`). Ready for 2 May 1974 on CMSUSER: `system/demo/README.md`. Next one due by 2 July 1974.
   Every demonstration runs by itself at https://bank370.netmbx.org/demo: the button "Weiter" types each step (`system/demo/YYYY-MM/vorfuehrung.json`, the page takes the latest up to the simulated month), and the director may type in between.
   When one is ready, send the link. If the director is not in the session and has not opened it after 5 minutes (`./system/bankctl demo`), go on without it.
+  Demonstrations stay on the bank's one machine, under CMSUSER: that is what VM is for. While somebody is in one, the clock cannot run faster; that is accepted. No second machine.
 - The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH, a new rate during the year (SATZNEU) the yearly interest run ZINSEN and the conversion STAPEL, ABGLEICH (`system/savings/`); conversion plan `papers/1973-10-12-conversion.md`, the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
 - The savings accounts stand on the machine since 28 February (VM user SPAREN, packs BANK01, BANK02, WORK01; tests SPTEST on TEST01). Daily parallel run since 2 May: `python3 system/savings/parallel.py YYYY-MM DIR`, then
