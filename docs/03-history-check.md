@@ -1,7 +1,7 @@
 # History check: when could the bank run VM?
 
-**Finding: the late 1960s do not work for this bank. Recommended start: Monday,
-3 January 1972, with 1968-1971 written as background.**
+**Finding: the late 1960s do not work for this bank. Decided by the director: the
+project starts on Tuesday, 2 January 1973, with 1968-1972 written as background.**
 
 | Date | Event |
 |---|---|
@@ -11,12 +11,12 @@
 | 2 August 1972 | VM/370 announced [3] |
 | 30 November 1972 | VM/370 planned availability, for Models 135 and 145 [4] |
 
-## The options
+## The options considered
 
-**A. Start in 1972 with VM/370 on a Model 135 (recommended).** The bank orders a
-Model 135 in spring 1972, changes the plan when VM/370 is announced in August,
-and takes delivery in early 1973. The bank still feels like the 1960s inside,
-because nothing has changed since then.
+**A. Start in January 1973 with VM/370 on a Model 135 (chosen).** VM/370 has just
+become available, so the bank can choose it from the start. It orders the machine
+in spring 1973 and we assume delivery in early 1974. The bank still feels like the
+1960s inside, because nothing has changed since then.
 
 **B. Start in 1968 with CP-67 on a Model 67.** There are two obstacles:
 
@@ -51,7 +51,7 @@ selling payroll and billing work to local firms at night. See question 3.
 Yes, with a caveat. An ordinary bank with one machine would have run DOS alone and
 tested programs at night. VM lets production, testing and interactive program
 development share the machine during the day. It costs memory and speed, and in
-1972 it is a brand-new product. The controller will raise this.
+1973 it is a brand-new product. The controller will raise this.
 
 VM does not replace the batch operating system. Bank work still runs in a guest
 system, as described in the plan.

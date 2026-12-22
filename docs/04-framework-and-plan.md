@@ -57,20 +57,20 @@ Three points to prove early, before the plan depends on them:
 3. Teller terminals without IBM's CICS, which we do not expect to be able to use.
    We would write a small terminal monitor ourselves.
 
-The freely available VM/370 is a later release than the one of 1972. We would run
+The freely available VM/370 is a later release than the one of 1973. We would run
 it and avoid features that did not exist yet.
 
 ## Phases
 
 | Phase | Simulated time | Work | Demonstration to the director |
 |---|---|---|---|
-| 0. Study | Jan-Jul 1972 | Survey procedures, build the paper bank's data, board proposal, order machine, begin hiring | Paper bank: any customer's ledger card on any day |
-| 1. Preparation | Aug 1972-Jan 1973 | VM decision, machine room, training, account numbers and forms, first programs on rented machine time | First program compiles and prints |
-| 2. Installation | Feb-Apr 1973 | VM, production and test guests, operating procedures, backup | Start the machine; test runs beside production |
-| 3. Savings | May-Sep 1973 | Conversion, parallel run, cutover, quarterly interest | Interest for 14,500 accounts, compared with the hand calculation |
-| 4. Checking | Oct 1973-Jun 1974 | Posting, overdrafts, statements | A full Friday: 20,000 items to finished statements |
-| 5. Loans and ledger | Jul 1974-Feb 1975 | Instalment loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
-| 6. Tellers online | Mar-Dec 1975 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
+| 0. Study | Jan-Jul 1973 | Survey procedures, build the paper bank's data, board proposal, order machine, begin hiring | Paper bank: any customer's ledger card on any day |
+| 1. Preparation | Aug 1973-Jan 1974 | Machine room, training, account numbers and forms, first programs on rented machine time | First program compiles and prints |
+| 2. Installation | Feb-Apr 1974 | VM, production and test guests, operating procedures, backup | Start the machine; test runs beside production |
+| 3. Savings | May-Sep 1974 | Conversion, parallel run, cutover, quarterly interest | Interest for 14,500 accounts, compared with the hand calculation |
+| 4. Checking | Oct 1974-Jun 1975 | Posting, overdrafts, statements | A full Friday: 20,000 items to finished statements |
+| 5. Loans and ledger | Jul 1975-Feb 1976 | Instalment loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
+| 6. Tellers online | Mar-Dec 1976 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
 
 Savings comes first because its rules are simple, its daily volume is low, and it
 removes the hated quarterly calculation.
@@ -83,7 +83,7 @@ the auditor's signature.
 | Risk | Response |
 |---|---|
 | Cost close to the bank's net income | Decide the business case first (question 3) |
-| VM/370 is brand new in 1973 | DOS can run on the bare machine if VM fails |
+| VM/370 is barely a year old at installation | DOS can run on the bare machine if VM fails |
 | Only one systems programmer | Written procedures; train a second person |
 | One machine, no spare | Daily backup; standby agreement with another installation |
 | Dirty paper records | Clean up names and account numbers before conversion |

@@ -29,7 +29,7 @@ advertises computer-printed statements.
 About 10,000 checks and deposits are processed on an average day, and roughly
 twice that on a peak day.
 
-### Balance sheet, 31 December 1971 (million dollars)
+### Balance sheet, 31 December 1972 (million dollars)
 
 | Assets | | Liabilities and capital | |
 |---|---:|---|---:|
