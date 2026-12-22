@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Write the month-end balance sheet. Usage: ledger.py YYYY-MM project_cost_dm
 
-One month only so far: accumulated profit from earlier months must be passed in
-through sim/finance/result.csv, which this tool maintains.
+Monthly results accumulate in sim/finance/result.csv.
 Simplifications: income and cost are one twelfth of 1972; loan losses are booked
 at year-end; cash and bank balances take up the difference.
 """
 import csv, sys, collections
-from pathlib import Path
-ROOT = Path(__file__).resolve().parent.parent
+from books import *
 month, project = sys.argv[1], int(sys.argv[2]) * 100
-prod = {a['account']: a['product'] for a in csv.DictReader(open(ROOT / 'sim/bank/accounts.csv', encoding='utf-8'))}
+prod = {k: a['product'] for k, a in accounts().items()}
 t = collections.Counter()
 for x in csv.DictReader(open(ROOT / f'sim/bank/months/{month}.csv', encoding='utf-8')):
     p, v = prod[x['account']], int(x['closing_pf'])

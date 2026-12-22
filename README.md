@@ -13,8 +13,8 @@ mainframe (Hercules).
 | [docs/04-framework-and-plan.md](docs/04-framework-and-plan.md) | How time and records work, technical direction, phases, demonstrations |
 | [docs/05-decisions.md](docs/05-decisions.md) | What the director has decided, and assumptions still open to objection |
 
-**Simulated date: 31 January 1973.** Start with the
-[report for January](papers/1973-01-31-monthly-report.md).
+**Simulated date: 1 March 1973.** Start with the
+[report for February](papers/1973-02-28-monthly-report.md).
 
 | Path | Contents |
 |---|---|
@@ -23,3 +23,5 @@ mainframe (Hercules).
 | `tools/` | Programs that create and run the simulation |
 
 `python3 tools/check.py` verifies that the books balance.
+
+To visit the bank as a customer, type `/counter` in Claude Code.

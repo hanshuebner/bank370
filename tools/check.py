@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Check the books and print the figures used in reports."""
-import csv, collections, sys
-from pathlib import Path
-ROOT = Path(__file__).resolve().parent.parent
-rd = lambda p: list(csv.DictReader(open(ROOT / p, encoding='utf-8')))
+import collections
+from books import *
+rd = lambda p: read(ROOT / p)
 C = collections.Counter
 acc, cust, staff = rd('sim/bank/accounts.csv'), rd('sim/bank/customers.csv'), rd('sim/people/staff.csv')
 true = {x['customer']: x['true_identity'] for x in rd('sim/world/true_identity.csv')}
@@ -35,14 +34,27 @@ g = collections.defaultdict(list)
 for c in cust: g[c['name'], c['born'], c['street'], c['town']].append(c)
 print('customers found twice by exact comparison', sum(len({x['bank'] for x in v}) > 1 for v in g.values()))
 print('staff', len(staff), 'yearly cost DM', round(sum(int(x['monthly_salary_dm']) for x in staff) * 12 * 1.18), dict(C(x['department'] for x in staff)), dict(C(x['from_bank'] for x in staff)))
+every, everyone, gone = accounts(), customers(), {c['account']: c['month'] for c in rd('sim/bank/closures.csv')}
+assert len(every) == len(acc) + len(rd('sim/bank/new-accounts.csv')) and all(a['customer'] in everyone for a in every.values())
+prod = {k: a['product'] for k, a in every.items()}
 bal = opening
-for f in sorted((ROOT / 'sim/bank/months').glob('*.csv')):
-    n, new = C(), {}
-    for x in csv.DictReader(open(f, encoding='utf-8')):
+for f in months():
+    m, n, new = f.stem, C(), {}
+    desk = C()
+    for t in read(BANK / f'counter/{m}.csv'): desk[t['account'], 'c'] += int(t['credit_pf']); desk[t['account'], 'd'] += int(t['debit_pf'])
+    for x in read(f):
         k = x['account']; c = int(x['closing_pf'])
-        assert bal[k] + int(x['credit_pf']) - int(x['debit_pf']) == c, k
+        assert bal.get(k, 0) + int(x['credit_pf']) - int(x['debit_pf']) == c, k
+        assert k in bal or every[k]['opened'][:7] == m, f'{k} appeared from nowhere'
+        assert int(x['credit_pf']) >= desk[k, 'c'] and int(x['debit_pf']) >= desk[k, 'd'], f'{k} counter entries missing'
+        assert prod[k] in ('GP', 'GB') or (c <= 0 if prod[k] in ('PL', 'BL', 'ML') else c >= 0), f'{k} has the wrong sign'
+        assert gone.get(k) != m or c == 0, f'{k} closed with a balance'
         new[k] = c; n[prod[k]] += int(x['credits']) + int(x['debits'])
-    assert new.keys() == bal.keys()
-    bal = new
-    print(f.stem, 'postings', dict(n)); [print('  ', k, fm(v)) for k, v in sheet(bal).items()]
+    assert not bal.keys() - new.keys(), 'accounts vanished'
+    print(m, 'accounts', len(new), 'postings', dict(n)); [print('  ', k, fm(v)) for k, v in sheet(new).items()]
+    bal = {k: v for k, v in new.items() if gone.get(k) != m}
+wait = counter_txns(last_closed_month())
+now = balances()
+assert all(prod[t['account']] not in ('SP',) or now[t['account']] >= 0 for t in wait)
+print('counter vouchers since then', len({t['voucher'] for t in wait}))
 print('books balance')

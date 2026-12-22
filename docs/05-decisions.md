@@ -13,6 +13,10 @@
 | 9 | Demonstrations | Prepared run, then the director takes over |
 | 10 | Bank | Must be of a size and type that would buy its own computer |
 | 11 | History | The bank results from a merger of three small banks on 1 January 1973 |
+| 12 | Counter | Customer interactions can be played, with an agent as the bank employee |
+| 13 | Operations (1 Feb 1973) | Hassel is head, Thole deputy for the conversion |
+| 14 | Staff (1 Feb 1973) | Written promise: no dismissals because of the computer before 31 December 1976 |
+| 15 | Hiring (1 Feb 1973) | Lead programmer and systems programmer may be hired before the board approves the machine |
 
 ## Assumptions made by the chief engineer
 
@@ -22,4 +26,3 @@ These stand unless the director objects.
   and 600 million DM in assets, planning a System/370 Model 145.
 - Project papers are in English; everything the bank's staff or customers see is in German.
 - Transactions are kept as monthly totals until an area goes onto the computer.
-- Nobody is laid off because of the project.

@@ -30,24 +30,18 @@ Ebeling of the pump factory, supports the project as long as the dividend is saf
 | Management Board and secretaries | 4 | The director; Dr. Leonhard Voss | You sponsor it; Voss watches cost |
 | Retail Banking and Branches | 110 | Walter Brenneke | Worried about queues at the counter |
 | Lending | 36 | Eugen Prior | Indifferent until loans are affected |
-| Operations | 86 | Dorothea Hassel (acting) | Knows every procedure; fears for the staff |
+| Operations | 86 | Dorothea Hassel | Knows every procedure; fears for the staff |
 | Accounting | 10 | Karin Lohse | Wants the daily balance sheet |
 | Internal Audit | 4 | Ruth Amsel | Watches control |
 | Personnel and Buildings | 10 | Franz Dellinger | Must find programmers and a machine room |
 | **Total** | **260** | | |
 
 Operations consists of bookkeeping (40), payments (22), savings ledger (14), nine
-supervisors and senior clerks, and the acting head. Günter Rahn of payments chairs
+supervisors and senior clerks, and the head. Günter Rahn of payments chairs
 the joint Works Council.
 
-After the merger there are three candidates for most senior posts. The department
-heads named above hold their posts; Operations is still open and disputed:
-
-| Candidate | From | Case |
-|---|---|---|
-| Dorothea Hassel | Gewerbebank | Acting head; ran the largest ledger |
-| Rudolf Kessler | Ebeling & Cie. | Expects the post; the owners' favourite |
-| Irmgard Thole | Rodenauer Bank | Youngest; keen on the computer |
+Hassel came from the Gewerbebank. Irmgard Thole (Rodenauer Bank) is her deputy for the
+conversion. Rudolf Kessler (Ebeling & Cie.) wanted the post and was passed over.
 
 ## The new EDV-Abteilung
 
@@ -83,7 +77,7 @@ wage tapes from employers reduce this.
 - **Works Council.** It is informed and consulted from the start. Under the 1972
   Works Constitution Act it has rights when working methods change and when
   equipment can monitor staff. Teller terminals will raise both questions.
-- **No layoffs.** Proposed policy: bookkeeping shrinks by transfer and turnover only.
+- **No layoffs.** Promised in writing until the end of 1976. Bookkeeping shrinks by transfer and turnover only.
 
 ## Who decides
 

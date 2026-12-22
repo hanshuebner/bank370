@@ -4,7 +4,7 @@
 Deterministic: the same seed gives the same bank. Money is in pfennigs;
 credit balances (we owe the customer) are positive, debit balances negative.
 """
-import csv, json, random
+import csv, json, random, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 19730102
@@ -145,12 +145,22 @@ def main():
         fill(by[prod], total * DM, sigma, -1)
         for a in by[prod]: a[9] = round(-a[7] * R.uniform(1.05, 2.2) / 10000) * 10000 or 10000
         for a in by[prod]: a[9] = max(a[9], -a[7])
+    # Nobody under 21 had a loan, an overdraft or a term deposit. A separate random
+    # source keeps every other generated figure unchanged.
+    grown = {a[4] for a in accounts if a[2] in ('PL', 'ML', 'TD') or a[2] == 'GP' and (a[8] or a[7] < 0)}
+    who = dict(truth)
+    grown_people = {who[c] for c in grown}
+    for i, c in enumerate(customers):
+        if c[4] > '1951-12-31' and who[c[0]] in grown_people:
+            q = random.Random(f'{SEED}/{who[c[0]]}')
+            customers[i] = c[:4] + (f'{q.randint(1912, 1950)}-{q.randint(1, 12):02d}-{q.randint(1, 28):02d}',) + c[5:]
     write('sim/bank/customers.csv', ['customer', 'bank', 'kind', 'name', 'born', 'street', 'town'], customers)
     write('sim/bank/accounts.csv', ['account', 'bank', 'product', 'number', 'customer', 'office', 'opened', 'balance_pf', 'limit_pf', 'original_pf'], accounts)
     write('sim/world/true_identity.csv', ['customer', 'true_identity'], truth)
     write('sim/bank/offices.csv', ['office', 'bank', 'name'], [(f'{b}{i}', b, n) for b in BANKS for i, n in enumerate(OFFICES[b], 1)])
     staff()
-    (ROOT / 'sim/clock.json').write_text(json.dumps({'date': '1973-01-01', 'seed': SEED}, indent=1) + '\n')
+    if not (ROOT / 'sim/clock.json').exists():
+        (ROOT / 'sim/clock.json').write_text(json.dumps({'date': '1973-01-01', 'seed': SEED}, indent=1) + '\n')
 
 def staff():
     plan = [('Management', 'Secretary', (0, 0, 0, 2), 1900), ('Retail', 'Teller', (18, 25, 22), 1650), ('Retail', 'Adviser', (9, 11, 10), 1950),
@@ -177,7 +187,12 @@ def staff():
     f = 7_000_000 / (12 * 1.18) / sum(r[5] for r in rows)
     for r in rows: r[5] = round(r[5] * f / 10) * 10
     assert len(rows) == 260, len(rows)
-    write('sim/people/staff.csv', ['no', 'name', 'from_bank', 'department', 'role', 'monthly_salary_dm', 'born'], rows)
+    seen = {}
+    for r in rows:   # retail staff are spread over the offices of their former bank
+        k = (r[2], r[4]); i = seen[k] = seen.get(k, 0) + 1
+        r.append(f'{r[2]}{(i - 1) % len(OFFICES[r[2]]) + 1}' if r[3] == 'Retail' else 'E1')
+    write('sim/people/staff.csv', ['no', 'name', 'from_bank', 'department', 'role', 'monthly_salary_dm', 'born', 'office'], rows)
 
 if __name__ == '__main__':
+    if list((ROOT / 'sim/bank').glob('new-*.csv')) and '--rebuild' not in sys.argv: sys.exit('the bank already exists; --rebuild recreates the founding files')
     main()

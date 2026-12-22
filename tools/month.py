@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Run one paper month: monthly totals for every account and drawn events.
+"""Close one paper month. Usage: month.py YYYY-MM
 
-Usage: month.py YYYY-MM working_days
+Generates movements for every account, adds what happened at the counter, opens
+and closes accounts, draws random events and moves the clock to the next business day.
+A closed month cannot be run again.
 """
-import csv, json, math, random, sys
-from pathlib import Path
-ROOT = Path(__file__).resolve().parent.parent
-DM = 100
+import csv, datetime as dt, json, math, random, sys
+import genesis
+from books import *
 EVENTS = [('posting_machine_failure', .30), ('operations_resignation', .25), ('influenza', .40), ('month_end_difference', .35),
           ('customer_complaint_to_board', .30), ('article_in_local_paper', .15), ('business_customer_leaves', .10),
           ('double_credit_across_former_banks', .10), ('robbery', .01)]
+# monthly openings: number, median amount in DM (loans: paid out; others: first deposit), spread
+OPEN = {'GP': (150, 600, .8), 'GB': (18, 5000, 1), 'SP': (210, 700, 1.1), 'TD': (45, 33000, .9), 'PL': (340, 5000, .5), 'BL': (15, 150000, .9), 'ML': (11, 40000, .5)}
+CLOSE = {'GP': 60, 'GB': 9, 'SP': 110, 'TD': 38}
+LOANS = ('PL', 'BL', 'ML')
 
 def poisson(r, m):
     if m > 30: return max(0, round(r.gauss(m, math.sqrt(m))))
@@ -17,9 +22,8 @@ def poisson(r, m):
     while p > l: k += 1; p *= r.random()
     return k
 
-def movement(r, a, days):
+def movement(r, p, bal, lim, orig, days):
     """Return credits count, credits, debits count, debits for one account."""
-    p, bal, lim, orig = a['product'], a['balance'], a['limit'], a['original']
     if p in ('GP', 'GB'):
         if p == 'GP': n, turn = poisson(r, 8 * days / 22), r.lognormvariate(math.log(1000), .4) * DM
         else:
@@ -39,29 +43,87 @@ def movement(r, a, days):
     cr = min(-bal, round(orig * part / 100) * 100)
     return (1 if cr else 0), cr, 0, 0
 
+def openings(r, month, acc, cust, rows, busy):
+    """Append this month's new accounts to rows and return them with new customers."""
+    genesis.R = r
+    nums, new_acc, new_cust, truth = Numbers(acc, cust), [], [], []
+    adult = f'{int(month[:4]) - 21}{month[4:]}'
+    folk = {(b, k): [c['customer'] for c in cust.values() if c['bank'] == b and c['kind'] == k] for b in 'EGR' for k in 'PF'}
+    grown = {k: [c for c in v if cust[c]['born'] and cust[c]['born'] < adult] if k[1] == 'P' else v for k, v in folk.items()}
+    for prod, (n, median, sigma) in OPEN.items():
+        for _ in range(n):
+            b = r.choices('EGR', genesis.COUNT[prod])[0]
+            kind = 'F' if prod in ('GB', 'BL') else r.choice('PF') if prod == 'TD' else 'P'
+            office = f"{b}{r.randint(1, len(genesis.OFFICES[b]))}"
+            if prod == 'GB' or prod in ('GP', 'SP') and r.random() < .5:
+                p = (genesis.firm if kind == 'F' else genesis.person)(b)
+                c = nums.customer(b)
+                new_cust.append(dict(zip(CUST, (c, b, kind, p['name'], p['born'], p['street'], p['town']))))
+                truth.append({'customer': c, 'true_identity': f'N{c}'})
+            else: c = r.choice((folk if prod in ('GP', 'SP') else grown)[b, kind])
+            born = p['born'] if c not in cust else cust[c]['born']
+            minor = prod == 'GP' and not (born and born < adult)
+            pf = max(100, round(r.lognormvariate(math.log(median), sigma)) * DM)
+            number = nums.account(b, prod, office)
+            loan = prod in LOANS
+            a = dict(zip(ACC, (f'{b}-{prod}-{number}', b, prod, number, c, office, f'{month}-{r.randint(1, 28):02d}', 0,
+                               0 if minor else r.choice([0, 500, 1000]) * DM if prod == 'GP' else r.choice([0, 5000, 10000]) * DM if prod == 'GB' else 0, pf if loan else 0)))
+            new_acc.append(a)
+            rows.append([a['account']] + ([0, 0, 1, pf, -pf] if loan else [1, pf, 0, 0, pf]))
+    return new_acc, new_cust, truth
+
 def main():
-    month, days = sys.argv[1], int(sys.argv[2])
-    clock = json.loads((ROOT / 'sim/clock.json').read_text())
-    r = random.Random(f"{clock['seed']}/{month}")
-    prior = sorted(x for x in (ROOT / 'sim/bank/months').glob('*.csv') if x.stem < month)
-    closing = {x['account']: int(x['closing_pf']) for x in csv.DictReader(open(prior[-1], encoding='utf-8'))} if prior else {}
-    out = open(ROOT / f'sim/bank/months/{month}.csv', 'w', newline='', encoding='utf-8')
-    w = csv.writer(out, lineterminator='\n'); w.writerow(['account', 'credits', 'credit_pf', 'debits', 'debit_pf', 'closing_pf'])
-    for a in csv.DictReader(open(ROOT / 'sim/bank/accounts.csv', encoding='utf-8')):
-        a['balance'] = closing.get(a['account'], int(a['balance_pf']))
-        a['limit'], a['original'] = int(a['limit_pf']), int(a['original_pf'])
-        nc, cr, nd, db = movement(r, a, days)
-        w.writerow([a['account'], nc, cr, nd, db, a['balance'] + cr - db])
-    out.close()
-    er = random.Random(f"{clock['seed']}/{month}/events")
+    month = sys.argv[1]
+    y, m = map(int, month.split('-'))
+    first = dt.date(y, m, 1)
+    last = (first + dt.timedelta(31)).replace(day=1) - dt.timedelta(1)
+    target = BANK / f'months/{month}.csv'
+    if target.exists() or month <= last_closed_month(): sys.exit(f'{month} is already closed')
+    if last_closed_month() and (last_closed_month() != str(first - dt.timedelta(1))[:7]): sys.exit(f'{last_closed_month()} is the last closed month; months must follow each other')
+    days = sum(business_day(first + dt.timedelta(i)) for i in range(last.day))
+    seed = clock()['seed']
+    r = random.Random(f'{seed}/{month}')
+    acc, cust, gone = accounts(), customers(), closed()
+    base = {k: int(a['balance_pf']) for k, a in acc.items()}
+    if months(): base.update({x['account']: int(x['closing_pf']) for x in read(months()[-1])})
+    desk = {}
+    for t in read(BANK / f'counter/{month}.csv'):
+        d = desk.setdefault(t['account'], [0, 0, 0, 0]); c, b = int(t['credit_pf']), int(t['debit_pf'])
+        d[0] += c > 0; d[1] += c; d[2] += b > 0; d[3] += b
+    rows = []
+    for k, a in acc.items():
+        if k in gone: continue
+        d = desk.get(k, (0, 0, 0, 0))
+        nc, cr, nd, db = movement(r, a['product'], base[k] + d[1] - d[3], int(a['limit_pf']), int(a['original_pf']), days)
+        rows.append([k, nc + d[0], cr + d[1], nd + d[2], db + d[3], base[k] + cr + d[1] - db - d[3]])
+    shut = []
+    if month >= '1973-02':   # January was closed without openings and closures
+        o = random.Random(f'{seed}/{month}/openings')
+        for prod, n in CLOSE.items():
+            pool = [x for x in rows if acc[x[0]]['product'] == prod and x[0] not in desk and 0 <= x[5] < (1000 * DM if prod != 'TD' else 10**12)]
+            for x in o.sample(pool, n):
+                if x[5]: x[3] += 1; x[4] += x[5]; x[5] = 0
+                shut.append(x[0])
+        shut += [x[0] for x in rows if acc[x[0]]['product'] in LOANS and x[5] == 0]
+        new_acc, new_cust, truth = openings(o, month, acc, cust, rows, desk)
+        append(BANK / 'new-accounts.csv', ACC, new_acc)
+        append(BANK / 'new-customers.csv', CUST, new_cust)
+        append(ROOT / 'sim/world/true_identity.csv', ['customer', 'true_identity'], truth)
+        append(BANK / 'closures.csv', ['account', 'month'], [{'account': k, 'month': month} for k in shut])
+        print('opened', len(new_acc), 'closed', len(shut), 'new customers', len(new_cust))
+    with open(target, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'credits', 'credit_pf', 'debits', 'debit_pf', 'closing_pf']); w.writerows(rows)
+    er = random.Random(f'{seed}/{month}/events')
+    left = {c['no'] for c in read(ROOT / 'sim/people/changes.csv') if c['change'] == 'leaves'}
     drawn = [n for n, p in EVENTS if er.random() < p]
     result = {'month': month, 'working_days': days, 'events': []}
     for n in drawn:
         e = {'event': n, 'day': er.randint(1, 28), 'severity': er.randint(1, 6), 'bank': er.choice('EGR')}
         if n == 'operations_resignation':
-            e['staff_no'] = er.choice([s['no'] for s in csv.DictReader(open(ROOT / 'sim/people/staff.csv', encoding='utf-8')) if s['role'] == 'Bookkeeper'])
+            e['staff_no'] = er.choice([s['no'] for s in read(ROOT / 'sim/people/staff.csv') if s['role'] == 'Bookkeeper' and s['no'] not in left])
         result['events'].append(e)
     (ROOT / f'sim/journal/{month}-events.json').write_text(json.dumps(result, indent=1) + '\n')
+    set_date(next_business_day(last))
     print(json.dumps(result, indent=1))
 
 if __name__ == '__main__':

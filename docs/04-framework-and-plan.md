@@ -43,6 +43,13 @@ Rules:
 - `tools/check.py` must report that the books balance before a period is committed.
 - Large disk images stay out of git. They must be rebuildable from `system/`.
 
+## At the counter
+
+Anyone can walk into the bank. An agent plays the employee, following
+`.claude/skills/counter/SKILL.md`, and books through `tools/counter.py`. Vouchers go
+into `sim/bank/counter/` and are part of the month's books. When an area is converted,
+the same transactions will go to the mainframe instead of the paper ledger.
+
 ## Volume and language
 
 - Every customer and account exists individually from the start. Before the savings
