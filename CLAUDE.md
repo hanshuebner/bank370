@@ -9,6 +9,7 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
   counter (`/counter`) and anywhere else a character speaks.
 - The director does not play meetings. Assume the director gave the right answers, decide the
   outcome plausibly, and report it. Ask only for real decisions about the project.
+- Financial and banking decisions are the chief engineer's, on the director's behalf. Keep the bank viable, write the decision down, report it; do not ask.
 - Label invented figures as invented. Nothing from after the simulated date in `sim/clock.json`.
 - Counter visits change real accounts. Run `python3 tools/check.py` after any change to `sim/`.
 - `python3 tools/month.py` closes the current month and advances the clock. Do that only
@@ -21,13 +22,13 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
   `netmbx`, account `bank370`, checkout `~/bank370`. This checkout is the bank; keep no second one.
 - There the machine and its page are services. Use `systemctl start|stop|restart bank370` (and
   `bank370-web`), not `bankctl start|stop`. After the simulated date
-  changes, run `./system/bankctl advance` and not a restart: the machine lives through the days with a fast clock.
+  changes, run `./system/month-end.sh` and not a restart: the machine lives through the days with a fast clock, and the new balances are loaded.
 - The page is https://bank370.netmbx.org, for invited people. It shows what is in the checkout.
 - Every night at 04:15 the machine is off for a moment for the backup.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (3 September 1973)
+## Where the story stands (1 October 1973)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
@@ -36,7 +37,7 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
   `tools/renumber.py`). Internal Audit approved the list. Not in use yet: the form drafts
   (`system/forms.html`, page `/forms`) agree with the guidelines of 2016; the edition of 1970 is missing.
 - Decided: 4.5% and daily interest on all savings from 1 January 1974 (`papers/1973-05-30-savings-rules.md`).
-  Overtaken: banks pay 5.5% since July. **Open decision of the director:** `papers/1973-08-31-savings-rate.md`. The interest program needs a table of rates.
+  Changed on 3 September: 5.5% for all from 1 October 1973, business loans and overdrafts one percent dearer (`papers/1973-08-31-savings-rate.md`).
 - The terminals DIREKTOR and PROG1 also work in the browser. VM passwords are our own: `system/work/vm-passwords`, never in git.
 - Counter screen: `dial schalter` at a terminal, four at once, sign-on with staff number and secret number (`system/work/counter-codes`, never in git), `system/counter-screen/`. After each month-end load the new balances there.
 - Decided: every inquiry at the counter notes staff number and account, for Internal Audit only. Agreement with the Works Council
@@ -44,9 +45,9 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - The machine room is planned: `papers/1973-05-25-machine-room.md`. The power line is approved for 11 January 1974; 2,500 DM of the reserve are left.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.
-- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH and the yearly interest run ZINSEN (`system/savings/`), the check digit
+- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH, a new rate during the year (SATZNEU) and the yearly interest run ZINSEN (`system/savings/`), the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
-- Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, on 2 July.
+- Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, on 2 July. Trainees from 1 November: Krüger, Seidel, Zinn; operators from 1 January: Schäfer, Wolf.
 - Technical points still open: DOS/VS printer, 3330 packs used only on a test copy so far, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
 

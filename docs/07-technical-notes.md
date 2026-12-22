@@ -50,8 +50,8 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 - Power, measured with a COBOL loop: at least 44 million instructions a second. A real Model 145 did
   about 0.3 million (from memory). So up to about 100 times clock speed nothing is lost.
 - Test on a copy: 4 May to 4 June 1973 in 269 seconds, 31 midnights, no errors.
-- Open: VM measures itself every day from 9:00 to 17:00 and leaves one spool file a day for `MAINT`.
-  Somebody must delete these from time to time, or the spool space fills up.
+- VM measures itself every day from 9:00 to 17:00 and leaves one spool file a day for `MAINT`, class M. On 1 October 1973, 153 of them had
+  filled the spool space and a card deck was lost (`SYSTEM SPOOL SPACE FULL; FILE PURGED`). `system/month-end.sh` purges the class every month.
 - It accepts at least 2 MB of memory. In a start file `#` begins a comment, so commands to VM
   are given with `/`.
 - `bankctl` runs it in a tmux session named `bank370`; its log is `system/work/machine.log`.
@@ -70,7 +70,7 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 ## Planned next
 
 1. Find the form guidelines of 1970; ask printers for prices.
-2. Savings system: a table of interest rates with dates.
+2. Savings system: first loading from the ledger cards (conversion), balance list by branch, interest list for the savings books.
 3. Own VM user IDs for the staff in place of the distribution's. SCHALTER is the first.
 5. Counter screen: erase record files after a year.
 4. A test script for SPARSUM; the steps are in `system/savings/README.md`.

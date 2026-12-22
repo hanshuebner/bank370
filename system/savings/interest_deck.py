@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Card deck for a trial year 1974: programs, savings accounts of the last month-end as opening balances, seven
-evenings of invented postings of every kind. What the machine must reach is worked out here in another way:
+evenings of invented postings of every kind, and two changes of the interest rate in the middle of the year. What the machine must reach is worked out here in another way:
 a list of movements per account, and interest counted day by day. It goes to the error output."""
 import collections, math, random, sys
 from fractions import Fraction
@@ -14,6 +14,10 @@ bal = {x['account']: int(x['closing_pf']) for x in read(months()[-1])}
 num = [(x['new_number'], x['account']) for x in read(BANK / 'new-numbers.csv') if x['account'] not in gone and x['account'] in bal]
 sav = sorted(p for p in num if acc[p[1]]['product'] == 'SP')
 spare = R.sample(sorted(n for n, k in num if acc[k]['product'] == 'GP'), 400)       # valid numbers without a savings account
+RATES = [(1, 550), (91, 600), (271, 525)]                       # from day, rate; the program learns each one only shortly before
+def rate(t): return [r for d, r in RATES if d <= t][-1]
+EARN = [0]
+for t in range(1, 361): EARN.append(EARN[-1] + rate(t))
 class Account:
     """Movements are kept as a list; balances are always added up from it."""
     def __init__(self, branch, first=0): self.branch, self.first, self.moves, self.notice, self.free, self.end = branch, first, [], None, (0, 0), None
@@ -21,9 +25,9 @@ class Account:
     def interest(self, stop=361):
         """On each day counts what lies there since yesterday and is not fetched today."""
         days = stop - 1 if stop < 361 else 360
-        if not self.moves: s = self.first * days
-        else: s = sum(self.first + sum(v if a == 'E' and d < t else -v if a == 'A' and d <= t else 0 for d, a, v in self.moves) for t in range(1, days + 1))
-        return math.floor(Fraction(s * 45, 360000) + Fraction(1, 2))
+        if not self.moves: s = self.first * EARN[days]
+        else: s = sum(rate(t) * (self.first + sum(v if a == 'E' and d < t else -v if a == 'A' and d <= t else 0 for d, a, v in self.moves)) for t in range(1, days + 1))
+        return max(0, math.floor(Fraction(s, 3600000) + Fraction(1, 2)))         # nobody pays interest on savings
     def fetch(self, day, v):
         """True if v may be fetched today; keeps the notice and the 2,000 DM of 30 days."""
         if v > self.balance(): return False
@@ -78,9 +82,11 @@ for i, d in enumerate(DAYS):
     evenings.append(out)
 left = {n: a for n, a in A.items() if not a.end}; z = {n: a.interest() for n, a in left.items()}
 if __name__ == '__main__':
-    for f in ('sparbuch.cobol', 'zinsen.cobol'): print(f":READ {f.split('.')[0].upper()} COBOL A1"); print((HERE / f).read_text(), end='')
-    print(':READ JAHR EXEC A1'); print((HERE / 'jahr.exec').read_text(), end=''); print(':READ SPARALT DATEN A1')
-    for n, k in sav: print(f"{n}{A[n].branch:02d}{who[n]:6}{bal[k]:011d}{0:09d}311273000{bal[k] * 360:013d}{0:012d}")
+    for f in ('sparbuch.cobol', 'zinsen.cobol', 'satzneu.cobol'): print(f":READ {f.split('.')[0].upper()} COBOL A1"); print((HERE / f).read_text(), end='')
+    print(':READ JAHR EXEC A1'); print((HERE / 'jahr.exec').read_text(), end=''); print(':READ ZINSSATZ DATEN A1'); print(f'0101{RATES[0][1]:04d}')
+    for i, (d, r) in zip((3, 7), RATES[1:]): print(f':READ AEND{i} DATEN A1'); print(f'{(d - 1) % 30 + 1:02d}{(d - 1) // 30 + 1:02d}{r:04d}')
+    print(':READ SPARALT DATEN A1')
+    for n, k in sav: print(f"{n}{A[n].branch:02d}{who[n]:6}{bal[k]:011d}{0:09d}311273000{bal[k] * 360 * RATES[0][1]:015d}{0:012d}")
     for i, c in enumerate(evenings, 1): print(f':READ TAG{i} DATEN A1'); print('\n'.join(c))
     e, b = sys.stderr, {n: a.balance() for n, a in left.items()}
     for i in range(1, 16): print(i, dm(sum(z[n] for n in z if left[n].branch == i)), dm(sum(b[n] + z[n] for n in z if left[n].branch == i)), file=e)

@@ -16,7 +16,7 @@ OPEN = {'GP': (150, 600, .8), 'GB': (18, 5000, 1), 'SP': (210, 700, 1.1), 'TD': 
 CLOSE = {'GP': 60, 'GB': 9, 'SP': 110, 'TD': 38}
 LOANS = ('PL', 'BL', 'ML')
 # quarterly closing of current accounts; all rates are assumptions to be sourced
-DEBIT_RATE, CREDIT_RATE = .10, .005            # yearly, on the average of the month-end balances
+DEBIT_RATE, CREDIT_RATE = (.11 if len(sys.argv) > 1 and sys.argv[1] >= '1973-10' else .10), .005            # yearly, on the average of the month-end balances
 BASE_FEE = {'GP': 3 * DM, 'GB': 12 * DM}       # DM per quarter
 ITEM_FEE = {'GP': 0, 'GB': 30}                 # pfennigs per posting
 

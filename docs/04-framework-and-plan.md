@@ -114,6 +114,10 @@ Internal Audit's signature.
 
 Each demonstration is a prepared run with listings. Then you take over the terminal.
 
+**When the machine keeps the books.** Until May 1974 the month's transactions exist only as totals per account (`tools/month.py`); the machine gets the finished
+balances. From the parallel run on, every business day has its single savings postings as cards, the machine posts them each evening, and it must agree
+with the paper books at the month-end. From the cutover in October 1974 its result is the savings ledger. Current accounts follow the same way in 1975.
+
 ## Main risks
 
 | Risk | Response |

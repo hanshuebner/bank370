@@ -3,7 +3,8 @@
 
 Monthly results accumulate in sim/finance/result.csv.
 Simplifications: income and cost are one twelfth of 1972; loan losses are booked
-at year-end; cash and bank balances take up the difference.
+at year-end; cash and bank balances take up the difference. New rates of October 1973
+change the income; unpaid interest is not shown as a liability.
 """
 import csv, sys, collections
 from books import *
@@ -18,6 +19,11 @@ res = ROOT / 'sim/finance/result.csv'
 rows = [r for r in csv.reader(open(res))][1:] if res.exists() else []
 rows = [r for r in rows if r[0] < month]
 inc, staff, other = round(20.5 * M / 12), round(7.0 * M / 12), round(5.0 * M / 12)
+if month >= '1973-10':       # decided on 3 September 1973: savings 5.5% (Rodenau had 4.25%), business loans and overdrafts +1%
+    sp = collections.Counter()
+    for x in csv.DictReader(open(ROOT / f'sim/bank/months/{month}.csv', encoding='utf-8')):
+        if prod[x['account']] == 'SP': sp[x['account'][0]] += int(x['closing_pf'])
+    inc += round((-t['BL'] * .01 - (sp['E'] + sp['G']) * .01 - sp['R'] * .0125) / 12)
 rows.append([month, inc, staff, other, project, inc - staff - other - project])
 with open(res, 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['month', 'income_pf', 'staff_pf', 'other_pf', 'project_pf', 'result_pf']); w.writerows(rows)

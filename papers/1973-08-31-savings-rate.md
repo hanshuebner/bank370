@@ -5,6 +5,9 @@
 **Banks in the country now pay 5.5% on ordinary savings. We pay 4.5%, in Rodenau 4.25%. I propose 5.5% for all from 1 October, and one
 percent more for business loans and overdrafts.**
 
+**Decided on 3 September 1973: A, with one percent more on business loans and overdrafts from 1 October.** Decided by the chief engineer; the
+director leaves financial questions to them.
+
 ## What happened
 
 | Average basic rate in the country | |

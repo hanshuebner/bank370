@@ -34,6 +34,8 @@ Still to do: erasing files older than a year, first due in August 1974; the name
 
 ## New balances after a month-end
 
+`system/month-end.sh` does all of this by itself, together with the change of the date. By hand:
+
 1. `python3 system/counter-screen/deck.py data > DECK`, then `./system/bankctl read DECK SCHALTER`.
 2. `./system/bankctl console /force schalter`. At a terminal: `logon schalter noipl` with its password, `ipl cms`, then
    `access (noprof` as the first line (otherwise the program starts), and `readcard *`.

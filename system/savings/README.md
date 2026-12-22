@@ -45,16 +45,34 @@ A withdrawal uses a due notice first; the rest counts towards the 2,000 DM.
 
 ## ZINSEN, the yearly interest run
 
-Interest = figure x 4.5 / 36,000, rounded to the pfennig. It credits the interest, drops closed accounts, opens the new year and writes one line
+Interest = figure / 36,000, rounded to the pfennig, never below zero. The figure is amount times rate times days. It credits the interest, drops closed accounts, opens the new year and writes one line
 per account and totals per branch. Money paid in earns from the next day, money taken out until the day before.
 
-**Tested in August 1973** with a trial year: 52,600 accounts, balances of 31 July, seven evenings with all kinds of invented postings, 4,609 of them refused, 360
+**Tested in August 1973**, still with one rate of 4.5%, with a trial year: 52,600 accounts, balances of 31 July, seven evenings with all kinds of invented postings, 4,609 of them refused, 360
 new and 572 closed accounts. Interest at the year's end 10.809.930,12 DM, at closing 12.372,70 DM. **Every single account agrees** with `interest_deck.py`,
 which adds up movements and counts day by day. CPU time for the year: about 23 seconds.
 
 To repeat: `interest_deck.py > DECK`, `bankctl read DECK CMSUSER`, `readcard *`, `cobol sparbuch`, `cobol zinsen`, `jahr`.
 
-**Main gap: one interest rate for the whole year.** Rates changed in July 1973, so the program must take a change in the middle of a year.
+## Conversion: from the ledger cards into the machine
+
+1. **STAPEL** reads the punched cards in batches of 200. Each batch has a head card with number of cards and the total added up by hand at the branch. A batch with
+   any mistake goes back whole.
+2. The good cards are sorted by account (CMS `SORT`; needs `cp define storage 12m`, then `ipl cms`).
+3. **ABGLEICH** compares them with the list of all open accounts: missing, twice, unknown, wrong branch or customer. The rest becomes the file for SPARBUCH.
+
+**Rehearsed in October 1973** with 52,800 accounts, 271 batches and 40 planted mistakes: 25 batches sent back, the other 15 mistakes found in the second run, every
+branch total right. CPU time 20 seconds. To repeat: `conversion_deck.py > DECK`, read it on CMSUSER, `cobol stapel`, `cobol abgleich`, `uebern`.
+
+What it cannot find: an amount that is wrong on the ledger card itself and in the hand total too.
+
+## SATZNEU, a new rate in the middle of a year
+
+`ZINSSATZ DATEN` holds the rates of the year, one card each: day, month, rate (`01010550` = 5.50% from 1 January). SATZNEU takes a card with the
+new rate, recalculates every account and adds the card to the table. It must run after the last postings before that day and before the first ones after it.
+
+**Tested in September 1973:** the trial year with 5.5%, 6% from 1 April and 5.25% from 1 October, balances of 31 August. All 52,470 open and 590 closed accounts agree,
+interest 13.711.530,68 DM. The test found a flaw in the rule: money paid in and fetched on the same day cost a day's interest. Now nobody pays interest on savings.
 
 Also open: whether a correction card fits an earlier posting is not checked; when a notice lapses; corrections for the year before; interest in advance for withdrawals
 without notice; entry in the savings book.

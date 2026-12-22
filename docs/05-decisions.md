@@ -33,6 +33,8 @@
 | 29 | Terminals in the browser | DIREKTOR and PROG1 can be used on the page; the VM passwords are our own |
 | 30 | Inquiries at the counter | Each one notes staff number and account; only Internal Audit reads the record, by written [agreement with the Works Council](../papers/1973-07-20-works-council-agreement.md), signed 20 July 1973 |
 | 31 | Guests at the counter screen | One visitor's number for all, printed next to the terminal; all accounts are invented |
+| 32 | Financial questions (3 Sep 1973) | Decided by the chief engineer on the director's behalf; the bank must stay viable |
+| 33 | Savings rate (3 Sep 1973) | 5.5% for all from 1 October 1973, business loans and overdrafts one percent dearer ([paper](../papers/1973-08-31-savings-rate.md)). Replaces the rate in 28 |
 
 ## Assumptions made by the chief engineer
 

@@ -1,9 +1,9 @@
-# Demonstration for the director, 3 September 1973
+# Demonstration for the director
 
 The program KONTO prints a list of 100 real accounts and then answers questions about them
-at the terminal. Balances are those of 31 August. It is a demonstration, not part of the savings system.
+at the terminal. Balances are those of the last month-end. It is a demonstration, not part of the savings system.
 
-It is ready on the user ID CMSUSER. To prepare it again:
+It is ready on the user ID CMSUSER. `system/month-end.sh` loads it after every month. To prepare it by hand:
 
 ```
 python3 system/demo/deck.py > /tmp/demo.deck

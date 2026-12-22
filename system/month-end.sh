@@ -1,0 +1,28 @@
+#!/bin/bash
+# After tools/month.py: let the machine live to the new date, then load the balances of the last month-end into the
+# counter screen (user SCHALTER) and the demonstration (user CMSUSER). Uses the terminal SYSPROG.
+# If it stops halfway, run it again. It waits up to 20 minutes for people at the terminals and throws nobody out.
+cd "$(dirname "$0")/.." || exit 1
+D=$(mktemp -d); trap 'rm -rf "$D"; tmux kill-session -t monthend 2>/dev/null' EXIT; B=./system/bankctl; T=monthend
+pw(){ awk -v k="$1" '$1==k{print $2}' system/work/vm-passwords; }
+key(){ tmux send-keys -t $T "$@"; }; shows(){ tmux capture-pane -p -t $T | grep -q "$1"; }
+free(){ for i in $(seq 240); do $B status | grep -q "in use" || return 0; sleep 5; done; echo "Somebody is still at a terminal."; exit 1; }
+deck(){ $B console "/purge $(echo $2 | tr A-Z a-z) rdr all" >/dev/null; $B read "$1" "$2" | sed -n "s/.*INPUT FOR $2 *FILE *= *0*\([0-9]*\).*/\1/p"; }
+await(){ for i in $(seq 10); do shows 'CP READ' && return; key Enter; sleep 1; done; echo "No terminal"; exit 1; }
+cms(){ for c in "$@"; do key C-c; sleep .3; key -l "$c"; key Enter
+  for i in $(seq 200); do sleep .25; shows 'MORE\.\.\.\|HOLDING' && { key C-c; sleep .3; continue; }
+    tmux capture-pane -p -t $T | grep -v '^ *$' | tail -4 | grep -q '^ *Ready' && break; done
+  tmux capture-pane -p -t $T | grep -E '^ *Ready\(|DMS[A-Z]+[0-9]+E' && { echo "Failed: ${c%% *}"; exit 1; }; done; true; }
+off(){ key C-c; sleep .3; key 'cp logoff' Enter; sleep 2; }
+python3 tools/check.py | tail -1
+python3 system/counter-screen/deck.py data > "$D/counter" && python3 system/demo/deck.py > "$D/demo" || exit 1
+free; $B advance || exit 1
+$B console '/purge maint rdr class m' > /dev/null      # one measurement file a day; they once filled the spool space
+free; tmux kill-session -t $T 2>/dev/null; tmux new-session -d -s $T -x 90 -y 30 "$B terminal SYSPROG"; sleep 1; await
+$B console '/force schalter' > /dev/null; N=$(deck "$D/counter" SCHALTER)
+key "logon schalter $(pw SCHALTER) noipl" Enter; sleep 1.5; key 'ipl cms' Enter; sleep 1.5; key 'access (noprof' Enter; sleep 1.2
+[ -n "$N" ] || { echo "The deck did not arrive."; exit 1; }; cms "cp order rdr $N" 'readcard *'; off; await
+key "logon maint $(pw MAINT)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
+cms "cp autolog schalter $(pw SCHALTER)" 'cp query schalter'; shows 'SCHALTER - DSC' && echo "Counter screen loaded and running."; off; await
+N=$(deck "$D/demo" CMSUSER); key "logon cmsuser $(pw CMSUSER)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
+cms "cp order rdr $N" 'readcard *' 'cobol konto' && echo "Demonstration loaded."; off

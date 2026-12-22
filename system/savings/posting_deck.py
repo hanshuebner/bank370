@@ -46,8 +46,9 @@ for n, art, pf, _ in cards:
 if __name__ == '__main__':
     print(':READ SPARBUCH COBOL A1'); print((HERE / 'sparbuch.cobol').read_text(), end='')
     print(':READ BUCHEN EXEC A1'); print((HERE / 'sparbuch.exec').read_text(), end='')
+    print(':READ ZINSSATZ DATEN A1'); print('01010550')
     print(':READ SPARALT DATEN A1')
-    for n, k in sav: print(f"{n}{branch[n]:02d}{acc[k]['customer'][:6]:6}{bal[k]:011d}{0:09d}{'310573'}000{bal[k] * 360:013d}{0:012d}")
+    for n, k in sav: print(f"{n}{branch[n]:02d}{acc[k]['customer'][:6]:6}{bal[k]:011d}{0:09d}{'310573'}000{bal[k] * 360 * 550:015d}{0:012d}")
     print(':READ POSTEN DATEN A1')
     for n, art, pf, slip in cards: print(f'{n}{art}{pf}{slip}{DAY}')
     e = sys.stderr
