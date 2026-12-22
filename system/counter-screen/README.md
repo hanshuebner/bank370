@@ -10,9 +10,10 @@ cursor jumps to the secret number by itself. PF3 frees the terminal; closing the
 |---|---|
 | `bild.assemble` | The form, the terminal's channel programs, and reading one record from disk |
 | `schalter.cobol` | Sign-on, check digit, search, record; keeps the state of each terminal |
-| `bericht.cobol`, `bericht.exec` | Makes the reports from the accounts after each loading: `STELLEN`, `ARTEN`, `UEBERZOG` |
+| `bericht.cobol`, `bericht.exec` | Makes the reports from the accounts after each loading: `STELLEN`, `ARTEN`, `BRANCHEN`, `UEBERZOG`; `BERICHT 7307` also erases the record of that month |
 | `profile.exec` | Starts the program when the user SCHALTER starts |
 | `deck.py` | Card deck: programs and all open accounts, in two files because CMS allows 65,535 records |
+| `verwalt.py` | Gave VERWALT, the entry for administration, its place in the VM directory (done on 31 July 1974) |
 | `directory.py` | Gave SCHALTER its place in the VM directory (done; same steps as for passwords in `system/README.md`) |
 
 It serves four terminals at once from one program. A fifth caller hears that the line is busy.
@@ -24,11 +25,18 @@ Guests of the page use the visitor's number 9999, secret number 197300. It is pu
 
 ## The menu
 
+From 1 August 1974 there are two entries ([paper](../../papers/1974-08-01-screens.md)):
+
+- **`dial schalter`** for the banking business: private customers, business customers (with their trade, by trade, large overdrafts), totals of the bank. Function 1 shows no business account and function 2 no private one. The trade is the letter behind the kind of account in `KONTEN1` and `KONTEN2`; `ZWEIGE DATEN` has the names.
+- **`dial verwalt`** for administration: rights, the counter's inquiry record, its own record. It is the same program on a user of its own, with only the people of `ADMIN` in `deck.py`. It reads SCHALTER's disk (`LINK SCHALTER 191 192 RR`, never writing) and does `ACCESS` again before each page, because CMS sees changes only then.
+
+Tested on 31 July 1974 on VERWALT with 13 invented people, one of each group, before SCHALTER got it: every function opened or refused as planned, 120 inquiries, all 20 trades and 164 overdrafts equal the books. Afterwards 125 inquiries on SCHALTER, none wrong.
+
 After the sign-on everybody sees only the functions of their own group; who may only make inquiries goes straight to the form. PF3 goes back to the menu, PF7 and PF8 turn the pages of a report,
 and a number typed in a report opens another function. A number that is not allowed is refused and recorded (`VERWEIGERT 06`); opening a report is recorded too (`BERICHT 04`).
 
 Groups and rights are in `deck.py` (`today_groups`, `RIGHTS`) and go to `RECHTE DATEN` and to the letter after each number in `PERSONAL DATEN`. Rules: [the paper](../../papers/1973-11-16-rights.md).
-A new report needs a file with a heading in its first record, a line in `RIGHTS`, and its name in `LIES` in `bild.assemble`.
+A new report needs a file with a heading in its first record, a line in `RIGHTS` or `ADMIN`, and its name in `LIES` in `bild.assemble`.
 
 Tested in November 1973 on a copy: twelve people from eleven groups, each with every number from 1 to 7, all as planned. Two callers made 255 inquiries, none wrong, while Audit read the record.
 
@@ -56,7 +64,7 @@ The entries of 2 July are tests with other people's numbers.  Those of the visit
 
 Who does nothing for five minutes is signed off (`ABMELDUNG PAUSE`).
 
-Still to do: erasing files older than a year, first due in August 1974; the name of the terminal instead of the line; blocking a staff number after many wrong attempts.
+`month-end.sh` erases the file that is a year old, first July 1973 on 1 August 1974. Still to do: the name of the terminal instead of the line; blocking a staff number after many wrong attempts.
 
 ## New balances after a month-end
 

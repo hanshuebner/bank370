@@ -37,6 +37,8 @@
        77  EINZIGE         PICTURE S9(4) COMPUTATIONAL.
        77  DARF            PICTURE X.
        77  WUNSCH          PICTURE 99.
+       77  N-ZWEIGE        PICTURE S9(4) COMPUTATIONAL VALUE ZERO.
+       77  ANWENDUNG       PICTURE X(20).
        77  ENDZEILE        PICTURE S9(5) COMPUTATIONAL-3.
        77  KOPF-PROTOKOLL  PICTURE X(76) VALUE
            'DATUM    UHR    P PERS KONTO    VORGANG'.
@@ -66,9 +68,13 @@
        01  RECHTE.
            02  RECHT OCCURS 14 TIMES.
                03  R-NR        PICTURE 99.
-               03  R-DATEI     PICTURE 9.
+               03  R-DATEI     PICTURE 99.
                03  R-NAME      PICTURE X(40).
                03  R-ZEICHEN   PICTURE X OCCURS 12 TIMES.
+       01  ZWEIGE.
+           02  ZWEIG OCCURS 24 TIMES.
+               03  Z-CODE      PICTURE X.
+               03  Z-NAME      PICTURE X(14).
        01  WAHLFELD.
            02  W-1         PICTURE X.
            02  W-2         PICTURE X.
@@ -128,11 +134,15 @@
            02  F-KOPF      PICTURE X(76).
            02  F-ZEILE     PICTURE X(76) OCCURS 16 TIMES.
            02  F-FUSS      PICTURE X(76).
+           02  F-BRANCHE.
+               03  F-BWORT     PICTURE X(19).
+               03  F-BNAME     PICTURE X(14).
        01  SATZ.
            02  K-NUMMER    PICTURE X(8).
            02  K-NAME      PICTURE X(23).
            02  K-KUNDE     PICTURE X(6).
-           02  K-ART       PICTURE X(11).
+           02  K-ART       PICTURE X(10).
+           02  K-ZWEIG     PICTURE X.
            02  K-STELLE    PICTURE X(14).
            02  K-ALT       PICTURE X(7).
            02  K-SALDO     PICTURE S9(9)V99.
@@ -142,7 +152,8 @@
            02  V-ANZAHL1   PICTURE 9(6).
            02  V-ANZAHL2   PICTURE 9(6).
            02  V-GRENZE    PICTURE X(8).
-           02  FILLER      PICTURE X(42).
+           02  V-ANWENDUNG PICTURE X(20).
+           02  FILLER      PICTURE X(22).
        01  PSATZ REDEFINES SATZ.
            02  X-PERS      PICTURE X(4).
            02  X-KODE      PICTURE X(6).
@@ -151,12 +162,16 @@
        01  RSATZ REDEFINES SATZ.
            02  Y-NR        PICTURE XX.
            02  FILLER      PICTURE X.
-           02  Y-DATEI     PICTURE X.
+           02  Y-DATEI     PICTURE XX.
            02  FILLER      PICTURE X.
            02  Y-NAME      PICTURE X(40).
            02  FILLER      PICTURE X.
            02  Y-ZEICHEN   PICTURE X OCCURS 12 TIMES.
-           02  FILLER      PICTURE X(22).
+           02  FILLER      PICTURE X(21).
+       01  WSATZ REDEFINES SATZ.
+           02  Q-CODE      PICTURE X.
+           02  Q-NAME      PICTURE X(14).
+           02  FILLER      PICTURE X(65).
        01  TSATZ REDEFINES SATZ.
            02  T-ZEILE     PICTURE X(76).
            02  FILLER      PICTURE X(4).
@@ -169,6 +184,7 @@
            MOVE V-ANZAHL1 TO ANZAHL1.
            MOVE V-ANZAHL2 TO ANZAHL2.
            MOVE V-GRENZE TO GRENZE.
+           MOVE V-ANWENDUNG TO ANWENDUNG.
            MOVE 3 TO DATEI.
            MOVE 1 TO SATZNR.
        PERSONAL-LADEN.
@@ -193,6 +209,16 @@
                    VARYING J FROM 1 BY 1 UNTIL J GREATER 12
                ADD 1 TO SATZNR
                GO TO RECHTE-LADEN.
+           MOVE 10 TO DATEI.
+           MOVE 1 TO SATZNR.
+       ZWEIGE-LADEN.
+           CALL 'LIES' USING DATEI SATZNR SATZ KODE.
+           IF KODE = ZERO AND SATZNR LESS 25
+               MOVE Q-CODE TO Z-CODE (SATZNR)
+               MOVE Q-NAME TO Z-NAME (SATZNR)
+               MOVE SATZNR TO N-ZWEIGE
+               ADD 1 TO SATZNR
+               GO TO ZWEIGE-LADEN.
            PERFORM RAEUMEN VARYING P FROM 1 BY 1 UNTIL P GREATER 4.
            MOVE ZERO TO F-PLATZ.
       *    JEDES EREIGNIS KOMMT HIER AN, VON WELCHEM PLATZ AUCH IMMER.
@@ -207,7 +233,7 @@
            MOVE P TO F-PLATZ.
            IF P = ZERO GO TO WARTEN.
            MOVE JETZT TO P-ZEIT (P).
-           MOVE SPACES TO F-ANTWORT.
+           MOVE SPACES TO F-ANTWORT F-BRANCHE.
            IF F-TASTE = 'N'
                PERFORM RAEUMEN
                GO TO ANMELDUNG-ZEIGEN.
@@ -222,9 +248,19 @@
            IF P-PERS (P) = SPACES GO TO ANMELDEN.
            MOVE P-PERS (P) TO F-PERS.
            MOVE P-GRUPPE (P) TO F-GRUPPE.
-           IF P-FUNKT (P) = 1 NEXT SENTENCE ELSE GO TO TEXTBILD.
-           MOVE 'K' TO F-MASKE.
+           MOVE P-FUNKT (P) TO WUNSCH.
+           PERFORM FUNKTION-SUCHEN THRU FUNKTION-GESUCHT.
+           IF Z GREATER N-RECHTE GO TO TEXTBILD.
+           IF R-DATEI (Z) NOT = ZERO GO TO TEXTBILD.
+           PERFORM KONTOBILD.
            IF F-TASTE = 'E' GO TO AUSKUNFT.
+      *    FUNKTIONEN OHNE DATEI SIND AUSKUNFT: NR. 1 PRIVATKUNDEN,
+      *    NR. 2 GESCHAEFTSKUNDEN.
+       KONTOBILD.
+           MOVE 'K' TO F-MASKE.
+           MOVE 'KONTOAUSKUNFT PRIVATKUNDEN' TO F-TITEL.
+           IF P-FUNKT (P) = 2
+               MOVE 'KONTOAUSKUNFT GESCH.KUNDEN' TO F-TITEL.
        LEERES-FORMULAR.
            MOVE 'BITTE KONTONUMMER EINGEBEN' TO F-MELDUNG.
            GO TO WARTEN.
@@ -246,7 +282,7 @@
            MOVE 'BITTE FUNKTION WAEHLEN' TO F-MELDUNG.
        MENUE-ZEIGEN.
            PERFORM LEEREN VARYING I FROM 1 BY 1 UNTIL I GREATER 16.
-           MOVE 'AUSWAHL' TO F-TITEL.
+           MOVE ANWENDUNG TO F-TITEL.
            MOVE '         NR   FUNKTION' TO F-KOPF.
            MOVE 'EINGABE = WAEHLEN   PF3 = BILDSCHIRM FREIGEBEN'
                TO F-FUSS.
@@ -311,9 +347,9 @@
                TO F-MELDUNG.
            GO TO MENUE-ZEIGEN.
        OEFFNEN.
-           IF WUNSCH = 1
-               MOVE 1 TO P-FUNKT (P)
-               MOVE 'K' TO F-MASKE
+           IF R-DATEI (Z) = ZERO
+               MOVE WUNSCH TO P-FUNKT (P)
+               PERFORM KONTOBILD
                GO TO LEERES-FORMULAR.
            MOVE 'BERICHT' TO N-VORGANG.
            MOVE WUNSCH TO N-FUNKT.
@@ -322,6 +358,7 @@
            MOVE WUNSCH TO P-FUNKT (P).
       *    WIE VIELE SAETZE HAT DIE DATEI? OBEN IST IMMER ZU HOCH.
            MOVE R-DATEI (Z) TO DATEI.
+           IF DATEI = 11 CALL 'ZUGRIFF'.
            MOVE ZERO TO UNTEN.
            MOVE 65536 TO OBEN.
        ZAEHLEN.
@@ -338,7 +375,7 @@
            MOVE 1 TO P-ERSTE (P).
       *    DER ERSTE SATZ IST DIE UEBERSCHRIFT, NUR NICHT IM PROTOKOLL.
       *    DAS PROTOKOLL BEGINNT AM ENDE, BEIM NEUESTEN.
-           IF DATEI = 8
+           IF DATEI = 8 OR DATEI = 11
                IF UNTEN GREATER 16
                    COMPUTE P-ERSTE (P) = UNTEN - 15
                ELSE
@@ -347,6 +384,7 @@
                SUBTRACT 1 FROM P-ANZAHL (P).
        BERICHT-ZEIGEN.
            MOVE R-DATEI (Z) TO DATEI.
+           IF DATEI = 11 CALL 'ZUGRIFF'.
            MOVE R-NAME (Z) TO F-TITEL.
            MOVE
            'PF7 = ZURUECK  PF8 = WEITER  PF3 = AUSWAHL  ODER NUMMER'
@@ -354,7 +392,7 @@
            PERFORM LEEREN VARYING I FROM 1 BY 1 UNTIL I GREATER 16.
            MOVE KOPF-PROTOKOLL TO F-KOPF.
            MOVE 1 TO SATZNR.
-           IF DATEI NOT = 8
+           IF DATEI NOT = 8 AND DATEI NOT = 11
                CALL 'LIES' USING DATEI SATZNR SATZ KODE
                MOVE T-ZEILE TO F-KOPF
                ADD 1 TO SATZNR.
@@ -450,11 +488,14 @@
            PERFORM RECHTE-ZAEHLEN
                VARYING Z FROM 1 BY 1 UNTIL Z GREATER N-RECHTE.
       *    WER NUR AUSKUNFT GEBEN DARF, BRAUCHT KEINE AUSWAHL.
-           IF ERLAUBT = 1 AND EINZIGE = 1
-               MOVE 1 TO P-FUNKT (P)
-               MOVE 'J' TO P-EINZIG (P)
-               MOVE 'K' TO F-MASKE
-               GO TO LEERES-FORMULAR.
+           IF ERLAUBT = 1
+               MOVE EINZIGE TO WUNSCH
+               PERFORM FUNKTION-SUCHEN THRU FUNKTION-GESUCHT
+               IF R-DATEI (Z) = ZERO
+                   MOVE EINZIGE TO P-FUNKT (P)
+                   MOVE 'J' TO P-EINZIG (P)
+                   PERFORM KONTOBILD
+                   GO TO LEERES-FORMULAR.
            MOVE 'T' TO F-MASKE.
            GO TO MENUE.
        RECHTE-ZAEHLEN.
@@ -525,6 +566,19 @@
            IF K-NUMMER GREATER F-NUMMER
                COMPUTE OBEN = SATZNR - 1
                GO TO SUCHEN.
+      *    JEDER BEREICH ZEIGT NUR SEINE EIGENEN KUNDEN.
+           IF P-FUNKT (P) = 1 AND K-ZWEIG NOT = SPACE
+               MOVE 'GESCHAEFTSKUNDE - BITTE FUNKTION 2 WAEHLEN'
+                   TO F-MELDUNG
+               GO TO WARTEN.
+           IF P-FUNKT (P) = 2 AND K-ZWEIG = SPACE
+               MOVE 'PRIVATKUNDE - BITTE FUNKTION 1 WAEHLEN'
+                   TO F-MELDUNG
+               GO TO WARTEN.
+           IF P-FUNKT (P) = 2
+               MOVE 'BRANCHE' TO F-BWORT
+               PERFORM BRANCHE-SETZEN
+                   VARYING I FROM 1 BY 1 UNTIL I GREATER N-ZWEIGE.
            MOVE K-NAME TO F-NAME.
            MOVE K-KUNDE TO F-KUNDE.
            MOVE K-ART TO F-ART.
@@ -532,6 +586,8 @@
            MOVE K-ALT TO F-ALT.
            MOVE K-SALDO TO F-SALDO.
            GO TO WARTEN.
+       BRANCHE-SETZEN.
+           IF Z-CODE (I) = K-ZWEIG MOVE Z-NAME (I) TO F-BNAME.
        ADDIEREN.
            COMPUTE GEWICHT = 9 - I.
            COMPUTE SUMME = SUMME + ZIFFER (I) * GEWICHT.

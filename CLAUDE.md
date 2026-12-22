@@ -28,7 +28,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (1 July 1974)
+## Where the story stands (1 August 1974)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
@@ -41,7 +41,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The terminals DIREKTOR and PROG1 also work in the browser. VM passwords are our own: `system/work/vm-passwords`, never in git.
 - Counter screen: `dial schalter` at a terminal, four at once, sign-on with staff number and secret number (`system/work/counter-codes`, never in git), `system/counter-screen/`. After each month-end load the new balances there.
 - The counter screen has a menu by department (`papers/1973-11-16-rights.md`): rights in `deck.py`, groups from `sim/people/staff.csv`, `assignments.csv` and `changes.csv`. The Board has everything
-  except the inquiry record. Reports so far: branches, kinds of account, large overdrafts. Still missing: changing rights at the screen with a second signature.
+  except the inquiry record. Since 1 August 1974 two entries: `dial schalter` (private customers, business customers by trade, bank totals) and `dial verwalt` (rights, records; VM user VERWALT): `papers/1974-08-01-screens.md`. Still missing: changing rights at the screen with a second signature.
 - Terminals at the counters (from June 1976) are attached to SCHALTER and closed for VM; `bankctl start` sees to it. Never give staff a terminal with CP.
 - From January 1974 current accounts move by single postings: `tools/movements.py`, `docs/09-money-model.md`. Other customers' numbers are not used for tests on the live machine, only the visitor's and 0261.
 - Decided: every inquiry at the counter notes staff number and account, for Internal Audit only. Agreement with the Works Council
@@ -55,10 +55,11 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH, a new rate during the year (SATZNEU) the yearly interest run ZINSEN and the conversion STAPEL, ABGLEICH (`system/savings/`); conversion plan `papers/1973-10-12-conversion.md`, the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
 - The savings accounts stand on the machine since 28 February (VM user SPAREN, packs BANK01, BANK02, WORK01; tests SPTEST on TEST01). Daily parallel run since 2 May: `python3 system/savings/parallel.py YYYY-MM DIR`, then
-  `system/savings/parallel.sh YYYY-MM DIR` in the background, after `tools/month.py` and before `month-end.sh` (it sets the date itself). It ends with the comparison of every account; May and June: no difference. From July the cards are checked before posting (`tagpruef.cobol`). The paper books are in charge until October.
+  `system/savings/parallel.sh YYYY-MM DIR` in the background, after `tools/month.py` and before `month-end.sh` (it sets the date itself). It ends with the comparison of every account; May to July: no difference. From July the cards are checked before posting (`tagpruef.cobol`). The paper books are in charge until October.
 - Network plan: 14 terminals for the head office (5 in December 1974, 9 in July 1975), a small printer per branch in 1976: `papers/1974-02-19-terminals-and-printers.md`. The counter program needs more than four places by December.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, on 2 July. Trainees since 1 November: Krüger, Seidel, Zinn; operators from 1 January: Schäfer, Wolf. From 1 February: Bender (supervisor), Reuter, Mohr (operators), Kuhn, Schulte, Wicke, Huber (keypunch).
 - Year 1973 is closed: loan losses, tax and later the dividend are entries in `sim/finance/entries.csv`. Machine and room are entered in February 1974; the dividend and the reserves in April 1974. The fall of the overdrafts from January to April was a mistake in `tools/movements.py`, corrected from May; new business loans are cheaper from April (`tools/month.py`), look again in summer.
+- Production moves from CMS to a real operating system if the trial works: first OS/360 MVT as a guest under VM, second choice DOS/VS (decision 47). Later: a function for granting loans, limited by the bank's own capital.
 - Technical points still open: DOS/VS printer, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
 

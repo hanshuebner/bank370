@@ -47,6 +47,8 @@
 | 43 | Demonstrations for the Management Board (30 April 1974) | At least every two months, of the new functions ([plan](../papers/1974-04-30-board-demonstrations.md)) |
 | 44 | Overdrafts from May 1974 | Model corrected: firms may use 97% of their limit, not 70%. January to April stay as they were; the price of business loans from decision 42 stays ([report](../papers/1974-04-30-monthly-report.md)) |
 | 45 | One machine (July 1974) | The bank has one mainframe, and VM is there to share it. Demonstrations run on their own user ID CMSUSER beside production, not on a second emulated machine. While somebody watches one, the clock is not run faster |
+| 46 | Screens (1 August 1974) | Private and business customers apart, business by trade; administration is an entry of its own, not at the counter ([paper](../papers/1974-08-01-screens.md)). Decided on the director's feedback |
+| 47 | Operating system for production (August 1974) | CMS has no locks, no keyed files and no job control. Trial first: OS/360 MVT as a guest under VM, DOS/VS as the second choice; CMS stays for development. Correction: there is a COBOL compiler for DOS/VS, contrary to earlier papers |
 
 ## Assumptions made by the chief engineer
 
