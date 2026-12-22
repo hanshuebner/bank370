@@ -26,7 +26,7 @@ Guests of the page use the visitor's number 9999, secret number 197300. It is pu
 Every sign-on, wrong sign-on, inquiry and sign-off adds one line to `PROTOKOL DATEN` on SCHALTER's disk: date (month/day/year), time,
 line 1-4, staff number, account. If the line cannot be written, there is no answer. Only Internal Audit reads it
 ([agreement](../../papers/1973-07-20-works-council-agreement.md)), so never print it on DRUCK1: the print history is visible on the page.
-The entries of 2 July are tests with other people's numbers.
+The entries of 2 July are tests with other people's numbers.  Those of the visitor on 1 August are tests too.
 
 Still to do: a new file each month (CMS stops at 65,535 lines) and erasing after a year; a sign-off after some minutes without
 input; the name of the terminal instead of the line; blocking a staff number after many wrong attempts.
