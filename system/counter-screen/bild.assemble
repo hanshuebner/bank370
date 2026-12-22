@@ -4,11 +4,12 @@
 *    PLATZ = 1 BIS 4: ZEIGT DORT DAS FORMULAR. PLATZ = 0: ZEIGT NICHTS.
 *    WARTET DANN, BIS AN IRGENDEINEM PLATZ ETWAS GESCHIEHT, UND
 *    MELDET PLATZ, TASTE UND EINGABE ZURUECK. TASTE: E = EINGABE,
-*    3 = PF3, L = ANDERE TASTE, N = NEUER ANRUF, U = EINE MINUTE UM.
+*    3, 7, 8 = PF, L = SONSTIGE, N = NEUER ANRUF, U = EINE MINUTE UM.
 *    IST TASTE BEIM AUFRUF Z, WIRD NUR GEZEIGT UND NICHT GEWARTET.
 * CALL 'TRENNE' USING FORMULAR      GIBT DEN PLATZ FREI.
 * CALL 'LIES' USING DATEI NUMMER SATZ KODE
-*    LIEST EINEN SATZ: 1 = KONTEN1, 2 = KONTEN2, 3 = PERSONAL.
+*    LIEST EINEN SATZ: 1 = KONTEN1, 2 = KONTEN2, 3 = PERSONAL,
+*    4 = STELLEN, 5 = ARTEN, 6 = UEBERZOG, 7 = RECHTE, 8 = PROTOKOL.
 * CALL 'NOTIERE' USING SATZ KODE    SCHREIBT EINEN SATZ INS PROTOKOLL.
 BILD     CSECT
          ENTRY DIALOG,TRENNE,LIES,NOTIERE
@@ -41,6 +42,8 @@ SPERREN  SSM   =X'00'                    KEINE UNTERBRECHUNGEN
          LA    6,X'BF'(6)                PLATZ 1 = ADRESSE 0C0
          CLI   F@MASKE,C'A'
          BE    ANMELD
+         CLI   F@MASKE,C'T'
+         BE    TEXTBILD
          MVC   S@STAND,F@STAND
          MVC   S@KONTO,F@KONTO
          MVC   S@NAME,F@NAME
@@ -52,6 +55,22 @@ SPERREN  SSM   =X'00'                    KEINE UNTERBRECHUNGEN
          MVC   S@MELD,F@MELD
          MVC   S@PERS,F@PERS
          LA    1,CCWAUS
+         B     ZEIGEN
+TEXTBILD L     3,=A(MASKT)
+         MVC   T@TITEL-MASKT(40,3),F@TITEL
+         MVC   T@PERS-MASKT(4,3),F@PERS
+         MVC   T@GRUP-MASKT(1,3),F@GRUP
+         MVC   T@KOPF-MASKT(76,3),F@KOPF
+         MVC   T@MELDG-MASKT(60,3),F@MELD
+         MVC   T@FUSS-MASKT(76,3),F@FUSS
+         LA    3,T@ZEIL-MASKT(3)
+         LA    4,F@ZEIL
+         LA    5,16
+ZEILE    MVC   0(76,3),0(4)
+         LA    3,81(3)                   EIN FELD: 5 + 76 ZEICHEN
+         LA    4,76(4)
+         BCT   5,ZEILE
+         LA    1,CCWTXT
          B     ZEIGEN
 ANMELD   MVC   T@MELD,F@MELD
          LA    1,CCWANM
@@ -101,7 +120,7 @@ MELDEN   LR    0,6
          SH    0,=H'191'
          STH   0,F@PLATZ
          MVI   F@TASTE,C'N'
-         MVC   F@EPERS(18),=CL18' '
+         MVC   F@EPERS(20),=CL20' '
          CLI   SCHNELL,C'J'
          BE    LESEN
          TM    STATUS,X'80'              TASTE GEDRUECKT
@@ -115,6 +134,12 @@ LESEN    XC    PUFFER(64),PUFFER
          BE    KEINE
          MVI   F@TASTE,C'3'
          CLI   PUFFER,X'F3'              PF3
+         BE    FERTIG
+         MVI   F@TASTE,C'7'
+         CLI   PUFFER,X'F7'              PF7
+         BE    FERTIG
+         MVI   F@TASTE,C'8'
+         CLI   PUFFER,X'F8'              PF8
          BE    FERTIG
          MVI   F@TASTE,C'L'
          CLI   PUFFER,X'7D'              DATENFREIGABE
@@ -139,7 +164,7 @@ KEINE    CLI   SCHNELL,C'J'              ODER TASTE SCHON UEBERHOLT
          BE    WARTEN
          B     FERTIG
 FREMD    MVI   F@TASTE,C'N'              NICHT AUS UNSEREM FORMULAR
-         MVC   F@EPERS(18),=CL18' '
+         MVC   F@EPERS(20),=CL20' '
          B     FERTIG
 GEFUNDEN LH    5,2(4)                    ZIEL IM FORMULAR
          AR    5,8
@@ -241,8 +266,27 @@ LIES     STM   14,12,12(13)
          C     6,=F'2'
          BE    HOLEN
          LA    8,PERSONAL
+         C     6,=F'3'
+         BE    HOLEN
+         LA    8,STELLEN
+         C     6,=F'4'
+         BE    HOLEN
+         LA    8,ARTEN
+         C     6,=F'5'
+         BE    HOLEN
+         LA    8,UEBERZOG
+         C     6,=F'6'
+         BE    HOLEN
+         LA    8,RECHTE
+         C     6,=F'7'
+         BE    HOLEN
+         LA    8,PROTLES                 PROTOKOLL DES MONATS LESEN
+         MVC   PROTLES+17(4),PROTOKOL+17
 HOLEN    FSREAD FSCB=(8),BUFFER=(4),BSIZE=80,RECNO=(7),ERROR=LESEND
 LESEND   ST    15,0(5)
+         C     6,=F'8'                   SONST KANN NIEMAND SCHREIBEN
+         BNE   ZURUECK
+         FSCLOSE FSCB=PROTLES,ERROR=ZURUECK
 ZURUECK  L     13,SAVE2+4
          LM    14,12,12(13)
          SR    15,15
@@ -291,6 +335,11 @@ KONTEN1  FSCB  'KONTEN1 DATEN A1',RECFM=F,BSIZE=80,NOREC=1
 KONTEN2  FSCB  'KONTEN2 DATEN A1',RECFM=F,BSIZE=80,NOREC=1
 PERSONAL FSCB  'PERSONAL DATEN A1',RECFM=F,BSIZE=80,NOREC=1
 PROTOKOL FSCB  'PROTOKOL P0000 A1',RECFM=F,BSIZE=80,NOREC=1
+PROTLES  FSCB  'PROTOKOL P0000 A1',RECFM=F,BSIZE=80,NOREC=1
+STELLEN  FSCB  'STELLEN DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+ARTEN    FSCB  'ARTEN DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+UEBERZOG FSCB  'UEBERZOG DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+RECHTE   FSCB  'RECHTE DATEN A1',RECFM=F,BSIZE=80,NOREC=1
 SAVE2    DC    18F'0'
          LTORG
          DROP  12
@@ -308,6 +357,7 @@ NEWPSW   DC    X'00000000',A(WECKER)
 OLDNEW   DS    D
 CCWAUS   CCW   X'05',MASKE,X'20',MASKEND-MASKE
 CCWANM   CCW   X'05',MASKA,X'20',MASKAEND-MASKA
+CCWTXT   CCW   X'05',MASKT,X'20',MASKTEND-MASKT
 CCWEIN   CCW   X'06',PUFFER,X'20',512
 REST     DC    H'0'
 LAENGE   DC    H'0'
@@ -322,6 +372,7 @@ PUFFER   DS    0H,CL512
 FELDER   DC    X'4BE7',Y(F@EPERS-FORMULAR,4) ZEILE 10, SPALTE 24
          DC    X'4EC7',Y(F@EKODE-FORMULAR,6) ZEILE 12, SPALTE 24
          DC    X'C4C3',Y(F@NUMMER-FORMULAR,8) ZEILE 4, SPALTE 20
+         DC    X'5A60',Y(F@WAHL-FORMULAR,2) ZEILE 22, SPALTE 17
          DC    X'FF'
 * 
 * FORMULAR FUER DIE ANMELDUNG
@@ -404,9 +455,67 @@ S@SALDO  DC    CL17' '
          DC    X'11D9C11DF8'             ZEILE 21, SPALTE 2
 S@MELD   DC    CL60' '
          DC    X'115B611DF0'             ZEILE 23, SPALTE 2
-         DC    C'EINGABE = SUCHEN     PF3 = BILDSCHIRM FREIGEBEN'
+         DC    C'EINGABE = SUCHEN     PF3 = ZURUECK ODER ENDE'
 MASKEND  EQU   *
          LTORG
+* 
+* TEXTBILD FUER DIE AUSWAHL UND DIE BERICHTE; WEIT WEG VOM BASIS-
+* REGISTER, DARUM NUR UEBER A(MASKT) ERREICHBAR
+MASKT    DC    X'C3'
+         DC    X'1140C11DF8'  ZEILE 1, SPALTE 3
+         DC    C'EBERSBRUECKER BANK AG'
+         DC    X'1140D91DF0'  ZEILE 1, SPALTE 27
+T@TITEL  DC    CL40' '
+         DC    X'11C1C31DF0'  ZEILE 1, SPALTE 69
+T@PERS   DC    CL4' '
+         DC    C' '
+T@GRUP   DC    CL1' '
+         DC    X'11C1D11DF0'  ZEILE 2, SPALTE 3
+         DC    76C'-'
+         DC    X'11C2611DF8'  ZEILE 3, SPALTE 3
+T@KOPF   DC    CL76' '
+         DC    X'11C3F11DF0'  ZEILE 4, SPALTE 3
+T@ZEIL   DC    CL76' '
+         DC    X'11C5C11DF0'  ZEILE 5, SPALTE 3
+         DC    CL76' '
+         DC    X'11C6D11DF0'  ZEILE 6, SPALTE 3
+         DC    CL76' '
+         DC    X'11C7611DF0'  ZEILE 7, SPALTE 3
+         DC    CL76' '
+         DC    X'11C8F11DF0'  ZEILE 8, SPALTE 3
+         DC    CL76' '
+         DC    X'114AC11DF0'  ZEILE 9, SPALTE 3
+         DC    CL76' '
+         DC    X'114BD11DF0'  ZEILE 10, SPALTE 3
+         DC    CL76' '
+         DC    X'114C611DF0'  ZEILE 11, SPALTE 3
+         DC    CL76' '
+         DC    X'114DF11DF0'  ZEILE 12, SPALTE 3
+         DC    CL76' '
+         DC    X'114FC11DF0'  ZEILE 13, SPALTE 3
+         DC    CL76' '
+         DC    X'1150D11DF0'  ZEILE 14, SPALTE 3
+         DC    CL76' '
+         DC    X'11D1611DF0'  ZEILE 15, SPALTE 3
+         DC    CL76' '
+         DC    X'11D2F11DF0'  ZEILE 16, SPALTE 3
+         DC    CL76' '
+         DC    X'11D4C11DF0'  ZEILE 17, SPALTE 3
+         DC    CL76' '
+         DC    X'11D5D11DF0'  ZEILE 18, SPALTE 3
+         DC    CL76' '
+         DC    X'11D6611DF0'  ZEILE 19, SPALTE 3
+         DC    CL76' '
+         DC    X'11D9C11DF8'  ZEILE 21, SPALTE 3
+T@MELDG  DC    CL60' '
+         DC    X'115AD11DF0'  ZEILE 22, SPALTE 3
+         DC    C'AUSWAHL ===>'
+         DC    X'115A5F1DD813'  EINGABEFELD
+         DC    XL2'00'
+         DC    X'1DF0'
+         DC    X'115B611DF0'  ZEILE 23, SPALTE 3
+T@FUSS   DC    CL76' '
+MASKTEND EQU   *
 FORMULAR DSECT
 F@PLATZ  DS    H
 F@TASTE  DS    CL1
@@ -414,6 +523,7 @@ F@MASKE  DS    CL1
 F@EPERS  DS    CL4
 F@EKODE  DS    CL6
 F@NUMMER DS    CL8
+F@WAHL   DS    CL2
 F@STAND  DS    CL10
 F@PERS   DS    CL4
 F@KONTO  DS    CL8
@@ -424,4 +534,9 @@ F@STELL  DS    CL14
 F@ALT    DS    CL7
 F@SALDO  DS    CL17
 F@MELD   DS    CL60
+F@TITEL  DS    CL40
+F@GRUP   DS    CL1
+F@KOPF   DS    CL76
+F@ZEIL   DS    16CL76
+F@FUSS   DS    CL76
          END

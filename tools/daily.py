@@ -16,11 +16,13 @@ def month_postings(month):
         if n < 2: return [total] * n
         w = [r.lognormvariate(0, .5) for _ in range(n)]; low = min(100, total // n); rest = total - low * n
         p = [low + int(rest * x / sum(w)) for x in w]; p[0] += total - sum(p); return p
-    out = []
+    out = []; interest = {x['account']: int(x['interest_pf']) for x in read(BANK / f'closings/{y}-savings.csv')} if m == 12 else {}
     for x in read(BANK / f'months/{month}.csv'):
         k = x['account']; a = acc[k]
         if a['product'] != 'SP': continue
         nc, cr, nd, db = (int(x[f]) for f in ('credits', 'credit_pf', 'debits', 'debit_pf'))
+        z = interest.get(k, 0)
+        if z: nc -= 1; cr -= z
         if k not in before:                             # opened this month
             d = next((d for d in days if str(d) >= a['opened']), days[-1]); out.append((d, k, 'N', cr))
             assert (nc, nd) == (1, 0), k; continue
@@ -39,7 +41,8 @@ def month_postings(month):
                 if sum_ + v > 200000: t, sum_ = 'V', 200000
                 else: sum_ += v
             out.append((d, k, t, v))
-        if end: out.append((end, k, 'L', last))
+        if end: out.append((end, k, 'L', last + z))
+        elif z: out.append((days[-1], k, 'Z', z))
     return sorted(out, key=lambda t: t[:2])
 if __name__ == '__main__':
     month = sys.argv[1]; (BANK / 'daily').mkdir(exist_ok=True); rows = month_postings(month)

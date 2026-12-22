@@ -1,6 +1,6 @@
 # The screen at the counter
 
-Full-screen account inquiry on a 3270, written as it was done without CICS. It shows balances of the last month-end and changes nothing.
+Full-screen account inquiry and department reports on a 3270, written as it was done without CICS. It shows balances of the last month-end and changes nothing.
 
 **To use it:** at a terminal ([DIREKTOR](https://bank370.netmbx.org/terminal/DIREKTOR) or PROG1) press Enter until the corner says `CP READ`,
 then `dial schalter`. Sign on with staff number and secret number, then type an account number and Enter. After four digits the
@@ -10,6 +10,7 @@ cursor jumps to the secret number by itself. PF3 frees the terminal; closing the
 |---|---|
 | `bild.assemble` | The form, the terminal's channel programs, and reading one record from disk |
 | `schalter.cobol` | Sign-on, check digit, search, record; keeps the state of each terminal |
+| `bericht.cobol`, `bericht.exec` | Makes the reports from the accounts after each loading: `STELLEN`, `ARTEN`, `UEBERZOG` |
 | `profile.exec` | Starts the program when the user SCHALTER starts |
 | `deck.py` | Card deck: programs and all open accounts, in two files because CMS allows 65,535 records |
 | `directory.py` | Gave SCHALTER its place in the VM directory (done; same steps as for passwords in `system/README.md`) |
@@ -20,6 +21,16 @@ It serves four terminals at once from one program. A fifth caller hears that the
 stand unencrypted in `PERSONAL DATEN` on SCHALTER's disk.
 
 Guests of the page use the visitor's number 9999, secret number 197300. It is public on purpose; the record cannot tell guests apart.
+
+## The menu
+
+After the sign-on everybody sees only the functions of their own group; who may only make inquiries goes straight to the form. PF3 goes back to the menu, PF7 and PF8 turn the pages of a report,
+and a number typed in a report opens another function. A number that is not allowed is refused and recorded (`VERWEIGERT 06`); opening a report is recorded too (`BERICHT 04`).
+
+Groups and rights are in `deck.py` (`today_groups`, `RIGHTS`) and go to `RECHTE DATEN` and to the letter after each number in `PERSONAL DATEN`. Rules: [the paper](../../papers/1973-11-16-rights.md).
+A new report needs a file with a heading in its first record, a line in `RIGHTS`, and its name in `LIES` in `bild.assemble`.
+
+Tested in November 1973 on a copy: twelve people from eleven groups, each with every number from 1 to 7, all as planned. Two callers made 255 inquiries, none wrong, while Audit read the record.
 
 ## The record
 
@@ -38,7 +49,7 @@ Still to do: erasing files older than a year, first due in August 1974; the name
 
 1. `python3 system/counter-screen/deck.py data > DECK`, then `./system/bankctl read DECK SCHALTER`.
 2. `./system/bankctl console /force schalter`. At a terminal: `logon schalter noipl` with its password, `ipl cms`, then
-   `access (noprof` as the first line (otherwise the program starts), and `readcard *`.
+   `access (noprof` as the first line (otherwise the program starts), and `readcard *`, then `bericht` for the reports.
 3. `cp logoff`. As MAINT: `cp autolog schalter PASSWORD`. After any restart of the machine it starts by itself.
 
 ## Tested in August 1973

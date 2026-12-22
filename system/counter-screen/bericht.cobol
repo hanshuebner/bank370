@@ -1,0 +1,221 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BERICHT.
+       REMARKS. DREI BERICHTE AUS DEN KONTEN DES SCHALTERS: BESTAENDE
+                NACH GESCHAEFTSSTELLEN UND NACH KONTOARTEN, GROSSE
+                UEBERZIEHUNGEN. DER ERSTE SATZ IST DIE UEBERSCHRIFT.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-360.
+       OBJECT-COMPUTER. IBM-360.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT KONTEN1 ASSIGN TO UT-S-KONTEN1.
+           SELECT KONTEN2 ASSIGN TO UT-S-KONTEN2.
+           SELECT STELLEN ASSIGN TO UT-S-STELLEN.
+           SELECT ARTEN ASSIGN TO UT-S-ARTEN.
+           SELECT UEBERZOG ASSIGN TO UT-S-UEBERZOG.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  KONTEN1 LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS KSATZ1.
+       01  KSATZ1              PICTURE X(80).
+       FD  KONTEN2 LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS KSATZ2.
+       01  KSATZ2              PICTURE X(80).
+       FD  STELLEN LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS SSATZ.
+       01  SSATZ               PICTURE X(80).
+       FD  ARTEN   LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS ASATZ.
+       01  ASATZ               PICTURE X(80).
+       FD  UEBERZOG LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS USATZ.
+       01  USATZ               PICTURE X(80).
+       WORKING-STORAGE SECTION.
+       77  I               PICTURE S9(4) COMPUTATIONAL.
+       77  J               PICTURE S9(4) COMPUTATIONAL.
+       77  N-STELLEN       PICTURE S9(4) COMPUTATIONAL VALUE ZERO.
+       77  N-ARTEN         PICTURE S9(4) COMPUTATIONAL VALUE ZERO.
+       77  N-GROSS         PICTURE S9(4) COMPUTATIONAL VALUE ZERO.
+       77  ZUVIEL          PICTURE S9(5) COMPUTATIONAL-3 VALUE ZERO.
+       77  GRENZE          PICTURE S9(9)V99 COMPUTATIONAL-3
+                           VALUE -50000.
+       77  ANZAHL          PICTURE S9(7) COMPUTATIONAL-3 VALUE ZERO.
+       77  SPALTE          PICTURE S9(4) COMPUTATIONAL.
+       01  KONTO.
+           02  K-NUMMER    PICTURE X(8).
+           02  K-NAME      PICTURE X(23).
+           02  K-KUNDE     PICTURE X(6).
+           02  K-ART       PICTURE X(11).
+           02  K-STELLE    PICTURE X(14).
+           02  K-ALT       PICTURE X(7).
+           02  K-SALDO     PICTURE S9(9)V99.
+      *    PLATZ 40 UND PLATZ 14 SIND DIE SUMMEN.
+       01  STELLENTAFEL.
+           02  STELLE OCCURS 40 TIMES.
+               03  S-NAME      PICTURE X(14).
+               03  S-ANZAHL    PICTURE S9(7) COMPUTATIONAL-3.
+               03  S-BETRAG    PICTURE S9(11)V99 COMPUTATIONAL-3
+                               OCCURS 4 TIMES.
+       01  ARTENTAFEL.
+           02  ART OCCURS 14 TIMES.
+               03  A-NAME      PICTURE X(11).
+               03  A-ANZAHL    PICTURE S9(7) COMPUTATIONAL-3.
+               03  A-HABEN     PICTURE S9(11)V99 COMPUTATIONAL-3.
+               03  A-SOLL      PICTURE S9(11)V99 COMPUTATIONAL-3.
+       01  GROSSTAFEL.
+           02  GROSS OCCURS 500 TIMES.
+               03  G-SATZ      PICTURE X(80).
+               03  G-SALDO     PICTURE S9(9)V99 COMPUTATIONAL-3.
+       01  SZEILE.
+           02  Z-NAME      PICTURE X(15).
+           02  Z-ANZAHL    PICTURE ZZZ.ZZ9.
+           02  Z-BETRAG    PICTURE ZZZ.ZZZ.ZZ9- OCCURS 4 TIMES.
+           02  FILLER      PICTURE X(10) VALUE SPACES.
+       01  AZEILE.
+           02  Y-NAME      PICTURE X(12).
+           02  Y-ANZAHL    PICTURE ZZZ.ZZ9.
+           02  Y-HABEN     PICTURE ZZZZ.ZZZ.ZZ9,99-.
+           02  FILLER      PICTURE X(3) VALUE SPACES.
+           02  Y-SOLL      PICTURE ZZZZ.ZZZ.ZZ9,99-.
+           02  FILLER      PICTURE X(3) VALUE SPACES.
+           02  Y-SALDO     PICTURE ZZZZ.ZZZ.ZZ9,99-.
+           02  FILLER      PICTURE X(7) VALUE SPACES.
+       01  UZEILE.
+           02  U-NUMMER    PICTURE X(8).
+           02  FILLER      PICTURE XX VALUE SPACES.
+           02  U-NAME      PICTURE X(24).
+           02  U-STELLE    PICTURE X(15).
+           02  U-SALDO     PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+           02  FILLER      PICTURE X(14) VALUE SPACES.
+       01  SKOPF.
+           02  FILLER      PICTURE X(40) VALUE
+           'GESCHAEFTSST.   KONTEN       GIRO      S'.
+           02  FILLER      PICTURE X(40) VALUE
+           'PAREN    FESTGELD     KREDITE           '.
+       01  AKOPF.
+           02  FILLER      PICTURE X(40) VALUE
+           'KONTOART     KONTEN       GUTHABEN      '.
+           02  FILLER      PICTURE X(40) VALUE
+           '     SCHULDEN              SALDO        '.
+       01  UKOPF.
+           02  FILLER      PICTURE X(40) VALUE
+           'KONTO     INHABER                 STELLE'.
+           02  FILLER      PICTURE X(40) VALUE
+           '                 SALDO DM               '.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT KONTEN1 KONTEN2 OUTPUT STELLEN ARTEN UEBERZOG.
+           PERFORM NULL-STELLE VARYING I FROM 1 BY 1 UNTIL I GREATER 40.
+           PERFORM NULL-ART VARYING I FROM 1 BY 1 UNTIL I GREATER 14.
+           READ KONTEN1 INTO KONTO AT END STOP RUN.
+       LESEN-1.
+           READ KONTEN1 INTO KONTO AT END GO TO LESEN-2.
+           PERFORM SAMMELN THRU SAMMELN-ENDE.
+           GO TO LESEN-1.
+       LESEN-2.
+           READ KONTEN2 INTO KONTO AT END GO TO SCHREIBEN.
+           PERFORM SAMMELN THRU SAMMELN-ENDE.
+           GO TO LESEN-2.
+       SAMMELN.
+           ADD 1 TO ANZAHL.
+           MOVE 1 TO I.
+       STELLE-SUCHEN.
+           IF I GREATER N-STELLEN
+               MOVE I TO N-STELLEN
+               MOVE K-STELLE TO S-NAME (I).
+           IF S-NAME (I) NOT = K-STELLE
+               ADD 1 TO I
+               GO TO STELLE-SUCHEN.
+           MOVE 4 TO SPALTE.
+           IF K-ART = 'PRIVATGIRO' OR 'GESCH.GIRO' MOVE 1 TO SPALTE.
+           IF K-ART = 'SPARKONTO' MOVE 2 TO SPALTE.
+           IF K-ART = 'FESTGELD' MOVE 3 TO SPALTE.
+           ADD 1 TO S-ANZAHL (I) S-ANZAHL (40).
+           ADD K-SALDO TO S-BETRAG (I, SPALTE) S-BETRAG (40, SPALTE).
+           MOVE 1 TO J.
+       ART-SUCHEN.
+           IF J GREATER N-ARTEN
+               MOVE J TO N-ARTEN
+               MOVE K-ART TO A-NAME (J).
+           IF A-NAME (J) NOT = K-ART
+               ADD 1 TO J
+               GO TO ART-SUCHEN.
+           ADD 1 TO A-ANZAHL (J) A-ANZAHL (14).
+           IF K-SALDO LESS ZERO
+               ADD K-SALDO TO A-SOLL (J) A-SOLL (14)
+           ELSE
+               ADD K-SALDO TO A-HABEN (J) A-HABEN (14).
+           IF SPALTE NOT = 1 OR K-SALDO GREATER GRENZE
+               GO TO SAMMELN-ENDE.
+           IF N-GROSS = 500
+               ADD 1 TO ZUVIEL
+               GO TO SAMMELN-ENDE.
+      *    EINREIHEN, DER GROESSTE ZUERST.
+           ADD 1 TO N-GROSS.
+           MOVE N-GROSS TO I.
+       EINREIHEN.
+           IF I GREATER 1
+               COMPUTE J = I - 1
+               IF G-SALDO (J) GREATER K-SALDO
+                   MOVE GROSS (J) TO GROSS (I)
+                   MOVE J TO I
+                   GO TO EINREIHEN.
+           MOVE KONTO TO G-SATZ (I).
+           MOVE K-SALDO TO G-SALDO (I).
+       SAMMELN-ENDE.
+           EXIT.
+       SCHREIBEN.
+           WRITE SSATZ FROM SKOPF.
+           PERFORM STELLE-SCHREIBEN
+               VARYING I FROM 1 BY 1 UNTIL I GREATER N-STELLEN.
+           MOVE 'BANK GESAMT' TO S-NAME (40).
+           MOVE 40 TO I.
+           PERFORM STELLE-SCHREIBEN.
+           WRITE ASATZ FROM AKOPF.
+           PERFORM ART-SCHREIBEN
+               VARYING I FROM 1 BY 1 UNTIL I GREATER N-ARTEN.
+           MOVE SPACES TO ASATZ.
+           WRITE ASATZ.
+           MOVE 'GESAMT' TO A-NAME (14).
+           MOVE 14 TO I.
+           PERFORM ART-SCHREIBEN.
+           WRITE USATZ FROM UKOPF.
+           PERFORM GROSS-SCHREIBEN
+               VARYING I FROM 1 BY 1 UNTIL I GREATER N-GROSS.
+           CLOSE KONTEN1 KONTEN2 STELLEN ARTEN UEBERZOG.
+           DISPLAY 'BERICHTE FERTIG, KONTEN ' ANZAHL.
+           IF ZUVIEL GREATER ZERO
+               DISPLAY 'UEBERZIEHUNGEN NICHT GEDRUCKT ' ZUVIEL.
+           STOP RUN.
+       NULL-STELLE.
+           MOVE SPACES TO S-NAME (I).
+           MOVE ZERO TO S-ANZAHL (I) S-BETRAG (I, 1) S-BETRAG (I, 2)
+               S-BETRAG (I, 3) S-BETRAG (I, 4).
+       NULL-ART.
+           MOVE SPACES TO A-NAME (I).
+           MOVE ZERO TO A-ANZAHL (I) A-HABEN (I) A-SOLL (I).
+       STELLE-SCHREIBEN.
+           MOVE S-NAME (I) TO Z-NAME.
+           MOVE S-ANZAHL (I) TO Z-ANZAHL.
+           PERFORM BETRAG-SETZEN
+               VARYING J FROM 1 BY 1 UNTIL J GREATER 4.
+           WRITE SSATZ FROM SZEILE.
+       BETRAG-SETZEN.
+           COMPUTE Z-BETRAG (J) ROUNDED = S-BETRAG (I, J).
+       ART-SCHREIBEN.
+           MOVE A-NAME (I) TO Y-NAME.
+           MOVE A-ANZAHL (I) TO Y-ANZAHL.
+           MOVE A-HABEN (I) TO Y-HABEN.
+           MOVE A-SOLL (I) TO Y-SOLL.
+           COMPUTE Y-SALDO = A-HABEN (I) + A-SOLL (I).
+           WRITE ASATZ FROM AZEILE.
+       GROSS-SCHREIBEN.
+           MOVE G-SATZ (I) TO KONTO.
+           MOVE K-NUMMER TO U-NUMMER.
+           MOVE K-NAME TO U-NAME.
+           MOVE K-STELLE TO U-STELLE.
+           MOVE K-SALDO TO U-SALDO.
+           WRITE USATZ FROM UZEILE.

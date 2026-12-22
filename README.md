@@ -15,9 +15,10 @@ mainframe (Hercules).
 | [docs/06-storage-and-backup.md](docs/06-storage-and-backup.md) | What is kept, where and for how long |
 | [docs/07-technical-notes.md](docs/07-technical-notes.md) | What we learned about the machine |
 | [docs/08-machine-readable-forms.md](docs/08-machine-readable-forms.md) | Checks and transfer forms a machine can read |
+| [docs/09-money-model.md](docs/09-money-model.md) | How money moves on current accounts: wages, rent, shops, checks, foreign payments |
 
-**Simulated date: 1 November 1973.** Start with the
-[report for October](papers/1973-10-31-monthly-report.md).
+**Simulated date: 3 December 1973.** Start with the
+[report for November](papers/1973-11-30-monthly-report.md).
 
 | Path | Contents |
 |---|---|

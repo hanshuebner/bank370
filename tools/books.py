@@ -5,7 +5,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BANK = ROOT / 'sim/bank'
 DM = 100
 HOLIDAYS = set('''1973-01-01 1973-04-20 1973-04-23 1973-05-01 1973-05-31 1973-06-11 1973-06-21 1973-11-21
-1973-12-25 1973-12-26'''.split())   # Hesse; extend when a new year begins
+1973-12-25 1973-12-26
+1974-01-01 1974-04-12 1974-04-15 1974-05-01 1974-05-23 1974-06-03 1974-06-13 1974-06-17 1974-11-20 1974-12-25 1974-12-26'''.split())   # Hesse; extend when a new year begins
 ACC = ['account', 'bank', 'product', 'number', 'customer', 'office', 'opened', 'balance_pf', 'limit_pf', 'original_pf']
 CUST = ['customer', 'bank', 'kind', 'name', 'born', 'street', 'town']
 TXN = ['voucher', 'date', 'time', 'office', 'teller', 'kind', 'account', 'credit_pf', 'debit_pf', 'cash_pf', 'text']

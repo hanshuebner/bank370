@@ -8,6 +8,7 @@ A closed month cannot be run again.
 import csv, datetime as dt, json, math, random, sys
 import genesis
 from books import *
+from movements import current_accounts
 EVENTS = [('posting_machine_failure', .30), ('operations_resignation', .25), ('influenza', .40), ('month_end_difference', .35),
           ('customer_complaint_to_board', .30), ('article_in_local_paper', .15), ('business_customer_leaves', .10),
           ('double_credit_across_former_banks', .10), ('robbery', .01)]
@@ -41,6 +42,32 @@ def quarter(month, rows, acc):
     with open(BANK / f'closings/{y}-Q{m // 3}.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_paid_pf', 'interest_charged_pf', 'fees_pf', 'new_balance_pf']); w.writerows(out)
     print('quarter closed:', len(out), 'accounts; paid', dm(sum(o[1] for o in out)), 'charged', dm(sum(o[2] for o in out)), 'fees', dm(sum(o[3] for o in out)))
+
+SAVINGS = {1973: ({'E': .045, 'G': .045, 'R': .0425}, .055), 1974: ({'E': .055, 'G': .055, 'R': .055}, .055)}    # rate of the year, rate since October
+
+def savings_interest(year, rows, acc):
+    """Credit the year's interest on savings, by hand as in the paper bank: the usual calculation on the balances of the months, and since October
+    1973 a quarter of the difference in the rate on the lowest balance since then. Dates within a month are not known here, so a month
+    counts with the average of its first and last balance."""
+    usual, late = SAVINGS[year]; hist = {}
+    for m in range(1, 12):
+        for x in read(BANK / f'months/{year}-{m:02d}.csv'):
+            if acc[x['account']]['product'] == 'SP': hist.setdefault(x['account'], {})[m] = int(x['closing_pf'])
+    first = {k: int(a['balance_pf']) for k, a in acc.items()}
+    if year > 1973: first.update({x['account']: int(x['closing_pf']) for x in read(BANK / f'months/{year - 1}-12.csv')})
+    out = []
+    for x in rows:
+        k = x[0]
+        if acc[k]['product'] != 'SP': continue
+        h = dict(hist.get(k, {})); h[12] = x[5]; h[0] = first[k] if acc[k]['opened'][:4] < str(year) else 0
+        base = usual[acc[k]['bank']]; z = sum((h.get(m - 1, 0) + h.get(m, 0)) / 2 for m in range(1, 13)) / 12 * base
+        z = max(0, round(z + min(h.get(m, 0) for m in (9, 10, 11, 12)) * (late - base) / 4))
+        if z: x[1] += 1; x[2] += z; x[5] += z
+        out.append((k, z, x[5]))
+    (BANK / 'closings').mkdir(exist_ok=True)
+    with open(BANK / f'closings/{year}-savings.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_pf', 'new_balance_pf']); w.writerows(out)
+    print('savings interest:', len(out), 'accounts', dm(sum(o[1] for o in out)))
 
 def poisson(r, m):
     if m > 30: return max(0, round(r.gauss(m, math.sqrt(m))))
@@ -116,13 +143,21 @@ def main():
     for t in read(BANK / f'counter/{month}.csv'):
         d = desk.setdefault(t['account'], [0, 0, 0, 0]); c, b = int(t['credit_pf']), int(t['debit_pf'])
         d[0] += c > 0; d[1] += c; d[2] += b > 0; d[3] += b
-    rows = []
+    rows, flow = [], {}
+    if month >= '1974-01':       # single dated postings on current accounts, see movements.py
+        now = {k: base[k] + desk.get(k, (0, 0, 0, 0))[1] - desk.get(k, (0, 0, 0, 0))[3] for k in acc if k not in gone}; loans = {}
+        for k, a in acc.items():
+            if a['product'] in LOANS and k not in gone: loans.setdefault(a['customer'], {})[k] = movement(r, a['product'], now[k], 0, int(a['original_pf']), days)[1]
+        posts, back, _, _ = current_accounts(month, now, acc, cust, gone, loans, seed)
+        for _, k, c, b, _ in posts: f = flow.setdefault(k, [0, 0, 0, 0]); f[0] += c > 0; f[1] += c; f[2] += b > 0; f[3] += b
+        print('current accounts:', len(posts), 'postings;', len(back), 'items not paid')
     for k, a in acc.items():
         if k in gone: continue
         d = desk.get(k, (0, 0, 0, 0))
-        nc, cr, nd, db = movement(r, a['product'], base[k] + d[1] - d[3], int(a['limit_pf']), int(a['original_pf']), days)
+        nc, cr, nd, db = flow.get(k, (0, 0, 0, 0)) if month >= '1974-01' and a['product'] in ('GP', 'GB') else movement(r, a['product'], base[k] + d[1] - d[3], int(a['limit_pf']), int(a['original_pf']), days)
         rows.append([k, nc + d[0], cr + d[1], nd + d[2], db + d[3], base[k] + cr + d[1] - db - d[3]])
     if m % 3 == 0: quarter(month, rows, acc)   # before closures and openings
+    if m == 12: savings_interest(y, rows, acc)
     shut = []
     if month >= '1973-02':   # January was closed without openings and closures
         o = random.Random(f'{seed}/{month}/openings')

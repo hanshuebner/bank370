@@ -53,7 +53,7 @@ the same transactions will go to the mainframe instead of the paper ledger.
 ## Volume and language
 
 - Every customer and account exists individually from the start. Before the savings
-  cutover, transactions are kept as monthly totals per account. From then on, every
+  cutover, transactions are kept as monthly totals per account; from January 1974 those of current accounts come from single postings ([model](09-money-model.md)). From then on, every
   transaction in a converted area is generated and processed.
 - Money is in DM and pfennigs, with German number and date formats.
 - Project papers are in English. Forms, screens and listings that bank staff or
@@ -113,6 +113,9 @@ A cutover needs a parallel run that balances to the pfennig, a tested way back a
 Internal Audit's signature.
 
 Each demonstration is a prepared run with listings. Then you take over the terminal.
+
+**From paper to balance.** Paper is collected by day and posted in one run in the evening; the branches see the new balance the next morning. A transfer to or from another bank
+takes at least one more day.
 
 **When the machine keeps the books.** Until May 1974 the month's transactions exist only as totals per account (`tools/month.py`); the machine gets the finished
 balances. From the parallel run on, every business day has its single savings postings as cards, the machine posts them each evening, and it must agree

@@ -36,6 +36,9 @@
 | 32 | Financial questions (3 Sep 1973) | Decided by the chief engineer on the director's behalf; the bank must stay viable |
 | 33 | Savings rate (3 Sep 1973) | 5.5% for all from 1 October 1973, business loans and overdrafts one percent dearer ([paper](../papers/1973-08-31-savings-rate.md)). Replaces the rate in 28 |
 | 34 | Conversion (12 Oct 1973) | Balances of 31 December 1973 plus every posting since; no interest by hand enters the machine ([plan](../papers/1973-10-12-conversion.md)) |
+| 35 | Rights on the screens (16 Nov 1973) | By department; the menu shows only what is allowed. The Management Board has everything except the inquiry record ([paper](../papers/1973-11-16-rights.md)) |
+| 36 | Second signature (16 Nov 1973) | Changes of rates, limits, rights and blocked checks need another person's signature, also when the first is the director's |
+| 37 | Current accounts from January 1974 | Every posting exists singly, for private and business customers, with checks and foreign payments ([model](09-money-model.md)) |
 
 ## Assumptions made by the chief engineer
 

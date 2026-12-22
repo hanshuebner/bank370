@@ -36,7 +36,7 @@ Ebeling of the pump factory, supports the project as long as the dividend is saf
 | Personnel and Buildings | 10 | Franz Dellinger | Must find programmers and a machine room |
 | **Total** | **260** | | |
 
-Operations consists of bookkeeping (40), payments (22), savings ledger (14), nine
+Operations consists of bookkeeping (40), payments (22, four of them in the foreign department under Rudolf Kessler), savings ledger (14), nine
 supervisors and senior clerks, and the head. Günter Rahn of payments chairs
 the joint Works Council.
 
