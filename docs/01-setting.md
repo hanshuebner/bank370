@@ -1,6 +1,6 @@
 # The setting
 
-Draft 3, West Germany. City, bank and people are fictional. All figures are
+West Germany. City, bank and people are fictional. All figures are
 invented, sized to be plausible and to agree with each other. Facts about German
 banking marked (*) are from general knowledge and still need a source.
 
@@ -13,48 +13,57 @@ cash, so the end of the month is the bank's worst time.
 
 ## The bank
 
-Ebersbrücker Bank AG was founded in 1889 by local manufacturers, whose families
-still hold most of the shares. It is an independent regional bank for private
-customers and small and medium-sized firms. It has a main office at the Marktplatz,
-14 branches in the city and district, and 260 employees.
+Ebersbrücker Bank AG exists since 1 January 1973. It was formed by the merger of
+three private banks:
+
+| Former bank | Founded | Character | Staff | Offices | Accounts |
+|---|---|---|---:|---:|---:|
+| Bankhaus Ebeling & Cie. | 1889 | Old city bank of the factory families; business customers | 87 | 3 | 26,700 |
+| Gewerbebank Ebersbrück AG | 1904 | Craftsmen, shopkeepers and their employees | 89 | 6 | 43,980 |
+| Rodenauer Bank AG | 1921 | Small towns and villages of the district | 81 | 6 | 37,620 |
+| **Ebersbrücker Bank AG** | **1973** | | **260** | **15** | **108,300** |
+
+The total staff includes you, the first director of the joint bank, and two
+secretaries, all newly appointed. The main office is Ebeling's house at the Marktplatz.
 
 | Business | Accounts |
 |---|---:|
 | Private current accounts (Girokonten) | 34,000 |
 | Business current accounts | 5,000 |
 | Savings accounts (Sparbücher) | 52,000 |
+| Term deposits | 2,600 |
 | Personal loans | 11,000 |
+| Business loans | 1,200 |
 | Mortgage loans | 2,500 |
-| **Total** | **104,500** |
+| **Total** | **108,300** |
 
 About 26,000 current-account postings are made on an average day, and up to twice
 that at the end of the month. Savings adds about 2,000.
 
 ### Why this bank buys a computer
 
+- **The need is new.** None of the three banks could afford a computer alone. That
+  was one reason for the merger.
 - **It stands alone.** Savings banks and cooperative banks can share the computing
   centres of their associations. An independent bank has no such centre behind it.
-- **It is large enough.** Bookkeeping by hand ties up a third of the staff.
-- **It is late.** A bank this size would normally have automated years ago. The
-  previous director, in office from 1949 to 1972, refused: "A ledger card does not
-  break down." You were appointed to change that.
+- **It is large enough.** Operations ties up a third of the staff.
 - **The rival is ahead.** The Kreissparkasse across the square already sends out
   computer-printed statements.
 
-### Balance sheet, 31 December 1972 (million DM)
+### Balance sheet, 31 December 1972, three banks combined (million DM)
 
 | Assets | | Liabilities and capital | |
 |---|---:|---|---:|
 | Cash and Bundesbank balances | 48 | Current accounts | 110 |
 | Due from banks | 72 | Term deposits | 130 |
 | Securities | 75 | Savings deposits | 234 |
-| Business loans | 246 | Due to banks | 64 |
+| Business loans and overdrafts | 246 | Due to banks | 64 |
 | Personal loans | 44 | Other liabilities | 20 |
 | Mortgage loans | 95 | Share capital and reserves | 42 |
 | Premises and other | 20 | | |
 | **Total** | **600** | **Total** | **600** |
 
-### Result for 1972 (million DM)
+### Result for 1972, three banks combined (million DM)
 
 | | |
 |---|---:|
@@ -88,10 +97,12 @@ that at the end of the month. Savings adds about 2,000.
    through the holidays.
 6. Accounting posts department totals to the general ledger.
 
+Each former bank still does this in its own way, on its own cards and forms.
 There is no computer, no punched-card equipment and no outside computing centre.
 
 ## Why change
 
+- Three banks must become one: one set of books, forms and account numbers.
 - Salary accounts bring many small postings and little income.
 - Bookkeepers are hard to hire and keep.
 - Account statements go out up to nine days late.

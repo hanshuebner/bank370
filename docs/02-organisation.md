@@ -1,6 +1,6 @@
 # Organisation
 
-Draft 3, West Germany. All people are fictional except the two roles played by us:
+West Germany. All people are fictional except the two roles played by us:
 the director (you) and the chief engineer (Claude).
 
 ```
@@ -20,7 +20,7 @@ Works Council (Betriebsrat): elected by the staff, outside the hierarchy
 Wirtschaftsprüfer: outside auditor
 ```
 
-The founding families hold most seats on the Supervisory Board. Its chairman, Konrad
+Dr. Voss led Ebeling & Cie. The former owners hold most seats on the Supervisory Board. Its chairman, Konrad
 Ebeling of the pump factory, supports the project as long as the dividend is safe.
 
 ## The existing bank
@@ -30,15 +30,24 @@ Ebeling of the pump factory, supports the project as long as the dividend is saf
 | Management Board and secretaries | 4 | The director; Dr. Leonhard Voss | You sponsor it; Voss watches cost |
 | Retail Banking and Branches | 110 | Walter Brenneke | Worried about queues at the counter |
 | Lending | 36 | Eugen Prior | Indifferent until loans are affected |
-| Operations | 86 | Dorothea Hassel | Knows every procedure; fears for the staff |
+| Operations | 86 | Dorothea Hassel (acting) | Knows every procedure; fears for the staff |
 | Accounting | 10 | Karin Lohse | Wants the daily balance sheet |
 | Internal Audit | 4 | Ruth Amsel | Watches control |
 | Personnel and Buildings | 10 | Franz Dellinger | Must find programmers and a machine room |
 | **Total** | **260** | | |
 
 Operations consists of bookkeeping (40), payments (22), savings ledger (14), nine
-supervisors and clerks, and the department head. Günter Rahn of payments chairs the
-Works Council.
+supervisors and senior clerks, and the acting head. Günter Rahn of payments chairs
+the joint Works Council.
+
+After the merger there are three candidates for most senior posts. The department
+heads named above hold their posts; Operations is still open and disputed:
+
+| Candidate | From | Case |
+|---|---|---|
+| Dorothea Hassel | Gewerbebank | Acting head; ran the largest ledger |
+| Rudolf Kessler | Ebeling & Cie. | Expects the post; the owners' favourite |
+| Irmgard Thole | Rodenauer Bank | Youngest; keen on the computer |
 
 ## The new EDV-Abteilung
 

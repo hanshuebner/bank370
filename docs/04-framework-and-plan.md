@@ -1,6 +1,6 @@
 # Framework and draft plan
 
-Draft 3. Follows the decisions in [05-decisions.md](05-decisions.md).
+Follows the decisions in [05-decisions.md](05-decisions.md).
 
 ## How simulated time works
 
@@ -22,11 +22,13 @@ Everything lives in this repository as text. Proposed layout, created as needed:
 
 | Path | Contents |
 |---|---|
-| `sim/clock` | Current simulated date and random seed |
+| `sim/clock.json` | Current simulated date and random seed |
 | `sim/journal/` | Append-only log of events and decisions, one file per month |
 | `sim/people/` | Staff: role, salary, skill, hire and leave dates |
 | `sim/finance/` | Project budget, bank general ledger |
-| `sim/bank/` | Customers, accounts and daily transactions |
+| `sim/bank/` | Customers, accounts and their movements |
+| `sim/world/` | What is true but the bank does not know, such as which records are the same person |
+| `tools/` | The programs that run the simulation (modern) |
 | `papers/` | Memos, minutes, contracts, specifications, forms |
 | `system/` | Program source, job decks, VM directory, build and start scripts |
 | `runs/` | Listings and control totals from real runs on the machine |
@@ -37,7 +39,8 @@ Rules:
 - Before cutover, `sim/bank/` is the bank's official record. After cutover, the
   files on the mainframe are, and they are exported here after each simulated period.
 - Period facts and our own invention are marked as such.
-- Each completed period gets a git tag with its simulated date.
+- Each completed period is one commit whose message begins with the simulated month.
+- `tools/check.py` must report that the books balance before a period is committed.
 - Large disk images stay out of git. They must be rebuildable from `system/`.
 
 ## Volume and language
@@ -111,5 +114,6 @@ Each demonstration is a prepared run with listings. Then you take over the termi
 | VM/370 is barely a year old at installation | DOS can run on the bare machine if VM fails |
 | Only two systems programmers | Written procedures; neither works alone on anything |
 | One machine, no spare | Daily backup; standby agreement with another installation |
+| Rivalry between the three former banks | One procedure for all; posts shared fairly |
 | Dirty paper records | Clean up names and account numbers before conversion |
 | Period software missing or unusable | Prove the three points above first |

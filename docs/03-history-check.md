@@ -57,8 +57,9 @@ The table assumes rental. Whether to rent or purchase is a choice for the board 
 
 Yes. A small cooperative bank would more likely have joined a shared centre: one in
 Cologne dates from 1964 [8]. That is why the bank was changed to an independent
-regional bank with 600 million DM in assets. What is unusual about it now is only
-that it starts so late.
+regional bank with 600 million DM in assets. A bank that had always been this size
+would have automated years before 1973, so it is the product of a merger of three
+smaller banks that could not afford a computer alone.
 
 ## Is "only one mainframe" a good reason for VM?
 

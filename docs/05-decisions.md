@@ -12,6 +12,7 @@
 | 8 | End | No fixed end |
 | 9 | Demonstrations | Prepared run, then the director takes over |
 | 10 | Bank | Must be of a size and type that would buy its own computer |
+| 11 | History | The bank results from a merger of three small banks on 1 January 1973 |
 
 ## Assumptions made by the chief engineer
 
