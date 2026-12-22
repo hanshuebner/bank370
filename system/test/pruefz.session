@@ -1,0 +1,14 @@
+7|ipl 141
+2|/cp start 00c
+1|/cp disc
+3|/logon cmsuser cmsuser
+3|/
+1|devinit 00c io/deck.txt ascii eof trunc
+4|/readcard *
+5|/cobol pruefz
+1|/global txtlib cob360r
+1|/filedef sysout terminal
+1|/filedef nummern disk nummern daten a1 (recfm f lrecl 80 block 80
+2|/load pruefz (clear
+4|/start
+1|/logoff

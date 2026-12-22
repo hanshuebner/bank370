@@ -13,7 +13,7 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - Counter visits change real accounts. Run `python3 tools/check.py` after any change to `sim/`.
 - `python3 tools/month.py` closes the current month and advances the clock. Do that only
   when the story has reached the month's end.
-- The machine: `system/README.md`. Tests: `system/test/run.sh` and `run-dos.sh`.
+- The machine: `system/README.md`. Tests: `system/test/run.sh`, `run-pruefz.sh` and `run-dos.sh`.
 
 ## Where things run
 
@@ -26,14 +26,15 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (18 April 1973)
+## Where the story stands (19 April 1973)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
-  years: `papers/1973-04-04-supervisory-board.md`. IBM has answered
-  the board's questions: `papers/1973-04-17-ibm-correspondence.md`.
-- Waiting for the director: sign the IBM contract (order due by 11 May), and the account number
-  scheme A or B (`papers/1973-04-18-account-numbers.md`).
-- The savings system has a first design: `papers/1973-04-18-savings-design.md`. No program yet.
+  years: `papers/1973-04-04-supervisory-board.md`. The contract
+  with IBM was signed on 19 April, for delivery in February 1974.
+- Every open account has a new number with a check digit (`sim/bank/new-numbers.csv`,
+  `tools/renumber.py`). Not in use yet: Internal Audit checks the list, then forms are ordered.
+- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Thole collects the
+  interest and withdrawal rules by 31 May. The check digit routine is the first program.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
 - Technical points still open: DOS/VS printer, 3330 packs not yet used by a program, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.

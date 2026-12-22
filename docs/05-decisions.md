@@ -25,6 +25,8 @@
 | 21 | Outside computing centre (2 Apr 1973) | Not an option: association centres are closed to an independent bank. The bank keeps its size |
 | 22 | Meetings | Not played by the director; the right answers are assumed and the outcome is reported |
 | 23 | Language | All roleplay in German, everything outside it in English |
+| 24 | IBM contract (18 Apr 1973) | Signed: purchase of the Model 145, delivery February 1974, knowing that an early exchange could cost about 540,000 DM |
+| 25 | Account numbers (18 Apr 1973) | Plain running number of seven digits and a modulus 11 check digit; says nothing about bank, branch or kind of account |
 
 ## Assumptions made by the chief engineer
 

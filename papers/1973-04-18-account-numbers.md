@@ -44,4 +44,5 @@ skipped. That still leaves about eight million numbers.
 3. Savings books get the new number when next presented, not before the summer holidays.
 4. The old number stays searchable for good.
 
-**Decision needed:** A or B?
+**Decided on 18 April: A.** All 109,444 open accounts have their new number in
+`sim/bank/new-numbers.csv`, the oldest account first. Internal Audit checks the list next.

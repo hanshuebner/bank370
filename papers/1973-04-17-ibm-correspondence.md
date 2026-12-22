@@ -45,3 +45,5 @@
 
 The board asked for answers, and it has them. The loss is a real risk, but it arises only if we
 outgrow 512 KB before 1977. **I recommend signing.**
+
+*The director agreed on 18 April. The contract was signed on 19 April.*

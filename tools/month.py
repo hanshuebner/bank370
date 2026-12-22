@@ -151,6 +151,7 @@ def main():
         result['events'].append(e)
     (ROOT / f'sim/journal/{month}-events.json').write_text(json.dumps(result, indent=1) + '\n')
     set_date(next_business_day(last))
+    import renumber; print('new account numbers given', renumber.assign())
     print(json.dumps(result, indent=1))
 
 if __name__ == '__main__':

@@ -44,8 +44,8 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 
 ## Planned next
 
-1. The director's decisions on the IBM contract and the account number scheme.
-2. Savings system: confirm the rules listed in the design of 18 April, then the check digit
-   routine as the first COBOL program.
+1. Internal Audit checks the list of new account numbers. Then new forms are ordered.
+2. Savings system: confirm the rules listed in the design of 18 April. The check digit routine
+   exists already: `system/test/pruefz.cobol`, tested by `system/test/run-pruefz.sh`.
 3. Own VM user IDs for the staff in place of the distribution's.
 4. First program that reads accounts from a 3330 pack.

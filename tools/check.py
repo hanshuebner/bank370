@@ -57,4 +57,12 @@ wait = counter_txns(last_closed_month())
 now = balances()
 assert all(prod[t['account']] not in ('SP',) or now[t['account']] >= 0 for t in wait)
 print('counter vouchers since then', len({t['voucher'] for t in wait}))
+import renumber
+given = rd('sim/bank/new-numbers.csv')
+assert all(renumber.valid(x['new_number']) for x in given), 'new number with a wrong check digit'
+assert len({x['new_number'] for x in given}) == len(given) == len({x['account'] for x in given}), 'new number given twice'
+assert all(every[x['account']]['number'] == x['old_number'] for x in given), 'old number wrong'
+missing = every.keys() - gone.keys() - {x['account'] for x in given}
+assert not missing, f'{len(missing)} open accounts without a new number: run renumber.py'
+print('new account numbers', len(given), 'all valid and unique')
 print('books balance')
