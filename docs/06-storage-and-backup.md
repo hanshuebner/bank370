@@ -75,3 +75,5 @@ statements, on microfilm later. Fetching a tape is the last resort and takes unt
 On the emulated machine a file was dumped to tape, the tape was dismounted, the file was
 erased and then restored from the tape. It was identical to the original. Writing to the
 protected tape was refused.
+
+First real backup on 4 March 1974: tape B00001 holds everything on SPAREN's accounts disk. The accounts were loaded onto another pack and compared: no difference.

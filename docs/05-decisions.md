@@ -43,6 +43,7 @@
 | 39 | People for the machine (Dec 1973) | Supervisor Bender, operators Reuter and Mohr from outside, keypunch operators Kuhn, Schulte, Wicke, Huber from bookkeeping; all from 1 February 1974 |
 | 40 | Terminals at the counters (18 Feb 1974) | Wired to the counter program, never to VM: the staff see the sign-on and nothing else, and no key leads to CP. When the program is down the screen stays dark ([how](../system/counter-screen/README.md#terminals-at-the-counters)) |
 | 41 | Head office and branch printers (19 Feb 1974) | 14 terminals and 3 small printers for the departments at Marktplatz, December 1974 and July 1975; one small printer in every branch in 1976; savings books stay handwritten for now ([plan](../papers/1974-02-19-terminals-and-printers.md)) |
+| 42 | Loans (29 March 1974) | New business loans half a percent cheaper, answer within three days; look again in summer ([report](../papers/1974-03-29-monthly-report.md)) |
 
 ## Assumptions made by the chief engineer
 

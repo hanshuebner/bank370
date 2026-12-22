@@ -76,6 +76,9 @@ branch total right. CPU time 20 seconds. To repeat: `conversion_deck.py > DECK`,
 **Done on the bank's machine on 28 February 1974** under the user SPAREN: 53,100 accounts, 255.424.647,71 DM, all 15 branches equal the books of 31 December 1973. The accounts are in `SPARALT DATEN` on SPAREN's 191.
 `directory.py` made the users; `profile.exec` is SPAREN's; the deck was `conversion_deck.py 1973-12 clean`, and without `clean` the one with the mistakes.
 
+**January 1974, on the bank's machine in March:** `month_deck.py 1974-01 postings FILE > DECK` (only the evenings, FILE gets the balances to expect), `readcard *`, `cobol sparbuch`, `monat`. 45,951 postings, 22 evenings, no refusal, all 53,310
+accounts equal the books, 256.320.203,56 DM. To compare, punch `SPARALT DATEN` and empty `STANZER1.punched` afterwards.
+
 What it cannot find: an amount that is wrong on the ledger card itself and in the hand total too.
 
 ## SATZNEU, a new rate in the middle of a year

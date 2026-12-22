@@ -14,6 +14,7 @@ EVENTS = [('posting_machine_failure', .30), ('operations_resignation', .25), ('i
           ('double_credit_across_former_banks', .10), ('robbery', .01)]
 # monthly openings: number, median amount in DM (loans: paid out; others: first deposit), spread
 OPEN = {'GP': (150, 600, .8), 'GB': (18, 5000, 1), 'SP': (210, 700, 1.1), 'TD': (45, 33000, .9), 'PL': (340, 5000, .5), 'BL': (15, 150000, .9), 'ML': (11, 40000, .5)}
+if len(sys.argv) > 1 and sys.argv[1] >= '1974-04': OPEN.update(PL=(440, 5000, .5), BL=(20, 150000, .9))     # decided on 29 March 1974: quicker answers and half a percent less for new business loans (effect assumed)
 CLOSE = {'GP': 60, 'GB': 9, 'SP': 110, 'TD': 38}
 LOANS = ('PL', 'BL', 'ML')
 # quarterly closing of current accounts; all rates are assumptions to be sourced
