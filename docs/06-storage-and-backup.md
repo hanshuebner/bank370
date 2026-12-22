@@ -63,7 +63,9 @@ statements, on microfilm later. Fetching a tape is the last resort and takes unt
 - **Hardware dates and capacities** are from memory. An IBM brochure of August 1972 lists
   the 3330 disk and 3420 tape systems for the Model 145. The same source gives 512 KB as
   its largest storage; our emulator needs at least 2 MB.
-- **3330 packs in VM:** the packs are formatted and VM sees them. No bank data is on them yet.
+- **3330 packs in VM:** the packs are formatted and VM sees them. On a test copy, all savings
+  accounts were read from one (`system/savings/README.md`). CMS formats 246 cylinders of a pack, 52 MB with its
+  blocks of 800 characters, not the 95 MB assumed above. The plan must be checked against that.
 
 ## Tested
 

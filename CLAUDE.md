@@ -27,21 +27,22 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (2 May 1973)
+## Where the story stands (1 June 1973)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
   with IBM was signed on 19 April, for delivery in February 1974.
 - Every open account has a new number with a check digit (`sim/bank/new-numbers.csv`,
   `tools/renumber.py`). Internal Audit approved the list. Not in use yet: the form drafts
-  (`system/forms.html`, page `/forms`) must first be checked against the official guidelines.
+  (`system/forms.html`, page `/forms`) agree with the guidelines of 2016; the edition of 1970 is missing.
+- Waiting for the director: one savings rule for all from 1 January 1974 (`papers/1973-05-30-savings-rules.md`).
+- The machine room is planned: `papers/1973-05-25-machine-room.md`. Apply for the power line in June.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.
-- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Thole collects the
-  interest and withdrawal rules by 31 May. Our first programs are the check digit
+- The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM (`system/savings/`), the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
-- Technical points still open: DOS/VS printer, 3330 packs not yet used by a program, record
+- Technical points still open: DOS/VS printer, 3330 packs used only on a test copy so far, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
 
 ## Habits

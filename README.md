@@ -16,8 +16,8 @@ mainframe (Hercules).
 | [docs/07-technical-notes.md](docs/07-technical-notes.md) | What we learned about the machine |
 | [docs/08-machine-readable-forms.md](docs/08-machine-readable-forms.md) | Checks and transfer forms a machine can read |
 
-**Simulated date: 2 May 1973.** Start with the
-[report for April](papers/1973-04-30-monthly-report.md).
+**Simulated date: 1 June 1973.** Start with the
+[report for May](papers/1973-05-31-monthly-report.md).
 
 | Path | Contents |
 |---|---|

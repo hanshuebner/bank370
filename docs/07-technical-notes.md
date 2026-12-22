@@ -57,8 +57,7 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 
 ## Planned next
 
-1. Check the form drafts against the banks' official guidelines. Then new forms are ordered.
-2. Savings system: confirm the rules listed in the design of 18 April. The check digit routine
-   exists already: `system/test/pruefz.cobol`, tested by `system/test/run-pruefz.sh`.
+1. Find the form guidelines of 1970; ask printers for prices.
+2. Savings system: the evening posting run, first with invented postings.
 3. Own VM user IDs for the staff in place of the distribution's.
-4. First program that reads accounts from a 3330 pack.
+4. A test script for SPARSUM; the steps are in `system/savings/README.md`.
