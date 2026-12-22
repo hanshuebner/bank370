@@ -21,7 +21,8 @@ in spring 1973 and we assume delivery in early 1974. The bank still feels like t
 **B. Start in 1968 with CP-67 on a Model 67.** There are two obstacles:
 
 - *Cost.* A 1968 US government comparison put a Model 67 configuration at $66,951
-  a month [5]. That is about $0.8 million a year, a quarter of our gross income.
+  a month [5], or about $0.8 million a year. At the 4 DM per dollar of 1968 that is
+  3.2 million DM, twice the bank's yearly profit before tax.
 - *Emulation.* The Hercules FAQ (version 3.07) states that the Model 67's virtual
   memory mode is not emulated [6]. We have not established whether a newer or
   modified version does.
@@ -32,19 +33,34 @@ decade, but adds a conversion and drops VM from the opening years.
 
 ## Is a Model 135 affordable?
 
-A published 1971 configuration with 98K of memory, disk and printer rented for
-about $10,300 a month [7]. VM needs more memory, so our working assumption is
-$15,000 a month. That is an estimate, not a quoted price.
+Yes, but only just. A published 1971 US configuration with 98K of memory, disk and
+printer rented for about $10,300 a month [7]. VM needs more memory, so we assume
+$15,000, converted at 3.20 DM per dollar to 48,000 DM a month. Both the rental and
+the exchange rate are working assumptions. IBM Deutschland's real prices may differ.
 
-| Yearly cost, estimated | |
+| Yearly cost at full size, estimated | DM |
 |---|---:|
-| Machine rental at $15,000 a month | $180,000 |
-| 17 EDP staff at an average of $9,500 | $160,000 |
-| **Total** | **$340,000** |
+| Machine rental at 48,000 DM a month | 576,000 |
+| 17 EDV staff at an average of 28,000 DM | 476,000 |
+| **Total** | **1,052,000** |
 
-That is about 10% of gross income and close to our whole net income. Savings in
-bookkeeping cannot cover it. The bank needs another justification, such as
-selling payroll and billing work to local firms at night. See question 3.
+Profit before tax would fall from 1.6 to about 0.55 million DM. This ignores the
+eight transferred staff whose old posts may not be refilled, and one-time costs
+such as the machine room. Members would still get a dividend, but a bad loan year
+could wipe out the rest. **Decided by the director: accept the lower profit now and
+sell computer services to local firms later.**
+
+In 1973 the cost is mostly salaries, because the machine arrives only in early 1974.
+
+## Would a Volksbank buy its own mainframe?
+
+This would be unusual. Cooperative banks pooled their computing: a joint
+bookkeeping centre in Cologne dates from 1964 [8]. The Audit Association and the
+Supervisory Board will ask why we do not simply join one.
+
+Our answer: control over products and timing, same-day results, and a later
+business serving local firms. It is an expensive choice and the board proposal has
+to defend it honestly.
 
 ## Is "only one mainframe" a good reason for VM?
 
@@ -65,6 +81,7 @@ system, as described in the plan.
 5. [Time-sharing selection committee report, CIA reading room](https://www.cia.gov/readingroom/node/708667)
 6. [Hercules FAQ 3.07](https://sources.debian.org/src/hercules/3.07-2/html/hercfaq.html)
 7. [Datapro report on the Model 135, September 1971](https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/datapro/datapro_reports_70s-90s/IBM/70C-491-06_7109_IBM_System_370_Model_135.pdf)
+8. [Computerwoche, reports on cooperative computing centres](https://www.computerwoche.de/article/2853061/konzentration-zahlt-sich.html)
 
 These were read as search extracts, not in full. The dates and prices should be
 checked against the originals before they are used in "official" bank papers.

@@ -1,17 +1,19 @@
 # Framework and draft plan
 
-Draft 1. Assumes the defaults in [05-open-questions.md](05-open-questions.md).
+Draft 2. Follows the decisions in [05-decisions.md](05-decisions.md).
 
 ## How simulated time works
 
-- The simulation has one current date. It only moves forward, normally a month at
-  a time, and day by day around cutovers and incidents.
+- The simulation has one current date. It only moves forward. The pace
+  varies: months in quiet times, single days around cutovers and incidents. The chief
+  engineer proposes each step and the director can change it.
 - Each step ends with a report to the director: what happened, money spent,
   problems and decisions needed.
 - Program work is real. A program counts as finished in the simulation only when
   it really compiles and runs on the emulated machine.
 - People, prices, breakdowns and customer behaviour are simulated. Random events
   come from a recorded seed, so a period can be replayed.
+- Setbacks are real: staff quit, machines fail, estimates turn out wrong.
 - Nobody in the simulation knows the future. Products appear on their historical dates.
 
 ## What is recorded
@@ -38,6 +40,21 @@ Rules:
 - Each completed period gets a git tag with its simulated date.
 - Large disk images stay out of git. They must be rebuildable from `system/`.
 
+## Volume and language
+
+- Every customer and account exists individually from the start. Before the savings
+  cutover, transactions are kept as monthly totals per account. From then on, every
+  transaction in a converted area is generated and processed.
+- Money is in DM and pfennigs, with German number and date formats.
+- Project papers are in English. Forms, screens and listings that bank staff or
+  customers see are in German.
+
+## Period tooling
+
+On the mainframe we use only tools and methods of the time. If that proves
+infeasible, the exception and its reason go into the journal. Modern tools are
+used for the simulation itself and for running the emulator.
+
 ## Technical direction
 
 | Area | Direction |
@@ -62,27 +79,35 @@ it and avoid features that did not exist yet.
 
 ## Phases
 
+This is a rolling plan with no fixed end. Near phases are firm, later ones are intentions.
+
 | Phase | Simulated time | Work | Demonstration to the director |
 |---|---|---|---|
-| 0. Study | Jan-Jul 1973 | Survey procedures, build the paper bank's data, board proposal, order machine, begin hiring | Paper bank: any customer's ledger card on any day |
+| 0. Study | Jan-Jul 1973 | Survey procedures, build the paper bank's data, board proposal, order machine, begin hiring | Paper bank: any customer's ledger card |
 | 1. Preparation | Aug 1973-Jan 1974 | Machine room, training, account numbers and forms, first programs on rented machine time | First program compiles and prints |
 | 2. Installation | Feb-Apr 1974 | VM, production and test guests, operating procedures, backup | Start the machine; test runs beside production |
-| 3. Savings | May-Sep 1974 | Conversion, parallel run, cutover, quarterly interest | Interest for 14,500 accounts, compared with the hand calculation |
-| 4. Checking | Oct 1974-Jun 1975 | Posting, overdrafts, statements | A full Friday: 20,000 items to finished statements |
-| 5. Loans and ledger | Jul 1975-Feb 1976 | Instalment loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
-| 6. Tellers online | Mar-Dec 1976 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
+| 3. Savings | May-Dec 1974 | Conversion, parallel run, cutover in October, year-end interest | Interest for 19,000 accounts, compared with a hand-checked sample |
+| 4. Current accounts | Jan-Sep 1975 | Transfers, standing orders, direct debits, overdrafts, statements | A month-end day: 16,000 postings to finished statements |
+| 5. Loans and ledger | Oct 1975-May 1976 | Personal loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
+| 6. Tellers online | From Jun 1976 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
+| 7. Services | When capacity allows | Payroll and billing for local firms | A local firm's payroll run |
 
-Savings comes first because its rules are simple, its daily volume is low, and it
-removes the hated quarterly calculation.
+Savings comes first because its daily volume is low and it removes the December
+crisis. Its deadline is hard: if the October cutover fails, the staff calculates
+by hand for one more year.
 
-A cutover needs a parallel run that balances to the cent, a tested way back and
-the auditor's signature.
+A cutover needs a parallel run that balances to the pfennig, a tested way back and
+Internal Audit's signature.
+
+Each demonstration is a prepared run with listings. Then you take over the terminal.
 
 ## Main risks
 
 | Risk | Response |
 |---|---|
-| Cost close to the bank's net income | Decide the business case first (question 3) |
+| Cost takes about two thirds of profit | Stepwise hiring; monthly budget report; sell services later |
+| Board or Audit Association prefers a joint computing centre | Honest comparison in the board proposal |
+| Works Council objects | Early consultation, no-layoff policy |
 | VM/370 is barely a year old at installation | DOS can run on the bare machine if VM fails |
 | Only one systems programmer | Written procedures; train a second person |
 | One machine, no spare | Daily backup; standby agreement with another installation |
