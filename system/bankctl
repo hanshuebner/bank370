@@ -372,7 +372,9 @@ font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeatin
 NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
 TYPES = {'2821': 'Steuereinheit', '3830': 'Plattensteuerung', '3803': 'Bandsteuerung', '3272': 'Bildschirmsteuerung', '3271': 'Bildschirmsteuerung', '3705': 'Datenfernverarbeitungssteuerung',
          'Line': 'Standleitung', 'Channel': 'Kanal', '1403': 'Schnelldrucker', '3284': 'Terminaldrucker, 40 Zeichen je Sekunde', '3277': 'Bildschirmgerät', '3505': 'Kartenleser', '3525': 'Kartenstanzer', '3420': 'Bandeinheit', '3330': 'Plattenlaufwerk, 100 MB', '3350': 'Plattenlaufwerk'}
-def open_terminals(): return config(True)[0].get('web_terminals', '').split()
+def open_terminals():
+    m, dev = config(True); names = m.get('web_terminals', '').split()
+    return [n for n, d in dev.items() if d['kind'] == 'terminals'] if names == ['all'] else names
 def doings(dev):
     """What every device is doing right now: (text in German for the page, busy). Terminals, cards and tapes tell it in the machine log; printers by their last job."""
     out, person, tape_on, owner, deck = {}, {}, {}, {}, ''

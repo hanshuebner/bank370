@@ -62,8 +62,8 @@ encrypted, so do this only on a network you trust.
 
 ## Terminals on the page
 
-`/terminal/DIREKTOR` and `/terminal/PROG1` are real 3270 screens in the browser, for everybody who is let in to
-the page. `web_terminals` in `config/machine.conf` lists them. The browser draws the screen
+`/terminal/NAME` is a real 3270 screen in the browser, for everybody who is let in to the page and for every terminal that
+is installed. `web_terminals` in `config/machine.conf` can limit it to some names. The forms are at `/forms`. The browser draws the screen
 (`terminal.html`, `terminal.js`); `web3270.py` holds the line to the machine and fixes which terminal it is. A line
 ends when the page is closed, or when nobody has typed for half an hour.
 

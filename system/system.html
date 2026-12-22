@@ -4,8 +4,8 @@
 <style>
 :root{--ink:#20261f;--soft:#5d665b;--line:#9aa397;--paper:#f0f1ec;--card:#fff;--on:#1d7a3e;--use:#c2570c;--u:clamp(26px,min(2.35vw,3.9vh),46px)}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.35 system-ui,sans-serif;display:flex;flex-direction:column}
-a{color:#14532d}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.4rem;padding:.6rem 1.2rem .5rem;background:var(--ink);color:#fff}
-header h1{font-size:1.15rem;margin:0}header nav{flex:1 0 100%}header a{color:#cfe8d5;margin-right:1rem}#facts{margin:0;color:#cdd3ca;flex:1 1 24rem}
+a{color:#14532d}header{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.4rem;padding:.6rem 1.2rem .5rem;background:var(--ink);color:#fff}
+header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#facts{margin:0;color:#cdd3ca;flex:1 1 24rem}
 .bar{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;padding:.45rem 1.2rem 0;color:var(--soft)}select{font:inherit;padding:.1rem .3rem}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 .3rem 0 .9rem;background:var(--c)}
 #map{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.9rem 2rem;padding:.5rem 1.2rem .8rem}
@@ -28,6 +28,11 @@ header h1{font-size:1.15rem;margin:0}header nav{flex:1 0 100%}header a{color:#cf
 #pop img{display:block;width:100%;height:170px;object-fit:cover;background:#e4e7e1}#pop .two{display:grid;grid-template-columns:3fr 2fr;gap:2px}#pop .t{padding:.6rem .8rem .7rem}#pop h3{margin:0;font-size:1.05rem}#pop p{margin:.25rem 0}
 #pop small{color:var(--soft);display:block}#pop dl{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;margin:.4rem 0}#pop dt{color:var(--soft)}#pop dd{margin:0}
 #pop .go{display:inline-block;margin-top:.3rem;background:var(--on);color:#fff;text-decoration:none;padding:.3rem .8rem;border-radius:6px}
+#clock{display:flex;gap:3px;align-items:center;background:linear-gradient(#3b3733,#1d1a18);border-radius:9px;padding:5px 9px;box-shadow:inset 0 1px 0 #6b645d,0 2px 6px #0008;font:700 25px/38px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#f4f1e8}
+#clock .f{position:relative;height:38px;width:42px;perspective:160px}#clock .w{width:48px;font-size:18px}#clock .y{width:78px}#clock .g{width:7px}#clock .g.dot{width:12px;text-align:center;color:#ff8a1f}
+#clock .f i{position:absolute;left:0;right:0;height:19px;overflow:hidden;font-style:normal;text-align:center;background:linear-gradient(#2c2c2c,#191919);border-radius:4px 4px 0 0;backface-visibility:hidden}#clock .f i.b{top:19px;border-radius:0 0 4px 4px;background:linear-gradient(#111,#232323);box-shadow:inset 0 1px 0 #000}
+#clock .f i s{display:block;text-decoration:none;height:38px}#clock .f i.b s{margin-top:-19px}#clock .f .o{transform-origin:50% 100%;animation:fo .22s ease-in forwards;z-index:2}#clock .f .n{transform-origin:50% 0;transform:rotateX(90deg);animation:fn .22s .22s ease-out forwards;z-index:2}
+@keyframes fo{to{transform:rotateX(-90deg)}}@keyframes fn{to{transform:none}}@media(prefers-reduced-motion:reduce){#clock .o,#clock .n{animation-duration:1ms;animation-delay:0s}}
 @media(max-height:700px){:root{--u:24px}.head{margin-top:-1.2rem}.cols{margin-top:.6rem}.sites{gap:.25rem}.sites .branch{padding:.05rem .3rem .15rem}.sites .row{margin:0;padding:0}.sites .branch b{line-height:1.2}#map{gap:.6rem 2rem}}
 @media(max-width:1000px),(max-height:560px){html,body{height:auto}#map{grid-template-columns:1fr;grid-template-rows:none;gap:1rem}.depts,.pair{flex-wrap:wrap;justify-content:flex-start}#wires{display:none}.cols{grid-template-columns:1fr}.units{padding-left:0}.head{margin-top:.3rem}.sites .linerow{grid-template-columns:1fr 1fr}.sites .branch,#local .branch{grid-column:auto;justify-self:stretch}#local i{display:none}:root{--u:38px}}
 @media(max-width:1000px){.cols,.sites{gap:.8rem}.zone{padding:.5rem .5rem}#map{padding:.5rem}}
@@ -47,7 +52,7 @@ header h1{font-size:1.15rem;margin:0}header nav{flex:1 0 100%}header a{color:#cf
 <g id="i-line"><path class="o" d="M7 27h34v13H7z"/><path d="M12 34h10M24 27v-5M5 15c4-9 8-9 12 0s8 9 12 0 8-9 14 0"/><path class="f" d="M30 32h3v3h-3zM35 32h3v3h-3z"/></g>
 </defs></svg>
 <style>.d svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.d svg .f{fill:currentColor;stroke:none}.d svg .o{fill:#fff}</style>
-<header><h1>Ebersbrücker Bank AG, Rechenanlage</h1><p id="facts" aria-live="polite">Wird geladen …</p><nav><a href="prints">Druckausgaben</a><a href="forms">Neue Formulare</a><a href="terminal/DIREKTOR">Terminal DIREKTOR</a><a href="terminal/PROG1">Terminal PROG1</a></nav></header>
+<header><h1>Ebersbrücker Bank AG, Rechenanlage</h1><p id="facts" aria-live="polite">Wird geladen …</p><div id="clock" role="timer" aria-label="Datum und Uhrzeit der Simulation"></div></header>
 <div class="bar"><label>Stand vom <select id="when"></select></label><div class="key"><i style="--c:var(--on)"></i>eingeschaltet<i style="--c:var(--use)"></i>arbeitet oder besetzt<i style="--c:#6b7468"></i>aus<i style="--c:#c3c8c0"></i>geplant</div><span>Zeigen: Einzelheiten. Klicken: Terminal öffnen oder Druckausgaben ansehen.</span></div>
 <main id="map"></main><div id="pop" hidden></div>
 <script>
@@ -68,18 +73,27 @@ const wo=d=>{let t=d.where;if(/^Head/.test(t))return 'Hauptverwaltung, '+(DEPT.f
 let chosen='',old='',last=null,at='',by={},open='',touch=false,timer;
 const state=d=>d.since>at&&!d.live?'plan':d.busy?'use':d.live||d.addr==='-'&&last.on?'live':'off';
 // two words for the map, the whole sentence is in the pop-up
-const brief=d=>!d.busy?'':d.kind==='terminals'?(/Kontoauskunft/.test(d.doing)?'Auskunft':/ als /.test(d.doing)?d.doing.split(' als ')[1]:'besetzt'):d.kind==='tapes'?d.doing.split(/[ ,]/)[1]:d.doing.split(' ')[0];
+const brief=d=>!d.busy||d.kind==='disks'?'':d.kind==='terminals'?(/Kontoauskunft/.test(d.doing)?'Auskunft':/ als /.test(d.doing)?d.doing.split(' als ')[1]:'besetzt'):d.kind==='tapes'?d.doing.split(/[ ,]/)[1]:d.doing.split(' ')[0];
 const icon=(d,label,big)=>`<button class="d ${state(d)}${big?' big':''}" data-n="${d.name}" aria-label="${esc(d.name+', '+wo(d))}"><svg viewBox="0 0 48 48"><use href="#i-${ICON[d.type]||'unit'}"/></svg><span>${label??d.name}${brief(d)?`<em>${esc(brief(d))}</em>`:''}</span></button>`;
 const kids=n=>last.devices.filter(d=>d.parent===n),counter=d=>/^Counter (\d+|printer), /.test(d.where),dept=d=>d.kind!=='terminals'&&d.kind!=='hardcopy'?'':/^Head office, /.test(d.where)?d.where.slice(13):/^EDV/.test(d.where)?'EDV office':/^Director/.test(d.where)?'Management Board':'',site=d=>d.where.replace(/^[^,]*, /,'');
 function unit(u){return `<div class="unit">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)&&!dept(d)))}</div>`}
 function row_(l){return `<div class="row" style="--k:${l.length===4?2:Math.min(3,l.length)||1}">${l.map(d=>icon(d)).join('')}</div>`}
 function branch(name,ctl,terms){return `<div class="branch"><b>${esc(name)}</b><div class="row">${ctl?icon(ctl):''}${terms.map(t=>icon(t,t.name)).join('')}</div></div>`}
+// a clock with falling leaves, as they stood on every desk: weekday, day, month, year, hour, minute of the bank
+function flip(s){
+  const c=$('clock'),d=new Date((s.on?s.clock.slice(0,10):s.date)+'T12:00Z'),z=s.on?s.clock.slice(11).split(':'):['--','--'];
+  const v=[['w',['SO','MO','DI','MI','DO','FR','SA'][d.getUTCDay()]],['',d.getUTCDate()],['w',['JAN','FEB','MÄR','APR','MAI','JUN','JUL','AUG','SEP','OKT','NOV','DEZ'][d.getUTCMonth()]],['y',d.getUTCFullYear()],['g',''],['',z[0]],['g dot',':'],['',z[1]]];
+  if(!c.children.length)c.innerHTML=v.map(([k,t])=>k[0]==='g'?`<span class="${k}">${t}</span>`:`<span class="f ${k}"></span>`).join('');
+  c.title='Datum und Uhrzeit der Simulation';c.setAttribute('aria-label',v.map(x=>x[1]).join(' '));
+  v.forEach(([k,t],i)=>{const e=c.children[i];t=String(t);if(k[0]==='g'||e.dataset.v===t)return;const o=e.dataset.v??t;e.dataset.v=t;
+    e.innerHTML=`<i><s>${t}</s></i><i class="b"><s>${o}</s></i>`+(o===t?'':`<i class="o"><s>${o}</s></i><i class="b n"><s>${t}</s></i>`)});
+}
 function draw(s){
   last=s;const dates=[...new Set(s.devices.map(d=>d.since).filter(x=>x>s.date))].sort();
   const opts=`<option value="">heute, ${day(s.date)}</option>`+dates.map(x=>`<option value="${x}">${day(x)} (geplant)</option>`).join('');
   if($('when').dataset.o!==opts){$('when').innerHTML=opts;$('when').dataset.o=opts;$('when').value=dates.includes(chosen)?chosen:chosen='';}
   at=chosen||s.date;const t=s.devices.filter(d=>d.kind==='terminals');
-  $('facts').textContent=`${day(s.date)}. Die Anlage ist ${s.on?'eingeschaltet, ihre Uhr zeigt '+day(s.clock.slice(0,10))+', '+s.clock.slice(11)+' Uhr':'ausgeschaltet'}${s.on&&s.all?', geplante Geräte sind zur Probe eingeschaltet':''}. ${t.filter(d=>d.since<=at).length} von ${t.length} Terminals aufgestellt${chosen?' bis '+day(at):''}, ${t.filter(d=>d.user).length} besetzt.`;
+  flip(s);$('facts').textContent=`Die Anlage ist ${s.on?s.fast?'eingeschaltet und durchlebt die Tage im Zeitraffer':'eingeschaltet':'ausgeschaltet'}${s.on&&s.all?', geplante Geräte sind zur Probe eingeschaltet':''}. ${t.filter(d=>d.since<=at).length} von ${t.length} Terminals aufgestellt${chosen?' bis '+day(at):''}, ${t.filter(d=>d.user).length} besetzt.`;
   const cpu={name:'CPU',type:'CPU',addr:'',kind:'cpu',where:at<s.own?'IBM\'s data centre':'Machine room',since:'',what:'Zentraleinheit',live:s.on,busy:s.fast,doing:'fast',parent:''};
   by=Object.fromEntries(s.devices.map(d=>[d.name,d]));by.CPU=cpu;
   const CH=['KANAL1','KANAL4','KANAL0'],chans=kids('CPU').sort((a,b)=>CH.indexOf(a.name)-CH.indexOf(b.name));
@@ -143,6 +157,6 @@ document.addEventListener('click',e=>{const d=dev(e);if(!d){if(!e.target.closest
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('resize',()=>{if(last){wires();if(open)show(open)}});
 async function load(){try{const x=await(await fetch('state.json')).text();if(x!==old){old=x;draw(JSON.parse(x))}}catch{$('facts').textContent='Die Seite bekommt keine Antwort vom Rechner. Neuer Versuch alle 3 Sekunden.';old=''}}
 $('when').onchange=e=>{chosen=e.target.value;if(last)draw(last)};
-load();setInterval(load,3000);
+(async function again(){await load();setTimeout(again,last&&last.fast?700:3000)})();
 </script>
 </html>
