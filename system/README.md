@@ -6,9 +6,9 @@ An emulated IBM System/370 Model 145 running VM/370. Tested on Ubuntu 24.04 (x86
 
 ```
 sudo apt-get install hercules tmux skopeo jq faketime c3270 x3270
-git clone -b claude/dazzling-goodall-oppgn5 https://github.com/hanshuebner/sixties-bank
+git clone https://github.com/hanshuebner/sixties-bank
 cd sixties-bank
-./system/bankctl setup      # once; downloads about 900 MB
+./system/bankctl setup      # once; downloads VM/370
 ./system/bankctl start
 ```
 
@@ -17,8 +17,10 @@ cd sixties-bank
 | To | Do |
 |---|---|
 | Sit at a terminal | `./system/bankctl terminal PROG1`, or any tn3270 program: host `PROG1@localhost`, port 3270 |
-| See all print history | http://localhost:8081/ or `./system/bankctl prints` and `show DRUCK1 3` |
-| See devices and who is connected | `./system/bankctl status` |
+| See the whole system, with every device and branch | http://localhost:8081/ |
+| See all print history | http://localhost:8081/prints or `./system/bankctl prints` and `show DRUCK1 3` |
+| See devices and who is connected, as text | `./system/bankctl status` |
+| Try the planned network too | `./system/bankctl start --all` |
 | Hand in a card deck | `./system/bankctl read FILE USERID` |
 | Watch or use the machine's console | `./system/bankctl console` (leave with Ctrl-B, then D) |
 | Switch off properly | `./system/bankctl stop` |
@@ -31,8 +33,27 @@ DRUCK3; A is DRUCK1 and B is DRUCK2.
 
 ## Devices
 
-`config/machine.conf` lists every terminal, printer, card and tape device. Add a line and
-restart. Each terminal has its own name; connecting by name always gives that device.
+`config/machine.conf` lists every device with the day it is installed and the element it
+hangs on. The machine grows as the simulated date advances: `start` switches on only what
+is installed by then. The system page shows planned devices with a dashed border, and can
+show the network as it will be on a later date. The dates after today are plans.
+
+Channels, control units, cluster controllers, lines and modems are shown but not emulated.
+VM sees each terminal as if it were attached directly.
+
+## Tapes
+
+```
+./system/bankctl tape new 10                      # ten scratch tapes
+./system/bankctl tape mount BAND1 B00001 ring     # ring = may be written
+./system/bankctl console /attach 480 to CMSUSER as 181
+```
+
+In CMS: `tape dump FN FT`, `tape wtm 2`, `tape rew`, `tape load FN FT`, then `cp detach 181`.
+Then `./system/bankctl tape unmount BAND1` and
+`./system/bankctl tape note B00001 "Contents" 1983-12-31 "Marktplatz vault"`. A tape gets no
+write ring until its keep date has passed. What we keep and for how long is in
+[the storage plan](../docs/06-storage-and-backup.md).
 
 To use terminals from other computers set `listen = 0.0.0.0`. The traffic is not
 encrypted, the print history has no password, and the VM passwords are the well-known
@@ -43,9 +64,14 @@ defaults, so do this only on a network you trust.
 - The machine's date is the simulated date from `sim/clock.json`, from 07:30 onwards.
 - Disks live in `system/work/disks` and are not in git. `bankctl backup` copies them.
 - Print history is in `runs/prints/`, one folder for each printer.
-- `test/run.sh` and `test/run-dos.sh` prove COBOL under VM and DOS/VS under VM. They use
+- `test/run.sh` and `test/run-dos.sh` prove COBOL under VM and DOS/VS under VM. The second
+  needs `vm/fetch-dos.sh` first (about 700 MB). They use
   their own fresh disks and port 3270, so stop the machine first.
 - The VM and DOS versions are later than 1973. We avoid features that did not exist yet.
+- The six VM system disks are type 3350, which came after 1973, because this VM is delivered
+  that way. All bank data goes on 3330 drives.
+- The disk packs, tapes and VM users' files exist only on this computer. Git holds the
+  tape catalogue and the print history, but not the tapes themselves.
 
 ## Open
 

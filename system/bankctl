@@ -1,41 +1,49 @@
 #!/usr/bin/env python3
 """The bank's machine room.
 
-  bankctl setup              check programs, fetch VM/370 and DOS/VS (once, about 900 MB)
+  bankctl setup              check programs, fetch VM/370 (once)
   bankctl start | stop       power on and IPL VM/370 | shut VM down and power off
+  bankctl start --all        the same with planned devices too, to try out the future network
   bankctl status             what is running, which terminals are in use
   bankctl terminal NAME      sit down at a terminal (needs x3270 or c3270)
   bankctl console [COMMAND]  open the machine's own console, or type one line on it
   bankctl read DECK USERID   put a card deck into the reader for a VM user
+  bankctl tape ...           tape library: new, mount, unmount, note; alone, it lists the tapes
   bankctl prints [PRINTER]   list what has been printed
   bankctl show PRINTER [N]   show print job N, or the latest
-  bankctl web                serve the print history to a browser (start does this too)
-  bankctl backup             copy the disks (machine must be off)
+  bankctl web                serve the system page and print history (start does this too)
+  bankctl backup             copy the disks and tapes (machine must be off)
 
 Devices are defined in system/config/machine.conf.
 """
 import configparser, csv, datetime as dt, html, http.server, json, os, re, select, shutil, signal, socket, subprocess, sys, time, urllib.parse
 from pathlib import Path
 SYS = Path(__file__).resolve().parent
-ROOT, WORK, BASE, DOS = SYS.parent, SYS / 'work', SYS / 'vm/work/machine/disks', SYS / 'vm/work/dos'
+ROOT, WORK, BASE = SYS.parent, SYS / 'work', SYS / 'vm/work/machine/disks'
 PRINTS = ROOT / 'runs/prints'
 SESSION, LOG = 'bank370', WORK / 'machine.log'
-VMDISKS = [('0141', 'vm3350-1.141.cckd', 'vm3350-1_1'), ('0241', 'vm3350-2.241.cckd', 'vm3350-2_1'), ('034F', 'vm3350-3.34f.cckd', 'vm3350-3_1'),
-           ('0440', 'vm3350-4.440.cckd', 'vm3350-4_1'), ('0540', 'vm3350-5.540.cckd', 'vm3350-5_1'), ('06F0', 'vm3350-6.6f0.cckd', 'vm3350-6_1')]
-DOSDISKS = ['DOSR34', 'PWRR34', 'VSAM01', 'OPTLB1', 'WORK01']
+TAPES, CATALOGUE = WORK / 'tapes', ROOT / 'sim/tapes/catalogue.csv'
+TAPE_HEAD = ['volume', 'last_written', 'contents', 'keep_until', 'location']
 
-def config():
+def sim_date(): return json.loads((ROOT / 'sim/clock.json').read_text())['date']
+def config(all_devices=False):
+    """The machine section and the devices: those installed by the simulated date, or all."""
     c = configparser.ConfigParser(inline_comment_prefixes=(';',)); c.optionxform = str
     c.read(SYS / 'config/machine.conf')
     dev = {}
-    for kind in ('terminals', 'printers', 'cards', 'tapes'):
+    for kind in ('controllers', 'terminals', 'printers', 'cards', 'tapes', 'disks'):
         for name, v in c[kind].items():
-            addr, typ, where = v.split(None, 2); cls = ''
-            if kind == 'printers': cls, where = where.split(None, 1)
+            addr, typ, since, parent, where = v.split(None, 4); cls = ''
+            if kind in ('printers', 'disks'): cls, where = where.split(None, 1)
             if not re.fullmatch(r'[A-Z][A-Z0-9]{0,7}', name): sys.exit(f'{name}: names are 1 to 8 capital letters and digits')
-            if addr in {d['addr'] for d in dev.values()}: sys.exit(f'{name}: address {addr} is used twice')
-            dev[name] = dict(kind=kind, addr=addr, type=typ, where=where, cls=cls)
-    return c['machine'], dev
+            dt.date.fromisoformat(since)
+            if addr != '-' and addr in {d['addr'] for d in dev.values()}: sys.exit(f'{name}: address {addr} is used twice')
+            if parent != 'CPU' and parent not in dev: sys.exit(f'{name}: its parent {parent} is not defined above it')
+            if parent != 'CPU' and since < dev[parent]['since']: sys.exit(f"{name}: installed before its parent {parent}")
+            dev[name] = dict(kind=kind, addr=addr, type=typ, since=since, parent=parent, where=where, cls=cls)
+    today = sim_date()
+    return c['machine'], {n: d for n, d in dev.items() if all_devices or powered_all() or d['since'] <= today}
+def powered_all(): return (WORK / 'all-devices').exists()
 
 def run(*a, **k): return subprocess.run(a, text=True, capture_output=True, **k)
 def alive(): return run('tmux', 'has-session', '-t', SESSION).returncode == 0
@@ -51,13 +59,19 @@ def wait_for(text, start, seconds):
         time.sleep(.25)
     return False
 
+def fetch(what, script):
+    print(f'Fetching {what} ...')
+    r = run(str(SYS / 'vm' / script))
+    if r.returncode:
+        hint = 'Docker Hub limits downloads per hour. Wait a while, or run "skopeo login docker.io", then repeat setup.' if 'toomanyrequests' in r.stderr else r.stderr[-600:]
+        sys.exit(f'Could not fetch {what}. {hint}')
+
 def setup():
     need = {'hercules': 'hercules', 'tmux': 'tmux', 'skopeo': 'skopeo', 'jq': 'jq', 'faketime': 'faketime'}
     missing = [p for x, p in need.items() if not shutil.which(x)]
     if missing: sys.exit('Missing programs. On Debian or Ubuntu:\n  sudo apt-get install ' + ' '.join(missing) + ' c3270 x3270')
     if not (shutil.which('x3270') or shutil.which('c3270')): print('Note: install x3270 or c3270 to use terminals on this computer.')
-    if not BASE.exists(): print('Fetching VM/370 ...'); subprocess.run([SYS / 'vm/fetch.sh'], check=True, stdout=subprocess.DEVNULL)
-    if not DOS.exists(): print('Fetching DOS/VS ...'); subprocess.run([SYS / 'vm/fetch-dos.sh'], check=True, stdout=subprocess.DEVNULL)
+    if not BASE.exists(): fetch('VM/370', 'fetch.sh')
     print('Ready. Next: ./system/bankctl start')
 
 def generate():
@@ -77,16 +91,27 @@ def generate():
         if d['kind'] == 'tapes': out.append(f"0{d['addr']} 3420 *")
         if d['type'] == '3505': (WORK / 'cards/empty').touch(); out.append(f"0{d['addr']} 3505 \"{WORK}/cards/empty\" ascii eof trunc")
         if d['type'] == '3525': out.append(f"0{d['addr']} 3525 \"{WORK}/cards/{n}.punched\" ascii")
-    for a, f, s in VMDISKS: out.append(f'{a} 3350 "{BASE / f}" ro sf="{WORK}/disks/{s}"')
-    for i, v in enumerate(DOSDISKS): out.append(f'073{i} 3350 "{DOS / v}.cckd" ro sf="{WORK}/disks/{v}_1"')
+    for d in dev.values():
+        if d['kind'] != 'disks': continue
+        if d['cls'].startswith('VM50-'):          # delivered system pack, read-only, our changes beside it
+            k = d['cls'][-1]
+            out.append(f"0{d['addr']} {d['type']} \"{next(BASE.glob(f'vm3350-{k}.*'))}\" ro sf=\"{WORK}/disks/vm3350-{k}_1\"")
+        else:                                     # the bank's own pack, formatted when first installed
+            pack = WORK / f"disks/{d['cls']}.{d['type']}"
+            if not pack.exists():
+                r = run('dasdinit', '-z', str(pack), d['type'], d['cls'])
+                if r.returncode: sys.exit(r.stdout + r.stderr)
+            out.append(f"0{d['addr']} {d['type']} \"{pack}\"")
     (WORK / 'hercules.cnf').write_text('\n'.join(out) + '\n')
     pr = [(d['addr'], d['cls']) for d in dev.values() if d['kind'] == 'printers']
     lines = ['pause 1', 'ipl 141', 'pause 7', '/enable all', 'pause 1', '/start 00c', 'pause 1', '/start 00d'] + [x for a, c in pr for x in ('pause 1', f'/start {a} class {c}')]
     (WORK / 'start.rc').write_text('\n'.join(lines) + '\n')
 
-def start():
+def start(everything=False):
     if alive(): sys.exit('The machine is already on.')
-    if not (BASE.exists() and DOS.exists()): sys.exit('Run ./system/bankctl setup first.')
+    WORK.mkdir(exist_ok=True)
+    (WORK / 'all-devices').touch() if everything else (WORK / 'all-devices').unlink(missing_ok=True)
+    if not BASE.exists(): sys.exit('Run ./system/bankctl setup first.')
     generate()
     m, _ = config()
     with socket.socket() as s:
@@ -94,7 +119,7 @@ def start():
         try: s.bind((m['listen'], int(m['terminal_port'])))
         except OSError as e: sys.exit(f"Terminal port {m['terminal_port']} is not free: {e}")
     if LOG.exists(): LOG.rename(WORK / 'machine.log.old')
-    date = json.loads((ROOT / 'sim/clock.json').read_text())['date']
+    date = sim_date()
     clock = '07:30:00'                             # never run time backwards on the same day
     last = re.findall(r'(?m)^(\d\d:\d\d:\d\d) ', (WORK / 'machine.log.old').read_text('latin-1')[-4000:]) if (WORK / 'machine.log.old').exists() else []
     if last and (WORK / 'last-date').exists() and (WORK / 'last-date').read_text() == date: clock = max(clock, last[-1])
@@ -104,7 +129,7 @@ def start():
     if not wait_for('Initialization complete', 0, 40): sys.exit(f'VM/370 did not start; see {LOG}')
     time.sleep(6)
     web_start()
-    print(f"VM/370 is up. Date on the machine: {date}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nPrint history: http://localhost:{m['web_port']}/")
+    print(f"VM/370 is up. Date on the machine: {date}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
 
 def stop():
     if alive():
@@ -125,6 +150,48 @@ def stop():
         except OSError: pass
         p.unlink()
 
+# ---- tape library ----
+def catalogue(): return {t['volume']: t for t in csv.DictReader(open(CATALOGUE))} if CATALOGUE.exists() else {}
+def save_catalogue(c):
+    CATALOGUE.parent.mkdir(parents=True, exist_ok=True)
+    with open(CATALOGUE, 'w', newline='') as f:
+        w = csv.DictWriter(f, TAPE_HEAD, lineterminator='\n'); w.writeheader(); w.writerows(c[k] for k in sorted(c))
+def drive(name):
+    tapes = {n: d for n, d in config()[1].items() if d['kind'] == 'tapes'}
+    if name not in tapes: sys.exit('Drives: ' + ' '.join(tapes))
+    if not alive(): sys.exit('The machine is off.')
+    return tapes[name]['addr']
+def load(addr, what):
+    n = LOG.stat().st_size; type_line(f'devinit {addr} {what}')
+    if not wait_for('HHCPN098I', n, 5): sys.exit('The drive did not take it; unmount or detach it in VM first:\n' + log(n))
+def tape(a):
+    c = catalogue(); TAPES.mkdir(parents=True, exist_ok=True)
+    if a[:1] == ['new'] and len(a) == 2 and a[1].isdigit():
+        for _ in range(int(a[1])):
+            v = f"B{1 + max([int(k[1:]) for k in c] or [0]):05d}"
+            r = run('hetinit', '-n', '-d', str(TAPES / f'{v}.het'))
+            if r.returncode: sys.exit(r.stdout + r.stderr)
+            c[v] = dict(zip(TAPE_HEAD, (v, '', 'scratch', '', 'Machine room')))
+        save_catalogue(c); print(len(c), 'tapes in the library')
+    elif a[:1] == ['mount'] and (len(a) == 3 or len(a) == 4 and a[3] == 'ring'):
+        n, v, ring = a[1].upper(), a[2].upper(), len(a) == 4
+        addr = drive(n)
+        if v not in c: sys.exit(f'{v} is not in the library')
+        if not (TAPES / f'{v}.het').exists(): sys.exit(f'{v} is in the catalogue, but the tape itself is missing')
+        if c[v]['location'] != 'Machine room': sys.exit(f"{v} is kept at {c[v]['location']}; fetch it first")
+        if ring and c[v]['keep_until'] >= sim_date(): sys.exit(f"{v} must be kept until {c[v]['keep_until']} ({c[v]['contents']}); it gets no write ring")
+        load(addr, f"tapes/{v}.het{'' if ring else ' noring'}")
+        if ring: c[v]['last_written'] = sim_date(); save_catalogue(c)
+        print(f"{v} is on {n} ({addr}), {'with write ring' if ring else 'read only'}")
+    elif a[:1] == ['unmount'] and len(a) == 2: load(drive(a[1].upper()), '*'); print('Drive', a[1].upper(), 'is empty')
+    elif a[:1] == ['note'] and len(a) == 5:
+        v = a[1].upper(); dt.date.fromisoformat(a[3])
+        if v not in c: sys.exit(f'{v} is not in the library')
+        c[v].update(contents=a[2], keep_until=a[3], location=a[4]); save_catalogue(c)
+    elif not a:
+        for t in c.values(): print(f"  {t['volume']}  {t['last_written'] or '-':10}  keep until {t['keep_until'] or '-':10}  {t['location']:18}{t['contents']}")
+    else: sys.exit('tape | tape new N | tape mount DRIVE VOLUME [ring] | tape unmount DRIVE | tape note VOLUME "CONTENTS" KEEP-UNTIL LOCATION')
+
 def in_use():
     """Terminal addresses with somebody sitting at them, from the machine log."""
     used = {}
@@ -135,8 +202,9 @@ def in_use():
 
 def status():
     m, dev = config(); used = in_use() if alive() else {}
-    print('Machine is', 'ON' if alive() else 'OFF')
+    print('Machine is', 'ON' if alive() else 'OFF', '- simulated date', sim_date())
     for n, d in dev.items():
+        if d['kind'] == 'controllers': continue
         x = 'in use from ' + used[d['addr']] if d['addr'] in used else f'{len(jobs(n))} print jobs' if d['kind'] == 'printers' else ''
         print(f"  {n:9}{d['addr']}  {d['type']}  {d['where']:48}{x}")
 
@@ -191,10 +259,10 @@ def jobs(name):
     p = PRINTS / name / 'index.csv'
     return list(csv.DictReader(open(p))) if p.exists() else []
 
-def printers(): return [n for n, d in config()[1].items() if d['kind'] == 'printers']
+def printers(): return [n for n, d in config(True)[1].items() if d['kind'] == 'printers']
 def prints(names):
     for n in names or printers():
-        print(n, config()[1].get(n, {}).get('where', ''))
+        print(n, config(True)[1].get(n, {}).get('where', ''))
         for j in jobs(n): print(f"  {j['job']:>5}  {j['machine_date']}  {j['pages']} pages, {j['lines']} lines")
 
 def paper(name, n):
@@ -216,25 +284,40 @@ def show(name, n=None):
     if not js: sys.exit(f'{name} has printed nothing yet')
     print(('\n' + '-' * 60 + ' page\n').join(paper(name, n or js[-1]['job'])))
 
-STYLE = '''body{font:15px/1.5 system-ui,sans-serif;margin:2rem;color:#222;background:#f4f4f1}a{color:#14532d}table{border-collapse:collapse;margin:0 0 2rem}
+STYLE = '''nav a{margin-right:1.5rem}body{font:15px/1.5 system-ui,sans-serif;margin:2rem;color:#222;background:#f4f4f1}a{color:#14532d}table{border-collapse:collapse;margin:0 0 2rem}
 td,th{padding:.3rem 1rem .3rem 0;text-align:left;border-bottom:1px solid #ccc}.sheet{background:#fff;padding:1rem 2rem;margin:0 0 1rem;border-inline:1px solid #ccc;overflow-x:auto;
 font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeating-linear-gradient(#fff 0 60px,#e4f1e4 60px 120px);background-position:0 1rem}'''
+NAV = '<nav><a href="/">System</a> <a href="/prints">Print history</a></nav>'
+TYPES = {'2821': 'control unit', '3830': 'disk control', '3803': 'tape control', '3272': 'cluster controller', '3271': 'cluster controller', '3705': 'communications controller',
+         'Line': 'leased line', 'Channel': 'channel', '1403': 'line printer', '3277': 'display terminal', '3505': 'card reader', '3525': 'card punch', '3420': 'tape drive', '3330': 'disk drive, 100 MB', '3350': 'disk drive'}
+def state():
+    """Everything the system page shows, as data."""
+    m, dev = config(True); today = sim_date(); on = alive(); used = in_use() if on else {}; up = powered_all()
+    out = []
+    for n, d in dev.items():
+        inst = d['since'] <= today
+        live = on and d['addr'] != '-' and (inst or up)
+        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], '')})
+    return dict(date=today, on=on, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
+
 class Web(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
+    def reply(self, data, kind='text/html; charset=utf-8'):
+        self.send_response(200); self.send_header('Content-Type', kind); self.send_header('Content-Length', str(len(data))); self.send_header('Cache-Control', 'no-store'); self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         part = [urllib.parse.unquote(x) for x in self.path.split('?')[0].strip('/').split('/') if x]
-        _, dev = config(); names = printers(); e = html.escape
-        if not part:
+        _, dev = config(True); names = printers(); e = html.escape
+        if not part: self.reply((SYS / 'system.html').read_bytes()); return
+        if part == ['state.json']: self.reply(json.dumps(state()).encode(), 'application/json'); return
+        if part == ['prints']:
             body = '<h1>Print history</h1>'
             for n in names:
                 rows = ''.join(f"<tr><td><a href='/{n}/{j['job']}'>Job {j['job']}</a><td>{e(j['machine_date'])}<td>{j['pages']}<td>{j['lines']}" for j in reversed(jobs(n)))
-                body += f"<h2>{n}</h2><p>{e(dev[n]['where'])} ({dev[n]['type']} at {dev[n]['addr']}, output class {dev[n]['cls']})</p>" + (f'<table><tr><th>Job<th>Date on the machine<th>Pages<th>Lines{rows}</table>' if rows else '<p>Nothing printed yet.</p>')
+                body += f"<h2 id={n}>{n}</h2><p>{e(dev[n]['where'])} ({dev[n]['type']} at {dev[n]['addr']}, output class {dev[n]['cls']}, from {dev[n]['since']})</p>" + (f'<table><tr><th>Job<th>Date on the machine<th>Pages<th>Lines{rows}</table>' if rows else '<p>Nothing printed yet.</p>')
         elif len(part) == 2 and part[0] in names and part[1].isdigit() and (PRINTS / part[0] / f'{int(part[1]):05d}.txt').exists():
-            sheets = paper(*part)
-            body = f'<p><a href="/">All printers</a></p><h1>{part[0]}, job {int(part[1])}</h1>' + ''.join(f'<div class=sheet>{e(s)}</div>' for s in sheets)
+            body = f'<h1>{part[0]}, job {int(part[1])}</h1>' + ''.join(f'<div class=sheet>{e(s)}</div>' for s in paper(*part))
         else: self.send_error(404); return
-        data = f'<!doctype html><meta charset=utf-8><title>Print history</title><style>{STYLE}</style>{body}'.encode()
-        self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data)
+        self.reply(f'<!doctype html><meta charset=utf-8><title>Print history</title><style>{STYLE}</style>{NAV}{body}'.encode())
 
 def web():
     m, _ = config(); http.server.ThreadingHTTPServer((m['listen'], int(m['web_port'])), Web).serve_forever()
@@ -244,17 +327,23 @@ def web_start():
 
 def backup():
     if alive(): sys.exit('Stop the machine first.')
-    t = WORK / 'backup' / time.strftime('%Y%m%d-%H%M%S'); shutil.copytree(WORK / 'disks', t); print('Disks copied to', t)
+    t = WORK / 'backup' / time.strftime('%Y%m%d-%H%M%S'); shutil.copytree(WORK / 'disks', t / 'disks')
+    if TAPES.exists(): shutil.copytree(TAPES, t / 'tapes')
+    print('Disks and tapes copied to', t)
 
 def main():
     a = sys.argv[1:]
     one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup}
-    if len(a) == 1 and a[0] in one: one[a[0]]()
+    if a == ['start', '--all']: start(True)
+    elif len(a) == 1 and a[0] in one: one[a[0]]()
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())
     elif a[:1] == ['console']: console(a[1:])
     elif a[:1] == ['read'] and len(a) == 3: read_deck(a[1], a[2].upper())
+    elif a[:1] == ['tape']: tape(a[1:])
     elif a[:1] == ['prints']: prints([x.upper() for x in a[1:]])
     elif a[:1] == ['show'] and len(a) in (2, 3): show(a[1].upper(), *a[2:])
     elif a[:1] == ['_spool']: spool(a[1])
     else: print(__doc__)
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    try: main(); sys.stdout.flush()
+    except BrokenPipeError: os._exit(0)             # output cut short by head or a pager

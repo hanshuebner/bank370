@@ -19,6 +19,8 @@
 | 15 | Hiring (1 Feb 1973) | Lead programmer and systems programmer may be hired before the board approves the machine |
 | 16 | Kessler (2 Mar 1973) | In charge of business customers for the project |
 | 17 | Machine room | Every device is configured individually; any terminal is reachable by tn3270; print history of all printers is kept |
+| 18 | Network | Grows with simulated time; all branch terminals and controllers shown on a system page |
+| 19 | Storage | Open quarter on 3330 disk, older postings on tape; two copies in two places ([plan](06-storage-and-backup.md)) |
 
 ## Assumptions made by the chief engineer
 

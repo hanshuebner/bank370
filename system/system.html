@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>System overview</title>
+<style>
+:root{--ink:#20261f;--soft:#5d665b;--line:#9aa397;--paper:#f4f4f1;--card:#fff;--on:#1d7a3e;--use:#b45309}
+*{box-sizing:border-box}body{margin:0;padding:1.5rem 2rem 4rem;background:var(--paper);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+nav a{margin-right:1.5rem;color:#14532d}h1{font-size:1.6rem;margin:.6rem 0 .2rem}h2{font-size:1.05rem;margin:2rem 0 .6rem}
+#facts{color:var(--soft);margin:0 0 1rem}.bar{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+select{font:inherit;padding:.2rem .4rem}.key span{margin-right:1.1rem;white-space:nowrap}
+.key i{display:inline-block;width:12px;height:12px;margin-right:.35rem;vertical-align:-1px;border:2px solid var(--line);background:var(--card)}
+.key i.live{border-color:var(--on)}.key i.use{border-color:var(--use);background:var(--use)}.key i.plan{border-style:dashed;opacity:.6}.key i.shown{border-color:var(--line);background:#e4e7e1}
+.cpu{border:3px solid var(--ink);background:var(--card);padding:.7rem 1rem;display:inline-block;min-width:280px}.cpu b{font-size:1.15rem}
+ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}ul.tree ul{margin-left:1.4rem;border-left:2px solid var(--line);padding-top:.5rem}
+ul.tree ul>li{position:relative;padding:0 0 .5rem 1.4rem}ul.tree ul>li:before{content:"";position:absolute;left:0;top:1.25rem;width:1.4rem;border-top:2px solid var(--line)}
+ul.tree ul>li:last-child:after{content:"";position:absolute;left:-2px;top:calc(1.25rem + 2px);bottom:0;width:2px;background:var(--paper)}
+ul.tree ul.leaves{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:0 0 0 0;padding:.5rem 0 .2rem 1.4rem}ul.tree ul.leaves>li{padding:0}ul.tree ul.leaves>li:before,ul.tree ul.leaves>li:after{display:none}
+.box{display:inline-block;border:2px solid var(--line);background:#e4e7e1;padding:.35rem .7rem;min-width:170px;vertical-align:top;color:inherit;text-decoration:none}
+.box small{display:block;color:var(--soft)}.dev{background:var(--card);width:205px;min-height:100%}.dev.live{border-color:var(--on)}.dev.use{border-color:var(--use);box-shadow:inset 5px 0 0 var(--use)}
+.plan{border-style:dashed;opacity:.62}.dev.live.plan{opacity:1}a.box:hover{background:#eef5ee}
+code{background:#e4e7e1;padding:.1rem .3rem}
+</style>
+<nav><a href="/">System</a> <a href="/prints">Print history</a></nav>
+<h1>Ebersbrücker Bank AG, computer system</h1>
+<p id="facts" aria-live="polite">Loading…</p>
+<div class="bar"><label>Show the system as of <select id="when"></select></label>
+<div class="key"><span><i class="live"></i>switched on</span><span><i class="use"></i>somebody is connected</span><span><i></i>installed, off</span><span><i class="shown"></i>shown only, not emulated</span><span><i class="plan"></i>planned</span></div></div>
+<div id="system"></div>
+<p>To sit at a terminal: <code id="how">./system/bankctl terminal NAME</code></p>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=s=>s.split('-').reverse().map((x,i)=>i<2?+x:x).join('.');
+let chosen='',old='';
+function box(d,at){
+  const plan=d.since>at,ctl=d.kind==='controllers';
+  const c=['box',ctl?'':'dev',plan?'plan':'',d.live?'live':'',d.user?'use':''].join(' ');
+  const l2=ctl?`${/^\d/.test(d.type)?d.type+' ':''}${d.what}`:`${d.type} ${d.what}, ${d.addr}`;
+  let l3=plan?'from '+day(d.since):d.user?'in use from '+esc(d.user):d.kind==='printers'?`class ${d.cls}, ${d.jobs} print job${d.jobs===1?'':'s'}`:d.kind==='disks'?'volume '+esc(d.cls):'';
+  const inner=`<b>${d.name}</b><small>${esc(l2)}</small><small>${esc(d.where)}</small>${l3?`<small>${l3}</small>`:''}`;
+  return d.kind==='printers'?`<a class="${c}" href="/prints#${d.name}">${inner}</a>`:`<div class="${c}">${inner}</div>`;
+}
+function branch(parent,s,at){
+  const kids=s.devices.filter(d=>d.parent===parent),ctl=kids.filter(d=>d.kind==='controllers'),dev=kids.filter(d=>d.kind!=='controllers');
+  let h=dev.length?`<ul class="leaves">${dev.map(d=>`<li>${box(d,at)}</li>`).join('')}</ul>`:'';
+  if(ctl.length)h+=`<ul>${ctl.map(d=>`<li>${box(d,at)}${branch(d.name,s,at)}</li>`).join('')}</ul>`;
+  return h;
+}
+function draw(s){
+  const dates=[...new Set(s.devices.map(d=>d.since).filter(x=>x>s.date))].sort();
+  const opts=`<option value="">today, ${day(s.date)}</option>`+dates.map(x=>`<option value="${x}">${day(x)} (plan)</option>`).join('');
+  if($('when').dataset.o!==opts){$('when').innerHTML=opts;$('when').dataset.o=opts;$('when').value=dates.includes(chosen)?chosen:chosen='';}
+  const at=chosen||s.date,t=s.devices.filter(d=>d.kind==='terminals');
+  $('facts').textContent=`Simulated date ${day(s.date)}. The machine is ${s.on?'on':'off'}${s.on&&s.all?', with planned devices switched on for a trial':''}. ${t.filter(d=>d.since<=at).length} of ${t.length} terminals installed${chosen?' by '+day(at):''}, ${t.filter(d=>d.user).length} in use.`;
+  $('system').innerHTML=`<ul class="tree"><li><div class="cpu"><b>IBM System/370 Model 145</b><br>${at<s.own?'Rented time at IBM\'s data centre. Our own machine is planned for '+day(s.own)+'.':'Machine room, Marktplatz'}<br>VM/370</div>${branch('CPU',s,at)}</li></ul>`;
+}
+let last=null;
+async function load(){try{const x=await(await fetch('/state.json')).text();if(x!==old){old=x;last=JSON.parse(x);draw(last)}}catch{$('facts').textContent='The machine room does not answer. Start it with ./system/bankctl start';old=''}}
+$('when').onchange=e=>{chosen=e.target.value;if(last)draw(last)};
+load();setInterval(load,3000);
+</script>
+</html>
