@@ -1,6 +1,6 @@
 # Framework and draft plan
 
-Draft 2. Follows the decisions in [05-decisions.md](05-decisions.md).
+Draft 3. Follows the decisions in [05-decisions.md](05-decisions.md).
 
 ## How simulated time works
 
@@ -59,7 +59,7 @@ used for the simulation itself and for running the emulator.
 
 | Area | Direction |
 |---|---|
-| Machine | System/370 Model 135 or 145, disks, tapes, line printer, card reader and punch |
+| Machine | System/370 Model 145, disks, tapes, line printer, card reader and punch |
 | Control program | VM/370 |
 | Production | A DOS guest running the bank's batch work |
 | Test | A second DOS guest with copied data |
@@ -86,8 +86,8 @@ This is a rolling plan with no fixed end. Near phases are firm, later ones are i
 | 0. Study | Jan-Jul 1973 | Survey procedures, build the paper bank's data, board proposal, order machine, begin hiring | Paper bank: any customer's ledger card |
 | 1. Preparation | Aug 1973-Jan 1974 | Machine room, training, account numbers and forms, first programs on rented machine time | First program compiles and prints |
 | 2. Installation | Feb-Apr 1974 | VM, production and test guests, operating procedures, backup | Start the machine; test runs beside production |
-| 3. Savings | May-Dec 1974 | Conversion, parallel run, cutover in October, year-end interest | Interest for 19,000 accounts, compared with a hand-checked sample |
-| 4. Current accounts | Jan-Sep 1975 | Transfers, standing orders, direct debits, overdrafts, statements | A month-end day: 16,000 postings to finished statements |
+| 3. Savings | May-Dec 1974 | Conversion, parallel run, cutover in October, year-end interest | Interest for 52,000 accounts, compared with a hand-checked sample |
+| 4. Current accounts | Jan-Sep 1975 | Transfers, standing orders, direct debits, overdrafts, statements | A month-end day: 52,000 postings to finished statements |
 | 5. Loans and ledger | Oct 1975-May 1976 | Personal loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
 | 6. Tellers online | From Jun 1976 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
 | 7. Services | When capacity allows | Payroll and billing for local firms | A local firm's payroll run |
@@ -105,11 +105,11 @@ Each demonstration is a prepared run with listings. Then you take over the termi
 
 | Risk | Response |
 |---|---|
-| Cost takes about two thirds of profit | Stepwise hiring; monthly budget report; sell services later |
-| Board or Audit Association prefers a joint computing centre | Honest comparison in the board proposal |
+| Cost takes about 1.7 million DM a year | Stepwise hiring; monthly budget report; sell services later |
+| Keying 26,000 postings a day becomes the bottleneck | Data entry pool; study machine-readable forms and wage tapes early |
 | Works Council objects | Early consultation, no-layoff policy |
 | VM/370 is barely a year old at installation | DOS can run on the bare machine if VM fails |
-| Only one systems programmer | Written procedures; train a second person |
+| Only two systems programmers | Written procedures; neither works alone on anything |
 | One machine, no spare | Daily backup; standby agreement with another installation |
 | Dirty paper records | Clean up names and account numbers before conversion |
 | Period software missing or unusable | Prove the three points above first |

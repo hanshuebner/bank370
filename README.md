@@ -1,6 +1,6 @@
 # sixties-bank
 
-A simulation of a small-city West German retail bank that moves from paper ledgers to its
+A simulation of a West German regional retail bank that moves from paper ledgers to its
 first computer, an IBM mainframe running VM. The bank, its people and its
 customers are fictional. The software is real and has to run on an emulated
 mainframe (Hercules).
@@ -13,4 +13,4 @@ mainframe (Hercules).
 | [docs/04-framework-and-plan.md](docs/04-framework-and-plan.md) | How time and records work, technical direction, phases, demonstrations |
 | [docs/05-decisions.md](docs/05-decisions.md) | What the director has decided, and assumptions still open to objection |
 
-**Status: draft 2.** The framework is decided. The simulation has not started yet.
+**Status: draft 3.** The framework is decided. The simulation has not started yet.

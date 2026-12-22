@@ -13,7 +13,7 @@ project starts on Tuesday, 2 January 1973, with 1968-1972 written as background.
 
 ## The options considered
 
-**A. Start in January 1973 with VM/370 on a Model 135 (chosen).** VM/370 has just
+**A. Start in January 1973 with VM/370 on a Model 145 (chosen).** VM/370 has just
 become available, so the bank can choose it from the start. It orders the machine
 in spring 1973 and we assume delivery in early 1974. The bank still feels like the
 1960s inside, because nothing has changed since then.
@@ -22,7 +22,7 @@ in spring 1973 and we assume delivery in early 1974. The bank still feels like t
 
 - *Cost.* A 1968 US government comparison put a Model 67 configuration at $66,951
   a month [5], or about $0.8 million a year. At the 4 DM per dollar of 1968 that is
-  3.2 million DM, twice the bank's yearly profit before tax.
+  3.2 million DM, half of the bank's yearly profit before tax.
 - *Emulation.* The Hercules FAQ (version 3.07) states that the Model 67's virtual
   memory mode is not emulated [6]. We have not established whether a newer or
   modified version does.
@@ -31,36 +31,34 @@ in spring 1973 and we assume delivery in early 1974. The bank still feels like t
 on study, forms and a smaller System/360, then moves to VM/370. This keeps your
 decade, but adds a conversion and drops VM from the opening years.
 
-## Is a Model 135 affordable?
+## Is the machine affordable?
 
-Yes, but only just. A published 1971 US configuration with 98K of memory, disk and
-printer rented for about $10,300 a month [7]. VM needs more memory, so we assume
-$15,000, converted at 3.20 DM per dollar to 48,000 DM a month. Both the rental and
-the exchange rate are working assumptions. IBM Deutschland's real prices may differ.
+Yes. The larger bank needs more than the smallest machine, so we plan a **Model
+145**. For orientation, a published 1971 US configuration of the smaller Model 135
+with 98K of memory, disk and printer rented for about $10,300 a month [7]. For a
+Model 145 with enough memory for VM and more disks we assume $25,000, or 80,000 DM
+at 3.20 DM per dollar. Both figures are working assumptions, not quoted prices.
 
 | Yearly cost at full size, estimated | DM |
 |---|---:|
-| Machine rental at 48,000 DM a month | 576,000 |
-| 17 EDV staff at an average of 28,000 DM | 476,000 |
-| **Total** | **1,052,000** |
+| Machine at 80,000 DM a month | 960,000 |
+| 26 EDV staff at an average of 28,000 DM | 728,000 |
+| **Total** | **1,688,000** |
 
-Profit before tax would fall from 1.6 to about 0.55 million DM. This ignores the
-eight transferred staff whose old posts may not be refilled, and one-time costs
-such as the machine room. Members would still get a dividend, but a bad loan year
-could wipe out the rest. **Decided by the director: accept the lower profit now and
-sell computer services to local firms later.**
+Profit before tax would fall from 6.0 to about 4.3 million DM, before one-time costs
+such as the machine room and before any savings in bookkeeping. **Decided by the
+director: accept the lower profit now and sell computer services to local firms
+later.**
 
 In 1973 the cost is mostly salaries, because the machine arrives only in early 1974.
+The table assumes rental. Whether to rent or purchase is a choice for the board proposal.
 
-## Would a Volksbank buy its own mainframe?
+## Would this bank buy its own mainframe?
 
-This would be unusual. Cooperative banks pooled their computing: a joint
-bookkeeping centre in Cologne dates from 1964 [8]. The Audit Association and the
-Supervisory Board will ask why we do not simply join one.
-
-Our answer: control over products and timing, same-day results, and a later
-business serving local firms. It is an expensive choice and the board proposal has
-to defend it honestly.
+Yes. A small cooperative bank would more likely have joined a shared centre: one in
+Cologne dates from 1964 [8]. That is why the bank was changed to an independent
+regional bank with 600 million DM in assets. What is unusual about it now is only
+that it starts so late.
 
 ## Is "only one mainframe" a good reason for VM?
 
