@@ -35,6 +35,7 @@
 | 31 | Guests at the counter screen | One visitor's number for all, printed next to the terminal; all accounts are invented |
 | 32 | Financial questions (3 Sep 1973) | Decided by the chief engineer on the director's behalf; the bank must stay viable |
 | 33 | Savings rate (3 Sep 1973) | 5.5% for all from 1 October 1973, business loans and overdrafts one percent dearer ([paper](../papers/1973-08-31-savings-rate.md)). Replaces the rate in 28 |
+| 34 | Conversion (12 Oct 1973) | Balances of 31 December 1973 plus every posting since; no interest by hand enters the machine ([plan](../papers/1973-10-12-conversion.md)) |
 
 ## Assumptions made by the chief engineer
 
