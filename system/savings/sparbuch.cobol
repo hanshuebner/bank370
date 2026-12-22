@@ -28,7 +28,10 @@
            02  P-ART           PICTURE X.
            02  P-BETRAG        PICTURE 9(7)V99.
            02  P-BELEG         PICTURE X(6).
-           02  P-DATUM         PICTURE X(6).
+           02  P-DATUM.
+               03  P-TT        PICTURE 99.
+               03  P-MM        PICTURE 99.
+               03  P-JJ        PICTURE 99.
            02  FILLER          PICTURE X(50).
        FD  NEUDAT  LABEL RECORDS ARE OMITTED
            RECORDING MODE IS F  DATA RECORD IS NSATZ.
@@ -53,6 +56,8 @@
        77  EIN-SUMME       PICTURE S9(11)V99 COMPUTATIONAL-3 VALUE ZERO.
        77  AUS-SUMME       PICTURE S9(11)V99 COMPUTATIONAL-3 VALUE ZERO.
        77  DIFFERENZ       PICTURE S9(11)V99 COMPUTATIONAL-3 VALUE ZERO.
+       77  TAG             PICTURE S9(5) COMPUTATIONAL-3 VALUE ZERO.
+       77  ABSTAND         PICTURE S9(5) COMPUTATIONAL-3 VALUE ZERO.
        77  FREIGRENZE      PICTURE S9(7)V99 COMPUTATIONAL-3 VALUE 2000.
        01  KONTO.
            02  K-NUMMER        PICTURE X(8).
@@ -61,7 +66,9 @@
            02  K-SALDO         PICTURE S9(9)V99.
            02  K-ABGEHOBEN     PICTURE S9(7)V99.
            02  K-DATUM         PICTURE X(6).
-           02  FILLER          PICTURE X(38).
+           02  K-ABTAG         PICTURE S9(3).
+           02  K-ZINSZAHL      PICTURE S9(11)V99.
+           02  FILLER          PICTURE X(22).
        01  STELLEN.
            02  STELLE OCCURS 15 TIMES.
                03  S-EIN       PICTURE S9(9)V99 COMPUTATIONAL-3.
@@ -129,6 +136,15 @@
                MOVE '*** BETRAG UNGUELTIG' TO Z-TEXT
                PERFORM ABWEISEN
                GO TO NAECHSTER.
+           IF P-DATUM NOT NUMERIC OR P-TT LESS 1 OR P-TT GREATER 31
+               OR P-MM LESS 1 OR P-MM GREATER 12
+               MOVE '*** DATUM UNGUELTIG' TO Z-TEXT
+               PERFORM ABWEISEN
+               GO TO NAECHSTER.
+      *    ZINSTAGE: JEDER MONAT HAT 30, DAS JAHR 360 TAGE.
+           MOVE P-TT TO TAG.
+           IF TAG = 31 MOVE 30 TO TAG.
+           COMPUTE TAG = TAG + (P-MM - 1) * 30.
            IF P-ART = 'E' GO TO EINZAHLUNG.
            IF P-ART = 'A' GO TO AUSZAHLUNG.
            MOVE '*** ART UNGUELTIG' TO Z-TEXT.
@@ -136,6 +152,8 @@
            GO TO NAECHSTER.
        EINZAHLUNG.
            ADD P-BETRAG TO K-SALDO EIN-SUMME S-EIN (K-STELLE).
+      *    VERZINST VOM TAG NACH DER EINZAHLUNG BIS JAHRESENDE.
+           COMPUTE K-ZINSZAHL = K-ZINSZAHL + P-BETRAG * (360 - TAG).
            ADD 1 TO N-EIN.
            MOVE P-BETRAG TO Z-EIN.
            GO TO GEBUCHT.
@@ -144,12 +162,19 @@
                MOVE '*** GUTHABEN REICHT NICHT' TO Z-TEXT
                PERFORM ABWEISEN
                GO TO NAECHSTER.
+      *    2.000 DM IN 30 ZINSTAGEN SIND OHNE KUENDIGUNG FREI.
+           COMPUTE ABSTAND = TAG - K-ABTAG.
+           IF K-ABGEHOBEN = ZERO OR ABSTAND NOT LESS 30
+               MOVE ZERO TO K-ABGEHOBEN
+               MOVE TAG TO K-ABTAG.
            IF K-ABGEHOBEN + P-BETRAG GREATER FREIGRENZE
                MOVE '*** UEBER 2.000 DM - KUENDIGUNG PRUEFEN' TO Z-TEXT
                PERFORM ABWEISEN
                GO TO NAECHSTER.
            SUBTRACT P-BETRAG FROM K-SALDO.
            ADD P-BETRAG TO K-ABGEHOBEN AUS-SUMME S-AUS (K-STELLE).
+      *    VERZINST BIS ZUM TAG VOR DER AUSZAHLUNG.
+           COMPUTE K-ZINSZAHL = K-ZINSZAHL - P-BETRAG * (361 - TAG).
            ADD 1 TO N-AUS.
            MOVE P-BETRAG TO Z-AUS.
        GEBUCHT.

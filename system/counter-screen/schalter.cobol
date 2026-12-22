@@ -1,7 +1,8 @@
        IDENTIFICATION DIVISION.
        PROGRAM-ID. SCHALTER.
        REMARKS. KONTOAUSKUNFT FUER DEN SCHALTER ALS FORMULAR.
-                BILD ZEIGT DAS FORMULAR UND LIEST VON DER PLATTE.
+                BILD BEDIENT VIER PLAETZE, LIEST VON DER PLATTE
+                UND FUEHRT DAS PROTOKOLL FUER DIE REVISION.
        ENVIRONMENT DIVISION.
        CONFIGURATION SECTION.
        SOURCE-COMPUTER. IBM-360.
@@ -23,11 +24,39 @@
        77  SUMME           PICTURE S9(5) COMPUTATIONAL-3.
        77  QUOTIENT        PICTURE S9(5) COMPUTATIONAL-3.
        77  REST            PICTURE S9(5) COMPUTATIONAL-3.
+       77  P               PICTURE S9(4) COMPUTATIONAL.
+       77  MITARBEITER     PICTURE S9(4) COMPUTATIONAL VALUE ZERO.
+       01  PLAETZE.
+           02  PLATZ OCCURS 4 TIMES.
+               03  P-PERS      PICTURE X(4).
+               03  P-FEHLER    PICTURE S9(3) COMPUTATIONAL-3.
+       01  PERSONAL.
+           02  PERSON OCCURS 300 TIMES.
+               03  M-PERS      PICTURE X(4).
+               03  M-KODE      PICTURE X(6).
+       01  NOTIZ.
+           02  N-DATUM     PICTURE X(8).
+           02  FILLER      PICTURE X VALUE SPACE.
+           02  N-ZEIT      PICTURE 9(6).
+           02  FILLER      PICTURE X VALUE SPACE.
+           02  N-PLATZ     PICTURE 9.
+           02  FILLER      PICTURE X VALUE SPACE.
+           02  N-PERS      PICTURE X(4).
+           02  FILLER      PICTURE X VALUE SPACE.
+           02  N-KONTO     PICTURE X(8).
+           02  FILLER      PICTURE X VALUE SPACE.
+           02  N-WAS       PICTURE X(20).
+           02  FILLER      PICTURE X(28) VALUE SPACES.
        01  FORMULAR.
+           02  F-PLATZ     PICTURE S9(4) COMPUTATIONAL.
            02  F-TASTE     PICTURE X.
+           02  F-MASKE     PICTURE X.
+           02  F-EPERS     PICTURE X(4).
+           02  F-EKODE     PICTURE X(6).
            02  F-NUMMER.
                03  ZIFFER  PICTURE 9 OCCURS 8 TIMES.
            02  F-STAND     PICTURE X(10).
+           02  F-PERS      PICTURE X(4).
            02  F-ANTWORT.
                03  F-KONTO     PICTURE X(8).
                03  F-NAME      PICTURE X(23).
@@ -52,6 +81,10 @@
            02  V-ANZAHL2   PICTURE 9(6).
            02  V-GRENZE    PICTURE X(8).
            02  FILLER      PICTURE X(42).
+       01  PSATZ REDEFINES SATZ.
+           02  X-PERS      PICTURE X(4).
+           02  X-KODE      PICTURE X(6).
+           02  FILLER      PICTURE X(70).
        PROCEDURE DIVISION.
        ANFANG.
            MOVE 1 TO DATEI SATZNR.
@@ -61,21 +94,99 @@
            MOVE V-ANZAHL1 TO ANZAHL1.
            MOVE V-ANZAHL2 TO ANZAHL2.
            MOVE V-GRENZE TO GRENZE.
-       NEUER-ANRUF.
-           MOVE SPACES TO F-ANTWORT.
-           MOVE 'BITTE KONTONUMMER EINGEBEN' TO F-MELDUNG.
-       ZEIGEN.
+           MOVE 3 TO DATEI.
+           MOVE 1 TO SATZNR.
+       PERSONAL-LADEN.
+           CALL 'LIES' USING DATEI SATZNR SATZ KODE.
+           IF KODE = ZERO AND SATZNR LESS 301
+               MOVE X-PERS TO M-PERS (SATZNR)
+               MOVE X-KODE TO M-KODE (SATZNR)
+               MOVE SATZNR TO MITARBEITER
+               ADD 1 TO SATZNR
+               GO TO PERSONAL-LADEN.
+           PERFORM RAEUMEN VARYING P FROM 1 BY 1 UNTIL P GREATER 4.
+           MOVE ZERO TO F-PLATZ.
+      *    JEDES EREIGNIS KOMMT HIER AN, VON WELCHEM PLATZ AUCH IMMER.
+       WARTEN.
            CALL 'DIALOG' USING FORMULAR.
-           IF F-TASTE = '3'
-               CALL 'TRENNE'
-               GO TO NEUER-ANRUF.
-           IF F-TASTE NOT = 'E' GO TO NEUER-ANRUF.
-           IF F-NUMMER = SPACES GO TO NEUER-ANRUF.
+           MOVE F-PLATZ TO P.
            MOVE SPACES TO F-ANTWORT.
+           IF F-TASTE = 'N'
+               PERFORM RAEUMEN
+               GO TO ANMELDUNG-ZEIGEN.
+           IF F-TASTE = '3' GO TO FREIGEBEN.
+           IF P-PERS (P) = SPACES GO TO ANMELDEN.
+           MOVE 'K' TO F-MASKE.
+           MOVE P-PERS (P) TO F-PERS.
+           IF F-TASTE = 'E' GO TO AUSKUNFT.
+       LEERES-FORMULAR.
+           MOVE 'BITTE KONTONUMMER EINGEBEN' TO F-MELDUNG.
+           GO TO WARTEN.
+       RAEUMEN.
+           MOVE SPACES TO P-PERS (P).
+           MOVE ZERO TO P-FEHLER (P).
+       FREIGEBEN.
+           IF P-PERS (P) NOT = SPACES
+               MOVE 'ABMELDUNG' TO N-WAS
+               MOVE P-PERS (P) TO N-PERS
+               MOVE SPACES TO N-KONTO
+               PERFORM NOTIEREN.
+           PERFORM RAEUMEN.
+           CALL 'TRENNE' USING FORMULAR.
+           MOVE ZERO TO F-PLATZ.
+           GO TO WARTEN.
+       ANMELDUNG-ZEIGEN.
+           MOVE 'A' TO F-MASKE.
+           MOVE 'BITTE ANMELDEN' TO F-MELDUNG.
+           GO TO WARTEN.
+       ANMELDEN.
+           IF F-TASTE NOT = 'E' OR F-EPERS = SPACES
+               GO TO ANMELDUNG-ZEIGEN.
+           MOVE 1 TO I.
+       MITARBEITER-SUCHEN.
+           IF I NOT GREATER MITARBEITER
+               IF F-EPERS NOT = M-PERS (I)
+                   ADD 1 TO I
+                   GO TO MITARBEITER-SUCHEN.
+           MOVE F-EPERS TO N-PERS.
+           MOVE SPACES TO N-KONTO.
+           IF I GREATER MITARBEITER GO TO ANMELDUNG-FALSCH.
+           IF F-EKODE NOT = M-KODE (I) GO TO ANMELDUNG-FALSCH.
+           MOVE 'ANMELDUNG' TO N-WAS.
+           PERFORM NOTIEREN.
+           IF KODE NOT = ZERO GO TO PROTOKOLL-GESTOERT.
+           MOVE F-EPERS TO P-PERS (P) F-PERS.
+           MOVE ZERO TO P-FEHLER (P).
+           MOVE 'K' TO F-MASKE.
+           GO TO LEERES-FORMULAR.
+       ANMELDUNG-FALSCH.
+           MOVE 'ANMELDUNG FALSCH' TO N-WAS.
+           PERFORM NOTIEREN.
+           ADD 1 TO P-FEHLER (P).
+           IF P-FEHLER (P) GREATER 2 GO TO FREIGEBEN.
+           MOVE 'A' TO F-MASKE.
+           MOVE 'PERSONALNUMMER ODER GEHEIMZAHL FALSCH' TO F-MELDUNG.
+           GO TO WARTEN.
+       PROTOKOLL-GESTOERT.
+           PERFORM RAEUMEN.
+           MOVE SPACES TO F-ANTWORT.
+           MOVE 'A' TO F-MASKE.
+           MOVE 'KEIN PROTOKOLL, KEINE AUSKUNFT - BITTE EDV RUFEN'
+               TO F-MELDUNG.
+           GO TO WARTEN.
+       NOTIEREN.
+           MOVE CURRENT-DATE TO N-DATUM.
+           MOVE TIME-OF-DAY TO N-ZEIT.
+           MOVE P TO N-PLATZ.
+           CALL 'NOTIERE' USING NOTIZ KODE.
+       AUSKUNFT.
+           IF F-NUMMER = SPACES GO TO LEERES-FORMULAR.
+           MOVE P-PERS (P) TO N-PERS.
+           MOVE F-NUMMER TO N-KONTO.
            MOVE F-NUMMER TO F-KONTO.
            IF F-NUMMER NOT NUMERIC
                MOVE 'BITTE ACHT ZIFFERN EINGEBEN' TO F-MELDUNG
-               GO TO ZEIGEN.
+               GO TO WARTEN.
            MOVE ZERO TO SUMME.
            PERFORM ADDIEREN VARYING I FROM 1 BY 1 UNTIL I GREATER 7.
            DIVIDE 11 INTO SUMME GIVING QUOTIENT.
@@ -84,7 +195,10 @@
            IF REST NOT = ZIFFER (8)
                MOVE 'PRUEFZIFFER FALSCH - BITTE NUMMER VERGLEICHEN'
                    TO F-MELDUNG
-               GO TO ZEIGEN.
+               GO TO WARTEN.
+           MOVE 'AUSKUNFT' TO N-WAS.
+           PERFORM NOTIEREN.
+           IF KODE NOT = ZERO GO TO PROTOKOLL-GESTOERT.
            MOVE 1 TO DATEI.
            MOVE 2 TO UNTEN.
            MOVE ANZAHL1 TO OBEN.
@@ -95,13 +209,13 @@
        SUCHEN.
            IF UNTEN GREATER OBEN
                MOVE 'KEIN OFFENES KONTO MIT DIESER NUMMER' TO F-MELDUNG
-               GO TO ZEIGEN.
+               GO TO WARTEN.
            COMPUTE SATZNR = (UNTEN + OBEN) / 2.
            CALL 'LIES' USING DATEI SATZNR SATZ KODE.
            IF KODE NOT = ZERO
                MOVE 'LESEFEHLER AUF DER PLATTE - BITTE EDV RUFEN'
                    TO F-MELDUNG
-               GO TO ZEIGEN.
+               GO TO WARTEN.
            IF K-NUMMER LESS F-NUMMER
                COMPUTE UNTEN = SATZNR + 1
                GO TO SUCHEN.
@@ -114,7 +228,7 @@
            MOVE K-STELLE TO F-STELLE.
            MOVE K-ALT TO F-ALT.
            MOVE K-SALDO TO F-SALDO.
-           GO TO ZEIGEN.
+           GO TO WARTEN.
        ADDIEREN.
            COMPUTE GEWICHT = 9 - I.
            COMPUTE SUMME = SUMME + ZIFFER (I) * GEWICHT.

@@ -1,12 +1,16 @@
-* BILD - BILDSCHIRMFORMULAR UND PLATTENZUGRIFF FUER SCHALTER
-* 
-* CALL 'DIALOG' USING FORMULAR  ZEIGT DAS FORMULAR AM BILDSCHIRM 0C0
-*    UND WARTET, BIS DER ANGESTELLTE EINE TASTE DRUECKT.
-* CALL 'TRENNE'                 GIBT DEN BILDSCHIRM FREI.
-* CALL 'LIES' USING DATEI NUMMER SATZ CODE
-*    LIEST EINEN SATZ AUS KONTEN1 ODER KONTEN2 NACH SEINER NUMMER.
+* BILD - BILDSCHIRMSTEUERUNG FUER DEN SCHALTER, VIER PLAETZE
+*
+* CALL 'DIALOG' USING FORMULAR
+*    PLATZ = 1 BIS 4: ZEIGT DORT DAS FORMULAR. PLATZ = 0: ZEIGT NICHTS.
+*    WARTET DANN, BIS AN IRGENDEINEM PLATZ ETWAS GESCHIEHT, UND
+*    MELDET PLATZ, TASTE UND EINGABE ZURUECK. TASTE: E = EINGABE,
+*    3 = PF3, L = ANDERE TASTE, N = NEUER ANRUF.
+* CALL 'TRENNE' USING FORMULAR      GIBT DEN PLATZ FREI.
+* CALL 'LIES' USING DATEI NUMMER SATZ KODE
+*    LIEST EINEN SATZ: 1 = KONTEN1, 2 = KONTEN2, 3 = PERSONAL.
+* CALL 'NOTIERE' USING SATZ KODE    SCHREIBT EINEN SATZ INS PROTOKOLL.
 BILD     CSECT
-         ENTRY DIALOG,TRENNE,LIES
+         ENTRY DIALOG,TRENNE,LIES,NOTIERE
          USING *,15
 DIALOG   STM   14,12,12(13)
          LA    12,DIALOG
@@ -16,6 +20,23 @@ DIALOG   STM   14,12,12(13)
          LA    13,SAVE
          L     8,0(1)                    R8 = FORMULAR IN COBOL
          USING FORMULAR,8
+         CLI   BEREIT,C'J'
+         BE    SPERREN
+         MVI   BEREIT,C'J'               EINMAL BEI CMS ANMELDEN
+         HNDINT SET,(TRM0,MERKEN,0C0,ASAP)
+         HNDINT SET,(TRM1,MERKEN,0C1,ASAP)
+         HNDINT SET,(TRM2,MERKEN,0C2,ASAP)
+         HNDINT SET,(TRM3,MERKEN,0C3,ASAP)
+SPERREN  SSM   =X'00'                    KEINE UNTERBRECHUNGEN
+         SPKA  0                         SCHLUESSEL 0
+         MVC   OLDNEW,120
+         MVC   120(8),NEWPSW
+         LH    6,F@PLATZ
+         LTR   6,6
+         BZ    WARTEN
+         LA    6,X'BF'(6)                PLATZ 1 = ADRESSE 0C0
+         CLI   F@MASKE,C'A'
+         BE    ANMELD
          MVC   S@STAND,F@STAND
          MVC   S@KONTO,F@KONTO
          MVC   S@NAME,F@NAME
@@ -25,50 +46,98 @@ DIALOG   STM   14,12,12(13)
          MVC   S@ALT,F@ALT
          MVC   S@SALDO,F@SALDO
          MVC   S@MELD,F@MELD
-         MVC   F@NUMMER,=CL8' '
-         LA    6,X'0C0'                  ADRESSE DES BILDSCHIRMS
-         SSM   =X'00'                    KEINE UNTERBRECHUNGEN
-         SPKA  0                         SCHLUESSEL 0
-         MVC   OLDNEW,120
-         MVC   120(8),NEWPSW
-* FORMULAR AUSGEBEN
-         LA    1,CCWOUT
-         BAL   14,EINAUS
-         LTR   15,15
-         BZ    WARTEN
-* NIEMAND AM BILDSCHIRM: AUF DEN NAECHSTEN ANRUF WARTEN
-         BAL   14,PAUSE
-         B     NEU
-WARTEN   BAL   14,PAUSE
+         MVC   S@PERS,F@PERS
+         LA    1,CCWAUS
+         B     ZEIGEN
+ANMELD   MVC   T@MELD,F@MELD
+         LA    1,CCWANM
+ZEIGEN   BAL   14,EINAUS                 NIEMAND DA: EGAL
+         MVI   SCHNELL,C'J'              TASTE WAEHREND DER AUSGABE
+         TM    STATUS,X'80'
+         BO    MELDEN
+*
+* AUF DEN NAECHSTEN PLATZ WARTEN
+WARTEN   MVI   SCHNELL,C'N'
+         LA    6,X'C0'                   SCHON ETWAS GEMELDET
+         LA    1,GEMELDET
+OFFEN    CLI   0(1),X'00'
+         BNE   GEHOLT
+         LA    1,1(1)
+         LA    6,1(6)
+         C     6,=F'196'
+         BL    OFFEN
+         LPSW  WAITPSW
+GEHOLT   MVC   STATUS,0(1)
+         MVI   0(1),X'00'
+         B     MELDEN
+WECKER   LH    6,58                      WER HAT SICH GEMELDET
+         LA    0,X'C0'
+         CR    6,0
+         BL    WARTEN
+         LA    0,X'C3'
+         CR    6,0
+         BH    WARTEN
+         MVC   STATUS,68
+MELDEN   LR    0,6
+         SH    0,=H'191'
+         STH   0,F@PLATZ
+         MVI   F@TASTE,C'N'
+         MVC   F@EPERS(18),=CL18' '
+         CLI   SCHNELL,C'J'
+         BE    LESEN
          TM    STATUS,X'80'              TASTE GEDRUECKT
-         BZ    NEU
-         MVI   PUFFER,X'60'
-         LA    1,CCWIN
+         BZ    FERTIG
+LESEN    XC    PUFFER(64),PUFFER
+         LA    1,CCWEIN
          BAL   14,EINAUS
          LTR   15,15
-         BNZ   NEU
-         MVI   F@TASTE,C'E'
-         CLI   PUFFER,X'7D'              DATENFREIGABE
-         BE    DATEN
+         BNZ   FERTIG
+         CLI   PUFFER,X'60'              KEINE TASTE: NEUER ANRUF
+         BE    KEINE
          MVI   F@TASTE,C'3'
          CLI   PUFFER,X'F3'              PF3
          BE    FERTIG
          MVI   F@TASTE,C'L'
-         CLI   PUFFER,X'60'              KEINE TASTE: NEUER ANRUF
+         CLI   PUFFER,X'7D'              DATENFREIGABE
          BNE   FERTIG
-NEU      MVI   F@TASTE,C'N'
+         MVI   F@TASTE,C'E'
+*
+* EINGABE ZERLEGEN: X'11', FELDADRESSE, ZEICHEN, NAECHSTES FELD
+         LA    2,PUFFER+3
+         LA    3,PUFFER
+         AH    3,LAENGE                  R3 = ENDE DER EINGABE
+FELD     CR    2,3
+         BNL   FERTIG
+         CLI   0(2),X'11'
+         BNE   FREMD
+         LA    4,FELDER
+SUCHE    CLC   1(2,2),0(4)
+         BE    GEFUNDEN
+         LA    4,6(4)
+         CLI   0(4),X'FF'
+         BNE   SUCHE
+KEINE    CLI   SCHNELL,C'J'              ODER TASTE SCHON UEBERHOLT
+         BE    WARTEN
          B     FERTIG
-* NACH TASTE, SCHREIBMARKE UND FELDADRESSE FOLGEN DIE ZIFFERN
-DATEN    LH    7,LAENGE
-         SH    7,=H'7'
-         BM    FERTIG                    FELD IST LEER
-         CLC   PUFFER+3(3),FELD          WIRKLICH AUS UNSEREM FELD
-         BNE   NEU
-         LA    0,7
-         CR    7,0
-         BNH   KOPIE
-         LR    7,0
-KOPIE    EX    7,MOVE
+FREMD    MVI   F@TASTE,C'N'              NICHT AUS UNSEREM FORMULAR
+         MVC   F@EPERS(18),=CL18' '
+         B     FERTIG
+GEFUNDEN LH    5,2(4)                    ZIEL IM FORMULAR
+         AR    5,8
+         LH    7,4(4)                    HOECHSTE LAENGE
+         LA    2,3(2)
+ZEICHEN  CR    2,3
+         BNL   FERTIG
+         CLI   0(2),X'11'
+         BE    FELD
+         LTR   7,7
+         BZ    WEITER
+         MVC   0(1,5),0(2)
+         LA    5,1(5)
+         BCTR  7,0
+WEITER   LA    2,1(2)
+         B     ZEICHEN
+*
 FERTIG   MVC   120(8),OLDNEW
          SPKA  X'E0'
          SSM   OLDMASK
@@ -76,20 +145,24 @@ FERTIG   MVC   120(8),OLDNEW
          LM    14,12,12(13)
          SR    15,15
          BR    14
-MOVE     MVC   F@NUMMER(0),PUFFER+6
-* 
+*
 * EIN KANALPROGRAMM AUSFUEHREN; R15 = 0 WENN ES GELUNGEN IST
 EINAUS   ST    1,72
          MVI   STATUS,X'00'
+         MVC   REST,=H'512'
          LA    9,50
 START    SIO   0(6)
          BC    8,PRUEFEN
          BC    1,FEHLER
          BC    2,RAEUMEN
+         OC    STATUS,68
          TM    68,X'02'                  UNIT CHECK
          BO    FEHLER
 RAEUMEN  TIO   0(6)                      ALTE UNTERBRECHUNG ABHOLEN
          BC    2,RAEUMEN
+         BC    11,*+14
+         OC    STATUS,68
+         NI    STATUS,X'80'
          BCT   9,START
          B     FEHLER
 PRUEFEN  TIO   0(6)
@@ -111,17 +184,14 @@ GUT      LA    0,512
          BR    14
 FEHLER   LA    15,8
          BR    14
-* 
-* AUF EINE UNTERBRECHUNG VOM BILDSCHIRM WARTEN
-PAUSE    LPSW  WAITPSW
-WECKER   CLC   58(2),=X'00C0'
-         BNE   PAUSE
-         MVC   STATUS,68
-         BR    14
-* 
-* BILDSCHIRM FREIGEBEN
+*
+* PLATZ FREIGEBEN
          USING *,15
 TRENNE   STM   14,12,12(13)
+         L     8,0(1)
+         LH    1,F@PLATZ
+         LA    1,X'EF'(1)                PLATZ 1 = ZIFFER 0
+         STC   1,BEFEHL+8
          LA    1,BEFEHL
          LA    2,L'BEFEHL
          DC    X'83120008'               DIAGNOSE: BEFEHL AN CP
@@ -129,8 +199,8 @@ TRENNE   STM   14,12,12(13)
          SR    15,15
          BR    14
 BEFEHL   DC    C'RESET 0C0'
-         DROP  15
-* 
+         DROP  15,8
+*
 * EINEN SATZ LESEN
          CNOP  0,4
          USING *,15
@@ -147,36 +217,115 @@ LIES     STM   14,12,12(13)
          C     6,=F'1'
          BE    HOLEN
          LA    8,KONTEN2
+         C     6,=F'2'
+         BE    HOLEN
+         LA    8,PERSONAL
 HOLEN    FSREAD FSCB=(8),BUFFER=(4),BSIZE=80,RECNO=(7),ERROR=LESEND
 LESEND   ST    15,0(5)
-         L     13,SAVE2+4
+ZURUECK  L     13,SAVE2+4
          LM    14,12,12(13)
          SR    15,15
          BR    14
+*
+* EINEN SATZ INS PROTOKOLL; ERST NACH FSCLOSE STEHT ER SICHER DA
+         CNOP  0,4
+         DROP  12
+         USING *,15
+NOTIERE  STM   14,12,12(13)
+         L     12,LIESADR
+         DROP  15
+         USING LIES,12
+         ST    13,SAVE2+4
+         LA    13,SAVE2
+         LM    4,5,0(1)
+         FSWRITE FSCB=PROTOKOL,BUFFER=(4),BSIZE=80,ERROR=NOTEND
+         LTR   15,15
+         BNZ   NOTEND
+         FSCLOSE FSCB=PROTOKOL,ERROR=NOTEND
+NOTEND   ST    15,0(5)
+         B     ZURUECK
+LIESADR  DC    A(LIES)
+*
+* CMS RUFT HIER AN, WENN SICH EIN PLATZ MELDET, WAEHREND GERADE
+* GELESEN ODER NOTIERT WIRD. R3 = CSW, R4 = ADRESSE.
+         CNOP  0,4
+         USING *,15
+MERKEN   STM   5,6,MSAVE
+         LR    5,4
+         SH    5,=H'192'
+         LA    6,GEMELDET(5)
+         ST    3,MCSW
+         OC    0(1,6),MCSW
+         OI    0(6),X'01'
+         LM    5,6,MSAVE
+         SR    15,15
+         BR    14
+MSAVE    DC    2F'0'
+MCSW     DC    F'0'
+GEMELDET DC    4X'00'
+         DROP  15
 KONTEN1  FSCB  'KONTEN1 DATEN A1',RECFM=F,BSIZE=80,NOREC=1
 KONTEN2  FSCB  'KONTEN2 DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+PERSONAL FSCB  'PERSONAL DATEN A1',RECFM=F,BSIZE=80,NOREC=1
+PROTOKOL FSCB  'PROTOKOL DATEN A1',RECFM=F,BSIZE=80,NOREC=1
 SAVE2    DC    18F'0'
          LTORG
          DROP  12
-* 
+*
 * KONSTANTEN
 SAVE     DC    18F'0'
          DS    0D
 WAITPSW  DC    X'80020000',A(0)
 NEWPSW   DC    X'00000000',A(WECKER)
 OLDNEW   DS    D
-CCWOUT   CCW   X'05',MASKE,X'20',MASKEND-MASKE
-CCWIN    CCW   X'06',PUFFER,X'20',512
+CCWAUS   CCW   X'05',MASKE,X'20',MASKEND-MASKE
+CCWANM   CCW   X'05',MASKA,X'20',MASKAEND-MASKA
+CCWEIN   CCW   X'06',PUFFER,X'20',512
 REST     DC    H'0'
 LAENGE   DC    H'0'
 STATUS   DC    X'00'
+SCHNELL  DC    C'N'
+BEREIT   DC    C'N'
 OLDMASK  DC    X'FF'
-PUFFER   DS    CL512
-FELD     DC    X'11C4C3'                 ADRESSE DES EINGABEFELDS
+PUFFER   DS    0H,CL512
+*
+* EINGABEFELDER: BILDSCHIRMADRESSE, ORT IM FORMULAR, LAENGE
+         DS    0H
+FELDER   DC    X'4BE7',Y(F@EPERS-FORMULAR,4) ZEILE 10, SPALTE 24
+         DC    X'4EC7',Y(F@EKODE-FORMULAR,6) ZEILE 12, SPALTE 24
+         DC    X'C4C3',Y(F@NUMMER-FORMULAR,8) ZEILE 4, SPALTE 20
+         DC    X'FF'
 * 
-* DAS FORMULAR: BILDSCHIRMADRESSE, ART DES FELDES, TEXT
-MASKE    DS    0C
-WCC      DC    X'C3'
+* FORMULAR FUER DIE ANMELDUNG
+MASKA    DC    X'C3'
+         DC    X'1140C11DF8'             ZEILE 1, SPALTE 2
+         DC    C'EBERSBRUECKER BANK AG'
+         DC    X'1140611DF0'             ZEILE 1, SPALTE 34
+         DC    C'ANMELDUNG'
+         DC    X'11C1D11DF0'
+         DC    76C'-'
+         DC    X'11C6D11DF0'             ZEILE 6, SPALTE 2
+         DC    C'JEDE AUSKUNFT WIRD NOTIERT: PERSONALNUMMER UND KONTO.'
+         DC    X'11C7611DF0'             ZEILE 7, SPALTE 2
+         DC    C'DAS PROTOKOLL LIEST NUR DIE REVISION.'
+         DC    X'114BD11DF0'             ZEILE 10, SPALTE 2
+         DC    C'PERSONALNUMMER ===>'
+         DC    X'114BE61DD813'           EINGABEFELD
+         DC    XL4'00'
+         DC    X'1DF0'
+         DC    X'114DF11DF0'             ZEILE 12, SPALTE 2
+         DC    C'GEHEIMZAHL     ===>'
+         DC    X'114EC61D5C'             EINGABEFELD
+         DC    XL6'00'
+         DC    X'1DF0'
+         DC    X'11D9C11DF8'             ZEILE 21, SPALTE 2
+T@MELD   DC    CL60' '
+         DC    X'115B611DF0'             ZEILE 23, SPALTE 2
+         DC    C'EINGABE = ANMELDEN   PF3 = BILDSCHIRM FREIGEBEN'
+MASKAEND EQU   *
+* 
+* FORMULAR FUER DIE AUSKUNFT
+MASKE    DC    X'C3'
          DC    X'1140C11DF8'             ZEILE 1, SPALTE 2
          DC    C'EBERSBRUECKER BANK AG'
          DC    X'1140611DF0'             ZEILE 1, SPALTE 34
@@ -192,6 +341,10 @@ S@STAND  DC    CL10' '
          DC    X'11C4C21DD813'           EINGABEFELD
          DC    XL8'00'
          DC    X'1DF0'
+         DC    X'11C46B1DF0'             ZEILE 4, SPALTE 60
+         DC    C'MITARBEITER'
+         DC    X'11C4F81DF0'             ZEILE 4, SPALTE 73
+S@PERS   DC    CL4' '
          DC    X'11C7611DF0'             ZEILE 7, SPALTE 2
          DC    C'KONTO'
          DC    X'11C7F41DF8'             ZEILE 7, SPALTE 21
@@ -227,9 +380,14 @@ S@MELD   DC    CL60' '
 MASKEND  EQU   *
          LTORG
 FORMULAR DSECT
+F@PLATZ  DS    H
 F@TASTE  DS    CL1
+F@MASKE  DS    CL1
+F@EPERS  DS    CL4
+F@EKODE  DS    CL6
 F@NUMMER DS    CL8
 F@STAND  DS    CL10
+F@PERS   DS    CL4
 F@KONTO  DS    CL8
 F@NAME   DS    CL23
 F@KUNDE  DS    CL6
