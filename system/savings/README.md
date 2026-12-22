@@ -37,6 +37,7 @@ Account 8, kind 1, amount 9, voucher 6, date 6 (TTMMJJ); for a new account also 
 |---|---|
 | `E`, `A` | Deposit, withdrawal |
 | `N` | New account with first deposit |
+| `V` | Early withdrawal beyond notice and 2,000 DM: a quarter of the rate for 90 days is taken off the interest (assumption) |
 | `K` | Notice for an amount; due after 90 interest days; one at a time |
 | `L` | Close the account: balance and interest up to the day before are paid. The amount on the card is ignored |
 | `S`, `R` | Take back a wrong deposit or withdrawal. The card carries day and amount of the wrong posting, so the interest is right again |
@@ -53,6 +54,14 @@ new and 572 closed accounts. Interest at the year's end 10.809.930,12 DM, at clo
 which adds up movements and counts day by day. CPU time for the year: about 23 seconds.
 
 To repeat: `interest_deck.py > DECK`, `bankctl read DECK CMSUSER`, `readcard *`, `cobol sparbuch`, `cobol zinsen`, `jahr`.
+
+## A real month of the bank
+
+`tools/daily.py` splits the paper bank's totals of a month into single postings per business day; `month_deck.py YYYY-MM > DECK` makes the cards; `monat` posts
+them evening by evening.
+
+**October 1973, run in November 1973 on a copy:** 52,800 accounts, 46,580 postings, 23 evenings. Total 242.413.454,37 DM, and **all 53,010 accounts equal the paper books**.
+CPU time 66 seconds for the month, about 3 for an evening. Interest paid out at closing is not in the paper books and is left out of the comparison.
 
 ## Conversion: from the ledger cards into the machine
 
@@ -74,5 +83,5 @@ new rate, recalculates every account and adds the card to the table. It must run
 **Tested in September 1973:** the trial year with 5.5%, 6% from 1 April and 5.25% from 1 October, balances of 31 August. All 52,470 open and 590 closed accounts agree,
 interest 13.711.530,68 DM. The test found a flaw in the rule: money paid in and fetched on the same day cost a day's interest. Now nobody pays interest on savings.
 
-Also open: whether a correction card fits an earlier posting is not checked; when a notice lapses; corrections for the year before; interest in advance for withdrawals
-without notice; entry in the savings book.
+Also open: whether a correction card fits an earlier posting is not checked; when a notice lapses; corrections for the year before; whether the interest in advance is right
+(a quarter of the rate, 90 days); taking back an early withdrawal; entry in the savings book.

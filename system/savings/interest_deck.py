@@ -20,13 +20,14 @@ EARN = [0]
 for t in range(1, 361): EARN.append(EARN[-1] + rate(t))
 class Account:
     """Movements are kept as a list; balances are always added up from it."""
-    def __init__(self, branch, first=0): self.branch, self.first, self.moves, self.notice, self.free, self.end = branch, first, [], None, (0, 0), None
+    def __init__(self, branch, first=0): self.branch, self.first, self.moves, self.notice, self.free, self.end, self.early = branch, first, [], None, (0, 0), None, 0
     def balance(self): return self.first + sum(v if a == 'E' else -v for _, a, v in self.moves)
     def interest(self, stop=361):
         """On each day counts what lies there since yesterday and is not fetched today."""
         days = stop - 1 if stop < 361 else 360
         if not self.moves: s = self.first * EARN[days]
         else: s = sum(rate(t) * (self.first + sum(v if a == 'E' and d < t else -v if a == 'A' and d <= t else 0 for d, a, v in self.moves)) for t in range(1, days + 1))
+        s -= self.early
         return max(0, math.floor(Fraction(s, 3600000) + Fraction(1, 2)))         # nobody pays interest on savings
     def fetch(self, day, v):
         """True if v may be fetched today; keeps the notice and the 2,000 DM of 30 days."""
@@ -52,6 +53,13 @@ def post(day, art, n, v, c):
     elif art == 'A':
         if not a.fetch(day, v): return False
         a.moves.append((day, 'A', v))
+    elif art == 'V':                                    # early: a quarter of the rate for 90 days on what goes beyond notice and limit
+        if v > a.balance(): return False
+        part = min(v, a.notice[1]) if a.notice and day >= a.notice[0] else 0; rest, (since, sum_) = v - part, a.free
+        if rest and (not sum_ or day - since >= 30): since, sum_ = day, 0
+        over = max(0, sum_ + rest - 200000); a.free = (since, sum_ + rest - over)
+        if part: a.notice = (a.notice[0], a.notice[1] - part) if a.notice[1] > part else None
+        a.early += math.floor(Fraction(over * rate(day) * 45, 2) + Fraction(1, 2)); a.moves.append((day, 'A', v))
     elif art == 'K':
         if a.notice or not 0 < v <= a.balance(): return False
         a.notice = (day + 90, v)
@@ -68,8 +76,9 @@ def post(day, art, n, v, c):
 for i, d in enumerate(DAYS):
     day = (int(d[2:4]) - 1) * 30 + min(int(d[:2]), 30); cards = []
     for n in R.sample(busy, 1400):
-        for art in R.choice(('E', 'A', 'E', 'A', 'E', 'A', 'AA', 'EA', 'K', 'K', 'L', 'LE', 'N')):
+        for art in R.choice(('E', 'A', 'E', 'A', 'E', 'A', 'AA', 'EA', 'K', 'K', 'L', 'LE', 'N', 'V', 'V', 'AV')):
             v = round(R.lognormvariate(math.log(400), 1) * 100)
+            if art == 'V': v = R.choice((v, 250000, 400000))
             if art == 'K' or (art == 'A' and A[n].notice and R.random() < .7): v = R.choice((v, 300000, A[n].notice[1] if A[n].notice else 500000))
             cards.append((n, art, v, d, None))
     for n in spare[i * 50:i * 50 + 60]: cards.append((n, 'N', R.randrange(100, 900000), d, (R.randrange(1, 16), 'NEU' + n[-4:-1])))   # ten come twice
