@@ -86,5 +86,6 @@ for(const [t,k] of [['Enter','ENTER'],['Clear','CLEAR'],['PA1','PA1'],['PA2','PA
 addEventListener('pagehide',()=>{if(sid){const u=url('close');sid='';fetch(u,{method:'POST',headers:H,keepalive:true})}});
 addEventListener('pageshow',e=>{if(e.persisted)connect()});
 connect();$('in').focus({preventScroll:true});
+if(location.search==='?vorfuehrung'){const d=document.createElement('script');d.src='../vorfuehrung.js';document.body.append(d)}
 </script>
 </html>

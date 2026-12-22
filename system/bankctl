@@ -14,6 +14,7 @@
   bankctl prints [PRINTER]   list what has been printed
   bankctl show PRINTER [N]   show print job N, or the latest
   bankctl web                serve the system page and print history (start does this too)
+  bankctl demo               when the demonstration (page /demo) was opened last
   bankctl backup             copy the disks and tapes (machine must be off)
 
 Devices are defined in system/config/machine.conf.
@@ -372,6 +373,12 @@ font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeatin
 NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
 TYPES = {'2821': 'Steuereinheit', '3830': 'Plattensteuerung', '3803': 'Bandsteuerung', '3272': 'Bildschirmsteuerung', '3271': 'Bildschirmsteuerung', '3705': 'Datenfernverarbeitungssteuerung',
          'Line': 'Standleitung', 'Channel': 'Kanal', '1403': 'Schnelldrucker', '3284': 'Terminaldrucker, 40 Zeichen je Sekunde', '3277': 'Bildschirmgerät', '3505': 'Kartenleser', '3525': 'Kartenstanzer', '3420': 'Bandeinheit', '3330': 'Plattenlaufwerk, 100 MB', '3350': 'Plattenlaufwerk'}
+def demo(): return json.loads((SYS / 'demo/vorfuehrung.json').read_text(encoding='utf-8'))
+def demo_password(): return next(l.split()[1] for l in (WORK / 'vm-passwords').read_text().splitlines() if l.split()[:1] == ['CMSUSER'])
+SEEN = {}                                    # the service of the page may not write to the disk, so it remembers until it is started again
+def demo_seen():
+    import urllib.request
+    with urllib.request.urlopen(f"http://127.0.0.1:{config()[0]['web_port']}/demo-seen.json", timeout=5) as r: print('Demonstration opened last:', json.load(r).get('demo', 'never since the page was started'))
 def open_terminals():
     m, dev = config(True); names = m.get('web_terminals', '').split()
     return [n for n, d in dev.items() if d['kind'] == 'terminals'] if names == ['all'] else names
@@ -459,7 +466,7 @@ class Web(http.server.BaseHTTPRequestHandler):
         elif what == 'send' and self.command == 'POST':
             size = self.headers.get('Content-Length', '')
             if not size.isdecimal() or not 0 < int(size) <= 8192: self.answer(400, {'error': 'Bad length.'}); return
-            l.send(self.rfile.read(int(size))); self.answer(200, {})
+            l.send(self.rfile.read(int(size)), demo_password if name == demo()['terminal'] else None); self.answer(200, {})
         elif what == 'close' and self.command == 'POST': l.close(); self.answer(200, {})
         else: self.answer(404, {'error': 'Unknown.'})
     def do_POST(self):
@@ -475,6 +482,10 @@ class Web(http.server.BaseHTTPRequestHandler):
         if len(part) == 3 and part[0] == 'terminal': self.line(part[1], part[2]); return
         if len(part) == 2 and part[0] == 'terminal' and part[1] in open_terminals(): self.reply((SYS / 'terminal.html').read_bytes()); return
         if part == ['terminal.js']: self.reply((SYS / 'terminal.js').read_bytes(), 'text/javascript; charset=utf-8'); return
+        if part == ['demo']: self.send_response(302); self.send_header('Location', f"terminal/{demo()['terminal']}?vorfuehrung"); self.send_header('Content-Length', '0'); self.end_headers(); return
+        if part == ['demo-seen.json']: self.reply(json.dumps(SEEN).encode(), 'application/json'); return
+        if part == ['vorfuehrung.js']: self.reply((SYS / 'vorfuehrung.js').read_bytes(), 'text/javascript; charset=utf-8'); return
+        if part == ['vorfuehrung.json']: SEEN['demo'] = f'{dt.datetime.now():%Y-%m-%d %H:%M:%S}'; self.reply(json.dumps(demo()).encode(), 'application/json'); return
         if part == ['forms']: self.reply((SYS / 'forms.html').read_bytes()); return
         if part == ['state.json']: self.reply(json.dumps(state()).encode(), 'application/json'); return
         if part == ['prints']:
@@ -504,7 +515,7 @@ def backup():
 
 def main():
     a = sys.argv[1:]
-    one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup}
+    one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup, 'demo': demo_seen}
     if a == ['start', '--all']: start(True)
     elif len(a) == 1 and a[0] in one: one[a[0]]()
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())

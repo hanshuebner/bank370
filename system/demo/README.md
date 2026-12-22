@@ -2,7 +2,18 @@
 
 The Management Board sees the new functions at least every two months: [plan](../../papers/1974-04-30-board-demonstrations.md).
 
+## With one button
+
+**https://bank370.netmbx.org/demo** opens the terminal DIREKTOR with a panel above it. Each click on **Weiter** types the next step, and the panel explains it in German. You can type yourself at any time; the next click finds the
+step that fits the screen. **Von vorn** starts again.
+
+The steps are in `vorfuehrung.json`: `sagt` is the text, `vor` what must be on the last line of the screen (then `|` and the corner), `tippe` what is typed, `bis` what to wait for. The player is `system/vorfuehrung.js`.
+The server puts in the password of CMSUSER; the browser never gets it. So everybody who is invited to the page can use CMSUSER through the demonstration, a user without rights over the bank's accounts.
+`./system/bankctl demo` says when it was opened last.
+
 ## 2 May 1974: an evening of the savings department
+
+By hand it goes like this.
 
 All savings accounts as they stood before the evening of 30 April 1974, that evening's 2,045 cards, three planted mistakes and your own cards. It is a copy on CMSUSER; the real accounts under SPAREN are not touched. You can repeat it as often as you like.
 

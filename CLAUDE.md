@@ -48,7 +48,9 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
   signed on 20 July (`papers/1973-07-20-works-council-agreement.md`). Never print the record on DRUCK1. Guests of the page use the visitor's number 9999.
 - The machine room: `papers/1973-05-25-machine-room.md`. Finished and accepted by IBM on 29 January 1974, for 279,800 DM. The machine came on 4 February and was handed over on 18 February; the director started it for the first time that morning.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
-- The Management Board sees the new functions **at least every two months** (`papers/1974-04-30-board-demonstrations.md`). Ready for 2 May 1974 on CMSUSER: `system/demo/README.md`. Next one due by 2 July 1974; prepare it with the June month-end and tell the director.
+- The Management Board sees the new functions **at least every two months** (`papers/1974-04-30-board-demonstrations.md`). Ready for 2 May 1974 on CMSUSER: `system/demo/README.md`. Next one due by 2 July 1974.
+  Every demonstration runs by itself at https://bank370.netmbx.org/demo: the button "Weiter" types each step (`system/demo/vorfuehrung.json`), and the director may type in between.
+  When one is ready, send the link. If the director is not in the session and has not opened it after 5 minutes (`./system/bankctl demo`), go on without it.
 - The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH, a new rate during the year (SATZNEU) the yearly interest run ZINSEN and the conversion STAPEL, ABGLEICH (`system/savings/`); conversion plan `papers/1973-10-12-conversion.md`, the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
 - The savings accounts stand on the machine since 28 February (VM user SPAREN, packs BANK01, BANK02, WORK01; tests SPTEST on TEST01). January to April are posted, every account equals the books. From 2 May the daily parallel run

@@ -1,0 +1,27 @@
+{
+ "titel": "Ein Abend der Sparabteilung",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {"vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$", "sagt": "Das ist das Startbild der Maschine. Mit der Eingabetaste wacht das Terminal auf.", "bis": "CP READ$", "wieder": true},
+  {"vor": "CP READ$", "sagt": "Die Maschine wartet auf eine Anmeldung. Wir melden uns mit der Benutzerkennung für Vorführungen an.", "tippe": "logon cmsuser", "bis": "PASSWORD"},
+  {"vor": "PASSWORD", "sagt": "Sie fragt nach dem Kennwort. Der Server setzt es ein, es bleibt unsichtbar.", "tippe": "@kennwort", "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$", "auto": true},
+  {"nur": "RECONNECTED|CP READ$", "vor": ".", "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.", "tippe": "#cp ipl cms", "bis": "VM READ$|^CMS", "auto": true},
+  {"vor": "VM READ$|^CMS|LOGON|RUNNING$", "sagt": "Angemeldet. Noch einmal die Eingabetaste, dann ist das Arbeitssystem bereit.", "bis": "^Ready", "auto": true, "wieder": true},
+  {"vor": "^Ready", "sagt": "Es ist der Abend des 30. April 1974. Bevor die Maschine bucht, legen wir selbst einige Karten an: der Befehl karte.", "tippe": "karte", "leer": true, "bis": "^KONTONUMMER"},
+  {"vor": "^KONTONUMMER", "sagt": "Zuerst eine richtige Buchung: 500 DM auf ein Sparkonto mit 1.468,81 DM. Die Kontonummer:", "tippe": "10000089", "bis": "^E FUER"},
+  {"vor": "^E FUER", "sagt": "E steht für Einzahlung.", "tippe": "e", "bis": "^BETRAG"},
+  {"vor": "^BETRAG", "sagt": "Der Betrag in vollen DM:", "tippe": "500", "bis": "^KONTONUMMER"},
+  {"vor": "^KONTONUMMER", "sagt": "Die erste Karte ist angelegt. Jetzt vom selben Konto 5.000 DM abheben, mehr als darauf ist.", "tippe": "10000089", "bis": "^E FUER"},
+  {"vor": "^E FUER", "sagt": "A steht für Auszahlung.", "tippe": "a", "bis": "^BETRAG"},
+  {"vor": "^BETRAG", "sagt": "5.000 DM:", "tippe": "5000", "bis": "^KONTONUMMER"},
+  {"vor": "^KONTONUMMER", "sagt": "Und ein Tippfehler, wie er am Schalter täglich vorkommt: die letzten beiden Ziffern vertauscht.", "tippe": "10000098", "bis": "^E FUER"},
+  {"vor": "^E FUER", "sagt": "Wieder eine Einzahlung.", "tippe": "e", "bis": "^BETRAG"},
+  {"vor": "^BETRAG", "sagt": "50 DM:", "tippe": "50", "bis": "^KONTONUMMER"},
+  {"vor": "^KONTONUMMER", "sagt": "Hier können Sie selbst noch Buchungen eingeben, so viele Sie möchten. Sonst beenden wir die Eingabe. Geprüft ist noch nichts, das macht erst der Abendlauf.", "tippe": "ende", "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Jetzt der Abendlauf: 53.513 Sparkonten, 2.045 Karten des Tages, drei absichtlich eingebaute Fehler und unsere eigenen Karten.", "tippe": "abend", "leer": true, "mehr": "Fertig in wenigen Sekunden. Oben die abgewiesenen Karten mit ihrem Grund, darunter die Abstimmung. Ohne unsere 500 DM ergibt der neue Bestand genau die 258.840.062,82 DM der Papierbücher. Der Bildschirm ist voll, es geht noch weiter.", "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Das war der ganze Abend. Zuletzt stehen die eigenen Buchungen mit dem neuen Saldo: die 500 DM sind gebucht, die beiden falschen Karten nicht. Als Nächstes die Tageslisten für die 15 Geschäftsstellen:", "tippe": "listen", "leer": true, "bis": "^Ready"},
+  {"vor": "^Ready", "sagt": "Die Listen liegen auf dem Drucker DRUCK2, für jede Geschäftsstelle eigene Seiten mit Summe. Weiter öffnet sie in einem neuen Fenster.", "drucker": "DRUCK2"},
+  {"vor": "^Ready", "sagt": "Am Morgen um sieben haben die Geschäftsstellen diese Listen auf dem Tisch. Wer mag, probiert jetzt weiter: karte, abend und listen lassen sich beliebig wiederholen, die echten Konten bleiben unberührt. Sonst melden wir uns ab.", "tippe": "cp logoff", "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"}
+ ],
+ "ende": "Das war die Vorführung. Danke fürs Zusehen."
+}

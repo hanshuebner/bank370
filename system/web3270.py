@@ -7,13 +7,14 @@ import secrets, socket, threading, time
 IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
 BINARY, TTYPE, OPT_EOR = 0, 24, 25
 FORM = 'EBERSBRUECKER BANK AG'.encode('cp037')      # stands on every form of the counter; its PF12 signs off from anywhere
+ASKS, LOGON, HIDDEN = 'PASSWORD'.encode('cp037'), 'LOGON CMSUSER', '@kennwort'.encode('cp037')      # the demonstration logs on without telling the browser the password
 GONE, IDLE = 60, 30 * 60          # seconds without a browser, and without a key pressed
 
 class Line:
     def __init__(self, port, name):
         self.name, self.sid = name, secrets.token_urlsafe(24)
         self.sock = socket.create_connection(('127.0.0.1', port), 5); self.sock.settimeout(5)
-        self.records, self.first, self.open, self.why, self.form = [], 0, True, '', False
+        self.records, self.first, self.open, self.why, self.form = [], 0, True, '', False; self.logon = self.asked = False
         self.news = threading.Condition(); self.seen = self.key = time.monotonic()
         threading.Thread(target=self.listen, daemon=True).start()
 
@@ -36,6 +37,7 @@ class Line:
                         if b == IAC: rec.append(b)
                         elif b == EOR:
                             if rec[:1] and rec[0] in (0xF5, 0x05, 0x7E, 0x0D): self.form = FORM in rec
+                            if ASKS in rec: self.asked = self.logon
                             with self.news: self.records.append(bytes(rec)); self.news.notify_all()
                             rec.clear()
                         elif b in (DO, DONT, WILL, WONT): cmd, state = b, 'option'
@@ -68,8 +70,10 @@ class Line:
         except OSError: pass
         self.sock.close()
 
-    def send(self, record):
-        self.seen = self.key = time.monotonic()
+    def send(self, record, password=None):
+        self.seen = self.key = time.monotonic(); typed = record.decode('cp037').upper()
+        if password and self.asked and HIDDEN in record: record = record.replace(HIDDEN, password().encode('cp037'))
+        self.asked = False; self.logon = typed.rstrip().endswith(LOGON)
         try: self.sock.sendall(record.replace(b'\xff', b'\xff\xff') + bytes((IAC, EOR)))
         except OSError: self.close('The machine closed the line.')
 
