@@ -2,73 +2,119 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>System overview</title>
 <style>
-:root{--ink:#20261f;--soft:#5d665b;--line:#9aa397;--paper:#f4f4f1;--card:#fff;--on:#1d7a3e;--use:#b45309}
-*{box-sizing:border-box}body{margin:0;padding:1.5rem 2rem 4rem;background:var(--paper);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
-nav a{margin-right:1.5rem;color:#14532d}h1{font-size:1.6rem;margin:.6rem 0 .2rem}h2{font-size:1.05rem;margin:2rem 0 .6rem}
-#facts{color:var(--soft);margin:0 0 1rem}.bar{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
-select{font:inherit;padding:.2rem .4rem}.key span{margin-right:1.1rem;white-space:nowrap}
-.key i{display:inline-block;width:12px;height:12px;margin-right:.35rem;vertical-align:-1px;border:2px solid var(--line);background:var(--card)}
-.key i.live{border-color:var(--on)}.key i.use{border-color:var(--use);background:var(--use)}.key i.plan{border-style:dashed;opacity:.6}.key i.shown{border-color:var(--line);background:#e4e7e1}
-.cpu{border:3px solid var(--ink);background:var(--card);padding:.7rem 1rem;display:inline-block;min-width:280px}.cpu b{font-size:1.15rem}
-ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}ul.tree ul{margin-left:1.4rem;border-left:2px solid var(--line);padding-top:.5rem}
-ul.tree ul>li{position:relative;padding:0 0 .5rem 1.4rem}ul.tree ul>li:before{content:"";position:absolute;left:0;top:1.25rem;width:1.4rem;border-top:2px solid var(--line)}
-ul.tree ul>li:last-child:after{content:"";position:absolute;left:-2px;top:calc(1.25rem + 2px);bottom:0;width:2px;background:var(--paper)}
-ul.tree ul.leaves{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:0 0 0 0;padding:.5rem 0 .2rem 1.4rem}ul.tree ul.leaves>li{padding:0}ul.tree ul.leaves>li:before,ul.tree ul.leaves>li:after{display:none}
-.box{display:inline-block;border:2px solid var(--line);background:#e4e7e1;padding:.35rem .7rem;min-width:170px;vertical-align:top;color:inherit;text-decoration:none}
-.box small{display:block;color:var(--soft)}.dev{background:var(--card);width:205px;min-height:100%}.dev.live{border-color:var(--on)}.dev.use{border-color:var(--use);box-shadow:inset 5px 0 0 var(--use)}
-.plan{border-style:dashed;opacity:.62}.dev.live.plan{opacity:1}a.box:hover{background:#eef5ee}
-code{background:#e4e7e1;padding:.1rem .3rem}
-.top{position:relative;margin:.8rem 0 1rem;color:#fff;background:#20261f}.top img{display:block;width:100%;height:clamp(230px,34vw,430px);object-fit:cover;object-position:50% 52%}
-.top div{position:absolute;inset:auto 0 0;padding:3.5rem 1.2rem .9rem;background:linear-gradient(transparent,rgba(15,20,15,.88))}.top h1{margin:0}.top p{margin:.2rem 0 0}
-.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:0}.photos figure{margin:0}.photos img{display:block;width:100%;height:230px;object-fit:cover;background:#e4e7e1}
-.photos figcaption{padding-top:.4rem}.photos small,.credit{color:var(--soft)}.photos small{display:block}.credit{max-width:75ch}
+:root{--ink:#20261f;--soft:#5d665b;--line:#9aa397;--paper:#f0f1ec;--card:#fff;--on:#1d7a3e;--use:#c2570c;--u:clamp(28px,min(2.8vw,4.6vh),54px)}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.35 system-ui,sans-serif;display:flex;flex-direction:column}
+a{color:#14532d}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.4rem;padding:.6rem 1.2rem .5rem;background:var(--ink);color:#fff}
+header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#facts{margin:0;color:#cdd3ca;flex:1 1 24rem}
+.bar{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;padding:.45rem 1.2rem 0;color:var(--soft)}select{font:inherit;padding:.1rem .3rem}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 .3rem 0 .9rem;background:var(--c)}.key i.p{background:none;border:1.5px dashed var(--line)}
+#map{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 2.6rem;padding:.5rem 1.2rem .8rem}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#wires path{fill:none;stroke:#b3bbb0;stroke-width:2}#wires path.plan{stroke-dasharray:4 4;opacity:.75}#wires path.lit{stroke:var(--on);stroke-width:3;opacity:1}
+.zone{background:#e6e9e1;border-radius:10px;padding:.5rem .8rem .7rem;display:flex;flex-direction:column;min-height:0}.zone h2{font-size:.95rem;margin:0}
+.head{display:flex;justify-content:center;margin-top:-1rem}.cols{flex:1;display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:1.2rem;margin-top:.9rem;min-height:0}
+.chan{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.units{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.4rem;padding-left:1.5rem;width:100%}
+.unit{position:relative;z-index:2;display:flex;max-width:100%;align-self:flex-start;align-items:flex-start;background:var(--card);border-radius:8px;padding:.35rem .3rem .2rem}.unit>.row{border-left:1px solid #dde1da;margin-left:.2rem;padding-left:.2rem}
+.row{display:flex;flex-wrap:wrap}.unit>.row:empty{display:none}.unit>.row{display:grid;grid-template-columns:repeat(var(--k),auto)}.lines{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.3rem;margin-top:.3rem}.linerow{display:flex;align-items:center;gap:.5rem}
+.branch{position:relative;z-index:2;background:var(--card);border-radius:8px;padding:.15rem .3rem .1rem;text-align:center}.branch b{font-weight:600;font-size:11px;display:block}
+.d{all:unset;box-sizing:border-box;position:relative;z-index:2;cursor:pointer;display:block;width:calc(var(--u) + 18px);text-align:center;border-radius:6px;color:var(--c);padding:1px 0}
+.d svg{width:var(--u);height:var(--u);display:block;margin:auto}.d span{display:block;font-size:10px;line-height:1.15;color:var(--ink);white-space:nowrap}
+.branch .row{justify-content:center}.branch .d{width:calc(var(--u)*.7 + 9px)}.branch .d svg{width:calc(var(--u)*.72);height:calc(var(--u)*.72)}.branch .d span{font-size:9.5px}.big{width:auto;display:flex;align-items:center;gap:.6rem;background:var(--card);padding:.3rem 1rem;border-radius:8px}.big svg{width:calc(var(--u)*1.5);height:calc(var(--u)*1.3)}.big span{font-size:13px;text-align:left}
+.live{--c:var(--on)}.use{--c:var(--use)}.off{--c:#6b7468}.shown{--c:#4b5548}.plan{--c:#7d877a}.d.plan svg{opacity:.85}.d.plan svg .o{stroke-dasharray:3 2.5}.d.plan span{color:var(--soft)}
+.d:hover,.d:focus-visible,.d.sel{background:#dcebdf;outline:2px solid var(--on)}
+#pop{position:fixed;z-index:9;width:300px;background:var(--card);border-radius:10px;box-shadow:0 8px 30px rgba(20,30,20,.35);overflow:hidden}#pop[hidden]{display:none}
+#pop img{display:block;width:100%;height:170px;object-fit:cover;background:#e4e7e1}#pop .two{display:grid;grid-template-columns:3fr 2fr;gap:2px}#pop .t{padding:.6rem .8rem .7rem}#pop h3{margin:0;font-size:1.05rem}#pop p{margin:.25rem 0}
+#pop small{color:var(--soft);display:block}#pop dl{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;margin:.4rem 0}#pop dt{color:var(--soft)}#pop dd{margin:0}
+#pop .go{display:inline-block;margin-top:.3rem;background:var(--on);color:#fff;text-decoration:none;padding:.3rem .8rem;border-radius:6px}
+@media(max-width:1000px),(max-height:560px){html,body{height:auto}#map{grid-template-columns:1fr;gap:1rem}#wires{display:none}.cols{grid-template-columns:1fr}.units{padding-left:0}.head{margin-top:.3rem}.linerow{flex-wrap:wrap}:root{--u:38px}}
+@media(max-width:1000px){.cols,.lines{gap:.8rem}.zone{padding:.5rem .5rem}#map{padding:.5rem}}
 </style>
-<nav><a href="./">System</a> <a href="prints">Print history</a> <a href="forms">New forms</a></nav>
-<div class="top"><img src="photos/console.jpg" alt="Console of an IBM System/370 Model 145 with indicator lights and dials, in front of shelves full of tapes">
-<div><h1>Ebersbrücker Bank AG, computer system</h1><p>IBM System/370 Model 145, the machine we are buying</p></div></div>
-<p id="facts" aria-live="polite">Loading…</p>
-<h2>What the machines look like</h2>
-<div class="photos">
-<figure><a href="photos/operator.jpg"><img loading="lazy" src="photos/operator.jpg" alt="Operator in a white coat at the console desk of a Model 145"></a><figcaption><b>Model 145</b><small>The operator works at the console. The lights show what the processor is doing.</small></figcaption></figure>
-<figure><a href="photos/disks.jpg"><img loading="lazy" src="photos/disks.jpg" alt="Row of IBM 3330 disk drives with disk packs in clear covers on top"></a><figcaption><b>3330 disks</b><small>PLATTE2. A pack holds 100 MB and can be moved to another drive.</small></figcaption></figure>
-<figure><a href="photos/tapes.jpg"><img loading="lazy" src="photos/tapes.jpg" alt="Long row of IBM 3420 tape drives beside shelves of tape reels"></a><figcaption><b>3420 tape drives</b><small>BAND1 onwards. Backup and older postings.</small></figcaption></figure>
-<figure><a href="photos/printer.jpg"><img loading="lazy" src="photos/printer.jpg" alt="IBM 1403 line printer with fanfold paper behind a glass door"></a><figcaption><b>1403 printer</b><small>DRUCK1. Even the address on this one is ours: 00E.</small></figcaption></figure>
-</div>
-<p class="credit">These are other people's computer rooms, not ours. Console, disks, tapes and printer: <a href="https://commons.wikimedia.org/wiki/Category:IBM_System/370">Jean Weber, CNRZ, France</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, made smaller. Operator, 1974: <a href="https://commons.wikimedia.org/wiki/File:IBM_System370_model_145_(1).jpg">author unknown</a>, CC0.</p>
-<h2>Our system, device by device</h2>
-<div class="bar"><label>Show the system as of <select id="when"></select></label>
-<div class="key"><span><i class="live"></i>switched on</span><span><i class="use"></i>somebody is connected</span><span><i></i>installed, off</span><span><i class="shown"></i>shown only, not emulated</span><span><i class="plan"></i>planned</span></div></div>
-<div id="system"></div>
-<p>To sit at a terminal: choose <a href="terminal/DIREKTOR">DIREKTOR</a> or <a href="terminal/PROG1">PROG1</a>. The others are used on the server: <code id="how">./system/bankctl terminal NAME</code></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-cpu"><path class="o" d="M3 9h26v26H3zM31 14h14v21H31z"/><path d="M3 17h26M31 20h14M8 40h34" /><path class="f" d="M6 11.5h2v2H6zM10 11.5h2v2h-2zM14 11.5h2v2h-2zM18 11.5h2v2h-2zM22 11.5h2v2h-2zM6 20h2v2H6zM10 20h2v2h-2zM14 20h2v2h-2zM18 20h2v2h-2zM6 24h2v2H6zM14 24h2v2h-2zM22 24h2v2h-2z"/><circle cx="24" cy="30" r="2"/><path d="M34 16.5h8M3 35v5h42v-5"/></g>
+<g id="i-disk"><path class="o" d="M7 20h34v22H7z"/><path d="M7 27h34M12 31h8"/><ellipse cx="24" cy="8" rx="12" ry="3.5"/><path d="M12 8v3c0 2 5.400 3.500 12 3.500S36 13 36 11V8M12 11.500v3c0 2 5.400 3.500 12 3.500s12-1.500 12-3.500v-3"/></g>
+<g id="i-tape"><path class="o" d="M10 3h28v42H10z"/><circle cx="24" cy="12.500" r="6.500"/><circle cx="24" cy="27" r="6.500"/><circle class="f" cx="24" cy="12.500" r="2"/><circle class="f" cx="24" cy="27" r="2"/><path d="M10 36h28M14 40h9"/></g>
+<g id="i-print"><path class="o" d="M5 16h38v17H5z"/><path d="M12 16V5h24v11M12 28h24v15H12zM16 33h16M16 37.500h16M16 9.500h16"/><path class="f" d="M38 19h2.500v2.500H38z"/></g>
+<g id="i-read"><path class="o" d="M5 22h38v20H5z"/><path d="M12 22V6h20l4 4v12M16 11h2M21 11h2M26 11h2M16 16h2M21 16h2M31 16h2M10 29h28M10 33h28"/></g>
+<g id="i-punch"><path class="o" d="M5 6h38v20H5z"/><path d="M12 26v16h24V30l-4-4M10 13h28M24 17v5"/><path class="f" d="M16 31h2v4h-2zM22 31h2v4h-2zM28 35h2v4h-2zM19 36h2v3h-2z"/></g>
+<g id="i-term"><path class="o" d="M7 6h34v25H7z"/><path d="M12 11h24v15H12zM16 15h9M16 19h14M5 42l4-8h30l4 8zM13 38h22"/></g>
+<g id="i-unit"><path class="o" d="M11 5h26v38H11z"/><path d="M11 14h26M16 20h16M16 24h16M16 28h16M16 32h16"/><path class="f" d="M15 8.500h2.500V11H15zM20 8.500h2.500V11H20z"/></g>
+<g id="i-chan"><path class="o" d="M5 17h38v14H5z"/><path d="M13 17v14M21 17v14M29 17v14M37 17v14M24 17V9M24 31v8"/></g>
+<g id="i-net"><path class="o" d="M9 5h20v38H9z"/><path d="M9 13h20M14 19h10M14 24h10M29 20h12M29 26h12M29 32h12"/><path class="f" d="M40 18h4v4h-4zM40 24h4v4h-4zM40 30h4v4h-4z"/></g>
+<g id="i-line"><path class="o" d="M7 27h34v13H7z"/><path d="M12 34h10M24 27v-5M5 15c4-9 8-9 12 0s8 9 12 0 8-9 14 0"/><path class="f" d="M30 32h3v3h-3zM35 32h3v3h-3z"/></g>
+</defs></svg>
+<style>.d svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.d svg .f{fill:currentColor;stroke:none}.d svg .o{fill:#fff}</style>
+<header><h1>Ebersbrücker Bank AG, computer system</h1><p id="facts" aria-live="polite">Loading…</p><nav><a href="prints">Print history</a><a href="forms">New forms</a><a href="terminal/DIREKTOR">Terminal DIREKTOR</a><a href="terminal/PROG1">Terminal PROG1</a></nav></header>
+<div class="bar"><label>Show as of <select id="when"></select></label><div class="key"><i style="--c:var(--on)"></i>on<i style="--c:var(--use)"></i>in use<i style="--c:#6b7468"></i>off, or not emulated<i class="p"></i>planned</div><span>Point at a device for details; click to keep them open.</span></div>
+<main id="map"></main><div id="pop" hidden></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=s=>s.split('-').reverse().map((x,i)=>i<2?+x:x).join('.');
-let chosen='',old='';
-function box(d,at){
-  const plan=d.since>at,ctl=d.kind==='controllers';
-  const c=['box',ctl?'':'dev',plan?'plan':'',d.live?'live':'',d.user?'use':''].join(' ');
-  const l2=ctl?`${/^\d/.test(d.type)?d.type+' ':''}${d.what}`:`${d.type} ${d.what}, ${d.addr}`;
-  let l3=plan?'from '+day(d.since):d.user?'in use from '+esc(d.user):d.kind==='printers'?`class ${d.cls}, ${d.jobs} print job${d.jobs===1?'':'s'}`:d.kind==='disks'?'volume '+esc(d.cls):'';
-  const inner=`<b>${d.name}</b><small>${esc(l2)}</small><small>${esc(d.where)}</small>${l3?`<small>${l3}</small>`:''}`;
-  if(d.web&&!d.user)return `<a class="${c}" href="terminal/${d.name}">${inner}<small><u>Sit down here</u></small></a>`;
-  return d.kind==='printers'?`<a class="${c}" href="prints#${d.name}">${inner}</a>`:`<div class="${c}">${inner}</div>`;
-}
-function branch(parent,s,at){
-  const kids=s.devices.filter(d=>d.parent===parent),ctl=kids.filter(d=>d.kind==='controllers'),dev=kids.filter(d=>d.kind!=='controllers');
-  let h=dev.length?`<ul class="leaves">${dev.map(d=>`<li>${box(d,at)}</li>`).join('')}</ul>`:'';
-  if(ctl.length)h+=`<ul>${ctl.map(d=>`<li>${box(d,at)}${branch(d.name,s,at)}</li>`).join('')}</ul>`;
-  return h;
-}
+const ICON={CPU:'cpu','3330':'disk','3350':'disk','3420':'tape','1403':'print','3505':'read','3525':'punch','3277':'term',Channel:'chan',Line:'line','3705':'net'};
+const WEBER='Photo: <a href="https://commons.wikimedia.org/wiki/Category:IBM_System/370">Jean Weber, CNRZ, France</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, made smaller. ';
+const PHOTO={CPU:[['console','Console of a Model 145 with lights and dials'],['operator','Operator at the console desk of a Model 145']],'3330':[['disks','Row of IBM 3330 disk drives with disk packs in clear covers']],'3350':[['disks','Row of IBM 3330 disk drives']],'3420':[['tapes','Row of IBM 3420 tape drives beside shelves of reels']],'1403':[['printer','IBM 1403 line printer with fanfold paper']]};
+const CREDIT={CPU:WEBER+'Operator, 1974: <a href="https://commons.wikimedia.org/wiki/File:IBM_System370_model_145_(1).jpg">author unknown</a>, CC0.','3350':WEBER+'It shows the older 3330.'};
+let chosen='',old='',last=null,at='',by={},open='',pinned=false,timer;
+const state=d=>d.since>at&&!d.live?'plan':d.user?'use':d.live?'live':d.addr==='-'?'shown':'off';
+const icon=(d,label,big)=>`<button class="d ${state(d)}${big?' big':''}" data-n="${d.name}" aria-label="${esc(d.name+', '+d.where)}"><svg viewBox="0 0 48 48"><use href="#i-${ICON[d.type]||'unit'}"/></svg><span>${label??d.name}</span></button>`;
+const kids=n=>last.devices.filter(d=>d.parent===n),counter=d=>/^Counter \d+, /.test(d.where),site=d=>d.where.replace(/^[^,]*, /,'');
+function unit(u){return `<div class="unit">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)))}</div>`}
+function row_(l){return `<div class="row" style="--k:${l.length===4?2:Math.min(3,l.length)||1}">${l.map(d=>icon(d)).join('')}</div>`}
+function branch(name,ctl,terms){return `<div class="branch"><b>${esc(name)}</b><div class="row">${ctl?icon(ctl):''}${terms.map(t=>icon(t,t.name)).join('')}</div></div>`}
 function draw(s){
-  const dates=[...new Set(s.devices.map(d=>d.since).filter(x=>x>s.date))].sort();
+  last=s;const dates=[...new Set(s.devices.map(d=>d.since).filter(x=>x>s.date))].sort();
   const opts=`<option value="">today, ${day(s.date)}</option>`+dates.map(x=>`<option value="${x}">${day(x)} (plan)</option>`).join('');
   if($('when').dataset.o!==opts){$('when').innerHTML=opts;$('when').dataset.o=opts;$('when').value=dates.includes(chosen)?chosen:chosen='';}
-  const at=chosen||s.date,t=s.devices.filter(d=>d.kind==='terminals');
-  $('facts').textContent=`Simulated date ${day(s.date)}. The machine is ${s.on?'on, its clock shows '+day(s.clock.slice(0,10))+', '+s.clock.slice(11):'off'}${s.on&&s.all?', with planned devices switched on for a trial':''}. ${t.filter(d=>d.since<=at).length} of ${t.length} terminals installed${chosen?' by '+day(at):''}, ${t.filter(d=>d.user).length} in use.`;
-  $('system').innerHTML=`<ul class="tree"><li><div class="cpu"><b>IBM System/370 Model 145</b><br>${at<s.own?'Rented time at IBM\'s data centre. Our own machine is planned for '+day(s.own)+'.':'Machine room, Marktplatz'}<br>VM/370</div>${branch('CPU',s,at)}</li></ul>`;
+  at=chosen||s.date;const t=s.devices.filter(d=>d.kind==='terminals');
+  $('facts').textContent=`${day(s.date)}. The machine is ${s.on?'on, its clock shows '+day(s.clock.slice(0,10))+', '+s.clock.slice(11):'off'}${s.on&&s.all?', planned devices are switched on for a trial':''}. ${t.filter(d=>d.since<=at).length} of ${t.length} terminals installed${chosen?' by '+day(at):''}, ${t.filter(d=>d.user).length} in use.`;
+  const cpu={name:'CPU',type:'CPU',addr:'',kind:'cpu',where:at<s.own?'IBM\'s data centre, rented time':'Machine room, Marktplatz',since:'',what:'central processor',live:s.on,parent:''};
+  by=Object.fromEntries(s.devices.map(d=>[d.name,d]));by.CPU=cpu;
+  const chans=kids('CPU').sort((a,b)=>(a.name==='KANAL4'?0:a.name==='KANAL1'?1:2)-(b.name==='KANAL4'?0:b.name==='KANAL1'?1:2));
+  const last_=u=>u.type==='3272'||u.type==='3705'?1:0;
+  const cols=chans.map(c=>`<div class="chan">${icon(c)}<div class="units">${kids(c.name).sort((a,b)=>last_(a)-last_(b)).map(unit).join('')}</div></div>`).join('');
+  const lines=s.devices.filter(d=>d.type==='Line').map(l=>`<div class="linerow">${icon(l)}${kids(l.name).map(c=>branch(site(c),c,kids(c.name))).join('')}</div>`).join('');
+  const local=s.devices.filter(d=>counter(d)&&by[d.parent].parent.startsWith('KANAL'));
+  $('map').innerHTML=`<svg id="wires"></svg><section class="zone"><h2>${at<s.own?'IBM\'s data centre (rented time)':'Computer centre'}</h2><div class="head">${icon(cpu,'<b>IBM System/370 Model 145</b><br>VM/370',true)}</div><div class="cols">${cols}</div></section>`
+   +`<section class="zone"><h2>Branches</h2><div class="lines">${lines}<div class="linerow" id="local">${branch(site(local[0]||{where:', Marktplatz'})+', by local cable',null,local)}</div></div></section>`;
+  wires();if(open)show(open);
 }
-let last=null;
-async function load(){try{const x=await(await fetch('state.json')).text();if(x!==old){old=x;last=JSON.parse(x);draw(last)}}catch{$('facts').textContent='The machine room does not answer. Start it with ./system/bankctl start';old=''}}
+function wires(){
+  const m=$('map').getBoundingClientRect(),el=n=>document.querySelector(`.d[data-n="${n}"]`),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,x:(r.left+r.right)/2-m.left,y:(r.top+r.bottom)/2-m.top}};
+  const lit=new Set();for(let n=open;n&&by[n];n=by[n].parent)lit.add(n);
+  const path=(n,d)=>`<path data-n="${n}" class="${by[n]&&state(by[n])==='plan'?'plan ':''}${lit.has(n)?'lit':''}" d="${d}"/>`;let h='';
+  const zones=[...document.querySelectorAll('.zone')].map(box),gut=(zones[0].r+zones[1].l)/2,c=box(el('CPU')),bus=c.b+7;
+  for(const d of last.devices){const e=el(d.name);if(!e)continue;const b=box(e);
+    if(d.parent==='CPU')h+=path(d.name,`M${c.x} ${c.b}V${bus}H${b.x}V${b.t}`);
+    else if(d.type==='Line'){const p=box(el(d.parent).parentNode);h+=path(d.name,`M${p.r} ${p.y}H${gut}V${b.y}H${b.l}`)}
+    else if(by[d.parent].type==='Channel'){const p=box(el(d.parent)),u=box(e.parentNode),x=p.l+10;h+=path(d.name,`M${x} ${p.b}V${u.y}H${u.l}`)}
+    else if(by[d.parent].type==='Line'){const p=box(el(d.parent)),u=box(e.closest('.branch'));h+=path(d.name,`M${p.r} ${p.y}H${u.l}`)}
+  }
+  const l=document.querySelector('#local .branch'),t=last.devices.find(d=>counter(d)&&by[d.parent].type==='3272');
+  if(l&&t){const u=box(el(t.parent).parentNode),b=box(l),y=Math.min(zones[0].b-5,Math.max(u.b+8,b.y));h+=path(t.name,`M${u.x} ${u.b}V${y}H${gut+10}V${b.y}H${b.l}`)}
+  $('wires').innerHTML=h;for(const p of [...$('wires').querySelectorAll('.lit')])$('wires').append(p);
+}
+function show(n){
+  const d=by[n],e=document.querySelector(`.d[data-n="${n}"]`);if(!d||!e){hide();return}
+  document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');open=n;
+  const st=state(d),ph=PHOTO[d.type],rows=[],row=(a,b)=>b&&rows.push(`<dt>${a}</dt><dd>${esc(b)}</dd>`);
+  row('Status',st==='plan'?'planned from '+day(d.since):st==='use'?'in use':st==='live'?'switched on':st==='shown'?'installed; drawn here, not emulated':'installed, switched off');
+  row('Address',d.addr==='-'?'':d.addr);row('Volume',d.kind==='disks'?d.cls:'');row('Output',d.kind==='printers'?`class ${d.cls}, ${d.jobs} print job${d.jobs===1?'':'s'}`:'');row('Connected to',d.parent&&d.parent!=='CPU'?`${d.parent}, ${by[d.parent].what}`:'');row('Since',st!=='plan'&&d.since?day(d.since):'');
+  const key=ph?ph.map(x=>x[0]).join():'';
+  const p=$('pop');p.innerHTML=(ph?`<div class="${ph.length>1?'two':''}">${ph.map(([f,a])=>`<a href="photos/${f}.jpg"><img src="photos/${f}.jpg" alt="${esc(a)}"></a>`).join('')}</div>`:'')
+   +`<div class="t"><h3>${d.type==='CPU'?'IBM System/370 Model 145':d.name}</h3><p>${esc((/^\d/.test(d.type)?'IBM '+d.type+', ':'')+d.what)}</p><p>${esc(d.where)}</p><dl>${rows.join('')}</dl>`
+   +(d.web&&!d.user?`<a class="go" href="terminal/${d.name}">Sit down here</a>`:d.kind==='printers'?`<a class="go" href="prints#${d.name}">Print history</a>`:'')
+   +(ph?`<small style="margin-top:.5rem">Somebody else's computer room. ${CREDIT[d.type]||WEBER}</small>`:'')+`</div>`;
+  p.hidden=false;const r=e.getBoundingClientRect(),w=p.offsetWidth,q=p.offsetHeight;let x=r.right+10;if(x+w>innerWidth-8)x=r.left-w-10;x=Math.max(8,x);
+  p.style.left=x+'px';p.style.top=Math.max(8,Math.min(innerHeight-q-8,r.top-40))+'px';
+  wires();
+}
+function hide(){open='';pinned=false;$('pop').hidden=true;document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));if(last)wires()}
+const later=()=>{clearTimeout(timer);if(!pinned)timer=setTimeout(hide,250)},dev=e=>e.target.closest&&e.target.closest('.d');
+$('map').addEventListener('pointerover',e=>{const d=dev(e);if(d&&e.pointerType!=='touch'){clearTimeout(timer);if(!pinned&&open!==d.dataset.n)show(d.dataset.n)}});
+$('map').addEventListener('pointerout',e=>{if(dev(e)&&e.pointerType!=='touch')later()});
+$('map').addEventListener('focusin',e=>{const d=dev(e);if(d&&d.matches(':focus-visible')&&!pinned)show(d.dataset.n)});
+$('pop').addEventListener('pointerenter',()=>clearTimeout(timer));$('pop').addEventListener('pointerleave',later);
+document.addEventListener('click',e=>{const d=dev(e);if(d){const same=pinned&&open===d.dataset.n;if(same)hide();else{show(d.dataset.n);pinned=true}}else if(!e.target.closest('#pop'))hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('resize',()=>{if(last){wires();if(open)show(open)}});
+async function load(){try{const x=await(await fetch('state.json')).text();if(x!==old){old=x;draw(JSON.parse(x))}}catch{$('facts').textContent='The machine room does not answer. Start it with ./system/bankctl start';old=''}}
 $('when').onchange=e=>{chosen=e.target.value;if(last)draw(last)};
 load();setInterval(load,3000);
 </script>

@@ -37,7 +37,7 @@ DRUCK3; A is DRUCK1 and B is DRUCK2.
 
 `config/machine.conf` lists every device with the day it is installed and the element it
 hangs on. The machine grows as the simulated date advances: `start` switches on only what
-is installed by then. The system page shows planned devices with a dashed border, and can
+is installed by then. The system page shows planned devices paler and with dashed lines, explains each one when you point at it, and can
 show the network as it will be on a later date. The dates after today are plans.
 
 Channels, control units, cluster controllers, lines and modems are shown but not emulated.
