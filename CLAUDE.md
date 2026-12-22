@@ -17,6 +17,6 @@ then `docs/01` to `docs/06`; decisions are in `docs/05-decisions.md`.
 
 - The board meets on 4 April. The director has not yet said whether to present
   `papers/1973-03-30-board-proposal.md` as it stands (rent a Model 145, or buy, or neither).
-- Jochen Adam, systems programmer, starts on 1 July. The lead programmer is still to be hired.
+- Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
 - Technical points still open: DOS/VS printer, 3330 packs not yet used by a program, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
