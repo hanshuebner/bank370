@@ -1,0 +1,90 @@
+# Framework and draft plan
+
+Draft 1. Assumes the defaults in [05-open-questions.md](05-open-questions.md).
+
+## How simulated time works
+
+- The simulation has one current date. It only moves forward, normally a month at
+  a time, and day by day around cutovers and incidents.
+- Each step ends with a report to the director: what happened, money spent,
+  problems and decisions needed.
+- Program work is real. A program counts as finished in the simulation only when
+  it really compiles and runs on the emulated machine.
+- People, prices, breakdowns and customer behaviour are simulated. Random events
+  come from a recorded seed, so a period can be replayed.
+- Nobody in the simulation knows the future. Products appear on their historical dates.
+
+## What is recorded
+
+Everything lives in this repository as text. Proposed layout, created as needed:
+
+| Path | Contents |
+|---|---|
+| `sim/clock` | Current simulated date and random seed |
+| `sim/journal/` | Append-only log of events and decisions, one file per month |
+| `sim/people/` | Staff: role, salary, skill, hire and leave dates |
+| `sim/finance/` | Project budget, bank general ledger |
+| `sim/bank/` | Customers, accounts and daily transactions |
+| `papers/` | Memos, minutes, contracts, specifications, forms |
+| `system/` | Program source, job decks, VM directory, build and start scripts |
+| `runs/` | Listings and control totals from real runs on the machine |
+
+Rules:
+
+- The journal is never rewritten. Corrections are new entries.
+- Before cutover, `sim/bank/` is the bank's official record. After cutover, the
+  files on the mainframe are, and they are exported here after each simulated period.
+- Period facts and our own invention are marked as such.
+- Each completed period gets a git tag with its simulated date.
+- Large disk images stay out of git. They must be rebuildable from `system/`.
+
+## Technical direction
+
+| Area | Direction |
+|---|---|
+| Machine | System/370 Model 135 or 145, disks, tapes, line printer, card reader and punch |
+| Control program | VM/370 |
+| Production | A DOS guest running the bank's batch work |
+| Test | A second DOS guest with copied data |
+| Development | CMS for editing and submitting programs |
+| Languages | COBOL for applications, assembler where needed |
+| Terminals | A few for programmers first; tellers only in the last phase |
+
+Three points to prove early, before the plan depends on them:
+
+1. A freely usable COBOL compiler that runs in the chosen guest system.
+2. A DOS version that suits both the period and VM. If DOS fails, OS is the fallback.
+3. Teller terminals without IBM's CICS, which we do not expect to be able to use.
+   We would write a small terminal monitor ourselves.
+
+The freely available VM/370 is a later release than the one of 1972. We would run
+it and avoid features that did not exist yet.
+
+## Phases
+
+| Phase | Simulated time | Work | Demonstration to the director |
+|---|---|---|---|
+| 0. Study | Jan-Jul 1972 | Survey procedures, build the paper bank's data, board proposal, order machine, begin hiring | Paper bank: any customer's ledger card on any day |
+| 1. Preparation | Aug 1972-Jan 1973 | VM decision, machine room, training, account numbers and forms, first programs on rented machine time | First program compiles and prints |
+| 2. Installation | Feb-Apr 1973 | VM, production and test guests, operating procedures, backup | Start the machine; test runs beside production |
+| 3. Savings | May-Sep 1973 | Conversion, parallel run, cutover, quarterly interest | Interest for 14,500 accounts, compared with the hand calculation |
+| 4. Checking | Oct 1973-Jun 1974 | Posting, overdrafts, statements | A full Friday: 20,000 items to finished statements |
+| 5. Loans and ledger | Jul 1974-Feb 1975 | Instalment loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
+| 6. Tellers online | Mar-Dec 1975 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
+
+Savings comes first because its rules are simple, its daily volume is low, and it
+removes the hated quarterly calculation.
+
+A cutover needs a parallel run that balances to the cent, a tested way back and
+the auditor's signature.
+
+## Main risks
+
+| Risk | Response |
+|---|---|
+| Cost close to the bank's net income | Decide the business case first (question 3) |
+| VM/370 is brand new in 1973 | DOS can run on the bare machine if VM fails |
+| Only one systems programmer | Written procedures; train a second person |
+| One machine, no spare | Daily backup; standby agreement with another installation |
+| Dirty paper records | Clean up names and account numbers before conversion |
+| Period software missing or unusable | Prove the three points above first |
