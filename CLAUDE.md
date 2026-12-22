@@ -28,7 +28,7 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository
   `netzhansa-infra`. Changes there are not made from this session.
 
-## Where the story stands (18 February 1974)
+## Where the story stands (1 March 1974)
 
 - The Supervisory Board approved the purchase of a Model 145 on 4 April, written off over five
   years: `papers/1973-04-04-supervisory-board.md`. The contract
@@ -51,9 +51,12 @@ then `docs/01` to `docs/09`; decisions are in `docs/05-decisions.md`.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.
 - The savings system has a first design: `papers/1973-04-18-savings-design.md`. Programs so far: SPARSUM, the evening posting run SPARBUCH, a new rate during the year (SATZNEU) the yearly interest run ZINSEN and the conversion STAPEL, ABGLEICH (`system/savings/`); conversion plan `papers/1973-10-12-conversion.md`, the check digit
   routine (`system/test/pruefz.cobol`) and the account inquiry of the demonstration.
+- Since 28 February all 53,100 savings accounts stand on the machine with the balances of 31 December 1973 (VM user SPAREN, packs BANK01, BANK02, WORK01; tests SPTEST on TEST01). Next: post every day since 2 January
+  with `tools/daily.py` and `system/savings/month_deck.py`, compare with the books, back up to tape. The paper books are in charge until October.
+- Network plan: 14 terminals for the head office (5 in December 1974, 9 in July 1975), a small printer per branch in 1976: `papers/1974-02-19-terminals-and-printers.md`. The counter program needs more than four places by December.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, on 2 July. Trainees since 1 November: Krüger, Seidel, Zinn; operators from 1 January: Schäfer, Wolf. From 1 February: Bender (supervisor), Reuter, Mohr (operators), Kuhn, Schulte, Wicke, Huber (keypunch).
 - Year 1973 is closed: loan losses, tax and later the dividend are entries in `sim/finance/entries.csv`. Machine and room are entered in February 1974; still to be entered: the dividend of 1.6 million DM and 1.0 million to the reserves after the General Meeting in spring. Loans are shrinking; watch it.
-- Technical points still open: DOS/VS printer, 3330 packs used only on a test copy so far, record
+- Technical points still open: DOS/VS printer, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
 
 ## Habits

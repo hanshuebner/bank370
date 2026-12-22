@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Card deck of a real month of the bank's savings accounts: opening balances, and every evening's postings from tools/daily.py.
-Usage: month_deck.py YYYY-MM > DECK. The totals of the paper books go to the error output, and the balances of all accounts to a file if named."""
+Usage: month_deck.py YYYY-MM [postings] > DECK. The totals of the paper books go to the error output, and the balances of all accounts to a file if named."""
 import collections, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -8,6 +8,8 @@ sys.path.insert(0, str(HERE.parent.parent / 'tools'))
 from books import *
 import datetime as dt
 from daily import month_postings
+POST = sys.argv[2:3] == ["postings"]              # only the evenings, for accounts that are on the machine already
+if POST: del sys.argv[2]
 month = sys.argv[1]; y, m = map(int, month.split('-')); RATE = 550
 off, acc = [o['office'] for o in read(BANK / 'offices.csv')], accounts()
 num = {x['account']: x['new_number'] for x in read(BANK / 'new-numbers.csv')}
@@ -18,8 +20,8 @@ branch = lambda k: off.index(acc[k]['office']) + 1
 start = sorted((num[k], k) for k in old if acc[k]['product'] == 'SP' and k not in gone)
 rows = month_postings(month); days = sorted({r[0] for r in rows}); left = 360 - (m - 1) * 30
 for f in ('sparbuch.cobol', 'monat.exec'): n, t = f.upper().split('.'); print(f':READ {n} {t} A1'); print((HERE / f).read_text().replace('&LETZTER = 22', f'&LETZTER = {len(days)}'), end='')
-print(':READ ZINSSATZ DATEN A1'); print(f'0101{RATE:04d}'); print(':READ SPARALT DATEN A1')
-for n, k in start: print(f"{n}{branch(k):02d}{acc[k]['customer'][:6]:6}{old[k]:011d}{0:09d}{'000000'}000{old[k] * left * RATE:015d}{0:012d}")
+if not POST: print(':READ ZINSSATZ DATEN A1'); print(f'0101{RATE:04d}'); print(':READ SPARALT DATEN A1')
+for n, k in [] if POST else start: print(f"{n}{branch(k):02d}{acc[k]['customer'][:6]:6}{old[k]:011d}{0:09d}{'000000'}000{old[k] * left * RATE:015d}{0:012d}")
 for i, d in enumerate(days, 1):
     print(f':READ TAG{i} DATEN A1')
     for j, (_, k, t, v) in enumerate(sorted((r for r in rows if r[0] == d), key=lambda r: num[r[1]]), 1):

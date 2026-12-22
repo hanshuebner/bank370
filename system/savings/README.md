@@ -73,6 +73,9 @@ CPU time 66 seconds for the month, about 3 for an evening. Interest paid out at 
 **Rehearsed in October 1973** with 52,800 accounts, 271 batches and 40 planted mistakes: 25 batches sent back, the other 15 mistakes found in the second run, every
 branch total right. CPU time 20 seconds. To repeat: `conversion_deck.py > DECK`, read it on CMSUSER, `cobol stapel`, `cobol abgleich`, `uebern`.
 
+**Done on the bank's machine on 28 February 1974** under the user SPAREN: 53,100 accounts, 255.424.647,71 DM, all 15 branches equal the books of 31 December 1973. The accounts are in `SPARALT DATEN` on SPAREN's 191.
+`directory.py` made the users; `profile.exec` is SPAREN's; the deck was `conversion_deck.py 1973-12 clean`, and without `clean` the one with the mistakes.
+
 What it cannot find: an amount that is wrong on the ledger card itself and in the hand total too.
 
 ## SATZNEU, a new rate in the middle of a year
