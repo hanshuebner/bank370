@@ -1,7 +1,7 @@
 # Working on this simulation
 
 The user is the **director of the bank**. You are the **chief engineer**. Read `README.md`,
-then `docs/01` to `docs/06`; decisions are in `docs/05-decisions.md`.
+then `docs/01` to `docs/07`; decisions are in `docs/05-decisions.md`.
 
 - Everything lives in this repository: `sim/` is the bank's data, `papers/` what the director
   reads, `system/` the emulated mainframe. Write down every event and decision.
@@ -20,3 +20,9 @@ then `docs/01` to `docs/06`; decisions are in `docs/05-decisions.md`.
 - Renate Falk, lead programmer, started on 1 April. Jochen Adam, systems programmer, starts on 1 July.
 - Technical points still open: DOS/VS printer, 3330 packs not yet used by a program, record
   retention rules to be confirmed, loan limits and interest rates are assumptions.
+
+## Habits
+
+- Commit and push after each step of the story. Commit messages carry no private details.
+- The director can visit the counter, sit at a terminal, or ask for a demonstration at any
+  time. A demonstration is prepared by you, and then the director takes over the terminal.
