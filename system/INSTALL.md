@@ -82,5 +82,6 @@ Tested on the Raspberry Pi 5: setup, the COBOL test, start, stop, web pages and 
 the emulator was killed.
 
 Tested on Ubuntu: setup, start, stop and web pages as an ordinary user without a login; recovery after
-the emulator was killed; Caddy 2.6 with a login and below a path. The systemd units passed
-`systemd-analyze verify`, but have not run under a real systemd.
+the emulator was killed; Caddy 2.6 with a login and below a path. The services run
+under systemd on the Raspberry Pi 5, set up by `roles/bank370` in the repository
+`netzhansa-infra`; a reboot of the server has not been tried.
