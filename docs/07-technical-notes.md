@@ -22,6 +22,8 @@ What we learned while getting the machine to run. For whoever works on it next.
 - When a terminal seems to hang, look for `MORE...` in the corner and press Clear.
 - After a power cut VM says `NO WARM START DATA` and asks how to start. `bankctl start` answers
   CKPT, then FORCE, then COLD; the last one loses queued output. Still, always stop properly.
+- On 2 May 1973 VM stopped one second after its start: `DMKPAG415E CONTINUOUS PAGING ERRORS FROM
+  DASD 144`. The disks were sound and the next start worked. `bankctl start` now starts once more by itself.
 - `cp force USER` takes about ten seconds to finish.
 - Detach a tape in VM (`cp detach 181`) before taking it off the drive.
 
@@ -30,6 +32,10 @@ What we learned while getting the machine to run. For whoever works on it next.
 `cobol NAME`, `global txtlib cob360r`, `filedef ...`, `load NAME (clear`, `start`. The
 compiler is the OS/360 one. A complete example is `system/test/zinstest.session`. The
 `FCOBOL` command does not work: it needs the DOS/VS COBOL compiler, which we do not have.
+
+This compiler does not know `SIGN IS TRAILING SEPARATE`. Punch a minus over the last digit
+instead (`}` and `J` to `R`). When it finds an error it says nothing at the terminal and simply makes no
+program: `type NAME listing` and look for `IKF...-E`.
 
 ## DOS/VS as a guest
 
@@ -44,7 +50,7 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 
 ## Planned next
 
-1. Internal Audit checks the list of new account numbers. Then new forms are ordered.
+1. Check the form drafts against the banks' official guidelines. Then new forms are ordered.
 2. Savings system: confirm the rules listed in the design of 18 April. The check digit routine
    exists already: `system/test/pruefz.cobol`, tested by `system/test/run-pruefz.sh`.
 3. Own VM user IDs for the staff in place of the distribution's.

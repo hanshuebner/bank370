@@ -121,7 +121,7 @@ def ipl():
             n = LOG.stat().st_size; type_line('/' + answer)
     return False
 
-def start(everything=False):
+def start(everything=False, retry=True):
     if alive(): print('The machine is already on.'); return
     WORK.mkdir(exist_ok=True)
     (WORK / 'all-devices').touch() if everything else (WORK / 'all-devices').unlink(missing_ok=True)
@@ -143,7 +143,16 @@ def start(everything=False):
     if not ipl(): sys.exit(f'VM/370 did not start; see {LOG}. Switch off with ./system/bankctl stop')
     _, dev = config()
     for c in ['enable all', 'start 00c', 'start 00d'] + [f"start {d['addr']} class {d['cls']}" for d in dev.values() if d['kind'] == 'printers']:
-        n = LOG.stat().st_size; type_line('/' + c); wait_for('COMMAND COMPLETE' if c == 'enable all' else 'STARTED', n, 5)
+        n = LOG.stat().st_size; type_line('/' + c)
+        if not wait_for('COMMAND COMPLETE' if c == 'enable all' else 'STARTED', n, 5) and 'Disabled wait state' in log():
+            # seen once: VM came up and stopped a second later with paging errors, although the disks were sound
+            print('VM stopped right after its start:\n' + '\n'.join(l for l in log().splitlines() if 'DMKPAG' in l or 'HHCCP011I' in l))
+            type_line('quit')
+            for _ in range(40):
+                if not alive(): break
+                time.sleep(.25)
+            if not retry: sys.exit(f'It happened twice. Check the disks; the log is {LOG}')
+            print('Starting once more.'); start(everything, False); return
     web_start()
     print(f"VM/370 is up. Date on the machine: {date}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
 
@@ -304,7 +313,7 @@ STYLE = '''nav a{margin-right:1.5rem}body{font:15px/1.5 system-ui,sans-serif;mar
 td,th{padding:.3rem 1rem .3rem 0;text-align:left;border-bottom:1px solid #ccc}.sheet{background:#fff;padding:1rem 2rem;margin:0 0 1rem;border-inline:1px solid #ccc;overflow-x:auto;
 font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeating-linear-gradient(#fff 0 60px,#e4f1e4 60px 120px);background-position:0 1rem}'''
 # Links are relative, so that the pages also work below a path behind a proxy.
-NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a></nav>'
+NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
 TYPES = {'2821': 'control unit', '3830': 'disk control', '3803': 'tape control', '3272': 'cluster controller', '3271': 'cluster controller', '3705': 'communications controller',
          'Line': 'leased line', 'Channel': 'channel', '1403': 'line printer', '3277': 'display terminal', '3505': 'card reader', '3525': 'card punch', '3420': 'tape drive', '3330': 'disk drive, 100 MB', '3350': 'disk drive'}
 def state():
@@ -327,6 +336,7 @@ class Web(http.server.BaseHTTPRequestHandler):
         if not part: self.reply((SYS / 'system.html').read_bytes()); return
         if len(part) == 2 and part[0] == 'photos' and part[1] in {p.name for p in (SYS / 'photos').glob('*.jpg')}:
             self.reply((SYS / 'photos' / part[1]).read_bytes(), 'image/jpeg'); return
+        if part == ['forms']: self.reply((SYS / 'forms.html').read_bytes()); return
         if part == ['state.json']: self.reply(json.dumps(state()).encode(), 'application/json'); return
         if part == ['prints']:
             body = '<h1>Print history</h1>'
