@@ -44,6 +44,8 @@
 | 40 | Terminals at the counters (18 Feb 1974) | Wired to the counter program, never to VM: the staff see the sign-on and nothing else, and no key leads to CP. When the program is down the screen stays dark ([how](../system/counter-screen/README.md#terminals-at-the-counters)) |
 | 41 | Head office and branch printers (19 Feb 1974) | 14 terminals and 3 small printers for the departments at Marktplatz, December 1974 and July 1975; one small printer in every branch in 1976; savings books stay handwritten for now ([plan](../papers/1974-02-19-terminals-and-printers.md)) |
 | 42 | Loans (29 March 1974) | New business loans half a percent cheaper, answer within three days; look again in summer ([report](../papers/1974-03-29-monthly-report.md)) |
+| 43 | Demonstrations for the Management Board (30 April 1974) | At least every two months, of the new functions ([plan](../papers/1974-04-30-board-demonstrations.md)) |
+| 44 | Overdrafts from May 1974 | Model corrected: firms may use 97% of their limit, not 70%. January to April stay as they were; the price of business loans from decision 42 stays ([report](../papers/1974-04-30-monthly-report.md)) |
 
 ## Assumptions made by the chief engineer
 

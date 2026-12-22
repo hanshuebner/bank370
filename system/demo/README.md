@@ -1,4 +1,32 @@
-# Demonstration for the director
+# Demonstrations
+
+The Management Board sees the new functions at least every two months: [plan](../../papers/1974-04-30-board-demonstrations.md).
+
+## 2 May 1974: an evening of the savings department
+
+All savings accounts as they stood before the evening of 30 April 1974, that evening's 2,045 cards, three planted mistakes and your own cards. It is a copy on CMSUSER; the real accounts under SPAREN are not touched. You can repeat it as often as you like.
+
+Log on as in the table further down (`logon cmsuser`, password, Enter), then:
+
+| Type | What happens |
+|---|---|
+| `karte` | The program asks for account, `e` (deposit) or `a` (withdrawal), and the amount in whole DM |
+| `10000089`, `e`, `500` | A deposit; the account has 1.468,81 DM |
+| `10000089`, `a`, `5000` | More than the account has |
+| `10000098`, `e`, `50` | Two digits swapped |
+| `ende` | The cards are ready. Nothing has been checked yet, as with punched cards |
+| `abend` | The posting run for all accounts: the refused cards, the totals, then your own postings with the new balance |
+| `listen` | The lists for the 15 branches go to DRUCK2: [print history](https://bank370.netmbx.org/prints) |
+| `cp logoff` | You leave |
+
+Without your cards the new total is 258.840.062,82 DM, as in the books. With `karte` you begin a new set of cards each time. The first time, CMS may say `not found` about a work file; that is all right.
+
+Afterwards the counter screen: type `dial schalter` at a free terminal and sign on with your own staff number. The menu shows what the Board may do.
+
+To prepare it: `python3 system/demo/abend_deck.py > DECK`, `./system/bankctl read DECK CMSUSER`, then `readcard *`, `cobol karte`, `cobol meine`, `cobol sparbuch`, `cobol tagliste`.
+What an account took out earlier in the month is not in this copy, and interest counts only from that evening.
+
+# Account inquiry, since May 1973
 
 The program KONTO prints a list of 100 real accounts and then answers questions about them
 at the terminal. Balances are those of the last month-end. It is a demonstration, not part of the savings system.

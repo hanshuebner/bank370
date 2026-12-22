@@ -135,7 +135,7 @@ def month_items(month, base, acc, cust, gone, loans, seed):
             if loan[2:4] == 'BL': add(on(1), k, '', v, 'RATE', True); spent += v
         v = round(h['sales'] * h['own'] / 50) * 5000; spent += v
         for d in (on(3), on(17)): add(d, k, '', v // 2, 'BARSCHECK')
-        aim = used_to.get(k, h['aim']); goods = max(sales * t[3] * .4, sales - spent + .25 * (b - aim)); goods = min(goods, max(0, b + sales - spent + int(acc[k]['limit_pf']) * .7))
+        aim = used_to.get(k, h['aim']); goods = max(sales * t[3] * .4, sales - spent + .25 * (b - aim)); goods = min(goods, max(0, b + sales - spent + int(acc[k]['limit_pf']) * (.97 if month >= '1974-05' else .7)))     # .7 until April 1974 was a mistake: it pushed firms out of their overdrafts
         far = goods * ABROAD[h['trade']][1] / t[3] * .7 if h['abroad'] else 0; goods -= far; c = max(1, round(n * .03)) if far > 50000 else 0; w = [r.lognormvariate(0, .6) for _ in range(c)]
         for x in w: add(some(), k, '', round(far * x / sum(w)), 'AUSLAND ZAHLUNG')
         c = max(1, round(n * .42)); w = [r.lognormvariate(0, .9) for _ in range(c)]

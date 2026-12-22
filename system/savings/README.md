@@ -63,6 +63,11 @@ them evening by evening.
 **October 1973, run in November 1973 on a copy:** 52,800 accounts, 46,580 postings, 23 evenings. Total 242.413.454,37 DM, and **all 53,010 accounts equal the paper books**.
 CPU time 66 seconds for the month, about 3 for an evening. Interest paid out at closing is not in the paper books and is left out of the comparison.
 
+## TAGLISTE, the daily list for the branches
+
+After the posting run, `tagliste` sorts the postings list by branch and prints it on DRUCK2, each branch on its own pages with its totals. Refused cards without a branch come on a page of their own, `UNKLAR, NICHT GEBUCHT`.
+**Run on 30 April 1974:** 2,045 items on 46 pages, 225.728,49 DM in and 222.114,67 DM out, equal to the posting run.
+
 ## Conversion: from the ledger cards into the machine
 
 1. **STAPEL** reads the punched cards in batches of 200. Each batch has a head card with number of cards and the total added up by hand at the branch. A batch with
@@ -78,6 +83,9 @@ branch total right. CPU time 20 seconds. To repeat: `conversion_deck.py > DECK`,
 
 **January 1974, on the bank's machine in March:** `month_deck.py 1974-01 postings FILE > DECK` (only the evenings, FILE gets the balances to expect), `readcard *`, `cobol sparbuch`, `monat`. 45,951 postings, 22 evenings, no refusal, all 53,310
 accounts equal the books, 256.320.203,56 DM. To compare, punch `SPARALT DATEN` and empty `STANZER1.punched` afterwards.
+
+**February to April 1974, on the bank's machine in April:** all accounts equal the books: 257.090.542,97, 257.992.416,45 and 258.840.062,82 DM. The machine refused four withdrawals in February: more than 2,000 DM within 30 days, counted together with January.
+They were posted again as kind `V`. `tools/daily.py` looks back over the month's end from March on.
 
 What it cannot find: an amount that is wrong on the ledger card itself and in the hand total too.
 

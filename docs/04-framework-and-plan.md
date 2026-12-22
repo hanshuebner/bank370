@@ -113,6 +113,7 @@ A cutover needs a parallel run that balances to the pfennig, a tested way back a
 Internal Audit's signature.
 
 Each demonstration is a prepared run with listings. Then you take over the terminal.
+From 2 May 1974 the Management Board sees the new functions at least every two months: [plan](../papers/1974-04-30-board-demonstrations.md).
 
 **From paper to balance.** Paper is collected by day and posted in one run in the evening; the branches see the new balance the next morning. A transfer to or from another bank
 takes at least one more day.

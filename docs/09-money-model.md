@@ -33,6 +33,7 @@ To look at it: `python3 tools/movements.py 1974-01` shows a month, `python3 tool
 ## What cannot be paid
 
 A transfer, direct debit or check beyond the overdraft limit is not carried out. Wages, loan instalments and guaranteed checks are posted all the same.
+From January to April 1974 firms could plan only up to 70% of their limit. That was a mistake and took about 11 million DM of overdrafts out of the books; from May it is 97%.
 
 ## A normal month
 

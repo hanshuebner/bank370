@@ -21,6 +21,7 @@ rows = [r for r in csv.reader(open(res))][1:] if res.exists() else []
 rows = [r for r in rows if r[0] < month]
 Y = month[:4]; own = [(e['month'], e['item'], int(e['amount_pf'])) for e in read(ROOT / 'sim/finance/entries.csv') if e['month'] <= month]
 inc, staff, other = round(20.5 * M / 12), round(7.0 * M / 12), round(5.0 * M / 12)
+if month >= '1974-04': staff = round(staff * 1.11)      # pay talks of 1974, assumed like the public service
 if month >= '1973-10':       # decided on 3 September 1973: savings 5.5% (Rodenau had 4.25%), business loans and overdrafts +1%
     sp = collections.Counter()
     for x in csv.DictReader(open(ROOT / f'sim/bank/months/{month}.csv', encoding='utf-8')):
