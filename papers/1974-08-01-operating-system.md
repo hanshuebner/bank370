@@ -26,7 +26,7 @@ The transfers are invented; the balances are those of 31 July.
 ## What it does not have
 - No finished program for screens with transactions. We write our own monitor, with a journal as in the trial.
 - The dates of the system are wrong by 40 years until we change one place in it.
-- It needs packs of its own: at least three 3330. We have four in all; with the three planned for December it fits only narrowly. To be planned.
+- It needs packs of its own: at least three 3330. We have four in all; with the three planned for December it fits only narrowly. Two more drives are therefore planned for December.
 - The inquiry in the trial serves one screen. Several screens, locks for accounts and a lost line are still to be written.
 
 ## How we go on

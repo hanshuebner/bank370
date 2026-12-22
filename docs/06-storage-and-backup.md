@@ -23,6 +23,7 @@ postings would need about 90 packs. We could buy a few more drives, but not that
 |---|---|---|
 | 4 disk drives 3330 | Feb 1974 | Accounts and customers; savings postings; sorting; test |
 | 3 more 3330 | Dec 1974 | Postings of current accounts, before those are converted. Two would be full in the first quarter |
+| 2 more 3330 | Dec 1974 | OS/360: system, and spool (decision 49) |
 | 4 tape drives 3420, 1600 bpi | Feb 1974 | Backup, archive, and sorting large files |
 
 The packs are removable, so a failed drive does not stop us: the pack moves to another one.
