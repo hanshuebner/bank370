@@ -19,8 +19,8 @@ For a server with Ansible, systemd and Caddy, and all requirements, see [INSTALL
 | To | Do |
 |---|---|
 | Sit at a terminal | `./system/bankctl terminal PROG1`, or any tn3270 program: host `PROG1@localhost`, port 3270 |
-| See the whole system, with every device and branch | http://localhost:8081/ |
-| See all print history | http://localhost:8081/prints or `./system/bankctl prints` and `show DRUCK1 3` |
+| See the whole system, with every device and branch | http://localhost:8760/ |
+| See all print history | http://localhost:8760/prints or `./system/bankctl prints` and `show DRUCK1 3` |
 | See devices and who is connected, as text | `./system/bankctl status` |
 | Try the planned network too | `./system/bankctl start --all` |
 | Hand in a card deck | `./system/bankctl read FILE USERID` |

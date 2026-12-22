@@ -13,6 +13,17 @@ then `docs/01` to `docs/07`; decisions are in `docs/05-decisions.md`.
   when the story has reached the month's end.
 - The machine: `system/README.md`. Tests: `system/test/run.sh` and `run-dos.sh`.
 
+## Where things run
+
+- The story is worked on in one place only: the permanent Claude Code session on the server
+  `netmbx`, account `bank370`, checkout `~/bank370`. This checkout is the bank; keep no second one.
+- There the machine and its page are services. Use `systemctl start|stop|restart bank370` (and
+  `bank370-web`), not `bankctl start|stop`. Restart `bank370` after the simulated date changes.
+- The page is https://bank370.netmbx.org, for invited people. It shows what is in the checkout.
+- Every night at 04:15 the machine is off for a moment for the backup.
+- The server is set up by `roles/bank370` and `roles/claude-session` in the repository
+  `netzhansa-infra`. Changes there are not made from this session.
+
 ## Where the story stands (2 April 1973)
 
 - The board meets on 4 April. The director agreed on 2 April to propose purchase of a Model 145,

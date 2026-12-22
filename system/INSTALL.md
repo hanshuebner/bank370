@@ -25,7 +25,7 @@ tried when Docker Hub refuses. Docker itself is not needed.
 
 | Port | What | Listens on | Setting in `config/machine.conf` |
 |---|---|---|---|
-| 8081 | System page and print history, HTTP | 127.0.0.1 | `web_listen`, `web_port` |
+| 8760 | System page and print history, HTTP | 127.0.0.1 | `web_listen`, `web_port` |
 | 3270 | Terminals, tn3270 | 127.0.0.1 | `listen`, `terminal_port` |
 
 ## Steps
