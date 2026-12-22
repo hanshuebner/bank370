@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Card deck for the counter screen: programs and every open account as of the last month-end.
-deck.py data gives only the two files of accounts, for the change of the month."""
+deck.py data gives only the staff numbers and the two files of accounts, for the change of the month."""
 import datetime as dt, os, secrets, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -10,6 +10,7 @@ from deck_text import text, punch, KIND
 acc, cust, gone = accounts(), customers(), closed()
 last = months()[-1]; bal = {x['account']: int(x['closing_pf']) for x in read(last)}
 off = {o['office']: o['name'] for o in read(BANK / 'offices.csv')}
+VISITOR = '9999197300'                         # guests of the page; public on purpose, see system/terminal.html
 def codes():
     """Staff number and secret number of everybody who works here. The list is not in git; new people are added."""
     f = HERE.parent / 'work/counter-codes'; old = f.read_text().splitlines() if f.exists() else []
@@ -32,8 +33,7 @@ head = f"{'0' * 8}{end}{half + 1:06d}{len(rows) - half:06d}{rows[half - 1][:8]}"
 if sys.argv[1:] != ['data']:
     for name, f in (('BILD ASSEMBLE', 'bild.assemble'), ('SCHALTER COBOL', 'schalter.cobol'), ('PROFILE EXEC', 'profile.exec')):
         print(f':READ {name} A1'); print((HERE / f).read_text(), end='')
-if sys.argv[1:] != ['data']:
-    print(':READ PERSONAL DATEN A1'); print('\n'.join(l[:10] for l in codes()))
+print(':READ PERSONAL DATEN A1'); print('\n'.join(l[:10] for l in codes() + [VISITOR]))
 print(':READ KONTEN1 DATEN A1'); print(head); print('\n'.join(rows[:half]))
 print(':READ KONTEN2 DATEN A1'); print('\n'.join(rows[half:]))
 print(len(rows), 'accounts as of', end, file=sys.stderr)

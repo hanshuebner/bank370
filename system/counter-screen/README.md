@@ -19,6 +19,8 @@ It serves four terminals at once from one program. A fifth caller hears that the
 **Secret numbers** are in `system/work/counter-codes` (never in git); `deck.py` gives one to every new member of staff. On the machine they
 stand unencrypted in `PERSONAL DATEN` on SCHALTER's disk.
 
+Guests of the page use the visitor's number 9999, secret number 197300. It is public on purpose; the record cannot tell guests apart.
+
 ## The record
 
 Every sign-on, wrong sign-on, inquiry and sign-off adds one line to `PROTOKOL DATEN` on SCHALTER's disk: date (month/day/year), time,

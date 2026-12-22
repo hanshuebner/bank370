@@ -39,7 +39,7 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - The terminals DIREKTOR and PROG1 also work in the browser. VM passwords are our own: `system/work/vm-passwords`, never in git.
 - Counter screen: `dial schalter` at a terminal, four at once, sign-on with staff number and secret number (`system/work/counter-codes`, never in git), `system/counter-screen/`. After each month-end load the new balances there.
 - Decided: every inquiry at the counter notes staff number and account, for Internal Audit only. Agreement with the Works Council
-  signed on 20 July (`papers/1973-07-20-works-council-agreement.md`). Never print the record on DRUCK1. Open question to the director: a visitor's number for guests.
+  signed on 20 July (`papers/1973-07-20-works-council-agreement.md`). Never print the record on DRUCK1. Guests of the page use the visitor's number 9999.
 - The machine room is planned: `papers/1973-05-25-machine-room.md`. The power line was applied for on 8 June; answer by the end of August.
 - Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.

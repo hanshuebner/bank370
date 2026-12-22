@@ -5,6 +5,8 @@
 **The computer can work out a year's savings interest correctly for every account. The counter screen now asks who you are and
 records every inquiry, and the Works Council has signed.**
 
+**Decided on 1 August 1973: yes, one visitor's number for all guests.**
+
 ## Decision needed
 
 **Do guests of our page get a visitor's number for the counter screen?** Since July the screen asks for a staff number and a secret
