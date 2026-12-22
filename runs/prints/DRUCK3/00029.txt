@@ -1,0 +1,1479 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 08/01/74 *** 08:29:35 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         08/01/74 08:29:04                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0821                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          1161                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 08/01/74 *** 08:29:35 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         08/01/74 08:29:04                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0821                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          1161                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XXXXXXXXXXX    XXXXXXXXXX   XX            XXXXXXXXX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX            XXXXXXXXXX
+          XX        XX       XX       XX            XX       XX
+          XX        XX       XX       XX            XX        XX
+          XX       XX        XX       XX            XX        XX
+          XXXXXXXXXX         XX       XX            XX        XX
+          XXXXXXXXXX         XX       XX            XX        XX
+          XX       XX        XX       XX            XX        XX
+          XX        XX       XX       XX            XX        XX
+          XX        XX       XX       XX            XX       XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXX
+          XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXX
+
+
+
+                                                     XXXXXXXXXX                                              XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                             XX                                             XXXXXXXXXXXX
+                                                           XX                                               XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                       XX                                                   XX        XX
+                                                     XX                                                     XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.25.36 JOB    2 -- BILD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 11.25.36 JOB    2 IEF403I BILD     STARTED    TIME=11.25.36
+ 11.25.36 JOB    2 SCHIRM GESTO41000000}}0073CFD002000000}}4000
+ 11.25.36 JOB    2 IEF450I BILD    .AUSK    .         ABEND      U0100 TIME=11.25.36
+ 11.25.36 JOB    2 STEP: BILD     AUSK              ET=00.00.00 ABEND=U0100
+$11.25.36 JOB    2 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+        9 CARDS READ
+
+
+
+      856 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//BILD     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    2
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//AUSK     EXEC PGM=AUSKUNFT
+//STEPLIB  DD DSN=BANK.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//SCHIRM   DD UNIT=0C1
+//GIRO     DD DSN=BANK.GIRO,DISP=SHR
+//
+IEF236I ALLOC. FOR BILD     AUSK
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 0C1   ALLOCATED TO SCHIRM
+IEF237I 159   ALLOCATED TO GIRO
+COMPLETION CODE - SYSTEM=000  USER=0100
+IEF285I   BANK.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   BANK.GIRO                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /AUSK    / START 34212.1125
+IEF374I STEP /AUSK    / STOP  34212.1125 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:25:36.43   ALLOC START    11:25:36.43   MAIN REGION ----- 512K                          *
+*   STEP NAME AUSK       STEP END TIME  11:25:36.53   PGM START TIME 11:25:36.44   MAIN STORAGE ----- 60K  COMPLETION CODE U0100   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.10   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  AUSKUNFT   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 0       0722 ---------- 804       00C1 ------------ 1       0159 ------------ 2    *
+************************************************************************************************************************************
+
+IEF375I  JOB /BILD    / START 34212.1125
+IEF376I  JOB /BILD    / STOP  34212.1125 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  BILD       JOB READ TIME 11:25:36.41   JOB READ DATE 2034.212 2034/07/31 MONDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:25:36.43   JOB INIT DATE 1934.212 1934/07/31 TUESDAY     JOB ELAPSED TIME  00:00:00.10   *
+*   JOB ID    JOB00002   JOB END TIME  11:25:36.53   JOB END DATE  2034.212 2034/07/31 MONDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+JOB BILD             STEP AUSK            TIME 112536   DATE 34212                                           PAGE 0001
+
+COMPLETION CODE      USER = 0100
+
+PSW AT ENTRY TO ABEND  FFE5000D 1073CF32
+
+TCB  0315D8  RBP   000312C0   PIE    00000000   DEB  0003126C   TIO 00031A68   CMP   80000064   TRN  00000000
+             MSS   02036990   PK-FLG E0850400   FLG  00007F7B   LLS 000333F8   JLB   00033618   JPQ  00032E30
+             FSA   017BBFB0   TCB    00000000   TME  00000000   JST 000315D8   NTC   00000000   OTC  000328D8
+             LTC   00000000   IQE    00000000   ECB  0003189C   TSF 20000000   D-PQE 00036C68   SQS  000310F8
+             NSTAE 00000000   TCT    80031B68   USER 00000000   DAR 00000000   RESV  007CDBD0   JSCB 870335A0
+             RESV  00000000   IOB    00000000
+
+
+ACTIVE RBS
+
+PRB  033750  RESV   00000000   APSW   00000000   WC-SZ-STAB 00040082   FL-CDE 00033AD0   PSW FFE5000D 1073CF32
+             Q/TTR  00000000   WT-LNK 000315D8
+
+SVRB 031C18  TAB-LN 00C80220   APSW   F9F0F1C3   WC-SZ-STAB 0012D002   TQN    00000000   PSW 00040033 10012CDA
+             Q/TTR  00005905   WT-LNK 00033750
+             RG 0-7   00000001    80000064    0073E128    8073E118    0073D676    0073E728    00000000    0073CFC8
+             RG 8-15  0073EA70    0073EE34    0073D770    0073D770    0073CDE8    0073CF48    8073CE3C    5001E38A
+             EXTSA    000021BE    8F7BBCA8    00000000    00000000    FF030000    00031C94    00031C9C    E2E8E2C9
+                      C5C1F0F1    C9C5C1D8    C1C2C5D5    C4F90000
+
+SVRB 0312C0  TAB-LN 010803D8   APSW   F1F0F5C1   WC-SZ-STAB 0012D002   TQN    00000000   PSW FF04000C 007B8FA6
+             Q/TTR  00005A01   WT-LNK 00031C18
+             RG 0-7   00000000    00031C78    80012BF2    00018518    000315D8    00031C18    040315D8    00031C18
+             RG 8-15  000315D8    40012B3A    000315D8    8F7BBCA8    00031AAC    00031C9C    40011394    00000000
+             EXTSA    E2E8E2C9    C5C1F0F1    00019998    0001B04C    600199B8    000313C8    AD100000    80000000
+                      00000000    00000000    00000000    00000000
+
+
+LOAD LIST
+
+        NE 00033748   RSP-CDE 02032E30         NE 000337C0   RSP-CDE 010360C8         NE 000338A0   RSP-CDE 01036098
+        NE 00033AC8   RSP-CDE 010361C8         NE 00033B08   RSP-CDE 01036198         NE 00033C58   RSP-CDE 01033048
+        NE 00034620   RSP-CDE 01033168         NE 00034688   RSP-CDE 01033338         NE 000354C0   RSP-CDE 01033400
+        NE 000355F8   RSP-CDE 01033860         NE 00000000   RSP-CDE 01033A78
+
+
+CDE
+
+     033AD0       ATR1 0B   NCDE 000000   ROC-RB 00033750   NM AUSKUNFT   USE 01   EPA 73D770   ATR2 20   XL/MJ 033E10
+     032E30       ATR1 31   NCDE 033048   ROC-RB 00000000   NM IGC0A05A   USE 02   EPA 7B8858   ATR2 28   XL/MJ 032E20
+     0360C8       ATR1 B0   NCDE 0360F8   ROC-RB 00000000   NM IGG019CF   USE 02   EPA 7FC868   ATR2 20   XL/MJ 0360B8
+     036098       ATR1 B0   NCDE 0360C8   ROC-RB 00000000   NM IGG019CL   USE 02   EPA 7FE810   ATR2 20   XL/MJ 036088
+     0361C8       ATR1 B1   NCDE 0361F8   ROC-RB 00000000   NM IGG019BA   USE 02   EPA 7FD070   ATR2 28   XL/MJ 0361B8
+     036198       ATR1 B0   NCDE 0361C8   ROC-RB 00000000   NM IGG019BB   USE 02   EPA 7FCE88   ATR2 20   XL/MJ 036188
+     033048       ATR1 30   NCDE 033168   ROC-RB 00000000   NM IGG019GX   USE 01   EPA 7B9410   ATR2 20   XL/MJ 033038
+     033168       ATR1 31   NCDE 033338   ROC-RB 00000000   NM IGG019G9   USE 01   EPA 7B9A38   ATR2 28   XL/MJ 033118
+     033338       ATR1 31   NCDE 033400   ROC-RB 00000000   NM IGG019JH   USE 01   EPA 7BA248   ATR2 20   XL/MJ 033328
+     033400       ATR1 30   NCDE 033860   ROC-RB 00000000   NM IGG019JV   USE 01   EPA 7BB0A0   ATR2 20   XL/MJ 033668                                                                                                            PAGE 0002
+     033860       ATR1 30   NCDE 033A78   ROC-RB 00000000   NM IGG019J7   USE 01   EPA 7BB1F0   ATR2 20   XL/MJ 033678
+     033A78       ATR1 30   NCDE 033AD0   ROC-RB 00000000   NM IGG019JC   USE 01   EPA 7BB778   ATR2 20   XL/MJ 033CE0
+
+
+XL                                               LN          ADR         LN          ADR         LN          ADR
+
+     033E10   SZ 00000010   NO 00000001       80002A18    0073CDE8
+     032E20   SZ 00000010   NO 00000001       800007A8    007B8858
+     0360B8   SZ 00000010   NO 00000001       80000270    007FC868
+     036088   SZ 00000010   NO 00000001       80000040    007FE810
+     0361B8   SZ 00000010   NO 00000001       80000240    007FD070
+     036188   SZ 00000010   NO 00000001       80000178    007FCE88
+     033038   SZ 00000010   NO 00000001       800003F0    007B9410
+     033118   SZ 00000010   NO 00000001       800005C8    007B9A38
+     033328   SZ 00000010   NO 00000001       80000DB8    007BA248
+     033668   SZ 00000010   NO 00000001       80000150    007BB0A0
+     033678   SZ 00000010   NO 00000001       80000588    007BB1F0
+     033CE0   SZ 00000010   NO 00000001       80000088    007BB778
+
+
+DEB
+
+031240                     000041D0 007FE810    000041D0 000041D0 000041D0 00000000   *..............Y.................*
+031260   00000000 00002BE0 0F000000 040315D8    100314CC C8000000 8F000000 01000000   *...............Q....H...........*
+031280   7B000000 EF7BBCA8 02031248 80002D30    00000000 00000000 00000000 0000007D   *................................*
+0312A0   C2C2C2C1 C3D3C3C6 00000000 00000000    00000000 00000000 00000000 00000000   *BBBACLCF........................*
+
+
+DEB
+
+0314A0                     000041D0 000041D0    000041D0 000041D0 000041D0 00000000   *...8............................*
+0314C0   00000000 000007E0 0F000000 000315D8    1003154C C8000000 0F000000 01000000   *...............Q....H...........*
+0314E0   7B000000 EF73CFD8 020314A8 8000066C    00000000 00000000 00000000 00000000   *.......Q........................*
+031500   00000000 00000000 00000000 00000000    00000000 00000000 00000000 00000000   *................................*
+
+
+DEB
+
+031520                     000041D0 007BA248    000041D0 007B9A40 007B9A48 00000000   *....................... ........*
+031540   00000109 00370AC0 11000000 060315D8    14000000 48031B00 00000000 02000000   *...............Q................*
+031560   7B000000 EF73D818 04031528 00000000    0103157C 00000000 8003158C 10000EA4   *......Q.........................*
+031580   0000003A 00000057 0012023A 007BB1F0    007B9A38 00031608 90004C50 007BC6F8   *...............0..............F8*
+0315A0   D1F7C7F9 C7E7D1E5 D1C3D1C8 000232C0                                          *J7G9GXJVJCJH...........Y..GY....*
+
+
+TIOT   JOB  BILD       STEP AUSK
+     DD            14040140    STEPLIB     000B2A00    80000EA4
+     DD            14040100    SYSOUT      000C0400    80002D18
+     DD            14040140    SYSUDUMP    000C0600    80002D30
+     DD            14040140    SCHIRM      000C1600    8000066C
+     DD            14040140    GIRO        000C1800    80000EA4
+
+
+MSS            ************ SPQE ************     *************** DQE ***************     ******* FQE ********
+               FLGS  NSPQE     SPID     DQE         BLK      FQE       LN      NDQE         NFQE         LN                                                                                                            PAGE 0003
+
+     036990    00    036C60    251     033D48     0073C800 0073C800 00003000 00000000     00000000    000005E8
+     036C60    00    036720    252     0344C8     007BC000 007BC000 00000800 000338A8     00000000    000007F8
+                                                  007BB000 007BB000 00000800 00033180     00000000    000000A0
+                                                  007BA000 007BA000 00001000 00033108     00000000    00000248
+                                                  007B9800 007B9800 00000800 00032E48     00000000    00000238
+                                                  007B9000 007B9000 00000800 00032E10     00000000    00000410
+                                                  007B8800 007B8800 00000800 00000000     00000000    00000058
+     036720    C0    000000    000     0347E0
+     0347E0    60    000000    000     0342A0     007BB800 007BB800 00000800 00000000     00000000    00000390
+
+D-PQE  00036C68   FIRST 00033998   LAST 00033998
+PQE  033998   FFB 0073F800   LFB 0073F800   NPQ 00000000   PPQ 00000000
+              TCB 000328D8   RSI 00080000   RAD 0073C800   FLG 0000
+
+FBQE 73F800   NFB 00033998   PFB 00033998   SZ 00079000
+
+
+QCB TRACE
+
+MAJ 036ED0   NMAJ 00032B58   PMAJ 00023C48   FMIN 00036EA8   NM  SYSDSN
+
+MIN 033EC0   FQEL 00034990   PMIN 00036D08   NMIN 00033D00   NM FF  BANK.GIRO
+
+             NQEL 00000000   PQEL 80033EC0   TCB  000328D8   SVRB 00031AD0
+
+MIN 033D00   FQEL 000346F0   PMIN 00033EC0   NMIN 00000000   NM FF  BANK.LOAD
+
+             NQEL 00000000   PQEL 80033D00   TCB  000328D8   SVRB 00031AD0
+
+MAJ 032B58   NMAJ 00000000   PMAJ 00036ED0   FMIN 00032B40   NM  SYSIEA01
+
+MIN 032B40   FQEL 00032C88   PMIN 00032B58   NMIN 00000000   NM E0  IEA
+
+             NQEL 00000000   PQEL 00032B40   TCB  000315D8   SVRB 000312C0
+
+
+SAVE AREA TRACE
+
+AUSKUNFT WAS ENTERED VIA LINK
+
+SA   7BBFB0  WD1 00000000   HSA 00000000   LSA 0073E8A8   RET 000219A8   EPA 0173D770   R0  FD000008
+             R1  007BBFF8   R2  00000000   R3  5C0318A0   R4  000321E0   R5  000328D8   R6  00031AE8
+             R7  000335E8   R8  00031878   R9  00031B68   R10 000318A0   R11 00000000   R12 407FEBD2
+
+AUSKUNFT WAS ENTERED VIA CALL
+
+SA   73E8A8  WD1 001D2E21   HSA 007BBFB0   LSA 0073CF48   RET 5073EC48   EPA 0073CDE8   R0  00000030
+             R1  0073EAC0   R2  00000000   R3  5C0318A0   R4  1077E198   R5  5073EE60   R6  0073E118
+             R7  0073D948   R8  0073EA70   R9  0073EE34   R10 0073D770   R11 0073D770   R12 0073EAD0
+
+SA   73CF48  WD1 2F000408   HSA 0073E8A8   LSA 0300005A   RET 006C8000   EPA 36000012   R0  00120012
+             R1  0014005D   R2  00000000   R3  0147322B   R4  00000000   R5  2F2F2F2F   R6  2F2F2F2F
+             R7  2F2F2F2F   R8  2F2F2F2F   R9  2F2F2F2F   R10 2F2F2F2F   R11 2F2F2F2F   R12 2F2F2F2F
+
+
+INTERRUPT AT 73CF32                                                                                                            PAGE 0004
+
+
+PROCEEDING BACK VIA REG 13
+
+SA   73CF48  WD1 2F000408   HSA 0073E8A8   LSA 0300005A   RET 006C8000   EPA 36000012   R0  00120012
+             R1  0014005D   R2  00000000   R3  0147322B   R4  00000000   R5  2F2F2F2F   R6  2F2F2F2F
+             R7  2F2F2F2F   R8  2F2F2F2F   R9  2F2F2F2F   R10 2F2F2F2F   R11 2F2F2F2F   R12 2F2F2F2F
+
+AUSKUNFT WAS ENTERED VIA CALL
+
+SA   73E8A8  WD1 001D2E21   HSA 007BBFB0   LSA 0073CF48   RET 5073EC48   EPA 0073CDE8   R0  00000030
+             R1  0073EAC0   R2  00000000   R3  5C0318A0   R4  1077E198   R5  5073EE60   R6  0073E118
+             R7  0073D948   R8  0073EA70   R9  0073EE34   R10 0073D770   R11 0073D770   R12 0073EAD0
+
+
+REGS AT ENTRY TO ABEND
+
+     FLTR 0-6      007BC7E800031A80      10000C640003181C              00031A8000000003      00000000007BC7B0
+
+     REGS 0-7      00000001   80000064   0073E128   8073E118           0073D676   0073E728   00000000   0073CFC8
+     REGS 8-15     0073EA70   0073EE34   0073D770   0073D770           0073CDE8   0073CF48   8073CE3C   5001E38A
+
+LOAD MODULE    AUSKUNFT
+
+73CDE0                     90ECD00C 18CF50D0    C16441F0 C16050FD 000818DF 98231000   *....D.O.........A..0A...........*
+73CE00   9110C220 4710C02A 4510C028 8F73CFD8    0A134140 C28E1852 41600006 D2FF4000   *..B............Q... B.......K. .*
+73CE20   50004144 01004155 01004660 C034D2DE    40005000 4170C1E0 45E0C0A6 4110C1AC   *..............K. .....A.......A.*
+73CE40   41000011 89000018 0A2FD763 C224C224    4170C1E8 45E0C0A6 9560C224 4780C054   *..........P.B.B...AY......B.....*
+73CE60   9500C224 4780C054 D2073000 C980D607    C22AC980 9511C227 4770C09A D2073000   *..B.....K...I.O.B.I...B.....K...*
+73CE80   C22A58DD 000498EC D00C1BFF 07FE50E0    C1A85070 C1C4D703 C1B0C1B0 D703C1BC   *B...............A...ADP.A.A.P.A.*
+73CEA0   C1BC4110 C1B40A00 4110C1B0 41000001    0A01957F C1B04780 C14AF384 C110C1B0   *A...A.....A.........A...A.3.A.A.*
+73CEC0   F384C11A C1BCF384 C122C1C0 F342C12C    C1B69240 C1189240 C12A9240 C130DC1F   *3.A.A.3.A.A.3.A.A.. A.. A.. A...*
+73CEE0   C110C060 4510C138 00380000 E2C3C8C9    D9D440C7 C5E2E3D6 F4F1F0F0 F0F0F0F0   *A.....A.....SCHIRM GESTO41000000*
+73CF00   D0D0F0F0 F7F3C3C6 C4F0F0F2 F0F0F0F0    F0F0D0D0 F4F0F0F0 40404040 40404040   *..0073CFD002000000..4000        *
+73CF20   0A230700 47F0C144 80000064 5810C140    0A0D58E0 C1A807FE F0F1F2F3 F4F5F6F7   *.....0A.......A ....A...01234567*
+73CF40   F8F9C1C2 C3C4C5C6 2F000408 0073E8A8    0300005A 006C8000 36000012 00120012   *89ABCDEF......Y.................*
+73CF60   0014005D 00000000 0147322B 00000000    2F2F2F2F 2F2F2F2F 2F2F2F2F 2F2F2F2F   *................................*
+73CF80   2F2F2F2F 2F2F2F2F 2F2F2F2F 2F2F2F2F    8073CE3C 00000014 41000000 06004000   *.............................. .*
+73CFA0   4173CF98 0073CFD0 02000000 5073CFC8    0C73CFD8 00000000 00000003 00000000   *...............H...Q............*
+73CFC0   00000000 36000012 0573D070 200006F5    0673D00C 20000064 00000000 00000000   *...............5................*
+73CFE0   00000000 00000000 00000000 00000001    00004000 00000001 04000001 C0000000   *.................. .............*
+73D000   0054D008 000314CC 9200D008 2F2F2F2F    2F2F2F2F 2F2F1C0A 07000309 09014809   *................................*
+73D020   2F000408 07040002 01001500 006C8000    36000012 00120012 0014005D 00000000   *................................*
+73D040   0147322B 0A000000 2F2F2F2F 2F2F2F1C    221C1B18 1E1D0E2F 0F1B1816 2F182201   *................................*
+73D060   04010604 2F2F2F2F 2F2F2F2F 2F2F2F2F    C3114040 1D604040 C5C2C5D9 E2C2D9E4   *................C.  ..  EBERSBRU*
+73D080   C5C3D2C5 D940C2C1 D5D240C1 C7404040    404040D2 D6D5E3D6 C1E4E2D2 E4D5C6E3   *ECKER BANK AG      KONTOAUSKUNFT*
+73D0A0   404DD6E2 61F3F6F0 5D404040 40404040    40404040 40404040 40404040 40404040   * .OS.360.                       *
+73D0C0   40404040 40404040 40404040 40404040    40404040 40404040 40404040 40404040   *                                *
+      LINES 73D0E0-73D640 SAME AS ABOVE
+73D660   40404040 40404040 D2D6D5E3 D6D5E4D4    D4C5D940 E4D5E3C5 D540C5C9 D5C7C5C2   *        KONTONUMMER UNTEN EINGEB*
+73D680   C5D56B40 C5D5C4C5 40D4C9E3 40F9F9F9    F9F9F9F9 F9404040 40404040 40404040   *EN. ENDE MIT 99999999           *
+73D6A0   40404040 40404040 40404040 40404040    40404040 40404040 40404040 40404040   *                                *
+      LINES 73D6C0-73D720 SAME AS ABOVE
+73D740   40404040 40404040 40404040 40404040    40404040 40115B60 1D401300 00000000   *                     .... ......*
+73D760   0000001D 602F2F2F 40404040 40404040    070090EC D00C185D 05F0989F F01207FF   *........        .........0..0...*                                                                                                            PAGE 0005
+73D780   96021034 07FE41F0 000107FE 0073EE34    0073D770 0073D770 0073EAD0 0073E8A8   *.......0..........P...P.......Y.*
+73D7A0   0073EBB8 0073EE12 12180B0C 1C202F2F    0004951F 00188000 2D530001 000000FC   *................................*
+73D7C0   160E150D 2F2F2F2F 0004951F 00188000    2D560001 000001B6 12180B1C 0E171C2F   *................................*
+73D7E0   0002951F FFFFFFFF C1E4E2D2 E4D5C6E3    00000000 00000000 00000000 00000000   *........AUSKUNFT................*
+73D800   00000000 00000000 00000001 00000001    00000000 80000000 00000000 00000000   *................................*
+73D820   00000000 00000000 08090000 02000001    07E08000 00000001 46000001 9173D7F0   *..............................P0*
+73D840   00682200 0003154C 12002200 9B000002    0073F696 000107D0 00000001 00000000   *..................6.............*
+73D860   01000000 007BB778 00000064 00000000    007BB0A0 00000000 00000000 00000000   *................................*
+73D880   00000000 00000000 00000000 00000000    00000000 00000000 00000000 00000000   *................................*
+73D8A0   00010000 24FF0010 3E052A25 0000021C    00000000 00009F4E 69010000 00570012   *................................*
+73D8C0   2A000000 00000000 00010000 00570012    01000000 52000E05 00520000 1D09336D   *................................*
+73D8E0   00570012 19000012 00000000 00000000    01000000 57000000 00000000 007BBD40   *............................... *
+73D900   007BBD00 00000000 00000000 00000000    00000000 80000000 00000001 00000000   *................................*
+73D920   02000000 0073D818 0073D938 00000000    0073E118 00000000 311B0001 00000160   *......Q...R.....................*
+73D940   1C0A1F0E 2F2F2F2F 00040301 00180100    311D0001 000001A8 0E0A1C0A 1F0E2F2F   *................................*
+73D960   0004010F 00180100 311C0001 000001AC    190A1E1C 0E2F2F2F 0004050F 00180100   *................................*
+73D980   311A0001 000001B0 0E0C0B2F 2F2F2F2F    0004040F 00180100 311A0001 000001B4   *................................*
+73D9A0   12180B2F 2F2F2F2F 00020721 00180100    311E0001 000001B6 12180B1C 0E171C2F   *................................*
+73D9C0   00020721 000C0100 31080001 000001B8    00188000 31720001 000001B0 0E0C0B2F   *................................*
+73D9E0   2F2F2F2F 0004951F 00180100 311D0001    000001BC 12180B0C 1C202F2F 00040502   *................................*
+73DA00   00180100 311D0001 000001C4 12180B0C    0C202F2F 0004040A 000C0100 31080001   *...........D....................*
+73DA20   000001C8 00188000 2D550001 000001F0    100E1B0A 0E1D2F2F 0004951F 000C0100   *...H...........0................*
+73DA40   31080001 000001CC 000C0100 31080001    000001DC 0018A400 31130001 000001E0   *................................*
+73DA60   0C0C2020 2F2F2F2F 00089A04 00188000    2D540001 00000288 1C1D1B18 162F2F2F   *................................*
+73DA80   0006951F 00188000 2D570001 0000097D    1C1D1B18 160E170D 0001951F 00188000   *................................*
+73DAA0   2D540001 00000288 1C1D1B18 162F2F2F    0006951F 0018A400 31130001 000001E8   *...............................Y*
+73DAC0   0C0C201B 2F2F2F2F 00081D0A 00188000    2D560001 00000224 0A171D20 181B1D2F   *................................*
+73DAE0   0064951F 00188000 2D560001 00000224    0A171D20 181B1D2F 0064951F 00180100   *................................*
+73DB00   311D0001 000001F0 100E1B0A 0E1D2F2F    00040500 000C0100 31080001 000001F0   *.......0.......................0*
+73DB20   000C0100 31080001 00000200 000C0100    31080001 00000204 000C0100 31080001   *................................*
+73DB40   00000205 000C0100 31080001 00000208    000C0100 31080001 0000020A 000C0100   *................................*
+73DB60   31080001 0000020C 000C0100 31080001    00000210 000C0100 31080001 00000211   *................................*
+73DB80   000C0100 31080001 00000214 000C0100    31080001 00000215 000C0100 31080001   *................................*
+73DBA0   00000218 000C0100 31080001 00000220    000C0100 31080001 00000221 000C0100   *................................*
+73DBC0   31080001 00000222 00180100 311E0001    00000224 0A171D20 181B1D2F 0064050C   *................................*
+73DBE0   00180100 311C0001 00000288 1C1D1B18    162F2F2F 00060F21 00180100 311B0001   *................................*
+73DC00   0000028E 1D0E211D 2F2F2F2F 06DF060C    000C0100 31080001 0000096D 000C0100   *................................*
+73DC20   31080001 00000973 000C0100 31080001    0000097B 0018A600 311F0001 0000097D   *................................*
+73DC40   1C1D1B18 160E170D 0001012B 00140700    31000000 0A02180C 060C1508 302F302F   *................................*
+73DC60   00088000 30000014 00088000 30000000    00088000 2E00000C 00000019 00120012   *................................*
+73DC80   01400000 0A030C15 12100F0A 171D2018    1B1D2903 2E213001 01302F2E 00246D00   *. ..............................*
+73DCA0   47700012 00140019 00120012 01400000    0A030B17 0E100723 1E1B1E0E 0C142F00   *............. ..................*
+73DCC0   002C2E00 D2000012 00140019 00120012    01400000 0A03161F 0C101000 28082E03   *....K............ ..............*
+73DCE0   2D2E0A17 1D20181B 1D29062F 002C2D00    58000017 00140020 00120012 00400000   *............................. ..*
+73DD00   0A011501 07231E1B 1E0E0C14 10080103    2E042801 032D2F00 00282D00 98000012   *................................*
+73DD20   00140018 00120012 00400000 0A021516    100C0104 2E01022E 01022801 032D2F00   *......... ......................*
+73DD40   00202C00 1B000012 00140018 00120012    00400000 0A021C1B 10050105 2E01052F   *................. ..............*
+73DD60   00206C00 07F00012 00140018 00120012    00400000 0A020B1B 10020104 2F3C8004   *.....0........... ..............*
+73DD80   00448080 35000012 00120012 00140012    00400000 012B2B2F 0E12172F 140A170A   *................. ..............*
+73DDA0   15191B18 101B0A16 162F0A1E 1C0F1E0E    111B0E17 2F1E170D 2F0A0B20 0A1B1D0E   *................................*
+73DDC0   17140060 00282D00 50000018 0014001C    00120012 01400000 0A021C1D 01020E0A   *..................... ..........*
+73DDE0   10090104 2E0E0A1C 0A1F0E2F 00242D00    50000012 00140018 00120012 01400000   *............................. ..*
+73DE00   0A021C1D 1008072E 12180B0C 0C202F1A    00242E00 D7000012 00140018 00120012   *....................P...........*
+73DE20   02400000 0A02210C 10070E0C 0B2E0E0C    0B2F007C 00282E00 D7000012 00140018   *. ......................P.......*
+73DE40   00120012 02400000 0A02210C 100D1218    0B0C1C20 2E12180B 0C1C202F 00248000   *..... ..........................*                                                                                                            PAGE 0006
+73DE60   14000012 00190012 001F0012 00400000    00003900 030A040E 210C1910 0312180B   *............. ..................*
+73DE80   00442D15 41000012 00140018 00200036    01000100 0A02150A 1005012E 12180B2F   *................................*
+73DEA0   32141518 0A0D2F19 0A1B0A16 0E1D0E1B    2F1B0E10 2F010148 092F0000 01000000   *................................*
+73DEC0   00000000 00402C10 0A000012 00140019    001D0031 00000000 0A031C1F 0C100100   *..... ..........................*
+73DEE0   2F321212 1C1C1E0E 2F1C1F0C 2F0F181B    2F0E210C 19014809 2F000001 00000000   *................................*
+73DF00   00000000 00288000 14000012 00190012    001F0012 00400000 00004C00 030A0420   *..................... ..........*
+73DF20   0A121D10 070E0C0B 270E0C0B 00442D15    41000012 00140018 00200036 01000100   *................................*
+73DF40   0A02150A 1005012E 0E0C0B2F 32141518    0A0D2F19 0A1B0A16 0E1D0E1B 2F1B0E10   *................................*
+73DF60   2F010148 092F0000 01000000 00000000    00502D10 41000018 00140020 002B0041   *................................*
+73DF80   00000000 0A02150A 0100320C 18171D0F    1008002E 0128002E 002D2F2E 140C181E   *................................*
+73DFA0   171D2F18 16121D1D 0E0D2E01 2F1E1C0E    0D014809 2F000001 06000001 07000012   *................................*
+73DFC0   00482C10 0A000019 00140021 0025003B    00000000 0A031C1F 0C010032 0C18171D   *................................*
+73DFE0   0B100101 2F321415 1217142F 1D182F20    0A121D2F 1B181E1D 12170E01 48092F00   *................................*
+73E000   00020800 00000000 00282D00 95000012    00140019 00120012 01400000 0A030C15   *......................... ......*
+73E020   1210090E 0C0B2E21 30070F30 2F2C0000    00206D00 47800012 00140018 00120012   *................................*
+73E040   01400000 0A020B0E 10050E0A 101E1D2F    00302E00 F3000012 0014001A 00120012   *. ..................3...........*
+73E060   02400000 0A041E17 19141011 160E150D    29020028 092D2E0E 0C0B2805 2D2F0A10   *. ..............................*
+73E080   00342E00 F3000012 0014001A 00120012    02400000 0A041E17 19141014 160E150D   *....3............ ..............*
+73E0A0   29030028 092D2E12 180B0C1C 2028052D    2F190148 00342E00 F3000012 0014001A   *........................3.......*
+73E0C0   00120012 02400000 0A041E17 19141016    160E150D 29030828 092D2E12 180B0C1C   *..... ..........................*
+73E0E0   20290428 052D2F1A 00342E00 F3000012    0014001A 00120012 02400000 0A041E17   *............3............ ......*
+73E100   19141015 160E150D 29040828 052D2E12    180B1C0E 171C2803 2D2F002A 00282D00   *................................*
+73E120   00000C12 00140019 4040C5C2 C5D9E2C2    D9E4C5C3 D2C5D940 C2C1D5D2 40C1C740   *........  EBERSBRUECKER BANK AG *
+73E140   40404040 40D2D6D5 E3D6C1E4 E2D2E4D5    C6E3404D D6E261F3 F6F05D40 40404040   *     KONTOAUSKUNFT .OS.360.     *
+73E160   40404040 40404040 40404040 40404040    40404040 40404040 40404040 40404040   *                                *
+      LINES 73E180-73E6E0 SAME AS ABOVE
+73E700   40404040 40404040 40404040 40404040    40404040 40404040 4040D2D6 D5E3D6D5   *                          KONTON*
+73E720   E4D4D4C5 D940E4D5 E3C5D540 C5C9D5C7    C5C2C5D5 6B40C5D5 C4C540D4 C9E340F9   *UMMER UNTEN EINGEBEN. ENDE MIT 9*
+73E740   F9F9F9F9 F9F9F940 40404040 40404040    40404040 40404040 40404040 40404040   *9999999                         *
+73E760   40404040 40404040 40404040 40404040    40404040 40404040 40404040 40404040   *                                *
+      LINES 73E780-73E7E0 SAME AS ABOVE
+73E800   40404040 40404040 120E2F1C 0E0E142A    0A0D1B0E 1C1C0E1D 0020AF00 22000012   *        ........................*
+73E820   00140018 00120012 00400000 0A020D1C    10404040 40404040 40404040 40404040   *......... .......               *
+73E840   40404040 40404040 40404040 40404040    40404040 40404040 D3C5E3E9 E3C5D940   *                        LETZTER *
+73E860   C1E4C6E3 D9C1C740 40404040 1D1B1816    0E170D2A 1C1D4040 40404040 40404040   *AUFTRAG     ..........          *
+73E880   40404040 40404040 40404040 40404040    40404040 40404040 40404040 40404040   *                                *
+73E8A0   40404040 40404040 001D2E21 007BBFB0    0073CF48 5073EC48 0073CDE8 00000030   *        ...................Y....*
+73E8C0   0073EAC0 00000000 5C0318A0 1077E198    5073EE60 0073E118 0073D948 0073EA70   *..........................R.....*
+73E8E0   0073EE34 0073D770 0073D770 0073EAD0    3000006B 00000000 00000000 0073EBB8   *......P...P.....................*
+73E900   00000000 00000000 38000012 0014001B    0012001F 00000000 0A051C19 0A0C0E10   *................................*
+73E920   01022F01 48092F02 02060800 00020000    00508090 35000012 00120012 00140040   *............................... *
+73E940   00000000 012A2B2F 2F2F2F2F 2F2F2F2F    2F2F2F2F 2F2F2F2F 2F2F2F2F 2F2F0D0A   *................................*
+73E960   1D0A2F0C 18171D1B 18152F0B 15180C14    0148092F 02020707 00000200 000A2F01   *................................*
+73E980   00248090 35000012 00120012 00140017    00000000 01012B01 48092F02 02080600   *................................*
+73E9A0   00020000 0050AF14 21000012 001A001E    0026003F 00000106 100E1B0A 0E1D0A02   *................................*
+73E9C0   0D0C1005 000F3000 302F2817 181B1210    12172F18 172F2018 1B0D2F0B 181E170D   *................................*
+73E9E0   0A1B2201 48092F02 02090104 00020000    0012B205 002C8010 38000012 0014001B   *................................*
+73EA00   0012001F 00000000 0A051C19 0A0C0E10    01012F01 48092F02 02090203 00020000   *................................*
+73EA20   005C8090 35000012 00120012 0014004C    00000000 01362B2F 00000000 00000000   *................................*
+73EA40   2F2F2F2F 2F2F2F2F 2F2F2F2F 2F2F0D12    1B0E0C1D 2F0A0C0C 0073D770 0D0E1F12   *..........................P.....*
+73EA60   007BBFF8 0073D948 0073E118 0073D91C    02070306 00000200 000A0812 002C8010   *...8..R.......R.................*
+73EA80   38000012 0014001B 0012001F 00000000    0A051C19 0A0C0E10 01012F01 48092F02   *................................*
+73EAA0   07040500 00020000 003CAF11 21000012    00000000 00000000 8073D818 0A020D0C   *..........................Q.....*
+73EAC0   0073E128 8073E118 302F290A 0F0D0A0D    0073F7C8 0073CDE8 0073EE98 0073F7DE   *..................7H...Y......7.*
+73EAE0   0073EC2A 0073EDAE 0073EC5E 0073ECE2    0073ECF8 0073ECD4 0073D818 1077E198   *...............S...8...M..Q.....*                                                                                                            PAGE 0007
+73EB00   1C402020 4B202020 4B202020 4B202120    6B202060 40202020 4B202020 4B202120   *. .................. ...........*
+73EB20   22004040 C5C2C5D9 E2C2D9E4 C5C3D2C5    D940C2C1 D5D240C1 C7404040 404040D2   *..  EBERSBRUECKER BANK AG      K*
+73EB40   D6D5E3D6 C1E4E2D2 E4D5C6E3 404DD6E2    61F3F6F0 5D4040D2 D6D5E3D6 D5E4D4D4   *ONTOAUSKUNFT .OS.360.  KONTONUMM*
+73EB60   C5D940E4 D5E3C5D5 40C5C9D5 C7C5C2C5    D56B40C5 D5C4C540 D4C9E340 F9F9F9F9   *ER UNTEN EINGEBEN. ENDE MIT 9999*
+73EB80   F9F9F9F9 D2D6D5E3 D640D5C9 C3C8E340    C7C5C6E4 D5C4C5D5 40C4D4E2 C1D3C4D6   *9999KONTO NICHT GEFUNDEN DMSALDO*
+73EBA0   D2D9C5C4 C9E3D9C1 C8D4C5D5 C1E4E2D2    E4C5D5C6 E3C5401B 5810C028 D2011032   *KREDITRAHMENAUSKUENFTE .....K...*
+73EBC0   C0509200 10359280 10FC5010 D2109280    D2104110 D2100A13 5810C028 92406010   *............K...K...K........ ..*
+73EBE0   D2FF6011 6010D2FF 61116110 D2FF6211    6210D2FF 63116310 D2FF6411 6410D2FF   *K.....K.....K.....K.....K.....K.*
+73EC00   65116510 D2DE6611 6610D232 6010C052    92406043 D21B6044 6043D22E 6600C085   *....K.....K...... ..K.....K.....*
+73EC20   9240662F D21F6630 662F4110 60105010    D2184110 60005010 D21C9680 D21C4110   *. ..K...........K.......K...K...*
+73EC40   D21858F0 C00405EF 40F0D05C 5820C018    D5076000 C0AC0772 5810C014 07F19240   *K..0.... 0......N............1. *
+73EC60   6100D24E 61016100 924061A0 D24E61A1    61A09240 61F0D24E 61F161F0 92406240   *..K...... ..K...... .0K..1.0. . *
+73EC80   D24E6241 6240D207 61006000 92406108    D2466109 61085830 D1C45820 3008D200   *K.... K...... ..K.......JD....K.*
+73ECA0   300520FC 58402024 D2024019 C01D1813    58F02058 05EF1813 58F0204C 05EF5810   *..... ..K. ......0.......0......*
+73ECC0   301091FD 301858E0 C024077E 5010D1BC    5870D1BC 58402024 9601401B 5850C020   *..............J...J.. .... .....*
+73ECE0   07F5D213 61A0C0B4 924061B4 D23A61B5    61B45810 C01007F1 FA206008 C030D202   *.5K...... ..K..........1......K.*
+73ED00   6715C0C8 92406718 D20466F0 C0CB9240    66F5D20D 66F666F5 F876D1C8 7009D700   *...H. ..K..0... .5K..6.58.JH..P.*
+73ED20   D1C8D1C8 940FD1C9 D212D1D0 C031DE12    D1D0D1C9 05304740 30089240 D1E2D210   *JHJH..JIK.J.....J.JI... ... JSK.*
+73ED40   6704D1D2 D24F61A0 66F0D20B 66F0C0D0    924066FC D20666FD 66FCF875 D1C87010   *..JKK....0K..0... ..K.....8.JH..*
+73ED60   D212D1D0 C031DE12 D1D0D1C9 05304740    30089240 D1E2D210 6704D1D2 D24F61F0   *K.J.....J.JI... ... JSK...JKK..0*
+73ED80   66F0D203 D2007016 5830D200 4E30D1C8    D20BD1D0 C044DE0B D1D0D1CB D2096754   *.0K.K.....K...JHK.J.....J.J.K...*
+73EDA0   D1D2D24F 62406740 5810C010 07F15810    C0285010 D21092C0 D2104110 D2100A14   *JKK.. . .....1......K...K...K...*
+73EDC0   58F0C008 051F0001 1000000B 0C0000DC    00000603 00050D00 01C00008 FFFF58F0   *.0.............................0*
+73EDE0   C00C07FF 58F0D1B0 900EF038 5810D210    05F09110 D04847E0 F00E58F0 C00C07FF   *.....0J...0...K..0......0..0....*
+73EE00   48F0D05C 58D0D004 980CD014 58E0D00C    07FE50D0 50085050 D00450E0 D05494EF   *.0..............................*
+73EE20   D04858F0 C00005EF 5010D1B8 12000789    9610D048 05F09120 D04847E0 F0165800   *...0......J..........0......0...*
+73EE40   B038982D B04058E0 D05407FE 9620D048    41600004 4110C010 4170C030 06700550   *..... ..........................*
+73EE60   58401000 1E4B5040 10008716 50004180    D1BC4170 D1C70510 58008000 1E0B5000   *. ..... ........J...JG..........*
+73EE80   80008786 10005860 D1C05870 D1BC58E0    D05407FE 0148092F 90ECD108 D201D158   *........J...J.............J.K.J.*
+73EEA0   10004580 F1D24700 000447F0 F01E416D    007C5870 F6989400 D1049180 10004111   *....1K.....00.......6...J.......*
+73EEC0   00024710 F4349400 D1059540 10004770    F07E1BEE 43E10001 1AE141EE 00039101   *....4...J.. ....0...............*
+73EEE0   10014710 F05241EE 000150ED 01149140    D0484780 F1CC1B55 43510001 41410002   *....0.......... ....1...........*
+73EF00   1B750670 126647D0 F0764450 F19C9601    D10447F0 F0FAD200 D0601004 9640D060   *........0...1...J..00.K...... ..*
+73EF20   438D0060 4480F6B8 4A410006 91101000    4710F0A0 58440000 4A410008 910F1000   *......6...........0.............*
+73EF40   4740F364 91201000 4710F0CA D203D060    1000585D 00608950 00088850 000847F0   *. 3.......0.K..................0*
+73EF60   F0E4D200 D0601004 9650D060 438D0060    4480F6B8 4A510002 48550000 9102D105   *0UK...............6...........J.*
+73EF80   071E1957 47C0F174 12774780 F0FA47F0    F16E9012 D0FC4580 F1D24700 000247F0   *......1.....0..01.......1K.....0*
+73EFA0   F15E411D 00785830 F6981B37 418D007B    1A83509D 015C419D 007C1989 4780F136   *1.......6.....................1.*
+73EFC0   95408000 4770F136 06804630 F122589D    015C4133 00048930 0010503D 0078D203   *. ....1.....1.................K.*
+73EFE0   8001F5CB 9680D07A 0A2358FD 010C416D    007C5870 F6989101 D1044710 F1CC9812   *..5.................6...J...1...*
+73F000   D0FC47F0 F0E41887 47F0F176 18851288    47C0F18C 06801266 47D0F188 4480F19C   *...00U...01.......1.......1...1.*
+73F020   41880001 1A681B78 1B584780 F1A21A48    47F0F0FA D2006000 400094FE D15A9101   *............1....00.K... ...J...*
+73F040   D105071E 4111000A D5011000 F6A04770    F07E18E1 41EE0002 50ED0114 9601D104   *J.......N...6...0.............J.*
+73F060   47F0F0FA 98ECD108 07F1501D 015C9103    D1594710 F2E49102 D1594710 F3569104   *.00...J..1......J...2U..J...3...*
+73F080   80034770 F2085810 F6904811 00520610    1B171211 4770F208 9104D105 4770F34E   *....2...6.............2...J...3.*
+73F0A0   5810F690 12114760 F25090E2 D1444100    00604510 F21E0A0A 58FD0148 5010F690   *..6.....2..SJ.......2.........6.*
+73F0C0   928FF690 501D0150 D25F1000 F5D04110    F6900A13 98E2D144 5810F690 91101030   *..6.....K...5...6....SJ...6.....*
+73F0E0   47E0F53E 47F0F272 91101030 47E0F552    48710052 06709104 80034780 F2725860   *..5..02.......5.............2...*
+73F100   F6A84166 000147F0 F34E90E2 D1444871    00529103 D15947E0 F2965860 F6AC1266   *6......03..SJ.......J...2...6...*
+73F120   47D0F296 582D0118 D2076048 200058F0    103005EF 186198E2 D1449103 D15947E0   *..2.....K......0.......SJ...J...*
+73F140   F2B25060 F6AC47F0 F2B65060 F6A80670    126647D0 F2C40670 92406000 4470F35E   *2...6..02...6.......2D... ....3.*
+73F160   9103D159 4710F2DC 41660001 41770001    47F0F34E 41700048 47F0F34E 5810F694   *..J...2..........03......03...6.*
+73F180   12114760 F33090E2 D1444100 00604510    F2FA0A0A 58FD0148 5010F694 928FF694   *....3..SJ.......2.........6...6.*
+73F1A0   501D0150 D25F1000 F6304110 F6940A13    98E2D144 91101030 47E0F53E 90E2D144   *....K...6...6....SJ.......5..SJ.*
+73F1C0   48710052 47F0F296 91101030 47E0F552    91048003 4780F272 5861004C 48710052   *.....02.......5.......2.........*                                                                                                            PAGE 0008
+73F1E0   1B674170 0048581D 015C47F8 0004581D    015C47F8 0008D200 60016000 91021000   *...........8.......8..K.........*
+73F200   4710F3D6 95021001 4770F384 1B00D201    D0604000 480D0060 47F0F396 95041001   *..3O......3...K... ......03.....*
+73F220   4770F3A4 D203D060 4000580D 00604E0D    0060F395 D068D062 47F0F404 501D00FC   *..3.K... .........3......04.....*
+73F240   D207D060 40009801 D0605D00 F69C4E1D    00684E0D 0070F384 D060D06B 96F0D068   *K... .......6.........3......0..*
+73F260   F384D069 D073581D 00FC47F0 F4041B88    43810001 D709D060 D060415D 006A1B58   *3..........04.......P...........*
+73F280   06804480 F428F384 D069D065 F154D060    D060F384 D060D061 96F0D068 414D0071   *....4.3.....1.....3......0......*
+73F2A0   91304000 4740F414 96F04000 41440001    1B554851 00021B45 9601D15A 47F0F0E4   *.. .. 4..0 ...............J..00U*
+73F2C0   D2005000 4000F800 D0604000 9201D105    12334780 F4469400 D10647F0 F44A9601   *K... .8... ...J.....4...J..04...*
+73F2E0   D10658A2 00004122 00044190 00201EAA    06904730 F46247F0 F51C9110 10004780   *J...................4..05.......*
+73F300   F488910F 10004770 F4889604 D1051EAA    4730F49A 9101D106 4710F49A 47F0F4C6   *4.......4...J.....4...J...4..04F*
+73F320   1EAA4730 F4CE9101 D1064710 F4CE47F0    F4D245E0 F07E4140 F6A24150 000345E0   *....4...J...4..04K..0.. 6.......*
+73F340   F0E44111 000A45E0 F07E1277 4780F524    92406000 41660001 067047F0 F5244111   *0U......0.....5.. .........05...*
+73F360   000A47F0 F52447F0 F4AE9602 D10545E0    F07E1957 47C0F4F4 12774770 F4EE45E0   *...05..04...J...0.....44....4...*
+73F380   F0FA47F0 F4DA1887 47F0F4F6 18850680    92406000 4480F516 45E0F188 12554780   *0..04....046..... ....5...1.....*
+73F3A0   F50E47F0 F4DA9401 D10547F0 F4B2D200    60016000 89A00001 47F0F4AE 4111000A   *5..04...J..04.K..........04.....*
+73F3C0   D5011000 F6A04770 F53647F0 F1BA4690    F45647F0 F44AD22E D060F5A0 D207D082   *N...6...5..01...4..04.K...5.K...*
+73F3E0   1028411D 00601811 0A2398EC D1089140    10024710 F57A4111 0001D501 1000F6A0   *............J.. ....5.....N...6.*
+73F400   4770F55E D5011001 F6A04780 F55E47F1    00024111 00021BEE 43E10001 1AE141EE   *..5.N...6...5..1................*
+73F420   00039101 10014710 F59641EE 000150ED    011498EC D10807F1 002B8000 C9D2C6F9   *........5...........J..1....IKF9*
+73F440   F9F9C940 E4D5E2E4 C3C3C5E2 E2C6E4D3    40D6D7C5 D540C6D6 D9404040 40404040   *99I UNSUCCESSFUL OPEN FOR       *
+73F460   40404004 00402000 00000000 00000000    00000000 00000000 00000000 00000001   *   .. ..........................*
+73F480   00004000 00000001 40000001 0073F548    E2E8E2D6 E4E34040 02000048 00000001   *.. ..... .....5.SYSOUT  ........*
+73F4A0   00000001 00000000 00000000 00000001    00000001 00000001 00000000 00000001   *................................*
+73F4C0   00000000 00000001 00000000 00000000    00000000 00000000 00000000 00000001   *................................*
+73F4E0   00004000 00000001 40000001 0073F54C    E2E8E2D7 E4D5C3C8 02000048 00000001   *.. ..... .....5.SYSPUNCH........*
+73F500   00000001 00000000 00000000 00000001    00000001 00000001 00000050 20000001   *................................*
+73F520   00000000 00000001 00000000 00000000    00000064 3B9ACA00 FFFF407E 40000000   *.......................... . ...*
+73F540   00000000 00000000 8573F552 8573F57C    1800D501 103EF028 4770F00E 9279103F   *..........5...5...N...0...0.....*
+73F560   D5011052 F0284770 F01C9279 10539500    1024077E 92941024 07FE0000 D501103E   *N...0...0...................N...*
+73F580   F01A4770 F00E9250 103F9500 1024077E    92901024 07FE0000 90ECD128 58A0F1E4   *0...0.....................J...1U*
+73F5A0   41C00003 94FED16C 9542D134 4770A032    9601D16C 58420024 9101401B 4710A140   *......J...J.......J....... .... *
+73F5C0   D203D128 401847F0 A05294FE D16C5842    00249601 401B47F0 A14090EC D12858A0   *K.J. ..0....J....... ..0. ..J...*
+73F5E0   F1A241C0 000247F0 A00C9601 401B4190    000219C9 4780A066 98ECD128 07FE982C   *1......0.... ......I......J.....*
+73F600   D07058E0 D12807FE 90ECD128 58A0F174    41C00006 181294FE D16C9180 20504710   *....J.....J...1.........J.......*
+73F620   A01891C0 20514770 A01847F0 A03290EC    D12858A0 F14E41C0 00045823 000894FE   *...........0....J...1...........*
+73F640   D16C9184 30014770 A0BE9110 30014710    A0E847F0 A0D89601 D16C5852 00249101   *J................Y.0.Q..J.......*
+73F660   501B4710 A140D203 D1285018 47F0A0F4    94FED16C 58520024 9601501B 47F0A140   *..... K.J....0.4..J..........0. *
+73F680   91113002 4770A0BE 47F0A0D8 9601501B    98ECD128 07FE90EC D12858A0 F0E641C0   *.........0.Q......J.....J...0W..*
+73F6A0   00051812 180394FE D16C9504 30054770    A11E5053 000C9181 30184770 A0BE47F0   *........J......................0*
+73F6C0   A0D890EC D12858A0 F0BA41C0 0003D200    2079D134 47F0A00C 58520024 9101501F   *.Q..J...0.....K...J..0..........*
+73F6E0   4780A19C 9101D16C 4710A192 41900003    199C4780 A1924832 00285842 002C5844   *......J.........................*
+73F700   00005844 000C4144 3004D243 D128A1E8    D207D160 40004110 D1280A23 58DD0004   *..........K.J..YK.J. ...J.......*
+73F720   98ECD00C 41F0000C 07FE94FE D16C98EC    D12807FE 18FC89F0 0018187D 0A44180D   *.....0......J...J......0........*
+73F740   18D758F5 001C4190 0003199C 4780A1C4    0690199C 4780A1D2 47F0A1DA 9180D138   *.P.5...........D.......K.0....J.*
+73F760   47E0A1DA 982CD070 07FF9180 20304710    A1CC982C D13858E0 D12807FF 0073F598   *....................J...J.....5.*
+73F780   00408000 C9D2C6F1 F1F1C940 C5E7C3C5    D7E3C9D6 D5C1D340 C961D640 C3D6D5C4   *. ..IKF111I EXCEPTIONAL I.O COND*
+73F7A0   C9E3C9D6 D540E2C5 D5E2C5C4 40D7D9D6    C3C5E2E2 C9D5C740 C4C4D5C1 D4C5E7E7   *ITION SENSED PROCESSING DDNAMEXX*
+73F7C0   04004020 00004040 1B009101 F034071E    41000001 9601F034 50D0F030 07FE9400   *.. ...  ....0.........0...0.....*
+73F7E0   F01E58E0 F01A48FD 005C58D0 E00458ED    000C980C D01407FE 0073E8A8 01067000   *0...0.....................Y.....*
+
+LOAD MODULE    IGC0A05A
+
+7B8840                                                            4180D099 1B114313   *.0..........0123456789AB........*
+7B8860   00001A81 41330001 95FF3000 47806068    1BEE1BFF 1B001B11 43E30000 43030001   *.........................T......*
+7B8880   8CE00004 88F0001C 8C000004 8810001C    1A2044E0 60701A1E 41818001 44F06076   *.....0.......................0..*                                                                                                            PAGE 0009
+7B88A0   F384D069 D069DC07 D06962C6 41FFF001    44F0607C 47F066F8 413E3003 47F06010   *3..........F..0..0...0.8.....0..*
+7B88C0   41330001 47F060E2 D2008000 3002D200    D0692000 D2008000 D0695050 D08C5000   *.....0.SK.....K.....K...........*
+7B88E0   D12094FC D1235B00 D1201A10 5800D120    41110003 5010D064 94FCD067 D703D06C   *J...J...J.....J.............P...*
+7B8900   D06C1810 54006290 19014780 60BC1B10    4010D06C 5810D064 4A10D06C 1B005D00   *................ ...............*
+7B8920   66804000 D06A1211 4770611C 4810D06A    12114770 60E85850 D08C5860 D12407F5   *.. ..................Y......J..5*
+7B8940   4120D121 45B06236 5820D120 413062C4    48A0D06A 4BA0D06C 88A00002 45B0623E   *..J.......J....D................*
+7B8960   46A06104 9640D112 455062DA 94BFD112    47F060DE 18A15810 D1204B10 D06C5010   *..... J.......J..0......J.......*
+7B8980   D0704120 D07145B0 62364810 D06C8810    00011A31 5820D120 45B0623E 5020D120   *......................J.......J.*
+7B89A0   9640D112 455062DA 94BFD112 4810D06C    12114770 61984700 615E4110 0001191A   *. J.......J.....................*
+7B89C0   47B061A6 18125B10 6680D51F 10002000    477061A6 4810D06E 41110001 4010D06E   *..........N................. ...*
+7B89E0   41220020 5020D120 46A0615E 47F061B0    1B114010 D06C46A0 611E47F0 60D44810   *......J......0.... ........0.M..*
+7B8A00   D06E1211 4780619E 5810D120 4800D06E    89000005 1B105010 D0704120 D0714810   *..........J.....................*
+7B8A20   D06E0610 12114770 6202D203 D09F629D    41306294 45B0623E D20DD0AA 62A29640   *..........K.............K...... *
+7B8A40   D1124550 62DA94BF D112D701 D06ED06E    12AA4780 60D447F0 619ED204 D09F629D   *J.......J.P..........M.0..K.....*
+7B8A60   41306297 45B0623E 9260D0AB 5810D120    5B106680 5010D070 4120D071 4130629A   *..............J.................*
+7B8A80   45B0623E D20DD0B2 62A247F0 61E64130    62B047F0 65744180 D09995FF 30004780   *....K......0.W.....0............*
+7B8AA0   627C1B00 43030000 1B114313 00011A80    44106284 F384D070 D070DC07 D07062C6   *....................3..........F*
+7B8AC0   41111001 4410628A 41330002 41220004    47F0623E 41330001 07FBE039 D200D070   *.................0..........K...*
+7B8AE0   2000D200 8000D070 FFFFFFE0 0B02FF0C    02FF1302 FFD3C9D5 C5E240E2 C1D4C540   *..K..................LINES SAME *
+7B8B00   C1E240C1 C2D6E5C5 0002FF09 0312031B    03240330 03390342 034B03FF 0903FF12   *AS ABOVE........................*
+7B8B20   03FF1B03 FF2403FF 3003FF39 03FF4203    FF0098E0 D08012EE 47806310 D27CF000   *............................K.0.*
+7B8B40   D09441FF 007D50F0 D084411F 007D1910    47D06332 1BFE40F0 D090D203 E000D090   *.......0.............. 0..K.....*
+7B8B60   41FE0004 50F0D084 47F06722 92201005    58F10008 58F0F030 05EF5817 000058E0   *.....0...0.......1...00.........*
+7B8B80   100858F0 E03405EF 0A030700 47F06770    9560D098 47406348 47206346 1A011A01   *...0.........0....... ..........*
+7B8BA0   1A019240 D098D277 D099D098 41100038    190147B0 636C4000 D05C9140 D1120715   *... ..K............... .... J...*
+7B8BC0   47F060E2 4810D05E 41110001 4010D05E    92F1D098 D203D105 63AE4E10 D078F333   *.0.S........ ....1..K.J.......3.*
+7B8BE0   D10AD07C 96F0D10D D201D05C 63B247F0    62DA98E0 D08012EE 0785411E 0004191F   *J....0J.K......0................*
+7B8C00   078547F0 62FCD7C1 C7C5FFFF 07FEF0F1    F2F3F4F5 F6F7F8F9 C1C2C3C4 C5C69120   *...0..PAGE....0123456789ABCDEF..*
+7B8C20   D1384710 64C69101 D1384710 668C9180    D13947F0 6616910C D1384750 64D29120   *J....F..J.......J..0....J....K..*
+7B8C40   D1394710 64D29118 D1394750 64E29110    D1384710 66C69102 D1394710 64EE58E4   *J....K..J....S..J....F..J......U*
+7B8C60   007C13EE 45506504 47F06418 47F06434    947FE020 58100010 58B010C8 58BB0028   *.........0...0.............H....*
+7B8C80   188E18AE 47F06694 4700640C D20BD098    652CD203 D124D128 455062DA 4550639A   *.....0......K.....K.J.J.........*
+7B8CA0   9879D080 12774780 64661B97 410000FA    89000018 16091817 41110000 0A0A47F0   *...............................0*
+7B8CC0   67589180 E0024780 64A24110 D070D70B    10001000 41E0656C 58F0D060 41FF0004   *..............P..........0......*
+7B8CE0   41300004 92FF1000 42301001 50E01004    50F01008 0A3094FE 401D58A0 D1305800   *.................0...... ...J...*
+7B8D00   6568181D 41110000 0A0A4100 6560D205    A06064C0 47FA0060 0A091BFF 0A0394DF   *..............K.................*
+7B8D20   D13841A0 653847F0 64FA94F3 D13894DF    D13941A0 654847F0 64FA94E7 D13941A0   *J......0...3J...J......0...XJ...*
+7B8D40   655047F0 64FA94FD D13994EF D13841A0    655841F0 D07050A0 F0000A07 12EE47A0   *...0....J...J......0....0.......*
+7B8D60   650E13EE 07F518FE 58EF0088 12EE0775    58EF0080 59FF007C 47850004 58FF0084   *.....5..........................*
+7B8D80   47F06514 F0C5D5C4 40D6C640 C4E4D4D7    C9C7C3F0 F1F0F5C1 C9C7C3F0 F4F0F5C1   *.0..0END OF DUMPIGC0105AIGC0405A*
+7B8DA0   C9C7C3F0 F6F0F5C1 C9C7C3F0 F7F0F5C1    C9C7C3F0 F8F0F5C1 C9C7C3F0 C1F0F5C1   *IGC0605AIGC0705AIGC0805AIGC0A05A*
+7B8DC0   FD00013D E2E8E2C9 C5C1F0F1 4180D099    907AD09C 187858A0 D12088A0 000589A0   *....SYSIEA01............J.......*
+7B8DE0   0005D21F 7057A000 4187001F 4197001F    41800001 925C7056 925C7077 91C07057   *..K.............................*
+7B8E00   471065B8 95407057 478065BC 920F7057    943F7057 877865A4 DC1F7037 65D4987A   *..... .......................M..*
+7B8E20   D09CD213 D09CD09B 47F0623E 4BC1C2C3    C4C5C6C7 C8C94B4B 4B4B4B4B 4BD1D2D3   *..K......0...ABCDEFGHI.......JKL*
+7B8E40   D4D5D6D7 D8D94B4B 4B4B4B4B 4B4BE2E3    E4E5E6E7 E8E94B4B 4B4B4B4B F0F1F2F3   *MNOPQR........STUVWXYZ......0123*
+7B8E60   F4F5F6F7 F8F94B4B 4B4B4B4B 40004710    668C9180 D13A4780 6636947F D13A41A0   *456789...... .......J.......J...*
+7B8E80   662E47F0 64FAC9C7 C3F0C4F0 F5C19140    D13A4780 665294BF D13A41A0 664A47F0   *...0..IGC0D05A. J.......J......0*
+7B8EA0   64FAC9C7 C3F0C8F0 F5C158A0 00109104    A07447E0 63DE9110 D1384710 66A49108   *..IGC0H05A..............J.......*
+7B8EC0   D13847E0 63DE94F7 D13894DF D13941A0    668447F0 64FAB9E8 00000020 C9C7C3F0   *J......7J...J......0...Y....IGC0*
+7B8EE0   C2F0F5C1 41A06540 47F064FA 800067A0    05EB8000 67A118E8 47F0640C 94EFD138   *B05A... .0.............Y.0....J.*
+7B8F00   58A00010 91C0A0EC 47E066F0 9108A0EC    47E06666 41A06788 1B8847F0 64FA58A0   *...........0...............0....*
+7B8F20   001094EF D13891C0 A0EC47E0 66E89108    A0EC47E0 63FE1B88 41A06780 47F064FA   *....J........Y...............0..*
+7B8F40   41A06790 47F064FA 41A06798 47F064FA    9180D13B 47106708 418F8004 47F06060   *.....0.......0....J..........0..*
+7B8F60   9200D13C D200D13D D13B9407 D13D4A80    D13C418F 800147F0 6060507D 0008581D   *..J.K.J.J...J...J......0........*                                                                                                            PAGE 0010
+7B8F80   0000D403 D080D080 47706742 4171005C    5071000C D2817000 D090187D 58DD0004   *..M.................K...........*
+7B8FA0   41F06314 0A0C18D7 587D0008 47F06332    581D0000 5800677C 18114111 00000A0A   *.0.....P.....0..................*
+7B8FC0   58E0D060 47F0646A 41100001 4800D05C    47F06338 FA0000E0 C9C7C3F0 D1F0F5C1   *.....0...........0......IGC0J05A*
+7B8FE0   C9C7C3F0 D2F0F5C1 C9C7C3F0 D5F0F5C1    C9C7C3F0 D7F0F5C1 00FF9400 C45B4150   *IGC0K05AIGC0N05AIGC0P05A....D...*
+
+LOAD MODULE    IGG019CF
+
+7FC860                     5870202C 954C2011    4770F0FA 91602013 4710F01C 91302013   *        ..........0.......0.....*
+7FC880   47E0F0FA 91082050 47E0F038 91302013    47E0F0AA 91402013 4710F0AA 47F0F084   *..0.......0.......0.. ....0..00.*
+7FC8A0   96082050 95602013 4770F062 D5027025    F2524780 F0AA5810 70249108 10504780   *..........0.N...2...0...........*
+7FC8C0   F0AA94F7 105047F0 F0FA9170 201347E0    F09ED502 7025F252 4780F0AA 58107024   *0..7...00.......0.N...2...0.....*
+7FC8E0   91081050 4780F0AA 94F71050 D502702D    F2524780 F0FA5810 702C94F7 10509200   *......0..7..N...2...0......7....*
+7FC900   101C47F0 F0FA9130 20134710 F08447F0    F0FA188F 451080F2 003D8000 C9C5C3F9   *...00.......0..00......2....IEC9*
+7FC920   F5F0C940 F0F0F360 F240F3F5 F2F540C1    E2E2D6C3 C9C1E3C5 C440C4C1 E3C140E2   *50I 003.2 3525 ASSOCIATED DATA S*
+7FC940   C5E340C9 61D640E2 C5D8E4C5 D5C3C540    C5D9D9D6 D9000000 20000A23 18F847F0   *ET I.O SEQUENCE ERROR........8.0*
+7FC960   F2565850 30284860 302E9503 30304770    F110D200 30303025 91C02024 47B0F130   *2...............1.K...........1.*
+7FC980   91402024 4780F130 91025006 4710F1E4    41550008 4B60F12A 4140F22E 4110F24C   *. ....1.......1U......1.. 2...2.*
+7FC9A0   41000002 954C2011 4780F14C 91482011    4710F154 4140F24E 4110F250 D5005000   *..........1.......1.. 2...2.N...*
+7FC9C0   40004780 F17E8740 F154954C 20114780    F1729148 20114710 F17A4140 F24E47F0   * ...1.. 1.......1.......1.. 2..0*
+7FC9E0   F17E4140 F22E4155 00014310 30305050    30304210 30304B60 F1804060 30361266   *1.. 2...................1. .....*
+7FCA00   4770F1A8 42103025 92033030 92013037    91302012 4780F1BE D200302F 20129200   *..1...................1.K.......*
+7FCA20   20129680 3000954C 20114780 F1CE9148    20114710 F1F494BF 3030D600 30304001   *............1.......14....O... .*
+7FCA40   41403030 50403018 47F0F222 41550007    41660001 4B60F12A 47F0F162 9640302C   *. ... ...02...........1..01.. ..*
+7FCA60   D2003028 4001954B 20114770 F2229180    30284710 F2221B11 43103028 41400008   *K... .......2.......2........ ..*
+7FCA80   1B144740 F2224210 30284110 30080A00    947F203C 07FE400B F013601B 4E03F18B   *... 2................. .0.....1.*
+7FCAA0   F293F39B F4A3F5AB F6B3F7BB F8C3F9CB    C1D3C2DB C3E3E501 E6410000 000041F0   *2.3.4.5.6.7.8C9.ALB.CTV.W......0*
+7FCAC0   00024110 00038910 000C4100 00808900    00181610 0A0D0700                     *................................*
+
+LOAD MODULE    IGG019CL
+
+7FE800                                          41220000 41A00008 1B2A9180 20004780   *................................*
+7FE820   F036947F 200043A2 002F44A0 F03C4780    F036928B 202894CF 402C41A2 002850A2   *0...........0...0....... .......*
+7FE840   001850A0 00484122 000807FE 9100402C                                          *.............. .................*
+
+LOAD MODULE    IGG019BA
+
+7FD060                                          90E8D014 188F5821 00085830 20445833   * ......SYSLOGSYS.Y..............*
+7FD080   000094BF 20304103 00085001 00105013    000C95FF 30044770 80429241 100098E8   *...............................Y*
+7FD0A0   D01407FE D7073010 30109620 301547F0    802A1B55 1B4491C0 10054740 81405850   *....P..........0........... . ..*
+7FD0C0   202C4355 000C8950 001C8850 001C1255    47808034 1B559120 20114780 80769180   *................................*
+7FD0E0   20304780 81DE1B44 96802030 58F0204C    43402040 91202011 47808098 9104203D   *.............0... . ............*
+7FD100   47808098 41440010 1A435043 00189401    30009640 30001B44 43402043 18741A43   *................... ..... ......*
+7FD120   91202011 47E080BC 43502010 91402050    471080D4 91C02024 47B080F6 91402024   *............. .....M.......6. ..*
+7FD140   47808106 91201005 47E08106 5861000C    1A65D201 30066000 D2016002 81F24863   *..................K.....K....2..*
+7FD160   000647F0 810A9180 10044710 81064861    000647F0 810A4860 203E1A65 40640006   *...0...............0........ ...*
+7FD180   D2024001 100D5030 204405EF 91802011    4780813A 91102034 4780813A 5813000C   *K. .............................*
+7FD1A0   41101000 41000001 0A0198E8 D01407FE    5870202C 910F700C 47108034 43402042   *...........Y................. ..*
+7FD1C0   18741A43 58F02048 94013000 96203000    91202011 47E0818E 41E00008 9104203D   *.....0..........................*
+7FD1E0   47808176 1BEE410E 30285003 00189108    20244710 80B8947F 203047F0 80B89140   *...........................0... *
+7FD200   20114780 81A691B0 20114710 81A64740    81A647F0 81AA94F0 40005043 00189140   *............... ...0...0 ...... *
+7FD220   10054710 81D29602 40009150 201147C0    80BC91C0 202447C0 80BC9604 400047F0   *.....K.. ................... ..0*
+7FD240   80BC960C 40009640 203047F0 80BC1851    41120000 0A191815 1B555013 000C47F0   *.... .. ...0...................0*
+7FD260   80760000 C9C7C7F0 F1F9C2C1 7CE2C1F7    F8F2F0F1 F0F361F2 F961F7F7 00000000   *....IGG019BA.SA7820103.29.77....*
+7FD280   00000000 00000000 00000000 00000000    00000000 00000000 00000000 00000000   *................................*
+7FD2A0   00000000 00000000 00000000 00000700                                          *........................ ...0 .K*                                                                                                            PAGE 0011
+
+LOAD MODULE    IGG019BB
+
+7FCE80                     90E8D014 185F5821    00085831 00101841 917F4000 47105050   *.........Y................ .....*
+7FCEA0   4740502C 18144110 10004100 00010A01    47F05010 18121803 4B005008 9001D040   *. ...............0............. *
+7FCEC0   41110000 0A3712FF 47805010 05EF9801    D0404111 00000A37 91C04005 4780516E   *................. ........ .....*
+7FCEE0   91082034 4780513C 5874000C 4860203E    91C02024 4710510C 9104203D 4710507C   *................................*
+7FCF00   4B63000E 91404005 4780508A 1B764177    00011817 18060A67 91202024 4780516E   *.....  .........................*
+7FCF20   91402050 478050EA 458050CE 48670000    1A674177 00044580 50CE1A7F 197647B0   *. ..............................*
+7FCF40   516E9110 202447E0 516E955F 70004780    516E47F0 50AED707 30083008 F223300D   *...................0..P.....2...*
+7FCF60   70004FF3 000840F3 0008D203 70003008    07F84060 20529104 203D47E0 50FE9110   *...3.. 3..K......8 .............*
+7FCF80   20244710 516E1A67 1B884380 20511A78    47F050AE 9104203D 4780511E D2012052   *.................0..........K...*
+7FCFA0   203E47F0 507C1B88 43802042 1A834B80    50084888 00064B83 000E4080 20521868   *...0...................... .....*
+7FCFC0   47F0507C 91C02024 47E0516E 9104203D    47805156 D2012052 203E47F0 516E1B88   *.0..................K......0....*
+7FCFE0   43802042 1A834B80 50084888 00064B83    000E4080 205298E8 D01407FE 07000700   *.................. ....Y........*
+
+LOAD MODULE    IGG019GX
+
+7B9400                                          183F5811 00045820 10045840 10145850   *LIB ....................... ....*
+7B9420   1028D703 40644064 1B994390 102F8990    000247F9 302647F0 306C47F0 304847F0   *..P. . ............9...0...0...0*
+7B9440   305047F0 325447F0 311247F0 302247F0    311247F0 3254FF00 45C033AA 47F03312   *...0...0...0...0...0.........0..*
+7B9460   91012004 47803112 58F0402C 58F0F02C    58F0F00C 45C0F00C 47F031B4 91E02005   *.........0 ..00..00...0..0......*
+7B9480   47803050 80003046 58A0200C 41AA0010    91022018 471030D0 91104024 478030D0   *.......................... .....*
+7B94A0   187A4A70 403E0670 48604052 4AA0403C    43B04010 06B05880 201444B0 30C64780   *.... ..... ... ... ..........F..*
+7B94C0   30CC4720 30BA87A6 30AA9680 20188000    304747F0 3112D500 A0008000 4BA0403C   *...................0..N....... .*
+7B94E0   50A02010 80003047 588040E8 91202005    47803104 41D08014 45F0332A D7031028   *.......... Y.............0..P...*
+7B9500   10289101 20044780 31B4D203 1028200C    47F031B4 91012004 47803196 1B7747F0   *..........K......0.............0*
+7B9520   31241B77 588040E8 91FD2018 4787318E    9604102D 41D08030 43008030 45F0332A   *...... Y.....................0..*
+7B9540   D7031028 10289101 20044780 3144D203    1028200C 06004200 803095FF 80304777   *P.............K.................*
+7B9560   31869200 80305810 80301802 41208030    41D00004 45F0335C 182058D0 102812DD   *.....................0..........*
+7B9580   4787318E 58F04014 D203D000 F00850DF    000847F7 318E47F0 31B447F0 32C847F0   *.....0 .K...0......7...0...0.H.0*
+7B95A0   319647F0 32AA1801 5810402C 91E0102C    18105800 33E84780 31AE4A00 33E64111   *...0...... ..........Y.......W..*
+7B95C0   00000A0A 50204064 58C0402C 58C0C02C    58C0C000 588040E8 88900001 47F931D0   *...... ... ........... Y.....9..*
+7B95E0   47F03218 47F031DC 47F03218 9500800A    4780320A 41D00020 45F03354 4360800A   *.0...0...0...............0......*
+7B9600   06604260 800A8000 3046947F 102C45B0    C0088000 304747F0 323ED203 500C8004   *.......................0..K.....*
+7B9620   50508004 47F03312 95008009 47803246    41D00040 45F03354 43608009 06604260   *.....0............. .0..........*
+7B9640   8009947F 102C45B0 C00447F0 321845C0    33AA47F0 3312D203 500C8000 50508000   *...........0.......0..K.........*
+7B9660   47F03312 588040E8 18919500 80084770    326A9680 801C47F0 329441D0 008045F0   *.0.... Y...............0.......0*
+7B9680   33544360 80080660 42608008 58C0402C    58C0C02C 58C0C000 45B0C00C 47F0325A   *.............. ..............0..*
+7B96A0   45C033AA 18195820 10049503 102F4780    32D04170 000447F0 31141801 5810402C   *.......................0...... .*
+7B96C0   91E0102C 18105800 33E84780 32C24A00    33E64111 00000A0A 50204064 47F03312   *.........Y...B...W........ ..0..*
+7B96E0   58508000 12554780 32FA9680 102C58C0    402C58C0 C02C58C0 C00045B0 C00447F0   *................ ..............0*
+7B9700   32EE45C0 33AA47F0 33129240 102D4360    80094166 00014260 800941D0 800C45F0   *.......0... ...................0*
+7B9720   332AD403 40644064 47803328 58204064    41102000 1B000A02 07FE4111 0000586D   *..M. . ....... .................*
+7B9740   00045060 10341266 47803344 50160030    47F03348 501D0000 D7031030 1030501D   *.................0......P.......*
+7B9760   000407FF 4120800C 5810800C 44D033A6    4710336C 58101030 47F0335C 58601034   *.........................0......*
+7B9780   12664780 3380D203 60301030 47F03386    D2022001 10315860 10301266 4780339A   *......K......0..K...............*
+7B97A0   D2036034 103447F0 33A0D202 20051035    58201004 07FF9100 102D1B77 43701020   *K......0..K.....................*
+7B97C0   89700004 5860402C 41776020 D2011021    7004D202 10351005 41701008 50701004   *...... .....K.....K.............*
+7B97E0   18718000 30460A00 80003047 1817D202    10051035 07FC0010 FA000038 80F24140   *..............K..............2. *
+
+LOAD MODULE    IGG019G9
+
+7B9A20                                                            00000008 00000010   *...........8....................*
+7B9A40   94FE202C 47F0F032 91202004 4780F026    91082002 4780F026 91107011 4780F026   *.....00.......0.......0.......0.*                                                                                                            PAGE 0012
+7B9A60   58D07018 1B999140 D002471E 00009601    202C58F0 301C58F0 F00C58A0 202841AA   *....... ...........0...00.......*
+7B9A80   0000D202 20052035 58B02004 58C02008    41C0C000 1B994390 202E8990 00029101   *..K.............................*
+7B9AA0   202C4719 F08647F9 F06A47F0 F1FA47F0    F1FA47F0 F4C647F0 F0C847F0 F00047F0   *....0..90..01..01..04F.00H.00..0*
+7B9AC0   F3C247F0 F00047F0 F23847F0 F23847F0    F4E447F0 F13047F0 F08647F0 F44A47F0   *3B.00..02..02..04U.01..00..04..0*
+7B9AE0   F0860000 00000088 000000B0 000000C8    000000D0 00000148 00000150 00000178   *0..............H................*
+7B9B00   000001C0 000001E0 58D040E8 9501D00B    4720F148 41D0A048 15CD4770 F1289120   *.......... Y......1.........1...*
+7B9B20   A0504710 F0F4D207 2020A048 9203202F    47F0F22A 9108A050 4710F11E 43C0A050   *....04K..........02.......1.....*
+7B9B40   9407A050 D5004089 A05042C0 A0504770    F1289680 B0189207 202F47F0 F22AD207   *....N. .........1..........02.K.*
+7B9B60   2020A048 47F0F2F6 9604B018 47F0F116    58D040E8 9501D00B 4770F1D4 91202004   *.....026.....01... Y......1M....*
+7B9B80   4710F5B2 47F0F128 41D0A048 15CD4780    F16041D0 A0B015CD 4780F1A4 47F0F128   *..5..01.........1.........1..01.*
+7B9BA0   9120A05F 4710F17E 9104A05F 4710F174    9640A044 D2072020 A05747F0 F2F69108   *......1.......1.. ..K......026..*
+7B9BC0   A05F4710 F17443C0 A05F89C0 001D43D0    408989D0 001D15CD 4770F128 9680B018   *....1........... .........1.....*
+7B9BE0   47F0F116 9120A0B8 4710F1BA D2072020    A0B09203 202F47F0 F22A9108 A0B84780   *.01.......1.K..........02.......*
+7B9C00   F128D207 2020A0B0 41C0A078 50C02010    47F0F2F6 91042003 4780F13C 41D0A068   *1.K..............026......1.....*
+7B9C20   15CD4770 F1289120 A05F4710 F17E41C0    A07850C0 201047F0 F17458C0 200841CC   *....1.......1..........01.......*
+7B9C40   00001BCA 55C0F0AC 4770F21C 9120B005    4780F21C 9522A0C8 4780F384 94FDB018   *......0...2.......2....H..3.....*
+7B9C60   D2022025 A1159200 202F41EE 000C58D0    001058D0 D00407FD 91042003 4710F24C   *K.............................2.*
+7B9C80   91202004 4780F390 47F0F56C 1BCA55C0    F0A44770 F3849120 A07F4710 F37CD207   *......3..05.....0...3.......3.K.*
+7B9CA0   2020A077 D207A167 A07741C0 202350C0    A1189231 A118D202 A129B015 9500202E   *....K.................K.........*
+7B9CC0   4780F33E 41C0A190 40C0A13A 88C00010    42C0A139 58C0B00C 41CC0006 50C0A190   *..3..... .......................*
+7B9CE0   9206A190 D202A1B9 A19141D0 A1BE9229    A1289102 B0044780 F2C248C0 405247F0   *....K...................2B.. ..0*
+7B9D00   F2C648C0 B00641CC 000A40CD 0000D201    A1DEA1BE 9205202E 41C0A118 50C02010   *2F........ ...K.................*
+7B9D20   92422000 92002001 92002008 D701201E    201E920A 20301BCC 43C02020 89C00004   *............P...................*
+7B9D40   41C3C020 D2012021 C00458C0 C0004177    000041CC 0000157C 4780F324 9201202F   *.C..K.....................3.....*
+7B9D60   47F0F22A D7022001 2001D708 20082008    D701201E 201E94C2 200047FE 000841C0   *.02.P.....P.....P......B........*
+7B9D80   A14040C0 A13A88C0 001042C0 A13958C0    B00C41CC 000650C0 A1409206 A14041D0   *.  ...................... ... ..*
+7B9DA0   A1461BCC 4AC0403C 4770F374 91104024    4780F2AE 9269A128 47F0F2B2 95004089   *...... ...3... ...2......02... .*
+7B9DC0   4780F3AA 9604B018 9204202F 47F0F22A    1BCA9108 20034780 F3B255C0 F0A84770   *..3..........02.........3...0...*
+7B9DE0   F5909569 A0B04780 F3849680 B01847F0    F38855C0 F0AC4770 F5909608 B01847F0   *5.......3......03...0...5......0*
+7B9E00   F3881BCA 55C0F0B4 4780F3D8 55C0F0B8    4770F43E 47F0F3E8 9120B005 4780F3E8   *3.....0...3Q..0...4..03Y......3Y*
+7B9E20   9140A144 4710F384 9569A128 4770F40E    4390A12F 069058C0 A12858D0 A1404AD0   *. ....3.......4.............. ..*
+7B9E40   403C41DD 000A4490 F5B44770 F4AED507    A167A077 4780F432 58C04098 41CC0001   * .......5...4.N.......4... .....*
+7B9E60   50C04098 9120B005 4780F432 D2072020    A1679602 B0189200 202F47F0 F22A55C0   *.. .......4.K..............02...*
+7B9E80   F0C44770 F4A247F0 F4329104 20034710    F45E9120 20044780 F55647F0 F5321BCA   *0D..4..04.......4.......5..05...*
+7B9EA0   55C0F0BC 4770F4A2 9108A16F 4780F4AE    9201202F 92422000 92002001 92002008   *..0...4.......4.................*
+7B9EC0   D701201E 201ED207 2020A167 47F0F22A    1BCA55C0 F0B44780 F4B655C0 F0C04780   *P.....K......02.....0...4...0...*
+7B9EE0   F4B69604 B0189204 202F47F0 F22A9680    B01847F0 F4A69108 20024780 F4A29608   *4..........02......04.......4...*
+7B9F00   B01847F0 F4A641D0 A03815CD 4770F4D8    9202202F 47F0F22A 9604B018 9206202F   *...04.........4Q.....02.........*
+7B9F20   47F0F22A 91202004 4710F5B2 91082002    4780F510 41D0A018 15DC4780 F50841D0   *.02.......5.......5.........5...*
+7B9F40   A03815CD 4770F4D8 9608B018 47F0F4DC    91082003 4780F4D8 41D0A028 15DC4770   *......4Q.....04.......4Q........*
+7B9F60   F4D8950A 20304740 F4D89200 203047F0    F2F69108 20024780 F5B241D0 A1E015CD   *4Q..... 4Q.....026......5.......*
+7B9F80   4770F5B2 D2072020 A16741C0 A1A850C0    201047F0 F5B29108 20024780 F49041D0   *..5.K..............05.......4...*
+7B9FA0   A1E015CD 4770F490 47F0F4BE 91082002    4780F5B2 41D0A0F0 15CD4770 F5B241D0   *......4..04.......5....0....5...*
+7B9FC0   A0F050D0 2010D204 2023A113 47F0F5B2    1ACA9108 20024780 F38441D0 A0F015CD   *.0....K......05.........3....0..*
+7B9FE0   4780F3BA 41D0A108 15CD4770 F38447F0    F3BA07FE D500C000 D0002023 40789500   *..3.........3..03...N....... ...*
+
+LOAD MODULE    IGG019JH
+
+7BA240                     58A02010 41AA0000    41B02044 9200200C 4390202E 89900002   *................................*
+7BA260   47F9F01C 47F0F08C 47F0F08C 47F0F0F2    47F0F118 47F0F160 47F0F6E2 47F0F088   *.90..00..00..002.01..01..06S.00.*
+7BA280   47F0F118 47F0F766 47F0F792 47F0F7FC    47F0F7FC 47F0F160 47F0F160 47F0F908   *.01..07..07..07..07..01..01..09.*
+7BA2A0   47F0F934 47F0F934 47F0F956 47F0F95E    47F0F95E 47F0F99A 47F0FA02 47F0FAFE   *.09..09..09..09..09..09..0...0..*
+7BA2C0   47F0FB5A 47F0FB80 58301008 41330000    1B9907FE 58902028 41990000 19A94770   *.0...0..........................*
+7BA2E0   F0E29110 70114780 F0C69223 A0409223    A08850B0 A0C89222 A0C89180 40344780   *0S......0F... .......H...H.. ...*
+7BA300   F08850B0 A0D09223 A0D047F0 F0889203    A0409203 A0889203 A0C89180 40344780   *0..........00.... .......H.. ...*                                                                                                            PAGE 0013
+7BA320   F0889203 A0D047F0 F0889110 70114780    F0884130 FC7047F0 FBC84530 FBC89180   *0......00.......0......0.H...H..*
+7BA340   40344780 F0809110 70114780 F110D203    A0182038 47F0F080 9203A018 47F0F080   * ...0.......1.K......00......00.*
+7BA360   58A02028 58D040E8 9501D00B 4720F140    91107011 4780F138 9223A020 47F0F088   *...... Y......1 ......1......00.*
+7BA380   9203A020 47F0F088 91107011 4780F154    9223A020 9223A088 47F0F088 9203A020   *.....00.......1..........00.....*
+7BA3A0   9203A088 47F0F088 4530FBC8 58302028    413300D0 91404024 4780F1A8 91107011   *.....00....H.........  ...1.....*
+7BA3C0   4710F1BC 920330A0 920330F8 92033150    91804034 4780F080 92033018 92033068   *..1........8...... ...0.........*
+7BA3E0   920330D0 92033128 92033170 47F0F080    91804034 4710F1B8 41330020 47F0F240   *.............00... ...1......02 *
+7BA400   41330040 9220200C 419030F8 19A94780    F2EE4190 310019A9 4780F836 41903150   *... .......8....2.........8.....*
+7BA420   19A94780 F2FA4190 315819A9 4780F30A    9210200C 41903040 19A94780 F3E84190   *....2.........3........ ....3Y..*
+7BA440   300019A9 4780F420 41903048 19A94780    F33A4190 308819A9 4780F380 91404024   *......4.........3.........3..  .*
+7BA460   4710F220 41330008 419030A0 19A94780    F4004190 30A819A9 4780F3BC 91107011   *..2.............4.........3.....*
+7BA480   4710F590 47F0F450 9210200C 41903000    19A94780 F4684133 00184190 300819A9   *..5..04.............4...........*
+7BA4A0   4780F3F4 41903010 19A94780 F3624133    00304190 300019A9 4780F39E 91404024   *..34........3.............3..  .*
+7BA4C0   4710F280 41330008 41903020 19A94780    F3D04190 301819A9 4780F410 91404024   *..2.............3.........4..  .*
+7BA4E0   4780F2A0 41330008 41330040 41903000    19A94780 F6664190 300819A9 4780F32C   *..2........ ........6.........3.*
+7BA500   9220200C 41903010 19A94780 F8B84133    00384190 300819A9 4780F8DA 91107011   *............8.............8.....*
+7BA520   4780F080 58303010 D202200D 30024130    F08047F0 FC7A9110 70114710 F59C47F0   *..0.....K.......0..0........5..0*
+7BA540   F45C41A0 31009110 70114780 F8AC47F0    F87A41A0 31009110 70114780 F8B05830   *4...........8..08...........8...*
+7BA560   3158D202 200D3002 4530FC7A 41B02047    47F0F886 91107011 4780F498 18A347F0   *..K..............08.......4....0*
+7BA580   F6449110 70114780 F35A5830 A000D202    200D3002 4530FC7A 41300008 1BA347F0   *6.......3.....K................0*
+7BA5A0   F52841A0 A02047F0 F4349110 70114780    F4785830 A000D202 200D3002 4530FC7A   *5......04.......4.....K.........*
+7BA5C0   41AA0068 47F0F63C 91107011 4780F43C    5830A000 D202200D 30024530 FC7A41A0   *.....06.......4.....K...........*
+7BA5E0   A02047F0 F56A9110 70114780 F47C5830    A000D202 200D3002 4530FC7A 41AA0048   *...05.......4.....K.............*
+7BA600   47F0F63C 4530F6D2 91107011 4780F448    4530FC7A 47F0F56A 4530F6D2 91107011   *.06...6K......4......05...6K....*
+7BA620   4780F488 4530FC7A 41AA0028 47F0F63C    91107011 4710F518 47F0F430 91107011   *..4..........06.......5..04.....*
+7BA640   4710F602 47F0F474 4530F6B2 91107011    4710F55A 47F0F440 4530F6B2 91107011   *..6..04...6.......5..04 ..6.....*
+7BA660   4710F62C 47F0F480 91107011 4710F4AC    9203A018 41AA0040 41AA0028 9203A000   *..6..04.......4........ ........*
+7BA680   41AA0020 41AA0018 4530F672 41AA0008    9203A028 41A0A048 9503A000 4780F080   *..........6...................0.*
+7BA6A0   41AA0008 9203A000 41AA0008 47F0F8A8    91107011 4710F5BE 41AA0020 41AA0008   *.............08.......5.........*
+7BA6C0   41AA0020 41A0A018 4530F672 41AA0008    41AA0028 9503A000 4780F080 41AA0008   *..........6...............0.....*
+7BA6E0   9203A000 41AA0008 41AA0030 9203A000    47F0F080 4130203D 50302038 92232038   *.................00.............*
+7BA700   9508A018 4780F4C4 9223A018 41AA0038    5890A000 41990000 4130A008 19394780   *......4D........................*
+7BA720   F5144130 A01041AA 00081939 4780F528    91404024 4710F4FA 4130A048 19394780   *5.............5..  ...4.........*
+7BA740   F5464130 A0601939 4780F556 4130A068    19394780 F55618A9 47F0F590 41AA0008   *5.........5.........5....05.....*
+7BA760   951BA000 4780F528 50B0A000 9223A000    9508A028 4780F538 50B0A028 9223A028   *......5...............5.........*
+7BA780   5830A008 D202200D 30024530 FC7A9140    40244710 F55641A0 A06847F0 F56A41A0   *....K..........  ...5......05...*
+7BA7A0   A06041B0 20454530 F6724530 FC7A41AA    00089508 A0284780 F58C41B0 204550B0   *........6...............5.......*
+7BA7C0   A0289223 A0285830 A030D202 200D3002    4530FC7A 41A0A048 9503A000 4780F080   *..........K...................0.*
+7BA7E0   41AA0008 9220200C 41B02046 50B0A000    9223A000 D202200D A09D41A0 A0084130   *....................K...........*
+7BA800   F84847F0 FC7A4130 203D5030 20389223    203841AA 00185830 A0004133 00004190   *8..0............................*
+7BA820   A0081939 4780F5FE 41AA0030 4190A018    19394780 F62841AA 00489503 A0004770   *......5.............6...........*
+7BA840   F64447F0 F08041AA 0008951B A0004780    F62050B0 A0009223 A0005830 A008D202   *6..00...........6.............K.*
+7BA860   200D3002 4530FC7A 41AA0070 47F0F63C    41A0A018 41B02045 4530F672 4530FC7A   *.............06...........6.....*
+7BA880   41AA0030 9503A000 4780F080 9220200C    41B02046 50B0A008 9223A008 D202200D   *..........0.................K...*
+7BA8A0   A0A54530 FC7A41AA 004047F0 F8EA9110    70114710 F63C47F0 F48C9140 40244710   *......... .08.......6..04..  ...*
+7BA8C0   F67E41AA 00089110 70114780 F6C250B0    A0009223 A0005890 A008D202 200D9002   *6...........6B............K.....*
+7BA8E0   5890A008 D5019002 20254770 F6B29180    A0084780 F6B2947F A0089140 40244710   *....N.......6.......6......  ...*
+7BA900   F6C04190 00081BA9 07F39203 A0009140    40244710 F6C047F0 F6BA9110 70114780   *6........3.....  ...6..06.......*
+7BA920   F6B2589A 000047F0 F6924530 FBC858A0    202841AA 00D89140 40244710 F6FE9180   *6......06....H.......Q.  ...6...*
+7BA940   40344780 F70241AA 00409110 70114780    F73E50B0 A0309222 A0309640 A02C50B0   * ...7.... ......7.......... ....*
+7BA960   A0809222 A080D203 A0882038 91804034    4780F732 D203A0A8 20389220 200C4130   *......K....... ...7.K...........*
+7BA980   F08047F0 FC7094BF A02C9203 A0304130    A0905030 A0809208 A0809203 A0889180   *0..0............................*
+7BA9A0   40344780 F0809203 A0A847F0 F0804530    FBC89110 70114780 F7869200 20449223   * ...0......00....H......7.......*
+7BA9C0   A06850B0 A0A09222 A0A047F0 F0809203    A0689203 A0A047F0 F0804530 FBC89140   *...........00..........00....H. *
+7BA9E0   40244710 F7C09180 40344780 FC689110    70114780 F7B8D203 A0282038 47F0FC70   * ...7... ...........7.K......0..*                                                                                                            PAGE 0014
+7BAA00   9203A028 47F0F080 91804034 4780F7F0    91107011 4710F7D8 9203A018 47F0F080   *.....00... ...70......7Q.....00.*
+7BAA20   D203A018 2038D202 200DA03D 9220200C    4130F080 47F0FC7A 91107011 4780F080   *K.....K...........0..0........0.*
+7BAA40   47F0F7DE 91404024 4710F160 4530FBC8    9120A00C 4780F814 9220200C 91804034   *.07..  ...1....H......8....... .*
+7BAA60   4780FC68 91107011 4780F82E D203A018    203847F0 FC709203 A01847F0 F0809110   *..........8.K......0.......00...*
+7BAA80   70114780 F8A8D202 200DA095 4530FC7A    9508A028 4780F872 9140A024 4780F080   *....8.K...............8.. ....0.*
+7BAAA0   41B02046 50B0A028 9223A028 5830A030    D202200D A0954530 FC7A9140 A0444780   *................K.......... ....*
+7BAAC0   F08041B0 204750B0 A0509223 A0505830    A058D202 200D3002 9140A06C 4780F8A0   *0.................K...... ....8.*
+7BAAE0   50B0A070 9223A070 4130F080 47F0FC7A    9203A028 9203A050 9203A070 47F0F080   *..........0..0...............00.*
+7BAB00   91107011 4780F8CE 5830A000 D202200D    30024530 FC7A9140 A0244780 F08041AA   *......8.....K.......... ....0...*
+7BAB20   00309110 70114710 F8EA9203 A00047F0    F08041B0 204750B0 A0009223 A0005830   *........8......00...............*
+7BAB40   A008D202 200D3002 4130F080 47F0FC7A    4530FBC8 91107011 4780F92C 92002044   *..K.......0..0.....H......9.....*
+7BAB60   9210200C 41BB0001 50B0A020 9223A020    47F0FC70 9203A020 47F0F080 4530FBC8   *.................0.......00....H*
+7BAB80   91107011 4780F94E D203A020 20389220    200C47F0 FC709203 A02047F0 F0809140   *......9.K..........0.......00.. *
+7BABA0   40244710 F1604530 FBC89110 70114780    F9869210 200CD203 A0182038 91804034   * ...1....H......9.....K....... .*
+7BABC0   4780FC70 D203A040 203847F0 FC709203    A0189180 40344780 F0809203 A04047F0   *....K.. ...0........ ...0.... .0*
+7BABE0   F0804530 FBC89140 40244780 F9F64190    2023583A 00004133 00001993 4770F9F6   *0....H.  ...96................96*
+7BAC00   4130A048 5890A018 41990000 19934780    F9F69506 A0204780 F9F69110 70114780   *................96......96......*
+7BAC20   F9EED203 A0202038 D200200F FDA84130    F08047F0 FC7A9203 A02047F0 F0809110   *9.K.....K.......0..0.......00...*
+7BAC40   70114780 F08047F0 FC704530 FBC89140    40244780 FA729110 70114780 FA4A9539   *....0..0.....H.  ...............*
+7BAC60   A0184780 FA2A41BB 000150B0 A0189223    A0189180 40344780 FC7058A0 202858A0   *.................... ...........*
+7BAC80   A00C9223 A00050B0 A0289223 A02847F0    FC709539 A0184780 FA569203 A0189180   *...............0................*
+7BACA0   40344780 F08058A0 202858A0 A00C9203    A0009203 A02847F0 F0809180 40344780   * ...0..................00... ...*
+7BACC0   FC689110 40244780 FAA6D501 FDA84046    4770FADA 91107011 4780FA9E D203A018   *.... .....N... .............K...*
+7BACE0   203847F0 FC709203 A01847F0 F080D501    FDA84046 4770FADA 91107011 4780FACA   *...0.......00.N... .............*
+7BAD00   950DA010 4770FC70 D203A020 203847F0    FC70950D A0104770 F0809203 A02047F0   *........K......0........0......0*
+7BAD20   F08058A0 202858A0 A00C9110 70114780    FAF650B0 A0009223 A00047F0 F0809203   *0................6.........00...*
+7BAD40   A00047F0 F0809140 40244710 FB46D501    FDA84046 4770F088 4530FBC8 91804034   *...00..  .....N... ...0....H.. .*
+7BAD60   4780FC68 91107011 4780FB36 950EA018    4780FC68 D203A020 203847F0 FC70950E   *....................K......0....*
+7BAD80   A0184780 F0809203 A02047F0 F0809180    40344780 F0809110 70114710 FA3247F0   *....0......00... ...0..........0*
+7BADA0   FA5E4530 FBC89180 40344780 FC689110    70114780 FB78D203 A0282038 47F0FC70   *.....H.. .............K......0..*
+7BADC0   9203A028 47F0F080 4530FBC8 91804034    4780FC68 91104024 4710FBAE 91107011   *.....00....H.. ....... .........*
+7BADE0   4780FBA6 D203A018 203847F0 FC709203    A01847F0 F0809110 70114780 FBC0D203   *....K......0.......00.........K.*
+7BAE00   A0182038 47F0FC70 9203A018 47F0F080    41902038 19A94780 FC2A9531 A0000773   *.....0.......00.................*
+7BAE20   91107011 078350A0 20409208 204041A0    203840A0 201288A0 001042A0 201158A0   *......... ... .... .............*
+7BAE40   00489507 A0004780 FC0A41AA 000847F0    FBFA9140 A0044780 FC18D202 A0112011   *...............0... ......K.....*
+7BAE60   50B02038 92232038 D203203C FDAE47F0    FC5E9110 70114780 FC3647F0 FC5E58A0   *........K......0...........0....*
+7BAE80   00489507 A0004780 FC4A41AA 000847F0    FC3A9140 A0044780 FC58D202 A0112041   *...............0... ......K.....*
+7BAEA0   D2022011 204158A0 204041AA 000007F3    91107011 4780F080 D202200D 20254130   *K........ .....3......0.K.......*
+7BAEC0   F08095FF 200F4770 FC8892FF B00007F3    50E02008 18EB4397 00138990 001816E9   *0..............3...............Z*
+7BAEE0   50A04060 18D01B00 9110200C 4780FCB0    4800FDAA 47F0FD34 1BAA1BBB 9120200C   *.. ..................0..........*
+7BAF00   4710FD14 D501200D 408A4770 FD289501    408C4780 FD2843A0 200F43B0 408C19AB   *....N... ....... ........... ...*
+7BAF20   47D0FCE4 180A1B0B 4C00403E 06B019AB    4770FCEE 06B012BB 4740FCFA 4CB0FDAA   *...U...... .............. ......*
+7BAF40   1A0B1BBB 43B0200F 12BB4780 FD6406B0    43A04010 1CAA1A0B 47F0FD64 4800FDAA   *.................. ......0......*
+7BAF60   91404024 4710FD48 4A004052 47F0FD34    91404024 4710FD40 4A00403E 89000008   *.  ....... ..0...  .... .. .....*
+7BAF80   43004010 47F0FD70 91104024 4710FD5C    4A00FDAC 1B994390 40101A09 4A00403C   *.. ..0.... ............. ..... .*
+7BAFA0   47F0FD64 4A00403E 4B004052 5600FDA4    89000008 4300FDB2 89000008 4300200F   *.0.... ... .....................*
+7BAFC0   184F58F0 001058F0 F0E8182E 05EF18F4    58201004 58E02008 180D5840 20144144   *...0...00Y.....4........... ....*
+7BAFE0   000058A0 406041B0 204407F3 00008000    0000000A 00044000 00010100 00000000   *.... ......3.......... .........*
+
+LOAD MODULE    IGG019JV
+
+7BB0A0   90ECD00C 41210000 D7032000 20009402    20189401 20199108 20054710 F02694FD   *........P...................0...*
+7BB0C0   201894FE 20195840 20089104 402A4710    F03A9101 20044710 F0B29102 20044710   *....... .... ...0.......0.......*
+7BB0E0   F0C6D501 403E2006 4740F054 91104024    4780F05C 96402018 47F0F0B6 91804024   *0FN. .... 0... ...0.. ...00... .*
+7BB100   4710F06C 91082005 4710F054 18140A36    91902018 4770F0B6 91402000 4710F0BC   *..0.......0...........0.. ....0.*                                                                                                            PAGE 0015
+7BB120   9140102C 4770F0BC 1B665870 402C4360    10208960 00044166 7020D201 10216004   *. ....0..... .............K.....*
+7BB140   188F9102 20194710 F0BC0A00 18F847F0    F0BC9610 20181812 1B000A02 94FD2019   *........0....8.00...............*
+7BB160   98ECD00C 07FE9180 40244710 F06C91A0    20054750 F06C5860 200C9102 20184710   *........ ...0.......0...........*
+7BB180   F0EA9110 40244710 F1181BAA 43A04010    41AA0005 49A60010 4720F054 48A60010   *0... ...1..... ...........0.....*
+7BB1A0   41AA0004 49A0403E 4720F054 49A6000C    4770F054 47F0F06C 48A60010 41AA0004   *...... ...0.......0..00.........*
+7BB1C0   49A6000C 4720F054 4780F06C 417A600C    D5017000 F14E4780 F0541B11 43170000   *......0...0.....N...1...0.......*
+7BB1E0   89100008 43170001 1AA147F0 F1200000                                          *...........01....0...0C..0D..0C.*
+
+LOAD MODULE    IGG019J7
+
+7BB1E0                                          47F0C09C 47F0C396 47F0C4EA 47F0C316   *...........01....0...0C..0D..0C.*
+7BB200   FF001B77 43704010 06705860 20145850    40484470 C09647B0 C0341A57 4155000B   *...... ......... ...............*
+7BB220   47F0C022 1A579120 50094780 C08A9108    50094710 C02C187F 96802018 91012004   *.0..............................*
+7BB240   4780C05C 5860200C 45F0C124 18015810    402C91E0 102C1810 5800C584 4780C074   *.........0A..... .........E.....*
+7BB260   4A00C582 58501028 41110000 0A0A4110    20001B00 0A0218F7 07FBD207 10205001   *..E....................7..K.....*
+7BB280   58501028 07FAD500 50006000 588040E8    91082005 4780C0B0 91012019 4710C1E4   *......N....... Y..............AU*
+7BB2A0   41508030 45F0C204 47F0C0D0 43908030    45F0C242 41990001 42908030 47F0C102   *.....0B..0.......0B..........0A.*
+7BB2C0   41508014 45F0C204 47F0C0E4 45F0C242    47F0C102 5810402C 5800C584 91E0102C   *.....0B..0.U.0B..0A... ...E.....*
+7BB2E0   4780C0F8 4A00C582 4510C0FC 0A0A47F0    C13C91A0 20054780 C11C9101 20044780   *...8..E........0A.......A.......*
+7BB300   C11CD203 200C1028 47F0C152 41F0C152    58601028 1266078F 18015810 4014D203   *A.K......0A..0A............. .K.*
+7BB320   60001008 50601008 181007FF 91A02005    4780C152 91012004 4780C152 D703200C   *..................A.......A.P...*
+7BB340   200CD737 10001000 92021000 50201004    50201034 50401014 9280102C 91202005   *..P.................. ..........*
+7BB360   4710C1DC 91082005 4780C260 91104024    4780C260 91022018 4710C260 5850200C   *..A.......B... ...B.......B.....*
+7BB380   41550010 4A50403E 41600001 18750670    4B504052 95FF5000 4770C1B8 8756C1A4   *...... ........... .......A...A.*
+7BB3A0   4B504052 47F0C19C 4B704052 41770001    4A70403C 43604010 06605850 20144460   *.. ..0A... ....... ... .........*
+7BB3C0   C1D647F0 C260D200 50007000 96012019    47F0C260 94FE2019 41508014 45F0C204   *AO.0B.K..........0B..........0B.*
+7BB3E0   47F0C1FC 45F0C242 47F0C2BA 96102018    47F0C314 58150000 41110000 1211478F   *.0A..0B..0B......0C.............*
+7BB400   00005860 10044166 00001526 478F0004    58101030 47F0C20C 58601030 12664780   *.....................0B.........*
+7BB420   C23AD203 60341034 07FFD202 50051035    07FF5860 10341266 4780C256 D2036030   *B.K.......K...............B.K...*
+7BB440   103047F0 C228D202 50011031 47F0C228    9500800B 4780C290 9180801C 4780C27C   *...0B.K......0B.......B.......B.*
+7BB460   45B0C00C 47F0C314 47F0C2CC 43508008    41550001 42508008 9280102D 47F0C2E8   *.....0C..0B..................0BY*
+7BB480   58508000 12554780 C2A645B0 C00447F0    C31447F0 C2CC4350 80094155 00014250   *........B......0C..0B...........*
+7BB4A0   80099240 102D47F0 C2E85850 80041255    4780C2D8 9680102C 45B0C008 94BF102C   *... ...0BY........BQ............*
+7BB4C0   50201034 47F0C314 4360800A 41660001    4260800A 9220102D 41110000 58608010   *.....0C.........................*
+7BB4E0   12664770 C2FE5010 800C47F0 C3025010    60305060 10345010 8010D703 10301030   *....B......0C.............P.....*
+7BB500   9640102C 07FD5850 40E45050 10289140    801C4780 C32E45A0 C01247F0 C338D206   *. ...... U..... ....C......0C.K.*
+7BB520   102040B1 92001027 947F801C 8000C010    D2021011 40E59203 102E9242 10004160   *.. .............K... V..........*
+7BB540   10234060 50028860 00104260 5001D202    50112015 D2025031 20159502 800B4740   *.. ...........K.....K.......... *
+7BB560   C38ED202 50792015 D2025099 20154770    C38A9640 504447F0 C38E94BF 50448000   *C.K.....K.......C.. ...0C.......*
+7BB580   C01147FB 00045050 10289500 800B4770    C3B89140 801C4780 C3B245A0 C01247F0   *................C.. ....C......0*
+7BB5A0   C3B8D206 102040B1 1B664A60 408A4770    C3CCD200 1027408C 47F0C3D0 92FF1027   *C.K... ..... ...C.K... ..0C.....*
+7BB5C0   9180102C 4780C3DE D2038000 500C8000    C010D202 10111029 92421000 1B664A60   *......C.K.........K.............*
+7BB5E0   408A4780 C3FE4160 503047F0 C4024160    50185060 50109208 50104160 10234060   * ...C......0D................. .*
+7BB600   501A4060 50028860 00104260 50014260    5019D202 50312015 D2025051 2015D202   *.. ...............K.....K.....K.*
+7BB620   50B12015 91022004 4780C446 D20150C6    403E47F0 C44CD201 50C62006 5860200C   *..........D.K..F ..0D.K..F......*
+7BB640   41660010 406050C2 88600010 426050C1    94BF50CC 91E02005 4780C484 920650C0   *.... ..B.......A..........D.....*
+7BB660   9200102E 91104024 4780C498 926950B0    47F0C498 920550C0 9201102E 91104024   *...... ...D......0D........... .*
+7BB680   4780C498 922950B0 91804034 4780C4D2    91E02005 4770C4BE 964050CC D20250F1   *..D....... ...DK......D.. ..K..1*
+7BB6A0   5019D201 50EE50C6 D2065101 50C19200    5117D203 51131023 D6025115 408A47F0   *..K....FK....A....K.....O... ..0*
+7BB6C0   C4E29200 50D7D203 50D31023 D60250D5    408A8000 C01147FB 00049180 102C4780   *DS...PK..L..O..N ...............*
+7BB6E0   C4F8D203 8004500C 50501028 D2021011    10299242 10009202 102E4160 10234060   *D8K.........K................. .*
+7BB700   50028860 00104260 50015860 200C1B77    91022018 4780C540 41660006 4177000A   *......................E ........*
+7BB720   91022004 4780C554 4A704052 47F0C558    41660010 91022004 4780C554 4A70403E   *......E... ..0E...........E... .*
+7BB740   47F0C558 4A702006 40605012 88600010    42605011 40705016 91804034 4780C580   *.0E..... ........... ..... ...E.*
+7BB760   920A1030 D2025021 5001D201 50365016    07FB0010 FA000038                     *....K.....K.....................*                                                                                                            PAGE 0016
+
+LOAD MODULE    IGG019JC
+
+7BB760                                                            902CD01C 185F5821   *....K.....K.....................*
+7BB780   00085882 00E81831 91401000 47105028    41101000 41000001 0A011813 47F05010   *.....Y... ...................0..*
+7BB7A0   91FD1018 47805070 58708030 41707000    12774780 50545860 70044166 00001516   *................................*
+7BB7C0   4780505A 58707030 47F05038 1B0047F0    505E4107 00029101 203B4710 507658F0   *.........0.....0...............0*
+7BB7E0   2038982C D01C07FF 982CD01C 07FE5800    50801812 0A37D505 00001000 07000700   *......................N.........*
+
+SP 252
+
+7BC7E0                                                            D2100040 00000000   *...........Q............K.. ....*
+
+SP 000
+
+7BBB80                                          7F000000 00200000 8F7BBCA8 007BBBEC   *................................*
+7BBBA0   007BBC78 F2F5F2F0 4BD9E5F0 F0F04BC7    C9D9D6D3 C1C44BD9 407B8B88 007FCE88   *....2520.RV000.GIROLAD.R .......*
+7BBBC0   0001371C 007BBB90 007BBBC0 007B8B1C    000315D8 907B89A8 007B8858 00031100   *...................Q............*
+7BBBE0   00031199 00000000 2200D400 00810000    007D0000 40F7C2C2 C2C3F040 4040F0F0   *..........M......... 7BBBC0   00*
+7BBC00   F0F3F1F1 F9F940F0 F0F0F0F0 F0F0F040    F2F2F0F0 C4F4F0F0 40F0F0F8 F1F0F0F0   *031199 00000000 2200D400 0081000*
+7BBC20   F0404040 40C6F2C6 F2C6F0C6 F040C3F4    C6F4C6F0 C6F040F4 F0C6F0C6 F0C6F840   *0    F2F2F0F0 C4F4F0F0 40F0F0F8 *
+7BBC40   C6F0C3F6 C6F8F4F0 4040405C F0404040    40C6F2C6 F2C6F0C6 F040C3F4 C6F4C6F0   *F0C6F840   .0    F2F2F0F0 C4F4F0*
+7BBC60   F2C6F0C6 F040C3F4 C6F4C6F0 5CC10000    417BBC70 7F000081 40000000 7F7BBB90   *2F0F0 C4F4F0.A.......... .......*
+7BBC80   007BBCA8 0C000000 417BBC98 007BBCA8    007BBCA0 00000000 0B7BBBEC 40000081   *............................ ...*
+7BBCA0   017BBBF5 20000078 00000000 00000000    00000000 00000000 00480000 00000001   *...5............................*
+7BBCC0   00004000 00000001 04000001 54000000    00400020 0003126C 927FD070 007FCE88   *.. .............. ..............*
+7BBCE0   077B8C0C 00000372 28022828 417BBC70    017FC868 007FC868 0000007D 00000001   *..................H...H.........*
+7BBD00   007BBD98 007BBF78 00000001 00000000    00000000 00000000 00000000 80000000   *................................*
+7BBD20   00000000 00000056 00000001 08000EA4    04000000 00000000 00000000 80033060   *................................*
+7BBD40   31000000 60000004 087BBD40 00000000    69000000 60000008 087BBD70 00000000   *........... ....................*
+7BBD60   037BBD65 60000001 1A7BBD90 50000005    E9000000 40000008 087BBD70 00000000   *................Z... ...........*
+7BBD80   067BBD88 0000000A D4C2C2C3 C3C8C8D9    C6D76060 60606060 31000000 60000004   *........MBBCCHHRFP..............*
+7BBDA0   087BBD98 00000000 087BBDC8 00000000    71000000 40000005 087BBDC8 00000000   *...........H........ ......H....*
+7BBDC0   087BBDD8 00000000 69000000 60000008    087BBDE8 00000000 037BBDDD 60000001   *...Q...............Y............*
+7BBDE0   1A7BBE08 50000005 E9000000 40000008    087BBDE8 00000000 067BBE0F 4000000A   *........Z... ......Y........ ...*
+7BBE00   087BBE18 00000000 60606060 606060D4    C2C2C3C3 C8C8D9C6 D77BBE10 40000006   *...............MBBCCHHRFP... ...*
+7BBE20   037BBE25 60000001 317BBE12 40000005    087BBE28 00000000 087BBE48 00000000   *............ ...................*
+7BBE40   127BBEAB 60000005 29000000 60000008    087BBE40 00000000 06000000 40000000   *................... ........ ...*
+7BBE60   03000000 20000001 03000000 60000001    317BBEAB 40000005 087BBE70 00000000   *.................... ...........*
+7BBE80   06000000 10000000 31000000 40000005    087BBE88 00000000 05000000 40000000   *............ ............... ...*
+7BBEA0   087BBE68 00000000 606060C3 C3C8C8D9    31000000 40000005 087BBEB0 00000000   *...........CCHHR.... ...........*
+7BBEC0   29000000 40000008 087BBEE8 00000000    087BBED8 00000000 06000000 00000000   *.... ......Y.......Q............*
+7BBEE0   22000000 00000001 067BBEFF 6000000A    087BBF08 00000000 60606060 606060D4   *...............................M*
+7BBF00   C2C2C3C3 C8C8D9C6 D77BBF00 40000006    317BBF02 40000005 087BBF10 00000000   *BBCCHHRFP... ....... ...........*
+7BBF20   087BBEC0 00000000 06000000 6000000A    087BBF40 40000001 23000000 40000001   *...................  ....... ...*
+7BBF40   317BBF02 40000005 087BBF40 00000000    05000000 40000000 037BBF4C 60000001   *.... ...... ........ ...........*
+7BBF60   317BBF02 40000005 087BBF60 00000000    06000000 10000000 31000000 40000005   *.... ....................... ...*
+7BBF80   087BBF78 00000000 05000000 40000000    03000000 60000001 31000000 40000005   *............ ............... ...*
+7BBFA0   087BBF98 00000000 06000000 10000000    00000000 00000000 0073E8A8 000219A8   *..........................Y.....*
+7BBFC0   0173D770 FD000008 007BBFF8 00000000    5C0318A0 000321E0 000328D8 00031AE8   *..P........8...............Q...Y*
+7BBFE0   000335E8 00031878 00031B68 000318A0    00000000 407FEBD2 807BBFFE 00000000   *...Y................ ..K........*
+
+END OF DUMP          XXXXXXXXXXX    XXXXXXXXXX   XX            XXXXXXXXX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX            XXXXXXXXXX
+          XX        XX       XX       XX            XX       XX
+          XX        XX       XX       XX            XX        XX
+          XX       XX        XX       XX            XX        XX
+          XXXXXXXXXX         XX       XX            XX        XX
+          XXXXXXXXXX         XX       XX            XX        XX
+          XX       XX        XX       XX            XX        XX
+          XX        XX       XX       XX            XX        XX
+          XX        XX       XX       XX            XX       XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXX
+          XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXX
+
+
+
+                                                     XXXXXXXXXX                                              XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                             XX                                             XXXXXXXXXXXX
+                                                           XX                                               XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                       XX                                                   XX        XX
+                                                     XX                                                     XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    2....11.25.36 AM 31 JUL 34....ROOM     ....BILD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+           XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX
+          XX        XX       XX       XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX                 XX       XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX                 XX       XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX                 XX       XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX
+          XX     XXXXX       XX       XXXXXXXXXXX   XX        XX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX
+          XX     XXXXX       XX       XX    XX      XX        XX  XX            XX    XX      XX        XX
+          XX        XX       XX       XX     XX     XX        XX  XX            XX     XX     XX        XX
+          XX        XX       XX       XX      XX    XX        XX  XX            XX      XX    XX        XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX       XX   XXXXXXXXXXXX  XX            XX       XX   XXXXXXXXXXXX
+           XXXXXXXXXX    XXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XX            XX        XX   XXXXXXXXXX
+
+
+
+                                                          XXX                                                XXXXXXXXXX
+                                                         XXXX                                               XXXXXXXXXXXX
+                                                        XX XX                                               XX        XX
+                                                       XX  XX                                               XX        XX
+                                                      XX   XX                                               XX        XX
+                                                     XXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.26.02 JOB    4 -- GIROPRU  -- BEGINNING EXEC - INIT 2 - CLASS A
+ 11.26.02 JOB    4 IEF403I GIROPRU  STARTED    TIME=11.26.02
+ 11.26.03 JOB    4 STEP: GIROPRU  PRUEFEN           ET=00.00.00 RC=0000
+$11.26.03 JOB    4 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+        8 CARDS READ
+
+
+
+       71 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.01 MINUTES EXECUTION TIME
+//GIROPRU  JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    4
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//PRUEFEN  EXEC PGM=GIROPRU
+//STEPLIB  DD DSN=BANK.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//GIRO     DD DSN=BANK.GIRO,DISP=SHR
+//SOLL     DD DSN=BANK.SOLL,DISP=SHR
+//
+IEF236I ALLOC. FOR GIROPRU  PRUEFEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 722   ALLOCATED TO SYSOUT
+IEF237I 159   ALLOCATED TO GIRO
+IEF237I 159   ALLOCATED TO SOLL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   BANK.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   BANK.GIRO                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   BANK.SOLL                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /PRUEFEN / START 34212.1126
+IEF374I STEP /PRUEFEN / STOP  34212.1126 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:26:02.80   ALLOC START    11:26:02.81   MAIN REGION ----- 512K                          *
+*   STEP NAME PRUEFEN    STEP END TIME  11:26:03.39   PGM START TIME 11:26:02.82   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.59   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROPRU    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 13   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                              *
+*   0159 ------------ 0       0722 ----------- 21       0159 --------- 2040       0159 ---------- 511                              *
+************************************************************************************************************************************
+
+IEF375I  JOB /GIROPRU / START 34212.1126
+IEF376I  JOB /GIROPRU / STOP  34212.1126 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  GIROPRU    JOB READ TIME 11:26:02.79   JOB READ DATE 2034.212 2034/07/31 MONDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:26:02.80   JOB INIT DATE 1934.212 1934/07/31 TUESDAY     JOB ELAPSED TIME  00:00:00.59   *
+*   JOB ID    JOB00004   JOB END TIME  11:26:03.39   JOB END DATE  2034.212 2034/07/31 MONDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+ANDERS: 10000771 IST         4.583,49- SOLL 10000771         4.600,36-
+ANDERS: 10002715 IST        18.127,81  SOLL 10002715        18.218,49
+ANDERS: 10003436 IST        13.383,74  SOLL 10003436        13.318,23
+ANDERS: 10008829 IST       109.122,60  SOLL 10008829       109.230,23
+ANDERS: 10016554 IST        35.321,36  SOLL 10016554        35.498,16
+ANDERS: 10021027 IST         1.159,73  SOLL 10021027         1.268,67
+ANDERS: 10024727 IST        19.076,76  SOLL 10024727        19.096,31
+ANDERS: 10039597 IST         1.646,30  SOLL 10039597         1.316,99
+ANDERS: 10041621 IST        57.558,79- SOLL 10041621        59.287,91-
+ANDERS: 10049053 IST         7.677,66- SOLL 10049053         8.167,62-
+ANDERS: 10058044 IST        27.831,33  SOLL 10058044        27.766,90
+ANDERS: 10063722 IST        12.991,67- SOLL 10063722        16.373,64-
+ANDERS: 10070524 IST       103.448,06- SOLL 10070524       103.252,90-
+ANDERS: 10071482 IST           532,28- SOLL 10071482           357,74-
+ANDERS: 10072837 IST        20.600,87  SOLL 10072837        20.462,06
+ANDERS: 10078274 IST        12.533,12  SOLL 10078274        12.966,89
+ANDERS: 10079262 IST        13.156,39  SOLL 10079262        12.709,60
+ANDERS: 10079289 IST         8.545,84  SOLL 10079289         8.574,84
+ANDERS: 10083170 IST        19.680,56  SOLL 10083170        19.787,66
+KONTEN 0040782 SUMME   105.675.825,39  ANDERS 0001142
+           XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX
+          XX        XX       XX       XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX                 XX       XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX                 XX       XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX                 XX       XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX
+          XX     XXXXX       XX       XXXXXXXXXXX   XX        XX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX
+          XX     XXXXX       XX       XX    XX      XX        XX  XX            XX    XX      XX        XX
+          XX        XX       XX       XX     XX     XX        XX  XX            XX     XX     XX        XX
+          XX        XX       XX       XX      XX    XX        XX  XX            XX      XX    XX        XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX       XX   XXXXXXXXXXXX  XX            XX       XX   XXXXXXXXXXXX
+           XXXXXXXXXX    XXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XX            XX        XX   XXXXXXXXXX
+
+
+
+                                                          XXX                                                XXXXXXXXXX
+                                                         XXXX                                               XXXXXXXXXXXX
+                                                        XX XX                                               XX        XX
+                                                       XX  XX                                               XX        XX
+                                                      XX   XX                                               XX        XX
+                                                     XXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+                                                           XX                                               XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    4....11.26.03 AM 31 JUL 34....ROOM     ....GIROPRU ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

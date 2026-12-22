@@ -49,6 +49,7 @@
 | 45 | One machine (July 1974) | The bank has one mainframe, and VM is there to share it. Demonstrations run on their own user ID CMSUSER beside production, not on a second emulated machine. While somebody watches one, the clock is not run faster |
 | 46 | Screens (1 August 1974) | Private and business customers apart, business by trade; administration is an entry of its own, not at the counter ([paper](../papers/1974-08-01-screens.md)). Decided on the director's feedback |
 | 47 | Operating system for production (August 1974) | CMS has no locks, no keyed files and no job control. Trial first: OS/360 MVT as a guest under VM, DOS/VS as the second choice; CMS stays for development. Correction: there is a COBOL compiler for DOS/VS, contrary to earlier papers |
+| 48 | OS/360 MVT is version 1, MVS follows (August 1974) | The trial passed ([paper](../papers/1974-08-01-operating-system.md)). The director decided: production on OS/360 MVT under VM; around 1977/78 MVS on new hardware. Planning outside the story: MVS 3.8 is freely available, HASP becomes JES2, ISAM moves to VSAM, COBOL and job control carry over; hardware a 303x (announced 1977, for example a 3031) or a used 158. The Model 145 is written off until early 1979, so a change in 1977/78 leaves a book value to plan for. File access and screen control live in their own subprograms from now on. We write the screen monitor with its journal ourselves: CICS is not freely available for MVS either |
 
 ## Assumptions made by the chief engineer
 

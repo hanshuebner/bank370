@@ -1,0 +1,25 @@
+# OS/360 MVT as a guest under VM: the trial of 1 August 1974
+
+VM user MVS, 8 MB, OS/360 MVT 21.8F with HASP (Kevin Leonard's package from ibiblio; packs in `system/work/mvt`, not in git).
+CMS stays for development. Result and recommendation: `papers/1974-08-01-operating-system.md`.
+
+| File | What |
+|---|---|
+| `jobs.py` | builds the jobs: savings posting run, keyed file, inquiry |
+| `girolad.cobol` `giropru.cobol` | load 40,782 current accounts into an ISAM file; compare every account |
+| `girobu.cobol` | posts transfers one by one; journal first, restart by itself |
+| `schirm.assemble` | the only program that knows the 3277; COBOL calls it with 22 lines and gets 8 characters back |
+| `auskunft.cobol` | inquiry at the screen while a job posts to the same file |
+| `guest/` | shell helpers used from outside the machine: `mvsup.sh` log on and attach, `mvtipl.sh warm\|cold`, `sub.sh JOB...` |
+
+## What one has to know
+- The guest needs `SET TIMER REAL` (else HASP and the console stand still while it waits) and `SET ISAM ON` (else IKF111I on the first keyed read).
+  In the directory: OPTION REALTIMER ISAM. ECMODE does no harm.
+- Console 010 must be a real 3270 at IPL. Afterwards `V 009,MSTCONS` makes the line console the master; replies then go there.
+- Reply `DATE=yy.ddd,CLOCK=hh.mm.ss,AUTO=N`. Cold start: also `Q=(,F)`, HASP options `FORMAT,NOREQ`.
+- MVT counts the clock from 1960, VM from 1900: dates show as 34.212 instead of 74.213. To be patched in NIP: `LA R7,SIXTY(R7)` to displacement 0, first year 365 days.
+  Until then our programs take the date from a card.
+- `TIME=1440` on the JOB card, or long waits end with S522. `REGION` of 256K or more. A JCL error leaves the job on HOLD: `C job`.
+- `BLOCK CONTAINS 0 RECORDS` in every sequential FD. EXCP needs an IOB of 40 bytes, with the seek address.
+- An attention at the VM console while the card reader runs can lose the reader's interrupt; start over with a warm start.
+- A terminal is dialled in before the job starts; a lost line is not handled yet.

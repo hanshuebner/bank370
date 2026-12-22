@@ -1,0 +1,90 @@
+         TITLE 'SCHIRM - EIN BILDSCHIRM 3277 UNTER OS/360'
+* CALL 'SCHIRM' USING BILD EINGABE.
+* BILD: 22 ZEILEN ZU 80 ZEICHEN. EINGABE: 8 ZEICHEN AUS ZEILE 23.
+* NUR DIESES PROGRAMM KENNT DAS GERAET. BEIM WECHSEL DES SYSTEMS
+* WIRD NUR ES GEAENDERT.
+SCHIRM   CSECT
+         STM   14,12,12(13)
+         LR    12,15
+         USING SCHIRM,12
+         ST    13,SAVE+4
+         LA    15,SAVE
+         ST    15,8(13)
+         LR    13,15
+         LM    2,3,0(1)            BILD, EINGABE
+         TM    GERAET+48,X'10'     SCHON OFFEN
+         BO    OFFEN
+         OPEN  (GERAET,(OUTPUT))
+OFFEN    LA    4,TEXT              1759 ZEICHEN IN DAS BILD
+         LR    5,2
+         LA    6,6
+KOPIE    MVC   0(256,4),0(5)
+         LA    4,256(4)
+         LA    5,256(5)
+         BCT   6,KOPIE
+         MVC   0(223,4),0(5)
+         LA    7,CCWW
+         BAL   14,EA
+WARTEN   STIMER WAIT,BINTVL=PAUSE
+         XC    ANTWORT,ANTWORT
+         LA    7,CCWR
+         BAL   14,EA
+         CLI   ANTWORT,X'60'       NOCH KEINE TASTE
+         BE    WARTEN
+         CLI   ANTWORT,X'00'
+         BE    WARTEN
+         MVC   0(8,3),=CL8' '
+         OC    ANTWORT+6(8),=CL8' '
+         CLI   ANTWORT+3,X'11'
+         BNE   ZURUECK
+         MVC   0(8,3),ANTWORT+6
+ZURUECK  L     13,4(13)
+         LM    14,12,12(13)
+         SR    15,15
+         BR    14
+* EIN KANALPROGRAMM AUSFUEHREN UND ABWARTEN
+EA       ST    14,EASAVE
+         ST    7,IOBCCW
+         XC    ECB,ECB
+         XC    IOBCSW,IOBCSW
+         EXCP  IOB
+         WAIT  ECB=ECB
+         CLI   ECB,X'7F'
+         BE    EAGUT
+         UNPK  MELD+20(9),ECB(5)
+         UNPK  MELD+30(9),IOBCSW(5)
+         UNPK  MELD+38(9),IOBCSW+4(5)
+         UNPK  MELD+48(5),IOBSENS(3)
+         MVI   MELD+28,C' '
+         MVI   MELD+46,C' '
+         MVI   MELD+52,C' '
+         TR    MELD+20(32),HEX-240
+MELD     WTO   'SCHIRM GESTOERT                                     '
+         ABEND 100,DUMP
+EAGUT    L     14,EASAVE
+         BR    14
+HEX      DC    C'0123456789ABCDEF'
+SAVE     DS    18F
+EASAVE   DS    F
+PAUSE    DC    F'20'               0,2 SEKUNDEN
+ECB      DC    F'0'
+IOB      DC    X'0200'
+IOBSENS  DC    X'0000'
+         DC    A(ECB)
+IOBCSW   DC    2F'0'
+IOBCCW   DC    A(0)
+         DC    A(GERAET)
+         DC    4F'0'               AUCH DIE SEEK-ADRESSE
+         DS    0D
+CCWW     CCW   X'05',STROM,X'20',STROMEND-STROM
+CCWR     CCW   X'06',ANTWORT,X'20',L'ANTWORT
+GERAET   DCB   DDNAME=SCHIRM,DSORG=PS,MACRF=(E)
+ANTWORT  DS    CL100
+STROM    DC    X'C31140401D60'
+TEXT     DS    CL1759
+         DC    X'115B601D4013'
+         DC    8X'00'
+         DC    X'1D60'
+STROMEND EQU   *
+         LTORG
+         END
