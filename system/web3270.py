@@ -6,7 +6,7 @@ which terminal it is, so that a browser cannot ask for another one.
 import secrets, socket, threading, time
 IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
 BINARY, TTYPE, OPT_EOR = 0, 24, 25
-FORM = 'PF3 = BILDSCHIRM FREIGEBEN'.encode('cp037')      # stands on every form of the counter
+FORM = 'EBERSBRUECKER BANK AG'.encode('cp037')      # stands on every form of the counter; its PF12 signs off from anywhere
 GONE, IDLE = 60, 30 * 60          # seconds without a browser, and without a key pressed
 
 class Line:
@@ -62,7 +62,7 @@ class Line:
             if was: self.why = why
             self.news.notify_all()
         if was and self.form:         # nobody hung up: VM would keep the line to the counter program busy
-            try: self.sock.sendall(bytes((0xF3, 0x40, 0x40, IAC, EOR))); time.sleep(0.5)
+            try: self.sock.sendall(bytes((0x7C, 0x40, 0x40, IAC, EOR))); time.sleep(0.5)
             except OSError: pass
         try: self.sock.shutdown(socket.SHUT_RDWR)
         except OSError: pass

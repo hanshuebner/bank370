@@ -41,6 +41,7 @@
 | 37 | Current accounts from January 1974 | Every posting exists singly, for private and business customers, with checks and foreign payments ([model](09-money-model.md)) |
 | 38 | Year 1973 (31 Dec 1973) | Loan losses 2.7 million DM, tax estimated at 2.9; dividend proposed: 1.6 million ([report](../papers/1973-12-31-monthly-report.md)) |
 | 39 | People for the machine (Dec 1973) | Supervisor Bender, operators Reuter and Mohr from outside, keypunch operators Kuhn, Schulte, Wicke, Huber from bookkeeping; all from 1 February 1974 |
+| 40 | Terminals at the counters (18 Feb 1974) | Wired to the counter program, never to VM: the staff see the sign-on and nothing else, and no key leads to CP. When the program is down the screen stays dark ([how](../system/counter-screen/README.md#terminals-at-the-counters)) |
 
 ## Assumptions made by the chief engineer
 

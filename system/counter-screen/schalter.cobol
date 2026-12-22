@@ -211,6 +211,7 @@
            IF F-TASTE = 'N'
                PERFORM RAEUMEN
                GO TO ANMELDUNG-ZEIGEN.
+           IF F-TASTE = 'X' GO TO FREIGEBEN.
            IF F-TASTE = '3'
                IF P-PERS (P) = SPACES OR P-FUNKT (P) = ZERO
                        OR P-EINZIG (P) = 'J'
@@ -419,8 +420,9 @@
                PERFORM NOTIEREN.
            PERFORM RAEUMEN.
            CALL 'TRENNE' USING FORMULAR.
-           MOVE ZERO TO F-PLATZ.
-           GO TO WARTEN.
+      *    EIN FESTES TERMINAL BLEIBT DA UND ZEIGT DIE ANMELDUNG,
+      *    AM WAEHLANSCHLUSS IST NIEMAND MEHR, DER SIE SIEHT.
+           MOVE SPACES TO F-ANTWORT.
        ANMELDUNG-ZEIGEN.
            MOVE 'A' TO F-MASKE.
            MOVE 'BITTE ANMELDEN' TO F-MELDUNG.

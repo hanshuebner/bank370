@@ -188,9 +188,10 @@ def start(everything=False, retry=True):
     subprocess.run(['tmux', 'new-session', '-d', '-s', SESSION, '-x', '132', '-y', '40', cmd], check=True)
     if not ipl(): sys.exit(f'VM/370 did not start; see {LOG}. Switch off with ./system/bankctl stop')
     _, dev = config()
-    for c in ['enable all', 'start 00c', 'start 00d'] + [f"start {d['addr']} class {d['cls']}" for d in dev.values() if d['kind'] == 'printers']:
+    # VM opens every terminal. Those at a counter are closed again: they belong to the counter program, or stay dark
+    for c in ['enable all'] + [f"disable {d['addr']}" for d in dev.values() if d['kind'] == 'terminals' and d['where'].startswith('Counter')] + ['start 00c', 'start 00d'] + [f"start {d['addr']} class {d['cls']}" for d in dev.values() if d['kind'] == 'printers']:
         n = LOG.stat().st_size; type_line('/' + c)
-        if not wait_for('COMMAND COMPLETE' if c == 'enable all' else 'STARTED', n, 5) and 'Disabled wait state' in log():
+        if not wait_for('COMMAND COMPLETE' if 'able ' in c else 'STARTED', n, 5) and 'Disabled wait state' in log():
             # seen once: VM came up and stopped a second later with paging errors, although the disks were sound
             print('VM stopped right after its start:\n' + '\n'.join(l for l in log().splitlines() if 'DMKPAG' in l or 'HHCCP011I' in l))
             type_line('quit')
