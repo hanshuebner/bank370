@@ -1,0 +1,22 @@
+{
+ "titel": "Ein Abend der Sparkonten im echten Betrieb",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {"vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$", "sagt": "Vorführung vom 1. November 1974: ein Abend der Sparkonten im echten Betrieb. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.", "bis": "CP READ$", "wieder": true},
+  {"vor": "CP READ$", "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.", "tippe": "logon cmsuser", "bis": "PASSWORD"},
+  {"vor": "PASSWORD", "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.", "tippe": "@kennwort", "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$", "auto": true},
+  {"nur": "RECONNECTED|CP READ$", "vor": ".", "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.", "tippe": "#cp ipl cms", "bis": "VM READ$|^CMS", "auto": true},
+  {"vor": "VM READ$|^CMS|LOGON|RUNNING$", "sagt": "Angemeldet. Noch einmal die Eingabetaste.", "bis": "^Ready", "auto": true, "wieder": true},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Seit dem 1. Oktober führt die Maschine die Sparkonten; die Kontokarten sind versiegelt. Wir spielen den Abend des 30. Oktober nach, auf einer Kopie aller Konten vom Sicherungsband des Vorabends:", "tippe": "probe"},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Nun die Karten, wie sie gelocht wurden. Vor dem Buchen vergleicht die Maschine jedes Päckchen mit Anzahl und Summe der Geschäftsstelle:", "tippe": "karten 1"},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Sechs Geschäftsstellen stimmen nicht: Karten fehlen, liegen doppelt oder haben eine falsche Ziffer. Gebucht wird so nicht. An dem Abend haben die Locherinnen die Päckchen sofort berichtigt. Dasselbe mit den berichtigten Karten:", "tippe": "karten 2"},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Jetzt darf gebucht werden. Aber was, wenn die Maschine mitten im Buchen stehen bleibt? Wir stellen diesen Zustand her:", "tippe": "panne"},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Der Operateur gibt nach dem Neustart einfach denselben Befehl noch einmal ein:", "tippe": "taglauf"},
+  {"vor": "^Ready", "leer": true, "bis": "^Ready", "sagt": "Die Maschine hat den halben Lauf erkannt und von vorn gebucht. Differenz null. Und wenn jemand denselben Tag aus Versehen ein zweites Mal bucht?", "tippe": "taglauf"},
+  {"vor": "^Ready", "leer": true, "bis": "^KONTONUMMER, ODER ENDE", "sagt": "Abgelehnt. Nun ein einzelnes Konto:", "tippe": "kontfrag"},
+  {"vor": "^KONTONUMMER, ODER ENDE", "bis": "^KONTONUMMER, ODER ENDE", "sagt": "Bei diesem Konto lag die Einzahlung doppelt im Päckchen. Gebucht wurde sie einmal. Sie können hier auch selbst eine Nummer eintippen.", "tippe": "10354026"},
+  {"vor": "^KONTONUMMER, ODER ENDE", "bis": "^Ready", "sagt": "705,87 DM, einmal. Das genügt.", "tippe": "ende"},
+  {"vor": "^Ready", "sagt": "Nach jedem Abend gehen die Konten auf Band und in den Tresor. Am 31. Dezember folgt der Zinslauf für das ganze Jahr. Wir melden uns ab.", "tippe": "cp logoff", "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"}
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. Januar: die Zinsen für 1974."
+}

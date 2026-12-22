@@ -1,0 +1,129 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. GIRODISP.
+       REMARKS. ZWEITER SCHRITT. ENTSCHEIDET FUER JEDES KONTO DER REIHE
+                NACH, WAS BEZAHLT WIRD, UND SCHREIBT DIE BUCHUNGEN
+                BEIDER SEITEN. AENDERT KEIN KONTO. GUTSCHRIFTEN VON
+                ANDEREN KUNDEN ZAEHLEN FUER DIE DECKUNG ERST AM
+                NAECHSTEN TAG.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT TEIL    ASSIGN TO UT-S-TEIL.
+           SELECT BUCHUNG ASSIGN TO UT-S-BUCHUNG.
+           SELECT OFFEN   ASSIGN TO UT-S-OFFEN.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  TEIL    LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS TSATZ.
+       01  TSATZ.
+           02  T-KONTO         PICTURE X(8).
+           02  T-STUFE         PICTURE X.
+           02  T-BELEG         PICTURE 9(8).
+           02  T-ART           PICTURE XX.
+           02  T-GEGEN         PICTURE X(8).
+           02  T-BETRAG        PICTURE 9(9)V99.
+           02  FILLER          PICTURE X(42).
+       FD  BUCHUNG LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS BSATZ.
+       01  BSATZ.
+           02  B-KONTO         PICTURE X(8).
+           02  B-STUFE         PICTURE X.
+           02  B-BELEG         PICTURE 9(8).
+           02  B-ART           PICTURE XX.
+           02  B-GEGEN         PICTURE X(8).
+           02  B-BETRAG        PICTURE S9(9)V99.
+           02  FILLER          PICTURE X(42).
+       FD  OFFEN   LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS OSATZ.
+      *    NICHT BEZAHLT. GRUND: D KEINE DECKUNG, K KONTO UNBEKANNT,
+      *    E EMPFAENGER UNBEKANNT WIRD ERST BEIM BUCHEN GEFUNDEN
+       01  OSATZ.
+           02  O-STELLE        PICTURE XX.
+           02  O-GRUND         PICTURE X.
+           02  O-REST          PICTURE X(77).
+       WORKING-STORAGE SECTION.
+           COPY GIROKTO.
+       77  WAS                 PICTURE X(8).
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  TEIL-ENDE           PICTURE X VALUE 'N'.
+       77  SALDO               PICTURE S9(11)V99 COMPUTATIONAL-3.
+       77  N-JA                PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-NEIN              PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-FREMD             PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  S-NEIN              PICTURE S9(13)V99 COMPUTATIONAL-3
+                               VALUE 0.
+       77  A-N                 PICTURE ZZZ.ZZ9.
+       77  A-S                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT TEIL OUTPUT BUCHUNG OFFEN.
+           MOVE 'AUF' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           MOVE 'LIES' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           MOVE K-SALDO TO SALDO.
+           READ TEIL AT END GO TO SCHLUSS.
+       ABGLEICH.
+           IF ZUSTAND = 1 GO TO UNBEKANNT.
+           IF T-KONTO LESS K-NUMMER GO TO UNBEKANNT.
+           IF T-KONTO = K-NUMMER GO TO ENTSCHEIDEN.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           MOVE K-SALDO TO SALDO.
+           GO TO ABGLEICH.
+       UNBEKANNT.
+           ADD 1 TO N-FREMD.
+           MOVE '00' TO O-STELLE.
+           MOVE 'K' TO O-GRUND.
+           GO TO NICHT-BEZAHLT.
+       ENTSCHEIDEN.
+           IF K-STATUS = 'G' GO TO UNBEKANNT.
+           IF T-STUFE = '1' ADD T-BETRAG TO SALDO
+               GO TO BEZAHLEN.
+           IF T-STUFE = '3' AND SALDO - T-BETRAG LESS 0 - K-LIMIT
+               MOVE K-STELLE TO O-STELLE
+               MOVE 'D' TO O-GRUND
+               GO TO NICHT-BEZAHLT.
+           SUBTRACT T-BETRAG FROM SALDO.
+       BEZAHLEN.
+           ADD 1 TO N-JA.
+           MOVE SPACES TO BSATZ.
+           MOVE T-KONTO TO B-KONTO.
+           MOVE T-STUFE TO B-STUFE.
+           MOVE T-BELEG TO B-BELEG.
+           MOVE T-ART TO B-ART.
+           MOVE T-GEGEN TO B-GEGEN.
+           IF T-STUFE = '1' MOVE T-BETRAG TO B-BETRAG
+           ELSE COMPUTE B-BETRAG = 0 - T-BETRAG.
+           WRITE BSATZ.
+           IF T-STUFE = '1' OR T-GEGEN = SPACES GO TO NAECHSTER.
+           MOVE T-GEGEN TO B-KONTO.
+           MOVE T-KONTO TO B-GEGEN.
+           MOVE '4' TO B-STUFE.
+           MOVE T-BETRAG TO B-BETRAG.
+           WRITE BSATZ.
+           GO TO NAECHSTER.
+       NICHT-BEZAHLT.
+           ADD 1 TO N-NEIN.
+           ADD T-BETRAG TO S-NEIN.
+           MOVE TSATZ TO O-REST.
+           WRITE OSATZ.
+       NAECHSTER.
+           READ TEIL AT END GO TO SCHLUSS.
+           GO TO ABGLEICH.
+       SCHLUSS.
+           MOVE 'ZU' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           CLOSE TEIL BUCHUNG OFFEN.
+           MOVE N-JA TO A-N.
+           DISPLAY 'BEZAHLT          ' A-N.
+           MOVE N-NEIN TO A-N.
+           MOVE S-NEIN TO A-S.
+           DISPLAY 'NICHT BEZAHLT    ' A-N A-S.
+           MOVE N-FREMD TO A-N.
+           DISPLAY 'KONTO UNBEKANNT  ' A-N.
+           STOP RUN.

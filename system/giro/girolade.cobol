@@ -1,0 +1,61 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. GIROLADE.
+       REMARKS. UMSTELLUNG: STAMMDATEI AUS KARTEN AUFBAUEN.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT KARTEN ASSIGN TO UT-S-KARTEN.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  KARTEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS KARTE.
+       01  KARTE.
+           02  C-NUMMER        PICTURE X(8).
+           02  C-STELLE        PICTURE 99.
+           02  C-ART           PICTURE X.
+           02  C-STATUS        PICTURE X.
+           02  C-NAME          PICTURE X(30).
+           02  C-SALDO         PICTURE S9(11)V99.
+           02  C-LIMIT         PICTURE S9(9)V99.
+           02  C-TAG           PICTURE 9(5).
+           02  FILLER          PICTURE X(9).
+       WORKING-STORAGE SECTION.
+           COPY GIROKTO.
+       77  WAS                 PICTURE X(8).
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  VORIGE              PICTURE X(8) VALUE LOW-VALUES.
+       77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  SUMME               PICTURE S9(13)V99 COMPUTATIONAL-3
+                               VALUE 0.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT KARTEN.
+           MOVE SPACES TO KONTO.
+           MOVE ZERO TO K-HABENZAHL K-SOLLZAHL K-AUSZUG K-POSTEN.
+           MOVE 'SCHREIB' TO WAS.
+       LESEN.
+           READ KARTEN AT END GO TO SCHLUSS.
+           IF C-NUMMER NOT GREATER VORIGE
+               DISPLAY '*** FALSCHE REIHENFOLGE ' C-NUMMER
+               STOP RUN.
+           MOVE C-NUMMER TO K-NUMMER VORIGE.
+           MOVE C-STELLE TO K-STELLE.
+           MOVE C-ART TO K-ART.
+           MOVE C-STATUS TO K-STATUS.
+           MOVE C-NAME TO K-NAME.
+           MOVE C-SALDO TO K-SALDO.
+           MOVE C-LIMIT TO K-LIMIT.
+           MOVE C-TAG TO K-TAG.
+           ADD 1 TO N.
+           ADD C-SALDO TO SUMME.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           GO TO LESEN.
+       SCHLUSS.
+           MOVE 'ENDE' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           CLOSE KARTEN.
+           DISPLAY 'KONTEN ' N ' SUMME ' SUMME.
+           STOP RUN.

@@ -22,8 +22,7 @@ postings would need about 90 packs. We could buy a few more drives, but not that
 | Item | From | Use |
 |---|---|---|
 | 4 disk drives 3330 | Feb 1974 | Accounts and customers; savings postings; sorting; test |
-| 3 more 3330 | Dec 1974 | Postings of current accounts, before those are converted. Two would be full in the first quarter |
-| 2 more 3330 | Dec 1974 | OS/360: system, and spool (decision 49) |
+| 4 more 3330 | Dec 1974 | Two for OS/360 (system and spool), two for the current accounts. Sold in pairs; one string takes eight drives (decision 50) |
 | 4 tape drives 3420, 1600 bpi | Feb 1974 | Backup, archive, and sorting large files |
 
 The packs are removable, so a failed drive does not stop us: the pack moves to another one.
@@ -68,8 +67,6 @@ statements, on microfilm later. Fetching a tape is the last resort and takes unt
   accounts were read from one (`system/savings/README.md`). One CMS disk can have at most 246 of
   the 404 cylinders (52 MB), so each pack is divided into two.
 - **A CMS file holds at most 65,535 records.** The accounts need two files, and postings get a file for each day.
-- **More drives:** the network plan (`machine.conf`) still shows two for December 1974. Ask IBM about the third, and whether
-  3330 drives come only in pairs.
 
 ## Tested
 

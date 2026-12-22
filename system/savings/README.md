@@ -80,8 +80,9 @@ swapped (the difference can be divided by 9). Tested with the cards of 6 May: al
 
 ## In charge since 1 October 1974
 
-- **Restart:** `taglauf` keeps the cards of the last posted day in `LETZTER DATEN`. After a crash enter `taglauf` again: it starts from the beginning or finishes the renaming. The same day twice is refused, by TAGPRUEF by date and by TAGLAUF by comparing the cards.
-  Tested on SPTEST on 30 September with `cp force` during posting, during the lists and with the renaming half done.
+- **Restart:** after posting, `taglauf` renames the day's cards `TAG DATEN` to `LETZTER DATEN`; without `TAG` nothing is posted, so no day can be posted twice. TAGPRUEF also refuses cards that are not dated after the last posted ones.
+  After a crash enter `taglauf` again: it starts from the beginning or finishes the renaming. Tested on SPTEST with `force` during posting and with every half-done renaming.
+  A first version compared the two files with CMS `COMPARE`; that types every different card on the terminal and cost a minute on 1 October.
 - **BESTLIST** (`bestlist`): balance list per branch, three accounts per line, on DRUCK2 after the last evening of a month. It replaces the ledger cards.
 - `parallel.sh` stays the evening run. From October it writes a tape every evening. Its comparison with the books at the month's end is a check of the simulation, not of the bank: the bank has no second books any more.
 

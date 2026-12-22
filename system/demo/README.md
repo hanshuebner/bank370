@@ -50,6 +50,14 @@ Result of the rehearsal on SPAREN, the run itself for 53,650 accounts, then sing
 
 To prepare it: `python3 system/demo/1974-09/deck.py > DECK`, read it on CMSUSER, `cobol zinsen`, `cobol zinsfrag`. The rehearsal on the real accounts: `zinsprob` on SPAREN (writes only to disk C), punch ZINSLIST, `interest_check.py YYYY-MM FILE`.
 
+# An evening of the savings accounts, 1 November 1974 (`1974-11/`)
+
+A copy of all accounts, the punched cards of 30 October with their mistakes, the corrected cards, a crash in mid-run, the restart, the same day a second time, one account before and after.
+Commands: `probe`, `karten 1`, `karten 2`, `panne`, `taglauf` (twice), `kontfrag` (try `10354026`, end with `ende`).
+
+To prepare it: `python3 system/demo/1974-11/deck.py DIR > DECK` (DIR from `parallel.py 1974-10 DIR`), read it on CMSUSER, `cobol sparbuch`, `cobol tagpruef`, `cobol kontfrag`. Mount the daily tape of 29 October,
+`tape load * * a`, rename `SPARALT` to `SPARBASE` and `LETZTER` to `LETZBASE`, then `probe`.
+
 # Account inquiry, since May 1973
 
 The program KONTO prints a list of 100 real accounts and then answers questions about them

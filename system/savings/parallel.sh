@@ -39,7 +39,7 @@ while IFS=, read -r d cards refused paper want <&3; do
   got=$(pick 'NEUER BESTAND' | sed 's/^NEUERBESTAND//'); n=$(pick 'ABGEWIESENE POSTEN' | sed 's/.*POSTEN//; s/0,00$//'); [ -n "$n" ] || n=0
   w=$(printf '%d,%02d' $((want / 100)) $((want % 100))); volume=
   if [[ "$got" != *"$w" ]] || [ "$n" != "$wrong" ] || ! grep -q TAGESLISTE "$P/$d.out"; then echo "$d: machine $got refused $n, expected $w refused $wrong"; tail -30 "$P/$d.out"; exit 1; fi
-  kind=; what="sparalt daten a;tag daten a"; keep=8; [[ "$d" > 1974-10 ]] && kind='daily copy'
+  kind=; what="sparalt daten a;letzter daten a"; keep=8; [[ "$d" > 1974-10 ]] && kind='daily copy'
   if [ "$(date -d "$d" +%u)" = 5 ]; then kind='Friday copy'; what='* * a'; keep=35; fi
   if [ "$d" = "$LAST" ] && [[ "$d" > 1974-10 ]]; then kind='month-end copy'; what='* * a'; keep=396; fi
   if [ -n "$kind" ]; then dumps=(); IFS=';' read -ra W <<< "$what"; for x in "${W[@]}"; do dumps+=("tape dump $x"); done
