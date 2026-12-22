@@ -1,7 +1,7 @@
-# Demonstration for the director, 2 May 1973
+# Demonstration for the director, 1 June 1973
 
 The program KONTO prints a list of 100 real accounts and then answers questions about them
-at the terminal. Balances are those of 30 April. It is a demonstration, not part of the savings system.
+at the terminal. Balances are those of 31 May. It is a demonstration, not part of the savings system.
 
 It is ready on the user ID CMSUSER. To prepare it again:
 
@@ -22,7 +22,7 @@ then at a terminal, logged on as `cmsuser`: `readcard *`, `cobol konto`.
 | `auskunft` | The list goes to DRUCK1, and the program asks for an account number |
 | `10000089` | A savings account at Mühlenstraße |
 | `10000098` | Two digits swapped: the check digit catches it |
-| `11176091` | A current account in Rodenau |
+| `11171537` | A current account in Rodenau |
 | `ende` | The program stops |
 | `cp logoff` | You leave |
 

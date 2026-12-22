@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Card deck of the April demonstration: program, start command and 100 accounts as of the last month-end."""
+"""Card deck of the demonstration: program, start command and 100 accounts as of the last month-end."""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
