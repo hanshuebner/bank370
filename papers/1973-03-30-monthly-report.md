@@ -7,6 +7,8 @@ runs under VM.**
 
 ## Decision needed
 
+*Settled on 2 April: the director chose purchase, and the proposal was revised.*
+
 **Do you present the [proposal](1973-03-30-board-proposal.md) as it stands, renting a
 Model 145?** The weak point is on the table: an outside centre is about 700,000 DM a year
 cheaper. I would say so openly, before Dr. Voss does.

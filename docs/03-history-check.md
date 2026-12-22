@@ -51,7 +51,7 @@ director: accept the lower profit now and sell computer services to local firms
 later.**
 
 In 1973 the cost is mostly salaries, because the machine arrives only in early 1974.
-The table assumes rental. Whether to rent or purchase is a choice for the board proposal.
+The table assumes rental. The board proposal recommends purchase.
 
 ## Would this bank buy its own mainframe?
 
