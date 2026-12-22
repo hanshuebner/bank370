@@ -29,14 +29,32 @@ every account, so the yearly run needs no old postings: each posting adds or tak
 calculation in `posting_deck.py`. Run it again on CMSUSER with `buchen`; to load it, `posting_deck.py > DECK`, `bankctl read DECK CMSUSER`,
 `readcard *`, `cobol sparbuch`.
 
+### Cards
+
+Account 8, kind 1, amount 9, voucher 6, date 6 (TTMMJJ); for a new account also branch 2 and customer 6.
+
+| Kind | Meaning |
+|---|---|
+| `E`, `A` | Deposit, withdrawal |
+| `N` | New account with first deposit |
+| `K` | Notice for an amount; due after 90 interest days; one at a time |
+| `L` | Close the account: balance and interest up to the day before are paid. The amount on the card is ignored |
+| `S`, `R` | Take back a wrong deposit or withdrawal. The card carries day and amount of the wrong posting, so the interest is right again |
+
+A withdrawal uses a due notice first; the rest counts towards the 2,000 DM.
+
 ## ZINSEN, the yearly interest run
 
-Interest = figure x 4.5 / 36,000, rounded to the pfennig. It credits the interest, opens the new year and writes one line per account and totals per branch.
-Money paid in earns from the next day, money taken out until the day before.
+Interest = figure x 4.5 / 36,000, rounded to the pfennig. It credits the interest, drops closed accounts, opens the new year and writes one line
+per account and totals per branch. Money paid in earns from the next day, money taken out until the day before.
 
-**Tested in July 1973** with a trial year: 52,500 accounts, balances of 30 June, five evenings with 7,500 invented postings, 708 of them refused.
-Interest 10.767.863,26 DM. All 52,500 accounts agree with `interest_deck.py`, which counts day by day. CPU time for everything: 9.5 seconds.
+**Tested in August 1973** with a trial year: 52,600 accounts, balances of 31 July, seven evenings with all kinds of invented postings, 4,609 of them refused, 360
+new and 572 closed accounts. Interest at the year's end 10.809.930,12 DM, at closing 12.372,70 DM. **Every single account agrees** with `interest_deck.py`,
+which adds up movements and counts day by day. CPU time for the year: about 23 seconds.
 
 To repeat: `interest_deck.py > DECK`, `bankctl read DECK CMSUSER`, `readcard *`, `cobol sparbuch`, `cobol zinsen`, `jahr`.
 
-Not covered yet: accounts opened or closed during the year, notice periods, interest entered in the savings book, one posting per account and day in the test.
+**Main gap: one interest rate for the whole year.** Rates changed in July 1973, so the program must take a change in the middle of a year.
+
+Also open: whether a correction card fits an earlier posting is not checked; when a notice lapses; corrections for the year before; interest in advance for withdrawals
+without notice; entry in the savings book.

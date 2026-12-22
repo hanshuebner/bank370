@@ -23,13 +23,14 @@ Guests of the page use the visitor's number 9999, secret number 197300. It is pu
 
 ## The record
 
-Every sign-on, wrong sign-on, inquiry and sign-off adds one line to `PROTOKOL DATEN` on SCHALTER's disk: date (month/day/year), time,
+Every sign-on, wrong sign-on, inquiry and sign-off adds one line to a file of the month (`PROTOKOL P7308` for August 1973) on SCHALTER's disk: date (month/day/year), time,
 line 1-4, staff number, account. If the line cannot be written, there is no answer. Only Internal Audit reads it
 ([agreement](../../papers/1973-07-20-works-council-agreement.md)), so never print it on DRUCK1: the print history is visible on the page.
 The entries of 2 July are tests with other people's numbers.  Those of the visitor on 1 August are tests too.
 
-Still to do: a new file each month (CMS stops at 65,535 lines) and erasing after a year; a sign-off after some minutes without
-input; the name of the terminal instead of the line; blocking a staff number after many wrong attempts.
+Who does nothing for five minutes is signed off (`ABMELDUNG PAUSE`).
+
+Still to do: erasing files older than a year, first due in August 1974; the name of the terminal instead of the line; blocking a staff number after many wrong attempts.
 
 ## New balances after a month-end
 
@@ -37,6 +38,11 @@ input; the name of the terminal instead of the line; blocking a staff number aft
 2. `./system/bankctl console /force schalter`. At a terminal: `logon schalter noipl` with its password, `ipl cms`, then
    `access (noprof` as the first line (otherwise the program starts), and `readcard *`.
 3. `cp logoff`. As MAINT: `cp autolog schalter PASSWORD`. After any restart of the machine it starts by itself.
+
+## Tested in August 1973
+
+- Three people, two of them idle: both are signed off after 309 seconds, the third stays on. After a new sign-on everything goes on.
+- Counter and the savings trial year at the same time: 186 inquiries, none wrong. On the machine: 166, none wrong.
 
 ## Tested in July 1973
 

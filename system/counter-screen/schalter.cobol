@@ -26,10 +26,23 @@
        77  REST            PICTURE S9(5) COMPUTATIONAL-3.
        77  P               PICTURE S9(4) COMPUTATIONAL.
        77  MITARBEITER     PICTURE S9(4) COMPUTATIONAL VALUE ZERO.
+       77  PAUSE           PICTURE S9(5) COMPUTATIONAL-3 VALUE 300.
+       77  JETZT           PICTURE S9(7) COMPUTATIONAL-3.
+       77  VERGANGEN       PICTURE S9(7) COMPUTATIONAL-3.
+       77  Q               PICTURE S9(4) COMPUTATIONAL.
        01  PLAETZE.
            02  PLATZ OCCURS 4 TIMES.
                03  P-PERS      PICTURE X(4).
                03  P-FEHLER    PICTURE S9(3) COMPUTATIONAL-3.
+               03  P-ZEIT      PICTURE S9(7) COMPUTATIONAL-3.
+       01  UHRZEIT.
+           02  U-STD       PICTURE 99.
+           02  U-MIN       PICTURE 99.
+           02  U-SEK       PICTURE 99.
+       01  UHRZAHL REDEFINES UHRZEIT PICTURE 9(6).
+       01  MERKE.
+           02  M-TASTE     PICTURE X.
+           02  M-EINGABE   PICTURE X(18).
        01  PERSONAL.
            02  PERSON OCCURS 300 TIMES.
                03  M-PERS      PICTURE X(4).
@@ -51,10 +64,11 @@
            02  F-PLATZ     PICTURE S9(4) COMPUTATIONAL.
            02  F-TASTE     PICTURE X.
            02  F-MASKE     PICTURE X.
-           02  F-EPERS     PICTURE X(4).
-           02  F-EKODE     PICTURE X(6).
-           02  F-NUMMER.
-               03  ZIFFER  PICTURE 9 OCCURS 8 TIMES.
+           02  F-EINGABE.
+               03  F-EPERS     PICTURE X(4).
+               03  F-EKODE     PICTURE X(6).
+               03  F-NUMMER.
+                   04  ZIFFER  PICTURE 9 OCCURS 8 TIMES.
            02  F-STAND     PICTURE X(10).
            02  F-PERS      PICTURE X(4).
            02  F-ANTWORT.
@@ -110,6 +124,14 @@
        WARTEN.
            CALL 'DIALOG' USING FORMULAR.
            MOVE F-PLATZ TO P.
+      *    WER FUENF MINUTEN NICHTS TUT, WIRD ABGEMELDET.
+           MOVE TIME-OF-DAY TO UHRZAHL.
+           COMPUTE JETZT = (U-STD * 60 + U-MIN) * 60 + U-SEK.
+           PERFORM PAUSE-PRUEFEN THRU PAUSE-ENDE
+               VARYING Q FROM 1 BY 1 UNTIL Q GREATER 4.
+           MOVE P TO F-PLATZ.
+           IF P = ZERO GO TO WARTEN.
+           MOVE JETZT TO P-ZEIT (P).
            MOVE SPACES TO F-ANTWORT.
            IF F-TASTE = 'N'
                PERFORM RAEUMEN
@@ -125,6 +147,37 @@
        RAEUMEN.
            MOVE SPACES TO P-PERS (P).
            MOVE ZERO TO P-FEHLER (P).
+       PAUSE-PRUEFEN.
+           IF P-PERS (Q) = SPACES GO TO PAUSE-ENDE.
+           COMPUTE VERGANGEN = JETZT - P-ZEIT (Q).
+           IF VERGANGEN LESS ZERO ADD 86400 TO VERGANGEN.
+           IF VERGANGEN LESS PAUSE GO TO PAUSE-ENDE.
+           MOVE 'ABMELDUNG PAUSE' TO N-WAS.
+           MOVE P-PERS (Q) TO N-PERS.
+           MOVE SPACES TO N-KONTO.
+           MOVE CURRENT-DATE TO N-DATUM.
+           MOVE UHRZAHL TO N-ZEIT.
+           MOVE Q TO N-PLATZ.
+           CALL 'NOTIERE' USING NOTIZ KODE.
+           MOVE SPACES TO P-PERS (Q).
+           MOVE ZERO TO P-FEHLER (Q).
+      *    KAM GERADE VON HIER EINE TASTE, FOLGT DIE ANMELDUNG OHNEHIN.
+           IF Q = P
+               MOVE 'N' TO F-TASTE
+               GO TO PAUSE-ENDE.
+           MOVE F-TASTE TO M-TASTE.
+           MOVE F-EINGABE TO M-EINGABE.
+           MOVE Q TO F-PLATZ.
+           MOVE 'Z' TO F-TASTE.
+           MOVE 'A' TO F-MASKE.
+           MOVE SPACES TO F-ANTWORT.
+           MOVE 'NACH EINER PAUSE ABGEMELDET - BITTE NEU ANMELDEN'
+               TO F-MELDUNG.
+           CALL 'DIALOG' USING FORMULAR.
+           MOVE M-TASTE TO F-TASTE.
+           MOVE M-EINGABE TO F-EINGABE.
+       PAUSE-ENDE.
+           EXIT.
        FREIGEBEN.
            IF P-PERS (P) NOT = SPACES
                MOVE 'ABMELDUNG' TO N-WAS
