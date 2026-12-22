@@ -13,13 +13,14 @@ mainframe (Hercules).
 | [docs/04-framework-and-plan.md](docs/04-framework-and-plan.md) | How time and records work, technical direction, phases, demonstrations |
 | [docs/05-decisions.md](docs/05-decisions.md) | What the director has decided, and assumptions still open to objection |
 
-**Simulated date: 1 March 1973.** Start with the
-[report for February](papers/1973-02-28-monthly-report.md).
+**Simulated date: 2 April 1973.** Start with the
+[report for March](papers/1973-03-30-monthly-report.md).
 
 | Path | Contents |
 |---|---|
 | `papers/` | Reports, minutes and proposals from inside the bank |
 | `sim/` | All records of the simulated world |
+| `system/` | The emulated mainframe: [how to set it up and use it](system/README.md) |
 | `tools/` | Programs that create and run the simulation |
 
 `python3 tools/check.py` verifies that the books balance.

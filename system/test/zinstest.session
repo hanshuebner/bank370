@@ -1,0 +1,13 @@
+7|ipl 141
+2|/cp start 00c
+1|/cp disc
+3|/logon cmsuser cmsuser
+3|/
+1|devinit 00c io/deck.txt ascii eof trunc
+2|/readcard *
+5|/cobol zinstest
+1|/global txtlib cob360r
+1|/filedef sysout terminal
+2|/load zinstest (clear
+3|/start
+1|/logoff

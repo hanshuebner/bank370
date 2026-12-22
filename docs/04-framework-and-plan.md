@@ -71,21 +71,24 @@ used for the simulation itself and for running the emulator.
 |---|---|
 | Machine | System/370 Model 145, disks, tapes, line printer, card reader and punch |
 | Control program | VM/370 |
-| Production | A DOS guest running the bank's batch work |
-| Test | A second DOS guest with copied data |
+| Production | A separate CMS virtual machine running the bank's batch work; DOS/VS is possible but has no COBOL compiler |
+| Test | A second CMS virtual machine with copied data |
 | Development | CMS for editing and submitting programs |
 | Languages | COBOL for applications, assembler where needed |
 | Terminals | A few for programmers first; tellers only in the last phase |
 
-Three points to prove early, before the plan depends on them:
+Three points to prove early (state in March 1973):
 
-1. A freely usable COBOL compiler that runs in the chosen guest system.
-2. A DOS version that suits both the period and VM. If DOS fails, OS is the fallback.
-3. Teller terminals without IBM's CICS, which we do not expect to be able to use.
+1. **Done.** A COBOL compiler runs under VM/CMS: `system/test/run.sh`.
+2. **Partly done.** DOS/VS runs a job under VM: `system/test/run-dos.sh`. Its printer is open.
+3. **Open.** Teller terminals without IBM's CICS, which we do not expect to be able to use.
    We would write a small terminal monitor ourselves.
 
 The freely available VM/370 is a later release than the one of 1973. We would run
 it and avoid features that did not exist yet.
+
+The emulated machine is described in [system/README.md](../system/README.md). It exists
+already for our tests; in the story it is IBM's data centre until our own is delivered.
 
 ## Phases
 

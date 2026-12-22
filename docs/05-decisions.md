@@ -17,6 +17,8 @@
 | 13 | Operations (1 Feb 1973) | Hassel is head, Thole deputy for the conversion |
 | 14 | Staff (1 Feb 1973) | Written promise: no dismissals because of the computer before 31 December 1976 |
 | 15 | Hiring (1 Feb 1973) | Lead programmer and systems programmer may be hired before the board approves the machine |
+| 16 | Kessler (2 Mar 1973) | In charge of business customers for the project |
+| 17 | Machine room | Every device is configured individually; any terminal is reachable by tn3270; print history of all printers is kept |
 
 ## Assumptions made by the chief engineer
 

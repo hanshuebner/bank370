@@ -1,0 +1,28 @@
+7|ipl 141
+1|/cp start 00c
+2|devinit 00c io/deck.txt ascii eof trunc
+1|/cp disc
+3|/logon maint cpcms
+2|/
+1|/cp attach 730 to * as 150
+1|/cp attach 731 to * as 151
+1|/cp attach 732 to * as 152
+1|/cp attach 733 to * as 153
+1|/cp attach 734 to * as 154
+1|/cp define storage 2m
+1|/cp set ecmode on
+1|/cp define 009 as 01f
+4|/cp ipl 150
+1|/
+3|/
+1|/
+1|/ADD X'150',3350
+1|/ADD X'151',3350
+1|/ADD X'152',3350
+1|/ADD X'153',3350
+1|/ADD X'154',3350
+2|/SET DATE=03/28/73,CLOCK=09/00/00
+4|/DPD TYPE=N,UNIT=X'154',CYL=400
+1|/ASSGN SYSREC,X'151'
+1|/SET RF=CREATE
+5|/

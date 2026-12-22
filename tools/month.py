@@ -15,6 +15,32 @@ EVENTS = [('posting_machine_failure', .30), ('operations_resignation', .25), ('i
 OPEN = {'GP': (150, 600, .8), 'GB': (18, 5000, 1), 'SP': (210, 700, 1.1), 'TD': (45, 33000, .9), 'PL': (340, 5000, .5), 'BL': (15, 150000, .9), 'ML': (11, 40000, .5)}
 CLOSE = {'GP': 60, 'GB': 9, 'SP': 110, 'TD': 38}
 LOANS = ('PL', 'BL', 'ML')
+# quarterly closing of current accounts; all rates are assumptions to be sourced
+DEBIT_RATE, CREDIT_RATE = .10, .005            # yearly, on the average of the month-end balances
+BASE_FEE = {'GP': 3 * DM, 'GB': 12 * DM}       # DM per quarter
+ITEM_FEE = {'GP': 0, 'GB': 30}                 # pfennigs per posting
+
+def quarter(month, rows, acc):
+    """Charge interest and fees for the quarter ending with this month."""
+    y, m = map(int, month.split('-'))
+    hist = {}
+    for f in [BANK / f'months/{y}-{i:02d}.csv' for i in (m - 2, m - 1)]:
+        for x in read(f): hist.setdefault(x['account'], []).append((int(x['closing_pf']), int(x['credits']) + int(x['debits'])))
+    out = []
+    for x in rows:
+        p = acc[x[0]]['product']
+        if p not in BASE_FEE: continue
+        h = hist.get(x[0], []) + [(x[5], x[1] + x[3])]
+        part = len(h) / 12
+        owed = round(sum(-min(b, 0) for b, _ in h) / len(h) * DEBIT_RATE * part)
+        paid = round(sum(max(b, 0) for b, _ in h) / len(h) * CREDIT_RATE * part)
+        fee = BASE_FEE[p] + ITEM_FEE[p] * sum(n for _, n in h)
+        x[1] += paid > 0; x[2] += paid; x[3] += 1; x[4] += owed + fee; x[5] += paid - owed - fee
+        out.append((x[0], paid, owed, fee, x[5]))
+    (BANK / 'closings').mkdir(exist_ok=True)
+    with open(BANK / f'closings/{y}-Q{m // 3}.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_paid_pf', 'interest_charged_pf', 'fees_pf', 'new_balance_pf']); w.writerows(out)
+    print('quarter closed:', len(out), 'accounts; paid', dm(sum(o[1] for o in out)), 'charged', dm(sum(o[2] for o in out)), 'fees', dm(sum(o[3] for o in out)))
 
 def poisson(r, m):
     if m > 30: return max(0, round(r.gauss(m, math.sqrt(m))))
@@ -96,6 +122,7 @@ def main():
         d = desk.get(k, (0, 0, 0, 0))
         nc, cr, nd, db = movement(r, a['product'], base[k] + d[1] - d[3], int(a['limit_pf']), int(a['original_pf']), days)
         rows.append([k, nc + d[0], cr + d[1], nd + d[2], db + d[3], base[k] + cr + d[1] - db - d[3]])
+    if m % 3 == 0: quarter(month, rows, acc)   # before closures and openings
     shut = []
     if month >= '1973-02':   # January was closed without openings and closures
         o = random.Random(f'{seed}/{month}/openings')
