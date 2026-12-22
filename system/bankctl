@@ -325,6 +325,8 @@ class Web(http.server.BaseHTTPRequestHandler):
         part = [urllib.parse.unquote(x) for x in self.path.split('?')[0].strip('/').split('/') if x]
         _, dev = config(True); names = printers(); e = html.escape
         if not part: self.reply((SYS / 'system.html').read_bytes()); return
+        if len(part) == 2 and part[0] == 'photos' and part[1] in {p.name for p in (SYS / 'photos').glob('*.jpg')}:
+            self.reply((SYS / 'photos' / part[1]).read_bytes(), 'image/jpeg'); return
         if part == ['state.json']: self.reply(json.dumps(state()).encode(), 'application/json'); return
         if part == ['prints']:
             body = '<h1>Print history</h1>'

@@ -18,10 +18,24 @@ ul.tree ul.leaves{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:0 0 0 0;
 .box small{display:block;color:var(--soft)}.dev{background:var(--card);width:205px;min-height:100%}.dev.live{border-color:var(--on)}.dev.use{border-color:var(--use);box-shadow:inset 5px 0 0 var(--use)}
 .plan{border-style:dashed;opacity:.62}.dev.live.plan{opacity:1}a.box:hover{background:#eef5ee}
 code{background:#e4e7e1;padding:.1rem .3rem}
+.top{position:relative;margin:.8rem 0 1rem;color:#fff;background:#20261f}.top img{display:block;width:100%;height:clamp(230px,34vw,430px);object-fit:cover;object-position:50% 52%}
+.top div{position:absolute;inset:auto 0 0;padding:3.5rem 1.2rem .9rem;background:linear-gradient(transparent,rgba(15,20,15,.88))}.top h1{margin:0}.top p{margin:.2rem 0 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:0}.photos figure{margin:0}.photos img{display:block;width:100%;height:230px;object-fit:cover;background:#e4e7e1}
+.photos figcaption{padding-top:.4rem}.photos small,.credit{color:var(--soft)}.photos small{display:block}.credit{max-width:75ch}
 </style>
 <nav><a href="./">System</a> <a href="prints">Print history</a></nav>
-<h1>Ebersbrücker Bank AG, computer system</h1>
+<div class="top"><img src="photos/console.jpg" alt="Console of an IBM System/370 Model 145 with indicator lights and dials, in front of shelves full of tapes">
+<div><h1>Ebersbrücker Bank AG, computer system</h1><p>IBM System/370 Model 145, the machine we are buying</p></div></div>
 <p id="facts" aria-live="polite">Loading…</p>
+<h2>What the machines look like</h2>
+<div class="photos">
+<figure><a href="photos/operator.jpg"><img loading="lazy" src="photos/operator.jpg" alt="Operator in a white coat at the console desk of a Model 145"></a><figcaption><b>Model 145</b><small>The operator works at the console. The lights show what the processor is doing.</small></figcaption></figure>
+<figure><a href="photos/disks.jpg"><img loading="lazy" src="photos/disks.jpg" alt="Row of IBM 3330 disk drives with disk packs in clear covers on top"></a><figcaption><b>3330 disks</b><small>PLATTE2. A pack holds 100 MB and can be moved to another drive.</small></figcaption></figure>
+<figure><a href="photos/tapes.jpg"><img loading="lazy" src="photos/tapes.jpg" alt="Long row of IBM 3420 tape drives beside shelves of tape reels"></a><figcaption><b>3420 tape drives</b><small>BAND1 onwards. Backup and older postings.</small></figcaption></figure>
+<figure><a href="photos/printer.jpg"><img loading="lazy" src="photos/printer.jpg" alt="IBM 1403 line printer with fanfold paper behind a glass door"></a><figcaption><b>1403 printer</b><small>DRUCK1. Even the address on this one is ours: 00E.</small></figcaption></figure>
+</div>
+<p class="credit">These are other people's computer rooms, not ours. Console, disks, tapes and printer: <a href="https://commons.wikimedia.org/wiki/Category:IBM_System/370">Jean Weber, CNRZ, France</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, made smaller. Operator, 1974: <a href="https://commons.wikimedia.org/wiki/File:IBM_System370_model_145_(1).jpg">author unknown</a>, CC0.</p>
+<h2>Our system, device by device</h2>
 <div class="bar"><label>Show the system as of <select id="when"></select></label>
 <div class="key"><span><i class="live"></i>switched on</span><span><i class="use"></i>somebody is connected</span><span><i></i>installed, off</span><span><i class="shown"></i>shown only, not emulated</span><span><i class="plan"></i>planned</span></div></div>
 <div id="system"></div>

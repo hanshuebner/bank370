@@ -44,9 +44,8 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
 
 ## Planned next
 
-1. IBM's written answers on extending the machine and exchanging it for a larger one. The board
-   approved the purchase on 4 April; the contract is signed only after these answers.
-2. April: Renate Falk settles in and starts the design of the savings system, which is the
-   first area to go onto the computer. Common account numbers come before that.
+1. The director's decisions on the IBM contract and the account number scheme.
+2. Savings system: confirm the rules listed in the design of 18 April, then the check digit
+   routine as the first COBOL program.
 3. Own VM user IDs for the staff in place of the distribution's.
 4. First program that reads accounts from a 3330 pack.

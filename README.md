@@ -12,8 +12,11 @@ mainframe (Hercules).
 | [docs/03-history-check.md](docs/03-history-check.md) | When VM was available and what that does to the start year |
 | [docs/04-framework-and-plan.md](docs/04-framework-and-plan.md) | How time and records work, technical direction, phases, demonstrations |
 | [docs/05-decisions.md](docs/05-decisions.md) | What the director has decided, and assumptions still open to objection |
+| [docs/06-storage-and-backup.md](docs/06-storage-and-backup.md) | What is kept, where and for how long |
+| [docs/07-technical-notes.md](docs/07-technical-notes.md) | What we learned about the machine |
+| [docs/08-machine-readable-forms.md](docs/08-machine-readable-forms.md) | Checks and transfer forms a machine can read |
 
-**Simulated date: 4 April 1973.** Start with the
+**Simulated date: 18 April 1973.** Start with the
 [report for March](papers/1973-03-30-monthly-report.md).
 
 | Path | Contents |
