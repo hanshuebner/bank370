@@ -16,7 +16,7 @@ month, out = sys.argv[1], Path(sys.argv[2]); CHECK = month >= '1974-07' or sys.a
 acc, off = accounts(), [o['office'] for o in read(BANK / 'offices.csv')]; branch = lambda k: off.index(acc[k]['office']) + 1
 num = {x['account']: x['new_number'] for x in read(BANK / 'new-numbers.csv')}; name = {o['office']: o['name'] for o in read(BANK / 'offices.csv')}
 rows = month_postings(month); credit = {x[1]: x[3] for x in rows if x[2] == 'Z'}; rows = [x for x in rows if x[2] != 'Z']      # the year's interest is ZINSEN's work, not a card
- days = sorted({x[0] for x in rows}); often = collections.Counter(x[1] for x in rows)
+days = sorted({x[0] for x in rows}); often = collections.Counter(x[1] for x in rows)
 prev = months()[months().index(BANK / f'months/{month}.csv') - 1]
 before = {x['account']: int(x['closing_pf']) for x in read(prev)}; paper = sum(v for k, v in before.items() if acc[k]['product'] == 'SP')
 def swap(s, first=0):

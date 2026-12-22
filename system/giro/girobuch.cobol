@@ -96,11 +96,13 @@
            02  FILLER          PICTURE X(7) VALUE ' AUSZUG'.
            02  H-AUSZUG        PICTURE ZZZ9.
            02  FILLER          PICTURE X(7) VALUE SPACES.
-       01  POSTEN-Z.
+       01  HEUTE-Z.
            02  P-TT            PICTURE 99.
-           02  P-P1            PICTURE X VALUE '.'.
+           02  FILLER          PICTURE X VALUE '.'.
            02  P-MM            PICTURE 99.
-           02  P-P2            PICTURE X(3) VALUE '.'.
+           02  FILLER          PICTURE X(3) VALUE '.'.
+       01  POSTEN-Z.
+           02  P-DATUM         PICTURE X(8).
            02  P-TEXT          PICTURE X(18).
            02  P-BELEG         PICTURE X(10).
            02  P-BETRAG        PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
@@ -181,10 +183,11 @@
            MOVE KOPF-Z TO Z-TEXT.
            PERFORM ZEILE-SCHREIBEN.
            MOVE 'ALTER SALDO' TO P-TEXT.
-           MOVE SPACES TO P-BELEG.
+           MOVE SPACES TO P-BELEG P-DATUM.
            MOVE K-SALDO TO P-BETRAG.
            MOVE POSTEN-Z TO Z-TEXT.
            PERFORM ZEILE-SCHREIBEN.
+           MOVE HEUTE-Z TO P-DATUM.
        ZEILE-SCHREIBEN.
            ADD 1 TO ZNR.
            MOVE ZNR TO Z-ZEILE.

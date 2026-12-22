@@ -117,3 +117,14 @@ interest 13.711.530,68 DM. The test found a flaw in the rule: money paid in and 
 
 Also open: whether a correction card fits an earlier posting is not checked; when a notice lapses; corrections for the year before; whether the interest in advance is right
 (a quarter of the rate, 90 days); taking back an early withdrawal; entry in the savings book.
+
+## The end of the year
+
+`yearend.sh YYYY`, after the last evening run of December and before `month-end.sh`. It starts `jahrzins JJ` on SPAREN, compares interest and balance of every account and writes a tape for ten years.
+
+- `jahrzins` runs ZINSEN and then only renames: `SPARVOR DATEN` is the state before the interest, `ZSATZ74 DATEN` the rates of the closed year. After a crash enter the same command again. It refuses a year that is closed, waiting cards and an unfinished evening run.
+  Tested on SPTEST in December 1974: forced off in mid-run, stopped at two points between the renames.
+- **31 December 1974:** 54,050 accounts, 14.301.996,18 DM interest, new total 280.204.614,68 DM. Every account equals `interest_check.py`, which counts day by day from all postings.
+- `tools/month.py` takes the interest for its books from the same calculation (until 1973 it was worked out by hand, from the balances of the months).
+
+**From January 1975** `WEEKLY=1 parallel.sh ...` posts the evenings of a week one after another on the last one and writes one tape a week. That saves the simulation's time; every card is still posted and every account compared.

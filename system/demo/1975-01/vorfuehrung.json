@@ -1,0 +1,107 @@
+{
+ "titel": "Die Zinsen für 1974 und die ersten Kontoauszüge",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung vom 2. Januar 1975: die Zinsen für 1974 und die ersten Kontoauszüge. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "In der Silvesternacht hat die Maschine zum ersten Mal die Zinsen aller Sparkonten gutgeschrieben. Vor einem Jahr hat der ganze Betrieb dafür bis zum 2. Januar abends gearbeitet. Der Vergleich:",
+   "tippe": "type jahr bericht"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Wir wiederholen den Lauf auf einer Kopie. Zuerst der Stand vom 31. Dezember, nach dem letzten Buchungsabend:",
+   "tippe": "anfang"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Jetzt der Jahresabschluss: Zinsen rechnen, gutschreiben, das neue Jahr eröffnen. Meldungen „not found“ sind normal, der Ablauf sieht nur nach, ob Reste eines abgebrochenen Laufs da sind.",
+   "tippe": "jahrzins 74"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Je Geschäftsstelle die Zinsen und der neue Bestand, Differenz null. Und wenn jemand den Abschluss aus Versehen ein zweites Mal startet?",
+   "tippe": "jahrzins 74"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Abgelehnt, niemand bekommt doppelt Zinsen. Nun ein einzelnes Konto:",
+   "tippe": "zinsfrag"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "So steht es ab heute im Sparbuch, wenn der Kunde es vorlegt. Noch ein Konto; Sie können auch selbst eine Nummer eintippen.",
+   "tippe": "10000003"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Und dieses:",
+   "tippe": "10354026"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^Ready",
+   "sagt": "Das genügt.",
+   "tippe": "ende"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Als Nächstes kommen die Girokonten, ab dem 31. März 1975. Zwei Kontoauszüge aus dem Probelauf im November, wie sie der Drucker schreibt:",
+   "tippe": "type auszug muster"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "65.033 Buchungen und 32.692 solche Auszüge entstanden in einem einzigen Probelauf, alle Konten stimmten. Ob jeder Kunde an jedem Tag einen Auszug braucht, entscheiden wir vor dem April. Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. März: der Quartalsabschluss der Girokonten."
+}

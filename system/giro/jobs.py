@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
 def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text())
@@ -80,4 +80,57 @@ def gpruf(d=None):
 //STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
 //SOLL     DD DSN=GIRO.SOLL,DISP=SHR
 """)
+GEN = lambda n: f"GIRO.STAMM({'+' if n > 0 else ''}{n})"          # generations of the master file; the old one is never changed
+def qlad(d):
+    """The test of quarter.py: everything from the tape to disk. Files: stamm, dauer, soll, then auftrag and aender of each evening."""
+    n = sum(l.startswith('evening') for l in open(Path(d) / 'plan'))
+    return mvt.job('QLAD', mvt.weg('GIRO.STAMM', 'GIRO.STAMNEU', 'GIRO.AUFTRAG', 'GIRO.SOLL', 'GIRO.DAUER', *(f'GIRO.{x}{i}' for i in range(1, n + 1) for x in ('AUFTR', 'AEND'))) + f"""//INDEX    EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//SYSIN    DD *
+ BLDG INDEX=GIRO.STAMM,ENTRIES=4,DELETE
+/*
+//LADEN    EXEC PGM=GIROLADE
+{LIB}//STAMNEU  DD {new(GEN(1), 25, 120, 6000)}
+//KARTEN   DD {tape(1)}
+""" + gen('DAUER', 'GIRO.DAUER', 6, 2) + gen('SOLL', 'GIRO.SOLL', 20, 3) + ''.join(gen(f'A{i}', f'GIRO.AUFTR{i}', 20, 2 + 2 * i) + gen(f'C{i}', f'GIRO.AEND{i}', 1, 3 + 2 * i) for i in range(1, n + 1)))
+def qtag(d, n, lines=200):
+    """Evening n of quarter.py: changes, standing orders, the evening run, and after the last evening of the quarter the closing."""
+    plan = [l.split() for l in open(Path(d) / 'plan')]; e = [l for l in plan if l[0] == 'evening'][int(n) - 1]; day, before = e[2], e[3]; close = any(l[:2] == ['closing', day] for l in plan)
+    c = lambda x: x[8:] + x[5:7] + x[2:4]; date = '//DATUMK   DD *\n##0\n/*\n'
+    text = mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.DIVERSE', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
+{LIB}//STAMALT  DD DSN={GEN(0)},DISP=SHR
+//STAMNEU  DD {new(GEN(1), 25, 120, 6000)}
+//KARTEN   DD DSN=GIRO.AEND{n},DISP=SHR
+{date}//DAUER    EXEC PGM=GIRODAUE,COND=(0,NE)
+{LIB}//DAUER    DD DSN=GIRO.DAUER,DISP=SHR
+//AUFTRAG  DD {new('GIRO.DAUF', 6)}
+{date}//TEILEN   EXEC PGM=GIROTEIL,COND=(0,NE)
+{LIB}//AUFTRAG  DD DSN=GIRO.AUFTR{n},DISP=SHR
+//         DD DSN=GIRO.DAUF,DISP=SHR
+//TEIL     DD {new('GIRO.TEIL', 25)}
+""" + sort('SORT1', 'GIRO.TEIL', 'GIRO.TEILS', 25, '1,17,CH,A') + f"""//DISPO    EXEC PGM=GIRODISP,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={GEN(1)},DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//TEIL     DD DSN=GIRO.TEILS,DISP=SHR
+//BUCHUNG  DD {new('GIRO.BUCH', 25)}
+//OFFEN    DD {new('GIRO.OFFEN', 1)}
+""" + sort('SORT2', 'GIRO.BUCH', 'GIRO.BUCHS', 25, '1,17,CH,A') + f"""//BUCHEN   EXEC PGM=GIROBUCH,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={GEN(1)},DISP=SHR
+//STAMNEU  DD {new(GEN(2), 25, 120, 6000)}
+//BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
+//AUSZUG   DD {new('GIRO.AUSZUG', 60)}
+//DIVERSE  DD {new('GIRO.DIVERSE', 1)}
+{date}"""
+    if close: text += f"""//ABSCHL   EXEC PGM=GIROABSL,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={GEN(2)},DISP=SHR
+//STAMNEU  DD {new(GEN(3), 25, 120, 6000)}
+//AUSZUG   DD {new('GIRO.ABRECH', 70)}
+//SATZK    DD *
+##1
+/*
+"""
+    return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + '1100' + '00300' + '01200' + '000' + '030')
+def qpruf(d=None):
+    return gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0))
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

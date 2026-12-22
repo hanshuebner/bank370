@@ -93,3 +93,9 @@ Anything typed while the picture is still there is lost. An empty screen with `C
 
 When the corner says `MORE...`, press Clear (Esc in the browser, Ctrl-C in c3270). More numbers are on the list:
 [Print history](https://bank370.netmbx.org/prints), DRUCK1, latest job.
+
+# The interest of 1974 and the first statements, 2 January 1975 (`1975-01/`)
+
+A copy of all savings accounts of 31 December before the interest, the year-end run, the same run a second time (refused), single accounts, two statements from the test of the current accounts.
+Commands: `type jahr bericht`, `anfang`, `jahrzins 74` (twice), `zinsfrag` (try `10000003` and `10354026`, end with `ende`), `type auszug muster`.
+To prepare it: `python3 system/demo/1975-01/deck.py > DECK`, read it on CMSUSER, `cobol zinsen`, `cobol zinsfrag`.

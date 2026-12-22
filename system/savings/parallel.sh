@@ -23,11 +23,13 @@ on(){ free; tmux kill-session -t =$T 2>/dev/null; tmux new-session -d -s $T -x 9
 off(){ key C-c; sleep .3; key 'cp logoff' Enter; till 'LOGOFF AT' 30; tmux kill-session -t =$T 2>/dev/null; }
 deck(){ $B console '/purge sparen rdr all' > /dev/null; local n; n=$(wc -c < system/work/machine.log); $B read "$1" SPAREN > /dev/null
   for i in $(seq 60); do tail -c +$n system/work/machine.log | grep -q 'INPUT FOR SPAREN' && return; sleep .5; done; echo "The deck did not arrive."; exit 1; }
-LAST=$(tail -1 "$P/plan.csv" | cut -d, -f1)
+OPEN=; LAST=$(tail -1 "$P/plan.csv" | cut -d, -f1)
 while IFS=, read -r d cards refused paper want <&3; do
   [ "$d" = date ] && continue; [[ "$d" < "$FROM" || "$d" > "$TO" ]] && continue
-  python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$d')"; free; $B advance 18:00 | tail -1
-  on; deck "$P/$d.deck"; : > "$P/$d.pruef"
+  # WEEKLY=1 (from January 1975, to save our time): the evenings of a week one after another on its last evening, one tape a week
+  week=$(date -d "$d" +%G%V); end=$d; [ -z "$WEEKLY" ] || end=$(cut -d, -f1 "$P/plan.csv" | grep '^1' | while read -r x; do [ "$(date -d "$x" +%G%V)" = "$week" ] && [[ ! "$x" > "$TO" ]] && echo "$x"; done | tail -1)
+  if [ "$week" != "$OPEN" ] || [ -z "$WEEKLY" ]; then python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$end')"; free; $B advance 18:00 | tail -1; on; OPEN=$week; fi
+  deck "$P/$d.deck"; : > "$P/$d.pruef"
   if [ -f "$P/$d-gut.deck" ]; then             # packs with head cards: check, put right, check again, and only then post
     cms 'readcard *' pruefen > "$P/$d.pruef" || exit 1; bad=$(grep 'DAVON MIT DIFFERENZ' "$P/$d.pruef" | tail -1 | tr -dc 0-9)
     [ "$bad" = "$refused" ] || { cat "$P/$d.pruef"; echo "$d: $bad branches with a difference, expected $refused"; exit 1; }
@@ -40,7 +42,7 @@ while IFS=, read -r d cards refused paper want <&3; do
   w=$(printf '%d,%02d' $((want / 100)) $((want % 100))); volume=
   if [[ "$got" != *"$w" ]] || [ "$n" != "$wrong" ] || ! grep -q TAGESLISTE "$P/$d.out"; then echo "$d: machine $got refused $n, expected $w refused $wrong"; tail -30 "$P/$d.out"; exit 1; fi
   kind=; what="sparalt daten a;letzter daten a"; keep=8; [[ "$d" > 1974-10 ]] && kind='daily copy'
-  if [ "$(date -d "$d" +%u)" = 5 ]; then kind='Friday copy'; what='* * a'; keep=35; fi
+  if [ "$d" != "$end" ]; then kind=; elif [ -n "$WEEKLY" ] || [ "$(date -d "$d" +%u)" = 5 ]; then kind='Friday copy'; what='* * a'; keep=35; fi
   if [ "$d" = "$LAST" ] && [[ "$d" > 1974-10 ]]; then kind='month-end copy'; what='* * a'; keep=396; fi
   if [ -n "$kind" ]; then dumps=(); IFS=';' read -ra W <<< "$what"; for x in "${W[@]}"; do dumps+=("tape dump $x"); done
     volume=$(python3 - "$d" <<'PY'
@@ -56,7 +58,7 @@ PY
   fi
   if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null
     [[ "$d" > 1974-09-27 ]] && { cms bestlist > "$P/bestlist.out" && [[ "$(grep 'ALLE GESCHAEFTSSTELLEN' "$P/bestlist.out" | tail -1 | tr -d '. ')" == *"$w"* ]] || { cat "$P/bestlist.out"; echo "$d: the balance lists do not agree"; exit 1; }; }; fi
-  off; echo "$d,$cards,$refused,$paper,$want,$((want - paper)),$volume" >> "$REC"; echo "$d: $cards cards, $refused refused, as expected; off the paper books by $((want - paper)) pf ${volume:+, tape $volume}"
+  [ "$d" != "$end" ] || off; echo "$d,$cards,$refused,$paper,$want,$((want - paper)),$volume" >> "$REC"; echo "$d: $cards cards, $refused refused, as expected; off the paper books by $((want - paper)) pf ${volume:+, tape $volume}"
   if [ "$d" = "$LAST" ]; then
     for i in $(seq 60); do a=$(wc -l < $PUNCH); sleep 2; [ "$a" -gt 50000 ] && [ "$a" = "$(wc -l < $PUNCH)" ] && break; done
     python3 - "$P/end.bal" $PUNCH <<'PY' || exit 1

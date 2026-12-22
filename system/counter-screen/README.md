@@ -16,7 +16,7 @@ cursor jumps to the secret number by itself. PF3 frees the terminal; closing the
 | `verwalt.py` | Gave VERWALT, the entry for administration, its place in the VM directory (done on 31 July 1974) |
 | `directory.py` | Gave SCHALTER its place in the VM directory (done; same steps as for passwords in `system/README.md`) |
 
-It serves four terminals at once from one program. A fifth caller hears that the line is busy.
+It serves twenty places from one program: four for callers (`dial`, a fifth hears that the line is busy) and sixteen for fixed terminals.
 
 **Secret numbers** are in `system/work/counter-codes` (never in git); `deck.py` gives one to every new member of staff. On the machine they
 stand unencrypted in `PERSONAL DATEN` on SCHALTER's disk.
@@ -45,12 +45,13 @@ Tested in November 1973 on a copy: twelve people from eleven groups, each with e
 The branches get their terminals from June 1976 (`system/config/machine.conf`). They do not dial: the terminal is attached to SCHALTER as one of its places, so VM never listens to it.
 
 - `bankctl start` closes every terminal whose description begins with `Counter` or `Head office` (VM opens all of them by itself). Closed, it shows no VM screen and takes no logon. For about two seconds at each start it is still open.
-- The operator attaches it: `/attach 2ca to schalter as 0c2`. The place must not be defined for dialling in `profile.exec`. If SCHALTER stops, VM takes the terminal back, and it is still closed.
+- `bankctl places` attaches every installed one, as places 5 to 20 (addresses `0c4` to `0d3`), oldest first; `bankctl start` and `month-end.sh` do it by themselves. If SCHALTER stops, VM takes the terminals back, and they are still closed.
 - PF3 at the end shows the sign-on again instead of giving the terminal back.
 
 Tested in February 1974 on a copy with the terminal E1K1: every key and button of the browser terminal, `logon` and `#cp` typed; CP never appeared. After a restart it was closed.
 
-Still to do before December 1974, when the head office gets its first five terminals: more places than four in the program, attaching by itself after each start and each month-end (`DEDICATE` in the VM directory), a terminal that runs from the start.
+**The first five, in the head office, work since 2 December 1974** (VORST1, RECHN1, RECHN2, SPAR1, REV1). Tested that morning, all five at once: 140 inquiries, none wrong; `logon maint` typed at each, CP never appeared; PF3 brings the sign-on back. The four
+dialled lines at the same time: 42 inquiries, none wrong. In 1976 there will be 44 fixed terminals; by then the counter runs under OS/360.
 
 PF12 signs off at once from anywhere. The page presses it when somebody closes the browser; from 23 November to 18 February it did not recognise the new forms, and the next person could have found
 the old one signed on for up to five minutes.
@@ -58,7 +59,7 @@ the old one signed on for up to five minutes.
 ## The record
 
 Every sign-on, wrong sign-on, inquiry and sign-off adds one line to a file of the month (`PROTOKOL P7308` for August 1973) on SCHALTER's disk: date (month/day/year), time,
-line 1-4, staff number, account. If the line cannot be written, there is no answer. Only Internal Audit reads it
+place (1-4 dialled, A-Q fixed; A = VORST1, B = RECHN1, C = RECHN2, D = SPAR1, E = REV1), staff number, account. If the line cannot be written, there is no answer. Only Internal Audit reads it
 ([agreement](../../papers/1973-07-20-works-council-agreement.md)), so never print it on DRUCK1: the print history is visible on the page.
 The entries of 2 July are tests with other people's numbers.  Those of the visitor on 1 August are tests too.
 
