@@ -31,7 +31,7 @@
 | 27 | Machine time | The machine runs without a break and lives through every simulated day; its clock is never set, only run faster |
 | 28 | Savings rules | 4.5% and daily interest for all savings accounts from 1 January 1974 |
 | 29 | Terminals in the browser | DIREKTOR and PROG1 can be used on the page; the VM passwords are our own |
-| 30 | Inquiries at the counter | Each one notes staff number and account; only Internal Audit reads the record, by written agreement with the Works Council |
+| 30 | Inquiries at the counter | Each one notes staff number and account; only Internal Audit reads the record, by written [agreement with the Works Council](../papers/1973-07-20-works-council-agreement.md), signed 20 July 1973 |
 
 ## Assumptions made by the chief engineer
 

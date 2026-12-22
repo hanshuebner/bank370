@@ -62,10 +62,15 @@ The start-up dialogue is in `system/test/dosvs-guest.session`. Open: DOS says th
   puts into the line itself is printed as text.
 - `readcard *` takes the oldest file. `cp order rdr NUMBER` first brings the right one to the front.
 
+- One program can serve several terminals if it catches their interrupts itself (`HNDINT`). Otherwise CMS swallows a key pressed
+  during its disk work. Masking the channel hangs the disk work.
+- Before CICS was everywhere, many shops wrote such a monitor themselves. Ours keeps form, banking program and terminal handling
+  apart, so that CICS could replace the last part. KICKS is a modern program in the style of CICS: at most a side demonstration.
+
 ## Planned next
 
 1. Find the form guidelines of 1970; ask printers for prices.
-2. Savings system: evening postings of several days in a row, then the interest run with daily interest.
+2. Savings system: accounts opened and closed during the year, notice, corrections.
 3. Own VM user IDs for the staff in place of the distribution's. SCHALTER is the first.
-5. Counter screen: serve several terminals from one program; staff number at sign-on.
+5. Counter screen: monthly change of the record, sign-off after a pause.
 4. A test script for SPARSUM; the steps are in `system/savings/README.md`.

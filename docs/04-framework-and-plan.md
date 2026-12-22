@@ -82,7 +82,7 @@ Three points to prove early (state in March 1973):
 1. **Done.** A COBOL compiler runs under VM/CMS: `system/test/run.sh`.
 2. **Partly done.** DOS/VS runs a job under VM: `system/test/run-dos.sh`. Its printer is open.
 3. **Partly done.** Teller terminals without IBM's CICS, which we do not expect to be able to use.
-   A full-screen inquiry of our own serves one terminal: `system/counter-screen/`.
+   A full-screen inquiry of our own serves four terminals, with sign-on and record: `system/counter-screen/`.
 
 The freely available VM/370 is a later release than the one of 1973. We would run
 it and avoid features that did not exist yet.
