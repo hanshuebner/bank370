@@ -59,7 +59,7 @@ this machine can be extended, and what it would allow for it in exchange for a l
 ## Effect on profit
 
 Profit before tax falls from about 6.0 to 4.3 million DM in an average year at full size.
-The first year is about 140,000 DM worse than the average, because interest is highest then.
+The first year is about 115,000 DM worse than the average, because interest is highest then.
 The dividend is not at risk in a normal year.
 
 ## What has been tested
