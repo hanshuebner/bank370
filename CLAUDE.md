@@ -34,8 +34,7 @@ then `docs/01` to `docs/08`; decisions are in `docs/05-decisions.md`.
 - Every open account has a new number with a check digit (`sim/bank/new-numbers.csv`,
   `tools/renumber.py`). Internal Audit approved the list. Not in use yet: the form drafts
   (`system/forms.html`, page `/forms`) must first be checked against the official guidelines.
-- Waiting for the director: a public promise that no branch closes because of the computer before the
-  end of 1976 (`papers/1973-04-30-monthly-report.md`).
+- Promised in public on 2 May: no branch closes because of the computer before the end of 1976.
 - A demonstration is ready on CMSUSER: `system/demo/README.md`.
 - The savings system has a first design: `papers/1973-04-18-savings-design.md`. Thole collects the
   interest and withdrawal rules by 31 May. Our first programs are the check digit

@@ -27,6 +27,7 @@
 | 23 | Language | All roleplay in German, everything outside it in English |
 | 24 | IBM contract (18 Apr 1973) | Signed: purchase of the Model 145, delivery February 1974, knowing that an early exchange could cost about 540,000 DM |
 | 25 | Account numbers (18 Apr 1973) | Plain running number of seven digits and a modulus 11 check digit; says nothing about bank, branch or kind of account |
+| 26 | Branches (2 May 1973) | Public promise: no branch closes because of the computer before 31 December 1976 ([text](../papers/1973-05-02-branch-promise.md)) |
 
 ## Assumptions made by the chief engineer
 

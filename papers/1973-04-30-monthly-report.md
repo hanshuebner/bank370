@@ -6,6 +6,8 @@
 
 ## Decision needed
 
+*Settled on 2 May: the director agreed. [The statement](1973-05-02-branch-promise.md).*
+
 **Do we promise publicly that no branch closes before the end of 1976 because of the computer?**
 The local paper asked on 24 April "Verliert Rodenau seine Bank?", and customers there are worried.
 I recommend the promise. Terminals reach the branches only from June 1976, and our plan needs
