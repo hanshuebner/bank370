@@ -1,5 +1,7 @@
 # Current accounts: how they get onto the machine
 
+*Added on 3 February 1975: 31 March 1975 is Easter Monday. The conversion takes the four free days from the evening of 27 March; the first evening side by side is 1 April.*
+
 **From:** Chief engineer, Renate Falk, Jochen Adam  **To:** Management Board  **Date:** 21 October 1974
 
 *Counts come from our books of January to September 1974. Working speeds, prices and dates marked (e) are our estimates; there is no quotation yet.*

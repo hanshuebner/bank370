@@ -55,6 +55,7 @@
 | 51 | Current accounts (21 October 1974) | Conversion on 31 March 1975 after the quarterly closing, side by side with the paper until September, live on 1 October 1975. A document reader and coding machines are rented from April 1975 ([paper](../papers/1974-10-21-current-accounts.md)). In the evening run money from another customer counts for the cover from the next day on |
 | 52 | Result of 1974 (2 January 1975) | Loan losses 3.2 million DM (invented); Model 145 and disk drives written off over five years, the machine room over ten; proposed dividend 0.9 million DM, 0.5 million to the reserves ([report](../papers/1974-12-31-monthly-report.md)) |
 | 53 | Savings evenings by the week (from January 1975) | To keep the pace of the simulation, the evenings of a week are posted one after another on its last evening, with one tape a week. Every card is still posted, every account compared at the end of the month |
+| 54 | Statements of the current accounts (3 February 1975) | Business customers on every day with a movement; private customers once a month, spread over 18 business days by the account number, the rest on the last one; at the counter on request. Programs `giroausz`, `girobuch` ([report](../papers/1975-01-31-monthly-report.md)) |
 
 ## Assumptions made by the chief engineer
 

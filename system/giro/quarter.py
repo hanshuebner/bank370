@@ -58,7 +58,7 @@ if __name__ == '__main__':
         old = sum(held.values()); held = now
         with open(out / f'auftrag{n}', 'w') as f:
             for v, what, a, b, pf, must in orders: f.write(f"{v:08d}{KINDS.index(what) + 1:02d}{num.get(a, ''):8}{num.get(b, ''):8}{pf:011d}{'J' if must else 'N'}\n")
-        plan.append(f'evening {n} {d} {before} orders {len(orders)} standing {len(own)} {dm(sum(o[3] for o in own))} unpaid {len(back)} {dm(sum(o[4] for o in back))} old {dm(old)} new {dm(sum(held.values()))} cards {len(cards)} refused {wrong} accounts {len(held)}'); before = d
+        plan.append(f'evening {n} {d} {before} orders {len(orders)} standing {len(own)} {dm(sum(o[3] for o in own))} unpaid {len(back)} {dm(sum(o[4] for o in back))} old {dm(old)} new {dm(sum(held.values()))} cards {len(cards)} refused {wrong} accounts {len(held)} day-of-month {sum(business_day(d.replace(day=t)) for t in range(1, d.day + 1))} {'J' if next_business_day(d).month != d.month else 'N'}'); before = d
         if d == close:
             s = collections.Counter()
             for k in held:

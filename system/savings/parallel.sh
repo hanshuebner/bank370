@@ -23,12 +23,17 @@ on(){ free; tmux kill-session -t =$T 2>/dev/null; tmux new-session -d -s $T -x 9
 off(){ key C-c; sleep .3; key 'cp logoff' Enter; till 'LOGOFF AT' 30; tmux kill-session -t =$T 2>/dev/null; }
 deck(){ $B console '/purge sparen rdr all' > /dev/null; local n; n=$(wc -c < system/work/machine.log); $B read "$1" SPAREN > /dev/null
   for i in $(seq 60); do tail -c +$n system/work/machine.log | grep -q 'INPUT FOR SPAREN' && return; sleep .5; done; echo "The deck did not arrive."; exit 1; }
+newrate(){ local f r; while IFS=, read -r f r _ <&4; do                # a new rate from the first of this month (sim/bank/savings-rates.csv): before its first evening
+    [ "${f:0:7}" = "$M" ] && [ "$1" = "$(sed -n 2p "$P/plan.csv" | cut -d, -f1)" ] || continue; local t=${f:8:2}${f:5:2}
+    { echo ':READ NEUSATZ EXEC A1'; cat system/savings/neusatz.exec; echo ':READ TAGLAUF EXEC A1'; cat system/savings/taglauf.exec; echo ':READ AENDER DATEN A1'; printf '%s%04d\n' "$t" "$r"; } > "$P/rate.deck"
+    deck "$P/rate.deck"; cms 'readcard *' "neusatz $t${f:2:2}" > "$P/rate.out"; grep -q 'ZINSSATZ EINGETRAGEN\|SCHON EINGETRAGEN' "$P/rate.out" || { cat "$P/rate.out"; exit 1; }; echo "New rate $r from $f"; done 4< sim/bank/savings-rates.csv; }
 OPEN=; LAST=$(tail -1 "$P/plan.csv" | cut -d, -f1)
 while IFS=, read -r d cards refused paper want <&3; do
   [ "$d" = date ] && continue; [[ "$d" < "$FROM" || "$d" > "$TO" ]] && continue
   # WEEKLY=1 (from January 1975, to save our time): the evenings of a week one after another on its last evening, one tape a week
   week=$(date -d "$d" +%G%V); end=$d; [ -z "$WEEKLY" ] || end=$(cut -d, -f1 "$P/plan.csv" | grep '^1' | while read -r x; do [ "$(date -d "$x" +%G%V)" = "$week" ] && [[ ! "$x" > "$TO" ]] && echo "$x"; done | tail -1)
   if [ "$week" != "$OPEN" ] || [ -z "$WEEKLY" ]; then python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$end')"; free; $B advance 18:00 | tail -1; on; OPEN=$week; fi
+  newrate "$d"
   deck "$P/$d.deck"; : > "$P/$d.pruef"
   if [ -f "$P/$d-gut.deck" ]; then             # packs with head cards: check, put right, check again, and only then post
     cms 'readcard *' pruefen > "$P/$d.pruef" || exit 1; bad=$(grep 'DAVON MIT DIFFERENZ' "$P/$d.pruef" | tail -1 | tr -dc 0-9)

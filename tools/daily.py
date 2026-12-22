@@ -8,7 +8,7 @@ import datetime as dt, functools, math, random, sys
 from books import *
 def taken(month):
     """What each account has taken out without notice, and since when, at the end of a month: the machine's own rule. Interest days: 30 a month."""
-    s = {}
+    s = {k: (a - 360, b) for k, (a, b) in taken(f'{int(month[:4]) - 1}-12').items()} if month >= '1975' else {}       # the year's end does not interrupt the thirty days
     for m in range(1, int(month[5:]) + 1):
         for d, k, t, v in month_postings(f'{month[:5]}{m:02d}'):
             if t not in 'AVL': continue
@@ -28,7 +28,7 @@ def month_postings(month):
         w = [r.lognormvariate(0, .5) for _ in range(n)]; low = min(100, total // n); rest = total - low * n
         p = [low + int(rest * x / sum(w)) for x in w]; p[0] += total - sum(p); return p
     # until February 1974 the counters forgot what was taken out the month before; the machine found four such withdrawals
-    carried = taken(str(dt.date(y, m, 1) - dt.timedelta(1))[:7]) if month >= '1974-03' and m > 1 else {}; base = (m - 1) * 30
+    carried = taken(str(dt.date(y, m, 1) - dt.timedelta(1))[:7]) if month >= '1974-03' else {}; base = (m - 1) * 30 if m > 1 else 360
     out = []; interest = {x['account']: int(x['interest_pf']) for x in read(BANK / f'closings/{y}-savings.csv')} if m == 12 and (BANK / f'closings/{y}-savings.csv').exists() else {}
     for x in read(BANK / f'months/{month}.csv'):
         k = x['account']; a = acc[k]

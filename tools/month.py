@@ -88,6 +88,19 @@ def machine_interest(month, target):
         w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_pf', 'new_balance_pf']); w.writerows(out)
     print('savings interest:', len(out), 'accounts', dm(sum(o[1] for o in out)))
 
+def machine_quarter(month, rows, last, new, shut):
+    """The quarterly closing from June 1975, as the machine works it out (system/giro/giroabsl): interest day by day, for every account open on the last evening."""
+    sys.path.insert(0, str(ROOT / 'system/giro')); from figures import quarter_figures
+    acc = accounts(); f = quarter_figures(month, last, {x[0]: x[5] for x in rows if x[0] in new and acc[x[0]]['product'] in BASE_FEE}); half = lambda n, d: (2 * n + d) // (2 * d); out = []
+    for x in rows:
+        if x[0] not in f or x[0] in shut: continue
+        b, plus, minus, n = f[x[0]]; p = acc[x[0]]['product']; assert b == x[5], (x, b)
+        paid, owed, fee = half(plus * round(CREDIT_RATE * 10000), 3600000), half(minus * round(DEBIT_RATE * 10000), 3600000), BASE_FEE[p] + ITEM_FEE[p] * n
+        x[1] += paid > 0; x[2] += paid; x[3] += 1; x[4] += owed + fee; x[5] += paid - owed - fee; out.append((x[0], paid, owed, fee, x[5]))
+    with open(BANK / f'closings/{month[:4]}-Q{int(month[5:]) // 3}.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'interest_paid_pf', 'interest_charged_pf', 'fees_pf', 'new_balance_pf']); w.writerows(out)
+    print('quarter closed:', len(out), 'accounts; paid', dm(sum(o[1] for o in out)), 'charged', dm(sum(o[2] for o in out)), 'fees', dm(sum(o[3] for o in out)))
+
 def poisson(r, m):
     if m > 30: return max(0, round(r.gauss(m, math.sqrt(m))))
     l, k, p = math.exp(-m), 0, r.random()
@@ -167,7 +180,7 @@ def main():
         now = {k: base[k] + desk.get(k, (0, 0, 0, 0))[1] - desk.get(k, (0, 0, 0, 0))[3] for k in acc if k not in gone}; loans = {}
         for k, a in acc.items():
             if a['product'] in LOANS and k not in gone: loans.setdefault(a['customer'], {})[k] = movement(r, a['product'], now[k], 0, int(a['original_pf']), days)[1]
-        posts, back, _, _ = current_accounts(month, now, acc, cust, gone, loans, seed)
+        posts, back, after, _ = current_accounts(month, now, acc, cust, gone, loans, seed)
         for _, k, c, b, _ in posts: f = flow.setdefault(k, [0, 0, 0, 0]); f[0] += c > 0; f[1] += c; f[2] += b > 0; f[3] += b
         print('current accounts:', len(posts), 'postings;', len(back), 'items not paid')
     for k, a in acc.items():
@@ -175,7 +188,7 @@ def main():
         d = desk.get(k, (0, 0, 0, 0))
         nc, cr, nd, db = flow.get(k, (0, 0, 0, 0)) if month >= '1974-01' and a['product'] in ('GP', 'GB') else movement(r, a['product'], base[k] + d[1] - d[3], int(a['limit_pf']), int(a['original_pf']), days)
         rows.append([k, nc + d[0], cr + d[1], nd + d[2], db + d[3], base[k] + cr + d[1] - db - d[3]])
-    if m % 3 == 0: quarter(month, rows, acc)   # before closures and openings
+    if m % 3 == 0 and month < '1975-06': quarter(month, rows, acc)   # before closures and openings
     if m == 12 and y == 1973: savings_interest(y, rows, acc)       # by hand; from 1974 the machine's day-by-day figure, see machine_interest
     shut = []
     if month >= '1973-02':   # January was closed without openings and closures
@@ -191,6 +204,7 @@ def main():
         append(BANK / 'new-customers.csv', CUST, new_cust)
         append(ROOT / 'sim/world/true_identity.csv', ['customer', 'true_identity'], truth)
         append(BANK / 'closures.csv', ['account', 'month'], [{'account': k, 'month': month} for k in shut])
+        if m % 3 == 0 and month >= '1975-06': machine_quarter(month, rows, (now, posts, after), {a['account'] for a in new_acc}, set(shut))
         print('opened', len(new_acc), 'closed', len(shut), 'new customers', len(new_cust))
     with open(target, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['account', 'credits', 'credit_pf', 'debits', 'debit_pf', 'closing_pf']); w.writerows(rows)

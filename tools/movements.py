@@ -146,6 +146,25 @@ def month_items(month, base, acc, cust, gone, loans, seed):
     return out, H
 
 RANK = {'LOHN': 0, 'RENTE': 0, 'AUSLAND EINGANG': 1, 'GUTSCHRIFT': 1, 'EINZAHLUNG': 1, 'SCHECKEINREICHUNG': 1}
+def settle_machine(items, base, acc):
+    """From 1 April 1975, the rule of the machine (system/giro/giroteil, girodisp), so that paper and machine can be compared: every evening first the money from
+    outside, then what must be paid, then the rest in the order of the vouchers, standing orders last. Money from another customer counts for the cover from the next day on."""
+    bal, posts, back = dict(base), [], []; limit = {k: int(acc[k]['limit_pf']) for k in base if k in acc}; days = collections.defaultdict(list)
+    for i in items:
+        if i.pf > 0 and (i.debit or i.credit): days[i.day].append(i)
+    for day in sorted(days):
+        late = []; today = days[day]
+        def give(i): bal[i.credit] += i.pf; posts.append((day, i.credit, i.pf, 0, CREDIT_KIND.get(i.kind, i.kind)))
+        for i in today:
+            if not i.debit: give(i)
+        for part in ([i for i in today if i.debit and i.must], [i for i in today if i.debit and not i.must and i.kind != 'DAUERAUFTRAG'], [i for i in today if i.debit and not i.must and i.kind == 'DAUERAUFTRAG']):
+            for i in part:
+                if not i.must and bal[i.debit] - i.pf < -limit[i.debit]: back.append(i); continue
+                bal[i.debit] -= i.pf; posts.append((day, i.debit, 0, i.pf, i.kind))
+                if i.credit: late.append(i)
+        for i in late: give(i)
+    return posts, back, bal
+CREDIT_KIND = {'EC-SCHECK': 'SCHECKEINREICHUNG', 'V-SCHECK': 'SCHECKEINREICHUNG', 'UEBERWEISUNG': 'GUTSCHRIFT', 'LASTSCHRIFT': 'GUTSCHRIFT'}
 def settle(items, base, acc):
     """Post day by day. What an account cannot pay goes back to where it came from; guaranteed checks and wages are paid all the same.
     Returns the postings (day, account, credit, debit, kind) and what was sent back."""
@@ -166,7 +185,7 @@ def settle(items, base, acc):
 def current_accounts(month, base, acc, cust, gone, loans, seed):
     items, H = month_items(month, base, acc, cust, gone, loans, seed)
     keep = {k: v for k, v in base.items() if k in acc and acc[k]['product'] in ('GP', 'GB') and k not in gone}
-    return (*settle(items, keep, acc), H)
+    return (*(settle_machine if month >= '1975-04' else settle)(items, keep, acc), H)
 
 if __name__ == '__main__':
     month = sys.argv[1]; acc, cust, gone = accounts(), customers(), closed(); base = balances(); loans = collections.defaultdict(dict)

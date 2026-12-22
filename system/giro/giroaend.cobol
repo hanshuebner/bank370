@@ -108,6 +108,11 @@
            IF C-WAS = 'A'
                MOVE C-NAME TO K-NAME
                GO TO KARTE.
+      *    S: HEUTE WIRD DER REST AUSGEZAHLT, GIROBUCH SCHLIESST DANN
+           IF C-WAS = 'S'
+               MOVE 'S' TO K-STATUS
+               ADD 1 TO N-WEG
+               GO TO KARTE.
            IF C-WAS = 'G' AND K-SALDO = ZERO
                MOVE 'G' TO K-STATUS
                MOVE ZERO TO K-LIMIT

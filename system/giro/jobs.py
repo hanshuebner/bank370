@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER=WORKA0,SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
 def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text())
@@ -39,7 +39,7 @@ def sort(name, a, b, cyl, fields, work=40):
     return f"""//{name:8} EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
 //SYSOUT   DD SYSOUT=A
 //SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
-{wk}//SORTIN   DD DSN={a},DISP=OLD
+{wk}//SORTIN   DD DSN={a},DISP=(OLD,DELETE)
 //SORTOUT  DD {new(b, cyl)}
 //SYSIN    DD *
  SORT FIELDS=({fields}),SIZE=E80000
@@ -49,7 +49,7 @@ def sort(name, a, b, cyl, fields, work=40):
 def gabend(d, lines=400):
     """The evening run. lines: how many lines of statements are printed (0: all, about 160,000)."""
     y, m, t = next(l.split()[1] for l in open(Path(d) / 'plan') if l.startswith('day')).split('-')
-    return mvt.job('GABEND', mvt.weg('GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.STAMNEU', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.DIVERSE') + f"""//TEILEN   EXEC PGM=GIROTEIL
+    return mvt.job('GABEND', mvt.weg('GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.STAMNEU', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.SAMHEUT', 'GIRO.DIVERSE') + f"""//TEILEN   EXEC PGM=GIROTEIL
 {LIB}//AUFTRAG  DD DSN=GIRO.AUFTRAG,DISP=SHR
 //TEIL     DD {new('GIRO.TEIL', 25)}
 """ + sort('SORT1', 'GIRO.TEIL', 'GIRO.TEILS', 25, '1,17,CH,A') + f"""//DISPO    EXEC PGM=GIRODISP,COND=(0,NE)
@@ -63,6 +63,7 @@ def gabend(d, lines=400):
 //STAMNEU  DD {new('GIRO.STAMNEU', 25, 120, 6000)}
 //BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
 //AUSZUG   DD {new('GIRO.AUSZUG', 60)}
+//SAMMEL   DD {new('GIRO.SAMHEUT', 60)}
 //DIVERSE  DD {new('GIRO.DIVERSE', 1)}
 //DATUMK   DD *
 ##0
@@ -81,26 +82,56 @@ def gpruf(d=None):
 //SOLL     DD DSN=GIRO.SOLL,DISP=SHR
 """)
 GEN = lambda n: f"GIRO.STAMM({'+' if n > 0 else ''}{n})"          # generations of the master file; the old one is never changed
-def qlad(d):
-    """The test of quarter.py: everything from the tape to disk. Files: stamm, dauer, soll, then auftrag and aender of each evening."""
-    n = sum(l.startswith('evening') for l in open(Path(d) / 'plan'))
-    return mvt.job('QLAD', mvt.weg('GIRO.STAMM', 'GIRO.STAMNEU', 'GIRO.AUFTRAG', 'GIRO.SOLL', 'GIRO.DAUER', *(f'GIRO.{x}{i}' for i in range(1, n + 1) for x in ('AUFTR', 'AEND'))) + f"""//INDEX    EXEC PGM=IEHPROGM
+def gidx(d=None):
+    """Once: the index for the generations of the master file and the pattern they need (four are kept, the oldest goes)."""
+    return mvt.job('GIDX', """//MODELL   EXEC PGM=IEFBR14
+//M        DD DSN=GIRO.MODELL,DISP=(NEW,CATLG),UNIT=3330,
+//             VOL=SER=WORKA0,SPACE=(TRK,0),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//INDEX    EXEC PGM=IEHPROGM
 //SYSPRINT DD SYSOUT=A
 //DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
 //SYSIN    DD *
  BLDG INDEX=GIRO.STAMM,ENTRIES=4,DELETE
+ BLDG INDEX=GIRO.SAMMEL,ENTRIES=2,DELETE
 /*
-//LADEN    EXEC PGM=GIROLADE
-{LIB}//STAMNEU  DD {new(GEN(1), 25, 120, 6000)}
+""")
+def master(n): return new(GEN(n), 25, 120, 6000).replace('DCB=(', 'DCB=(GIRO.MODELL,')
+def qlad(d):
+    """The test of quarter.py: everything from the tape to disk. Files: stamm, dauer, soll, then auftrag and aender of each evening."""
+    n = sum(l.startswith('evening') for l in open(Path(d) / 'plan'))
+    return mvt.job('QLAD', mvt.weg('GIRO.STAMNEU', 'GIRO.AUFTRAG', 'GIRO.SOLL', 'GIRO.DAUER', *(f'GIRO.{x}{i}' for i in range(1, n + 1) for x in ('AUFTR', 'AEND'))) + f"""//LADEN    EXEC PGM=GIROLADE
+{LIB}//STAMNEU  DD {master(1)}
 //KARTEN   DD {tape(1)}
+//LEER     EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DUMMY,{FB(80, 6400)}
+//SYSUT2   DD {new('GIRO.SAMMEL(+1)', 1).replace('DCB=(', 'DCB=(GIRO.MODELL,')}
 """ + gen('DAUER', 'GIRO.DAUER', 6, 2) + gen('SOLL', 'GIRO.SOLL', 20, 3) + ''.join(gen(f'A{i}', f'GIRO.AUFTR{i}', 20, 2 + 2 * i) + gen(f'C{i}', f'GIRO.AEND{i}', 1, 3 + 2 * i) for i in range(1, n + 1)))
+def week_files(d):
+    """What a week's directory of evenings.py holds, in the order of the tape."""
+    d = Path(d); n = sum(l.startswith('evening') for l in open(d / 'plan')); return n, [f for f in ('stamm', 'dauer') if (d / f).exists()] + [f'{x}{i}' for i in range(1, n + 1) for x in ('auftrag', 'aender')] + [f for f in ('soll',) if (d / f).exists()]
+def wlad(d):
+    """A week of evenings.py from the tape to disk; the first week of all also builds the master file and the empty collection of the private customers' lines."""
+    n, files = week_files(d); at = {f: i for i, f in enumerate(files, 1)}; ds = {'dauer': ('GIRO.DAUER', 6), 'soll': ('GIRO.SOLL', 20)}
+    for i in range(1, n + 1): ds[f'auftrag{i}'] = f'GIRO.AUFTR{i}', 25; ds[f'aender{i}'] = f'GIRO.AEND{i}', 1
+    return mvt.job('WLAD', mvt.weg(*(f'GIRO.{x}{i}' for i in range(1, 6) for x in ('AUFTR', 'AEND')), *(ds[f][0] for f in ('dauer', 'soll') if f in at)) + (f"""//LADEN    EXEC PGM=GIROLADE
+{LIB}//STAMNEU  DD {master(1)}
+//KARTEN   DD {tape(at['stamm'])}
+//LEER     EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DUMMY,{FB(80, 6400)}
+//SYSUT2   DD {new('GIRO.SAMMEL(+1)', 1).replace('DCB=(', 'DCB=(GIRO.MODELL,')}
+""" if 'stamm' in at else '') + ''.join(gen(f'L{i}', *ds[f], i) for f, i in at.items() if f != 'stamm'))
 def qtag(d, n, lines=200):
     """Evening n of quarter.py: changes, standing orders, the evening run, and after the last evening of the quarter the closing."""
     plan = [l.split() for l in open(Path(d) / 'plan')]; e = [l for l in plan if l[0] == 'evening'][int(n) - 1]; day, before = e[2], e[3]; close = any(l[:2] == ['closing', day] for l in plan)
     c = lambda x: x[8:] + x[5:7] + x[2:4]; date = '//DATUMK   DD *\n##0\n/*\n'
-    text = mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.DIVERSE', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
+    text = mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.SAMHEUT', 'GIRO.DIVERSE', 'GIRO.ZEILEN', 'GIRO.PRIVAT', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
 {LIB}//STAMALT  DD DSN={GEN(0)},DISP=SHR
-//STAMNEU  DD {new(GEN(1), 25, 120, 6000)}
+//STAMNEU  DD {master(1)}
 //KARTEN   DD DSN=GIRO.AEND{n},DISP=SHR
 {date}//DAUER    EXEC PGM=GIRODAUE,COND=(0,NE)
 {LIB}//DAUER    DD DSN=GIRO.DAUER,DISP=SHR
@@ -117,20 +148,30 @@ def qtag(d, n, lines=200):
 //OFFEN    DD {new('GIRO.OFFEN', 1)}
 """ + sort('SORT2', 'GIRO.BUCH', 'GIRO.BUCHS', 25, '1,17,CH,A') + f"""//BUCHEN   EXEC PGM=GIROBUCH,COND=(0,NE)
 {LIB}//STAMALT  DD DSN={GEN(1)},DISP=SHR
-//STAMNEU  DD {new(GEN(2), 25, 120, 6000)}
+//STAMNEU  DD {master(2)}
 //BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
-//AUSZUG   DD {new('GIRO.AUSZUG', 60)}
+//AUSZUG   DD {new('GIRO.AUSZUG', 30)}
+//SAMMEL   DD {new('GIRO.SAMHEUT', 40)}
 //DIVERSE  DD {new('GIRO.DIVERSE', 1)}
 {date}"""
+    nth, last = e[-2], e[-1]
+    text += sort('SORT4', 'GIRO.SAMHEUT', 'GIRO.ZEILEN', 60, '1,15,CH,A', 64).replace('//SORTOUT', '//         DD DSN=GIRO.SAMMEL(0),DISP=SHR\n//SORTOUT') + f"""//PRIVAT   EXEC PGM=GIROAUSZ,COND=(0,NE)
+{LIB}//ZEILEN   DD DSN=GIRO.ZEILEN,DISP=(OLD,DELETE)
+//WARTEN   DD {new('GIRO.SAMMEL(+1)', 60).replace('DCB=(', 'DCB=(GIRO.MODELL,')}
+//AUSZUG   DD {new('GIRO.PRIVAT', 40)}
+//TAGKART  DD *
+##2
+/*
+"""
     if close: text += f"""//ABSCHL   EXEC PGM=GIROABSL,COND=(0,NE)
 {LIB}//STAMALT  DD DSN={GEN(2)},DISP=SHR
-//STAMNEU  DD {new(GEN(3), 25, 120, 6000)}
+//STAMNEU  DD {master(3)}
 //AUSZUG   DD {new('GIRO.ABRECH', 70)}
 //SATZK    DD *
 ##1
 /*
 """
-    return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + '1100' + '00300' + '01200' + '000' + '030')
+    return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + '1100' + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}')
 def qpruf(d=None):
     return gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0))
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

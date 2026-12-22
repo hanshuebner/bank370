@@ -115,6 +115,9 @@ new rate, recalculates every account and adds the card to the table. It must run
 **Tested in September 1973:** the trial year with 5.5%, 6% from 1 April and 5.25% from 1 October, balances of 31 August. All 52,470 open and 590 closed accounts agree,
 interest 13.711.530,68 DM. The test found a flaw in the rule: money paid in and fetched on the same day cost a day's interest. Now nobody pays interest on savings.
 
+**On the real accounts** `neusatz TTMMJJ` runs it: it reads the card from `AENDER DATEN`, can be started again after a crash, refuses a rate that is already in and cards that are waiting. `parallel.sh` starts it by itself
+before the first evening of the month, when `sim/bank/savings-rates.csv` has a rate from its first day. `interest_check.py` takes the rates from the same file. `taglauf` refuses to work while `neusatz` or `jahrzins` is unfinished.
+
 Also open: whether a correction card fits an earlier posting is not checked; when a notice lapses; corrections for the year before; whether the interest in advance is right
 (a quarter of the rate, 90 days); taking back an early withdrawal; entry in the savings book.
 

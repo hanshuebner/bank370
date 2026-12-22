@@ -6,7 +6,9 @@ BANK = ROOT / 'sim/bank'
 DM = 100
 HOLIDAYS = set('''1973-01-01 1973-04-20 1973-04-23 1973-05-01 1973-05-31 1973-06-11 1973-06-21 1973-11-21
 1973-12-25 1973-12-26
-1974-01-01 1974-04-12 1974-04-15 1974-05-01 1974-05-23 1974-06-03 1974-06-13 1974-06-17 1974-11-20 1974-12-25 1974-12-26'''.split())   # Hesse; extend when a new year begins
+1974-01-01 1974-04-12 1974-04-15 1974-05-01 1974-05-23 1974-06-03 1974-06-13 1974-06-17 1974-11-20 1974-12-25 1974-12-26
+1975-01-01 1975-03-28 1975-03-31 1975-05-01 1975-05-08 1975-05-19 1975-05-29 1975-06-17 1975-11-19 1975-12-25 1975-12-26
+1976-01-01 1976-04-16 1976-04-19 1976-05-27 1976-06-07 1976-06-17 1976-11-17'''.split())   # Hesse; extend when a new year begins
 ACC = ['account', 'bank', 'product', 'number', 'customer', 'office', 'opened', 'balance_pf', 'limit_pf', 'original_pf']
 CUST = ['customer', 'bank', 'kind', 'name', 'born', 'street', 'town']
 TXN = ['voucher', 'date', 'time', 'office', 'teller', 'kind', 'account', 'credit_pf', 'debit_pf', 'cash_pf', 'text']
@@ -52,7 +54,9 @@ def set_date(d):
     c = clock(); c['date'] = str(d)
     (ROOT / 'sim/clock.json').write_text(json.dumps(c, indent=1) + '\n')
 
-def business_day(d): return d.weekday() < 5 and str(d) not in HOLIDAYS
+def business_day(d):
+    if d.year > 1977 or d.year == 1977 and d.month > 1: raise SystemExit(f'No holidays known for {d.year}: extend HOLIDAYS in tools/books.py')
+    return d.weekday() < 5 and str(d) not in HOLIDAYS
 def next_business_day(d):
     d += dt.timedelta(1)
     while not business_day(d): d += dt.timedelta(1)

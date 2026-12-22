@@ -1,0 +1,68 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. QUARTLAD.
+       REMARKS. VORFUEHRUNG. STAMMDATEI EINER GESCHAEFTSSTELLE AUS
+                KARTEN, ZWEI JE KONTO: NAME UND SALDO, DANN DIE ZAHLEN
+                FUER DIE ZINSEN, WIE GIROBUCH SIE TAEGLICH FUEHRT.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT KARTEN ASSIGN TO UT-S-KARTEN.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  KARTEN LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORDS ARE KARTE1 KARTE2.
+       01  KARTE1.
+           02  C-NUMMER        PICTURE X(8).
+           02  C-STELLE        PICTURE 99.
+           02  C-ART           PICTURE X.
+           02  C-NAME          PICTURE X(30).
+           02  C-SALDO         PICTURE S9(11)V99.
+           02  C-LIMIT         PICTURE S9(9)V99.
+           02  FILLER          PICTURE X(15).
+       01  KARTE2.
+           02  D-NUMMER        PICTURE X(8).
+           02  D-HABEN         PICTURE 9(15).
+           02  D-SOLL          PICTURE 9(15).
+           02  D-TAG           PICTURE 9(5).
+           02  D-POSTEN        PICTURE 9(5).
+           02  FILLER          PICTURE X(32).
+       WORKING-STORAGE SECTION.
+       77  WAS                 PICTURE X(8) VALUE 'SCHREIB'.
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  A-N                 PICTURE Z(6)9.
+           COPY GIROKTO.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT KARTEN.
+       LESEN.
+           READ KARTEN AT END GO TO SCHLUSS.
+           MOVE SPACES TO KONTO.
+           MOVE C-NUMMER TO K-NUMMER.
+           MOVE C-STELLE TO K-STELLE.
+           MOVE C-ART TO K-ART.
+           MOVE 'O' TO K-STATUS.
+           MOVE C-NAME TO K-NAME.
+           MOVE C-SALDO TO K-SALDO.
+           MOVE C-LIMIT TO K-LIMIT.
+           READ KARTEN AT END GO TO SCHLUSS.
+           IF D-NUMMER NOT = K-NUMMER
+               DISPLAY '*** ZWEITE KARTE FEHLT ' K-NUMMER STOP RUN.
+           MOVE D-HABEN TO K-HABENZAHL.
+           MOVE D-SOLL TO K-SOLLZAHL.
+           MOVE D-TAG TO K-TAG.
+           MOVE D-POSTEN TO K-POSTEN.
+           MOVE ZERO TO K-AUSZUG.
+           ADD 1 TO N.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           GO TO LESEN.
+       SCHLUSS.
+           MOVE 'ENDE' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           CLOSE KARTEN.
+           MOVE N TO A-N.
+           DISPLAY 'GIROKONTEN GELADEN ' A-N.
+           STOP RUN.

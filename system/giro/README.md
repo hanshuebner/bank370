@@ -11,6 +11,10 @@ Plan: `papers/1974-10-21-current-accounts.md`. Guest: `system/mvt/README.md`.
 | `girodisp.cobol` | decides what is paid; changes no account |
 | `girobuch.cobol` | old master and postings give new master and statements; adds up the figures for the interest |
 | `girodruc.cobol` | prints the statements by branch |
+| `giroabsl.cobol` | end of a quarter: interest from the figures of `girobuch`, charges, a settlement for every account |
+| `girodaue.cobol` | standing orders due since the last evening |
+| `giroaend.cobol` | new and closed accounts, limits, names; refuses what does not fit |
+| `quarter.py` | several evenings with the end of a quarter in the middle, and what must come out |
 | `giropruf.cobol` | compares every account with the books |
 | `data.py` `tape.py` `jobs.py` | a real day of `tools/movements.py` with the results to expect; the tape as the document reader writes it; the jobs |
 
@@ -29,5 +33,19 @@ To repeat: `data.py 1974-10-31 DIR`, `tape.py system/work/tapes/giro.aws DIR/sta
 - Make the line console the master right after the start (`V 009,MSTCONS`); the 3270 console can stand still, and then the whole system does.
 - 163,000 lines are 2.5 hours on one 1403 (1,100 a minute). Not every customer needs a statement every day; to be decided before April.
 
+- **Generations:** the master file is `GIRO.STAMM(0)`, every evening makes `(+1)` with the changes, `(+2)` with the postings and at the quarter's end `(+3)`. Four are kept. Needed once: job `gidx` (index and a pattern, else IEF218I).
+- Sorted input is deleted after each sort; otherwise WORKA0 is too small on the last evening of a quarter.
+
+**Test in January 1975 over the end of a quarter,** 27 and 30 September, 1 and 2 October 1974: 157,000 orders, 14,440 standing orders for 6,638,295.00 DM, 20 new accounts, 4 closed, 20 limits, 7 wrong cards refused.
+Settlement on 30 September: 7,831.40 DM credit interest, 43,383.15 DM debit interest, 181,023.60 DM charges. At the end **40,608 accounts compared, none different.** An evening takes six to ten seconds.
+To repeat: `quarter.py DIR 1974-09-30 1974-09-27 1974-09-30 1974-10-01 1974-10-02`, `tape.py` with stamm, dauer, soll, auftrag1, aender1 and so on, jobs `gidx` (once), `qlad DIR`, `qtag DIR 1` to `4`, `qpruf`.
+
+## Side by side with the paper, from 1 April 1975
+
+- **One rule for both.** From April 1975 `tools/movements.py` posts by the machine's rule (`settle_machine`), and from June the quarterly closing of the books counts day by day (`figures.py`, `machine_quarter` in `tools/month.py`). By hand it was the average of the month-ends: for the last quarter of 1974 that gave 993,914.57 DM debit interest, day by day it is 1,063,861.83.
+- `evenings.py YYYY-MM DIR` makes a month as branches and document reader deliver it: a directory per week with orders, changes, standing orders, plan, and at the end every balance to expect. Job `wlad` loads a week from tape, `qtag DIR n` runs an evening, `qpruf` compares.
+- Accounts to be closed get card kind `S` on the last evening: what is left is paid out and `girobuch` closes them.
+- Private customers' lines wait in `GIRO.SAMMEL`; `giroausz` takes out those whose day it is (decision 54).
+
 ## Still missing
-Interest and charges at the quarter's end, standing orders, openings and closings, changes of limits, the keyed file for the screen, correction of the system's year.
+The keyed file for the screen, correction of the system's year.

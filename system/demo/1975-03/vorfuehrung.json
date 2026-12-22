@@ -1,0 +1,86 @@
+{
+ "titel": "Der Quartalsabschluss der Girokonten",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. März 1975: der Quartalsabschluss der Girokonten. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Viermal im Jahr rechnen wir für jedes Girokonto Zinsen und Gebühren ab. Von Hand geht das nur überschlägig, mit den Salden der Monatsenden. Die Maschine zählt jeden Tag. Das vierte Quartal 1974 im Vergleich:",
+   "tippe": "type quartal bericht"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Die Maschine ist genauer: Wer mitten im Monat überzieht, zahlt dafür. Für die Bank sind das rund 80.000 DM mehr im Quartal. Jetzt der Abschluss selbst, für die Geschäftsstelle Bahnhofstraße, mit den echten Konten vom 31. Dezember:",
+   "tippe": "quartal"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Alter Bestand, Zinsen, Gebühren, neuer Bestand, Differenz null. Jeder Kunde bekommt eine Abrechnung. Ein Geschäftskonto:",
+   "tippe": "abfrag"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Am Monatsende steht das Konto im Plus, dazwischen war es oft überzogen. Das sieht nur, wer jeden Tag zählt.",
+   "tippe": "10341684"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Und ein Privatkunde. Sie können auch selbst eine Nummer eintippen, zum Beispiel 10187073.",
+   "tippe": "10835806"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^Ready",
+   "sagt": "Das genügt.",
+   "tippe": "ende"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Diese Programme laufen später unter OS/360. Am 27. März, vor Ostern, kommen alle Girokonten auf die Maschine; ab dem 1. April läuft sie neben dem Papier her. Privatkunden bekommen dann einmal im Monat einen Auszug, Geschäftskunden an jedem Tag mit Bewegung. Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. Mai: die ersten Wochen der Girokonten neben dem Papier."
+}
