@@ -3,7 +3,7 @@
 **From:** Management Board  **Prepared by:** Chief engineer  **Date:** 30 March 1973, revised 2 April
 **Meeting:** 4 April 1973
 
-*Prices from IBM and the computing centre are invented for the simulation.*
+*Prices from IBM are invented for the simulation.*
 
 ## Proposal
 
@@ -17,19 +17,19 @@ another account, and colleagues cannot read each other's ledger cards. The first
 quarterly closing took three evenings of overtime. We must unify the books in any case,
 and doing it once, on a computer, is better than doing it twice.
 
-## The choices
+## Why our own machine
 
-| | Own machine, purchased | Own machine, rented | Outside computing centre |
-|---|---:|---:|---:|
-| Offer | 3,590,000 DM, maintenance 9,000 a month | 78,000 DM a month | 0.11 DM per posting |
-| Yearly cost including staff, average of five years | 1,698,000 | 1,664,000 | 958,000 |
-| One-time cost | Machine room 280,000 | Machine room 280,000 | Conversion 250,000 |
-| Results | Same day | Same day | Next day by courier |
-| Own products and programs | Yes | Yes | No |
+- **By hand, we have reached the limit.** 54 people post ledger cards for current accounts
+  and savings. Operations is a third of the staff, and bookkeepers are hard to find.
+- **There is no shared centre for us.** Savings banks and cooperative banks use the
+  computing centres of their associations. We belong to neither. Dr. Voss asked for a
+  comparison: a commercial bureau would post for us overnight, but our accounts would leave
+  the house every day and we would have no say in the programs. We do not consider it further.
+- **We are large enough.** The machine and its 26 people cost about 1.7 million DM a year,
+  out of a profit of 6.0 million. Half of the 26 are already on our payroll. Work saved in
+  bookkeeping is not counted, because we have promised that nobody is dismissed before 1977.
 
-**The outside centre is about 740,000 DM a year cheaper.** We recommend our own machine
-all the same, for three reasons: we decide what is built and when, results are ready the
-same day, and we can later sell services to local firms. The third is a hope and not a plan.
+The machine room costs 280,000 DM once.
 
 ## Purchase or rental
 

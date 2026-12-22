@@ -22,6 +22,7 @@
 | 18 | Network | Grows with simulated time; all branch terminals and controllers shown on a system page |
 | 19 | Storage | Open quarter on 3330 disk, older postings on tape; two copies in two places ([plan](06-storage-and-backup.md)) |
 | 20 | Purchase or rental (2 Apr 1973) | Propose purchase of the Model 145 to the board; write-off over five years, not seven |
+| 21 | Outside computing centre (2 Apr 1973) | Not an option: association centres are closed to an independent bank. The bank keeps its size |
 
 ## Assumptions made by the chief engineer
 

@@ -7,7 +7,8 @@ runs under VM.**
 
 ## Decision needed
 
-*Settled on 2 April: the director chose purchase, and the proposal was revised.*
+*Settled on 2 April: the director chose purchase. The outside centre was dropped, because
+its price was invented and no shared centre is open to a bank like ours.*
 
 **Do you present the [proposal](1973-03-30-board-proposal.md) as it stands, renting a
 Model 145?** The weak point is on the table: an outside centre is about 700,000 DM a year
