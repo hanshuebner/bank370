@@ -11,9 +11,9 @@ header h1{font-size:1.15rem;margin:0}header nav{flex:1 0 100%}header a{color:#cf
 #map{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.9rem 2rem;padding:.5rem 1.2rem .8rem}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#wires path{fill:none;stroke:#b3bbb0;stroke-width:2}#wires path.plan{stroke-dasharray:4 4;opacity:.75}#wires path.lit{stroke:var(--on);stroke-width:3;opacity:1}
 .zone,.sites .branch{background:#e6e9e1;border:1.5px solid #b9c1b4;border-radius:10px}.zone{padding:.5rem .8rem .7rem;display:flex;flex-direction:column;min-height:0}.zone h2{font-size:.95rem;margin:0}
-.unit.stack{flex-direction:column;align-items:center}.unit.stack>.row{border:0;border-top:1px solid #dde1da;margin:.2rem 0 0;padding:.2rem 0 0}.admin{grid-column:1/-1}.sites{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;min-width:0}.sites .linerow{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.7rem}.sites .branch{padding:.2rem .3rem .3rem}.sites .branch b{font-size:12px;text-align:left;padding-left:.2rem}.sites .row{background:var(--card);border-radius:6px;margin-top:.1rem;padding:.1rem 0}#local .branch{grid-column:2/span 2;justify-self:start;padding-right:.6rem}
+.two{display:flex;flex-direction:column;gap:.5rem;padding-right:.7rem}.two .units{justify-content:flex-start}.admin{grid-column:1/-1}.sites{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;min-width:0}.sites .linerow{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.7rem}.sites .branch{padding:.2rem .3rem .3rem}.sites .branch b{font-size:12px;text-align:left;padding-left:.2rem}.sites .row{background:var(--card);border-radius:6px;margin-top:.1rem;padding:.1rem 0}#local .branch{grid-column:2/span 2;justify-self:start;padding-right:.6rem}
 .depts{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem}.pair{display:flex;gap:1rem}
-.head{display:flex;justify-content:flex-end;margin-top:-1rem}.cols{flex:1;display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:1rem;margin-top:.9rem;min-height:0}
+.head{display:flex;justify-content:flex-end;margin-top:-1rem}.cols{flex:1;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:1rem;margin-top:.9rem;min-height:0}
 .chan{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.units{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.4rem;padding-left:1.2rem;width:100%}
 .unit{position:relative;z-index:2;display:flex;max-width:100%;align-self:flex-start;align-items:flex-start;background:var(--card);border-radius:8px;padding:.35rem .3rem .2rem}.unit>.row{border-left:1px solid #dde1da;margin-left:.2rem;padding-left:.2rem}
 .row{display:flex;flex-wrap:wrap}.unit>.row:empty{display:none}.unit>.row{display:grid;grid-template-columns:repeat(var(--k),auto)}.lines{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.3rem;margin-top:.3rem}.linerow{display:flex;align-items:center;gap:.5rem}
@@ -57,7 +57,7 @@ const ICON={CPU:'cpu','3330':'disk','3350':'disk','3420':'tape','1403':'print','
 const WEBER='Foto: <a href="https://commons.wikimedia.org/wiki/Category:IBM_System/370">Jean Weber, CNRZ, Frankreich</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, verkleinert. ';
 const PHOTO={CPU:[['console','Bedienfeld einer IBM System/370 Modell 145 mit Lampen und Drehschaltern'],['operator','Bedienungsplatz einer IBM System/370 Modell 145']],'3330':[['disks','Reihe von Plattenlaufwerken IBM 3330 mit Plattenstapeln unter durchsichtigen Hauben']],'3350':[['disks','Reihe von Plattenlaufwerken IBM 3330']],'3420':[['tapes','Reihe von Bandeinheiten IBM 3420 neben Regalen mit Bandspulen']],'1403':[['printer','Schnelldrucker IBM 1403 mit Endlospapier']]};
 const CREDIT={CPU:WEBER+'Bedienungsplatz, 1974: <a href="https://commons.wikimedia.org/wiki/File:IBM_System370_model_145_(1).jpg">Urheber unbekannt</a>, CC0.','3350':WEBER+'Es zeigt die ältere 3330.'};
-const DEPT=[['Management Board','Direktorat'],['EDV office','EDV-Büro'],['Accounting','Rechnungswesen'],['Savings and payments','Sparen, Zahlungsverkehr'],['Lending','Kreditabteilung'],['Foreign department','Auslandsabteilung'],['Internal Audit','Revision'],['Personnel','Personal']];
+const DEPT=[['EDV office','EDV-Büro'],['Management Board','Direktorat'],['Accounting','Rechnungswesen'],['Savings and payments','Sparen, Zahlungsverkehr'],['Lending','Kreditabteilung'],['Foreign department','Auslandsabteilung'],['Internal Audit','Revision'],['Personnel','Personal']];
 // machine.conf describes the places in English, for the other pages too
 const WO=[['IBM\'s data centre','Rechenzentrum der IBM, gemietete Zeit'],['Machine room, second display for the operator','Maschinenraum, zweiter Bildschirm der Bedienung'],['Machine room, general output','Maschinenraum, allgemeine Ausgabe'],['Machine room, bank production','Maschinenraum, Produktion der Bank'],
 ['Machine room, program development','Maschinenraum, Programmentwicklung'],['Second local cluster controller, head office','für die Terminals der Hauptverwaltung'],['Counter printer','Schalterdrucker'],['Machine room, card reader','Maschinenraum'],['Machine room, card punch','Maschinenraum'],['Machine room','Maschinenraum'],['EDV office, systems programmer','EDV-Büro, Systemprogrammierer'],['EDV office, programmers','EDV-Büro, Programmierung'],['Director\'s office, for demonstrations','Büro des Direktors, für Vorführungen'],
@@ -71,7 +71,7 @@ const state=d=>d.since>at&&!d.live?'plan':d.busy?'use':d.live||d.addr==='-'&&las
 const brief=d=>!d.busy?'':d.kind==='terminals'?(/Kontoauskunft/.test(d.doing)?'Auskunft':/ als /.test(d.doing)?d.doing.split(' als ')[1]:'besetzt'):d.kind==='tapes'?d.doing.split(/[ ,]/)[1]:d.doing.split(' ')[0];
 const icon=(d,label,big)=>`<button class="d ${state(d)}${big?' big':''}" data-n="${d.name}" aria-label="${esc(d.name+', '+wo(d))}"><svg viewBox="0 0 48 48"><use href="#i-${ICON[d.type]||'unit'}"/></svg><span>${label??d.name}${brief(d)?`<em>${esc(brief(d))}</em>`:''}</span></button>`;
 const kids=n=>last.devices.filter(d=>d.parent===n),counter=d=>/^Counter (\d+|printer), /.test(d.where),dept=d=>d.kind!=='terminals'&&d.kind!=='hardcopy'?'':/^Head office, /.test(d.where)?d.where.slice(13):/^EDV/.test(d.where)?'EDV office':/^Director/.test(d.where)?'Management Board':'',site=d=>d.where.replace(/^[^,]*, /,'');
-function unit(u){return `<div class="unit${/^KANAL[04]$/.test(u.parent)?' stack':''}">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)&&!dept(d)))}</div>`}
+function unit(u){return `<div class="unit">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)&&!dept(d)))}</div>`}
 function row_(l){return `<div class="row" style="--k:${l.length===4?2:Math.min(3,l.length)||1}">${l.map(d=>icon(d)).join('')}</div>`}
 function branch(name,ctl,terms){return `<div class="branch"><b>${esc(name)}</b><div class="row">${ctl?icon(ctl):''}${terms.map(t=>icon(t,t.name)).join('')}</div></div>`}
 function draw(s){
@@ -82,9 +82,9 @@ function draw(s){
   $('facts').textContent=`${day(s.date)}. Die Anlage ist ${s.on?'eingeschaltet, ihre Uhr zeigt '+day(s.clock.slice(0,10))+', '+s.clock.slice(11)+' Uhr':'ausgeschaltet'}${s.on&&s.all?', geplante Geräte sind zur Probe eingeschaltet':''}. ${t.filter(d=>d.since<=at).length} von ${t.length} Terminals aufgestellt${chosen?' bis '+day(at):''}, ${t.filter(d=>d.user).length} besetzt.`;
   const cpu={name:'CPU',type:'CPU',addr:'',kind:'cpu',where:at<s.own?'IBM\'s data centre':'Machine room',since:'',what:'Zentraleinheit',live:s.on,busy:s.fast,doing:'fast',parent:''};
   by=Object.fromEntries(s.devices.map(d=>[d.name,d]));by.CPU=cpu;
-  const chans=kids('CPU').sort((a,b)=>(a.name==='KANAL4'?0:a.name==='KANAL1'?1:2)-(b.name==='KANAL4'?0:b.name==='KANAL1'?1:2));
+  const CH=['KANAL1','KANAL4','KANAL0'],chans=kids('CPU').sort((a,b)=>CH.indexOf(a.name)-CH.indexOf(b.name));
   const last_=u=>u.type==='3272'||u.type==='3705'?1:0;
-  const cols=chans.map(c=>`<div class="chan">${icon(c)}<div class="units">${kids(c.name).sort((a,b)=>last_(a)-last_(b)).map(unit).join('').replace(/(<div class="unit"><button[^>]*data-n="LOKAL1".*)$/,'<div class="pair">$1</div>')}</div></div>`).join('');
+  const cols=chans.map(c=>`<div class="chan">${icon(c)}<div class="units">${kids(c.name).sort((a,b)=>last_(a)-last_(b)).map(unit).join('').replace(/(<div class="unit"><button[^>]*data-n="LOKAL1".*)$/,'<div class="pair">$1</div>')}</div></div>`).map((h,i,l)=>i===1?'<div class="two">'+h:h+(i===l.length-1&&i?'</div>':'')).join('');
   const lines=s.devices.filter(d=>d.type==='Line').map(l=>`<div class="linerow">${icon(l)}${kids(l.name).map(c=>branch(site(c),c,kids(c.name))).join('')}</div>`).join('');
   const depts=DEPT.map(([k,t])=>branch(t,null,s.devices.filter(d=>dept(d)===k))).join('');
   const local=s.devices.filter(d=>counter(d)&&by[d.parent].parent.startsWith('KANAL'));
@@ -99,15 +99,19 @@ function wires(){
   const path=(n,d)=>`<path data-w="${n}" class="${by[n]&&state(by[n])==='plan'?'plan ':''}${lit.has(n)?'lit':''}" d="${d}"/>`;let h='';
   const zones=[...document.querySelectorAll('.zone')].map(box),gut=(zones[0].r+box(document.querySelector('.sites')).l)/2,c=box(el('CPU')),bus=c.b+7;
   for(const d of last.devices){const e=el(d.name);if(!e)continue;const b=box(e);
-    if(d.parent==='CPU')h+=path(d.name,`M${c.x} ${c.b}V${bus}H${b.x}V${b.t}`);
+    if(d.name==='KANAL0'){const x=zones[0].r-9;h+=path(d.name,`M${c.x} ${c.b}V${bus}H${x}V${b.y}H${b.r}`)}
+    else if(d.parent==='CPU')h+=path(d.name,`M${c.x} ${c.b}V${bus}H${b.x}V${b.t}`);
     else if(d.type==='Line'){const p=box(el(d.parent).parentNode);h+=path(d.name,`M${p.r} ${p.y}H${gut}V${b.y}H${b.l}`)}
     else if(by[d.parent].type==='Channel'){const p=box(el(d.parent)),u=box(e.parentNode),x=p.l+10;h+=path(d.name,`M${x} ${p.b}V${u.y}H${u.l}`)}
     else if(by[d.parent].type==='Line'){const p=box(el(d.parent)),u=box(e.closest('.branch'));h+=path(d.name,`M${p.r} ${p.y}H${u.l}`)}
   }
-  for(const [i,e] of [...document.querySelectorAll('.depts .branch')].entries())for(const c of new Set([...e.querySelectorAll('.d')].map(x=>by[x.dataset.n].parent))){
-    const ns=[...e.querySelectorAll('.d')].map(x=>x.dataset.n).filter(n=>by[n].parent===c),n=ns.find(n=>lit.has(n))||ns.find(n=>state(by[n])!=='plan')||ns[0],u=box(el(c).parentNode),b=box(e),k=c==='LOKAL1'?0:1,x=b.x+(k?6:-6);h+=path(n,`M${u.x} ${u.b}V${b.t-(k?5:10)}H${x}V${b.t}`)}
+  // both cables turn right between the boxes, so that they pass the heading and do not cross each other
+  const range=document.createRange();range.selectNodeContents(document.querySelector('.admin h2'));
+  const gapY=(zones[0].b+zones[1].t)/2,down=[box(range).r+9,box(el('DIREKTOR').closest('.branch')).x+16];
+  for(const e of document.querySelectorAll('.depts .branch'))for(const c of new Set([...e.querySelectorAll('.d')].map(x=>by[x.dataset.n].parent))){
+    const ns=[...e.querySelectorAll('.d')].map(x=>x.dataset.n).filter(n=>by[n].parent===c),n=ns.find(n=>lit.has(n))||ns.find(n=>state(by[n])!=='plan')||ns[0],u=box(el(c).parentNode),b=box(e),k=c==='LOKAL1'?0:1,x=b.x+(k?6:-6);h+=path(n,`M${u.x} ${u.b}V${gapY}H${Math.max(u.x,down[k])}V${b.t-(k?5:10)}H${x}V${b.t}`)}
   const l=document.querySelector('#local .branch'),t=last.devices.find(d=>counter(d)&&by[d.parent].type==='3272');
-  if(l&&t){const u=box(el(t.parent).parentNode),b=box(l),y=Math.min(zones[0].b-5,Math.max(u.b+8,b.y));h+=path(t.name,`M${u.x} ${u.b}V${y}H${gut+10}V${b.y}H${b.l}`)}
+  if(l&&t){const u=box(el(t.parent).parentNode),b=box(l);h+=path(t.name,`M${u.r} ${u.b-7}H${gut+9}V${b.y}H${b.l}`)}
   $('wires').innerHTML=h;for(const p of [...$('wires').querySelectorAll('.lit')])$('wires').append(p);
 }
 // what a click does: sit down at a free terminal, look at a printer's paper; other devices have nothing to do by hand

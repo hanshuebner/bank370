@@ -13,13 +13,15 @@ What we learned while getting the machine to run. For whoever works on it next.
 |---|---|
 | Reader, punch | 00C, 00D |
 | 1403 printer | 00E 00F 10E 10F 20E 20F 30E 30F |
-| 3277 terminal | 010-016 1C8-1CE 2C8-2CE 3C8-3CE |
+| 3277 terminal | 010-016 (see below) 1C8-1CE 2C8-2CE 3C8-3CE |
 | 3278 terminal, also used for 3277 | 0C0-0CF 1C0-1C6 |
 | 3284 printer | 1C7 1CF 2C7 2CF 3C7 3CF |
 | 3420 tape | 480-48F 580-58F |
 | 3350 disk | from 140, 240, 340, 440, 540; 6A0-6BF, 6F0, 700-71F |
 | 3330 disk | from 150, 250, 350, 630, 640 |
 
+- VM stops during its start, without a message, when a terminal at 010-016 is connected. `bankctl start` connects those afterwards (`attach` at the emulator,
+  `vary online` in VM). Tested on a copy in February 1974.
 - When a terminal seems to hang, look for `MORE...` in the corner and press Clear.
 - After a power cut VM says `NO WARM START DATA` and asks how to start. `bankctl start` answers
   CKPT, then FORCE, then COLD; the last one loses queued output. Still, always stop properly.
