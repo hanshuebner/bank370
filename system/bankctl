@@ -362,18 +362,65 @@ td,th{padding:.3rem 1rem .3rem 0;text-align:left;border-bottom:1px solid #ccc}.s
 font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeating-linear-gradient(#fff 0 60px,#e4f1e4 60px 120px);background-position:0 1rem}'''
 # Links are relative, so that the pages also work below a path behind a proxy.
 NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a> <a href="{0}forms">New forms</a></nav>'
-TYPES = {'2821': 'control unit', '3830': 'disk control', '3803': 'tape control', '3272': 'cluster controller', '3271': 'cluster controller', '3705': 'communications controller',
-         'Line': 'leased line', 'Channel': 'channel', '1403': 'line printer', '3277': 'display terminal', '3505': 'card reader', '3525': 'card punch', '3420': 'tape drive', '3330': 'disk drive, 100 MB', '3350': 'disk drive'}
+TYPES = {'2821': 'Steuereinheit', '3830': 'Plattensteuerung', '3803': 'Bandsteuerung', '3272': 'Bildschirmsteuerung', '3271': 'Bildschirmsteuerung', '3705': 'Datenfernverarbeitungssteuerung',
+         'Line': 'Standleitung', 'Channel': 'Kanal', '1403': 'Schnelldrucker', '3277': 'Bildschirmgerät', '3505': 'Kartenleser', '3525': 'Kartenstanzer', '3420': 'Bandeinheit', '3330': 'Plattenlaufwerk, 100 MB', '3350': 'Plattenlaufwerk'}
 def open_terminals(): return config(True)[0].get('web_terminals', '').split()
+def doings(dev):
+    """What every device is doing right now: (text in German for the page, busy). Terminals, cards and tapes tell it in the machine log; printers by their last job."""
+    out, person, tape_on, owner, deck = {}, {}, {}, {}, ''
+    for m in re.finditer(r'HHCTE009I Client \S+ connected to \S+ device 0:0(?P<on>\w{3})|HHCTE007I \S+ device (?:\d:)?0(?P<off>\w{3})\b'
+                         r'|GRAF (?P<g>\w{3}) (?P<what>LOGON  AS|LOGOFF AS|DIALED TO|DROP FROM|ATTACH TO|DETACHED|DISCONNECT|RECONNECT)\s+(?P<who>\w+)'
+                         r'|devinit (?P<t>\w{3}) (?P<vol>tapes/\w+|\*)|TAPE (?P<ta>\w{3}) (?P<how>ATTACH TO|DETACHED)\s*(?P<whom>\w*)|RDR  00C INPUT FOR (?P<rd>\w+)', log()):
+        if m['on']: person.setdefault(m['on'], '')
+        elif m['off']: person.pop(m['off'], None) if not person.get(m['off'], '').startswith('=') else None
+        elif m['g']:
+            g, w = m['g'], m['what'][:6].strip()
+            if w in ('LOGON', 'RECONN'): person[g] = m['who']
+            elif w == 'DIALED': person[g] = '>' + m['who']
+            elif w == 'ATTACH': person[g] = '=' + m['who']
+            elif w == 'DETACH': person.pop(g, None)
+            elif g in person: person[g] = ''
+        elif m['t']: tape_on[m['t'].lower()] = m['vol'].removeprefix('tapes/').strip('*')
+        elif m['ta']: owner[m['ta'].lower()] = m['whom'] if m['how'] == 'ATTACH TO' else ''
+        elif m['rd']: deck = m['rd']
+    now = time.time(); fresh = lambda f, s: f.exists() and now - f.stat().st_mtime < s
+    c = json.loads(CLOCK.read_text()) if CLOCK.exists() else {'speed': 1}
+    fast = c['speed'] > 1 and now - c['real'] < 60
+    for n, d in dev.items():
+        x = d['addr'].upper(); text, busy = '', False
+        if d['kind'] == 'terminals':
+            who = person.get(x)
+            if who is None: text = 'gesperrt, wartet auf das Schalterprogramm' if d['where'].startswith('Counter') else 'frei'
+            elif who[:1] in ('>', '='): text, busy = 'mit der Kontoauskunft verbunden' if who[1:] == 'SCHALTER' else 'verbunden mit ' + who[1:], True
+            else: text, busy = f'angemeldet als {who}' if who else 'besetzt, nicht angemeldet', True
+        elif d['kind'] == 'printers':
+            j = jobs(n); text = 'bereit'
+            if j:                                  # the emulator prints in no time; show it as long as a real 1403 needs at 1,100 lines a minute
+                f = PRINTS / n / f"{int(j[-1]['job']):05d}.txt"
+                if fresh(f, int(j[-1]['lines']) / 1100 * 60 + 5): text, busy = f"druckt Auftrag {j[-1]['job']}, {j[-1]['lines']} Zeilen", True
+        elif d['type'] == '3505':
+            f = max((WORK / 'cards').glob('deck*'), default=None); text = 'bereit, keine Karten'
+            if f and fresh(f, 60): text, busy = 'liest Karten' + (f' für {deck}' if deck else ''), True
+        elif d['type'] == '3525': text, busy = ('stanzt Karten', True) if fresh(WORK / f'cards/{n}.punched', 30) and (WORK / f'cards/{n}.punched').stat().st_size else ('bereit', False)
+        elif d['kind'] == 'tapes':
+            v = tape_on.get(d['addr'].lower(), ''); o = owner.get(d['addr'].lower(), '')
+            text, busy = (f'Band {v} ' + (f'aufgelegt, benutzt von {o}' if o else 'aufgelegt'), True) if v else ('kein Band aufgelegt', False)
+        elif d['kind'] == 'disks':
+            f = WORK / (f"disks/vm3350-{d['cls'][-1]}_1" if d['cls'].startswith('VM50-') else f"disks/{d['cls']}.{d['type']}")
+            text, busy = ('schreibt', True) if fresh(f, 8) else ('bereit' if f.exists() and f.stat().st_size > 5000 else 'bereit, noch leer', False)
+        out[n] = text, busy
+    return out, fast
+
 def state():
     """Everything the system page shows, as data."""
-    m, dev = config(True); today = sim_date(); on = alive(); used = in_use() if on else {}; up = powered_all()
+    m, dev = config(True); today = sim_date(); on = alive(); used = in_use() if on else {}; up = powered_all(); doing, fast = doings(dev) if on else ({}, False)
     out = []
     for n, d in dev.items():
         inst = d['since'] <= today
         live = on and d['addr'] != '-' and (inst or up)
-        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'web': live and n in open_terminals(), 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], '')})
-    return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
+        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'web': live and n in open_terminals(), 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], ''),
+                    'doing': doing.get(n, ('', False))[0] if live else '', 'busy': live and doing.get(n, ('', False))[1]})
+    return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, fast=fast, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
 
 class Web(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
