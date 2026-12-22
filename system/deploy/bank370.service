@@ -1,0 +1,18 @@
+# The emulated mainframe. Replace BANK_USER and BANK_DIR.
+[Unit]
+Description=Ebersbruecker Bank mainframe (VM/370 under Hercules)
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=BANK_USER
+WorkingDirectory=BANK_DIR
+ExecStart=BANK_DIR/system/bankctl start
+ExecStop=BANK_DIR/system/bankctl stop
+TimeoutStartSec=180
+TimeoutStopSec=60
+# Not PrivateTmp: bankctl run by hand finds the machine through tmux's socket in /tmp.
+
+[Install]
+WantedBy=multi-user.target

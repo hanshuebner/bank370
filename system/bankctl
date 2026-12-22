@@ -103,12 +103,26 @@ def generate():
                 if r.returncode: sys.exit(r.stdout + r.stderr)
             out.append(f"0{d['addr']} {d['type']} \"{pack}\"")
     (WORK / 'hercules.cnf').write_text('\n'.join(out) + '\n')
-    pr = [(d['addr'], d['cls']) for d in dev.values() if d['kind'] == 'printers']
-    lines = ['pause 1', 'ipl 141', 'pause 7', '/enable all', 'pause 1', '/start 00c', 'pause 1', '/start 00d'] + [x for a, c in pr for x in ('pause 1', f'/start {a} class {c}')]
-    (WORK / 'start.rc').write_text('\n'.join(lines) + '\n')
+    (WORK / 'start.rc').write_text('pause 1\nipl 141\n')
+
+def ipl():
+    """Wait for VM. After a power cut it asks how to start; try to keep the queued output first."""
+    n = 0
+    for answer in ('ckpt', 'force', 'cold', None):
+        for _ in range(160):
+            text = log(n)
+            if 'Initialization complete' in text: time.sleep(2); return True
+            if 'Enter input for console device' in text and 'Start ((' in text: break
+            if not alive(): return False
+            time.sleep(.25)
+        else: return False
+        if answer:
+            print(f'VM was not shut down properly. Recovering with {answer.upper()}' + (': queued print output and card decks are lost.' if answer == 'cold' else '.'))
+            n = LOG.stat().st_size; type_line('/' + answer)
+    return False
 
 def start(everything=False):
-    if alive(): sys.exit('The machine is already on.')
+    if alive(): print('The machine is already on.'); return
     WORK.mkdir(exist_ok=True)
     (WORK / 'all-devices').touch() if everything else (WORK / 'all-devices').unlink(missing_ok=True)
     if not BASE.exists(): sys.exit('Run ./system/bankctl setup first.')
@@ -126,8 +140,10 @@ def start(everything=False):
     (WORK / 'last-date').write_text(date)
     cmd = f'cd "{WORK}" && TZ=UTC HERCULES_RC=start.rc faketime -f "@{date} {clock}" hercules -f hercules.cnf > machine.log'
     subprocess.run(['tmux', 'new-session', '-d', '-s', SESSION, '-x', '132', '-y', '40', cmd], check=True)
-    if not wait_for('Initialization complete', 0, 40): sys.exit(f'VM/370 did not start; see {LOG}')
-    time.sleep(6)
+    if not ipl(): sys.exit(f'VM/370 did not start; see {LOG}. Switch off with ./system/bankctl stop')
+    _, dev = config()
+    for c in ['enable all', 'start 00c', 'start 00d'] + [f"start {d['addr']} class {d['cls']}" for d in dev.values() if d['kind'] == 'printers']:
+        n = LOG.stat().st_size; type_line('/' + c); wait_for('COMMAND COMPLETE' if c == 'enable all' else 'STARTED', n, 5)
     web_start()
     print(f"VM/370 is up. Date on the machine: {date}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
 
@@ -287,7 +303,8 @@ def show(name, n=None):
 STYLE = '''nav a{margin-right:1.5rem}body{font:15px/1.5 system-ui,sans-serif;margin:2rem;color:#222;background:#f4f4f1}a{color:#14532d}table{border-collapse:collapse;margin:0 0 2rem}
 td,th{padding:.3rem 1rem .3rem 0;text-align:left;border-bottom:1px solid #ccc}.sheet{background:#fff;padding:1rem 2rem;margin:0 0 1rem;border-inline:1px solid #ccc;overflow-x:auto;
 font:13px/20px "Courier New",monospace;white-space:pre;background-image:repeating-linear-gradient(#fff 0 60px,#e4f1e4 60px 120px);background-position:0 1rem}'''
-NAV = '<nav><a href="/">System</a> <a href="/prints">Print history</a></nav>'
+# Links are relative, so that the pages also work below a path behind a proxy.
+NAV = '<nav><a href="{0}./">System</a> <a href="{0}prints">Print history</a></nav>'
 TYPES = {'2821': 'control unit', '3830': 'disk control', '3803': 'tape control', '3272': 'cluster controller', '3271': 'cluster controller', '3705': 'communications controller',
          'Line': 'leased line', 'Channel': 'channel', '1403': 'line printer', '3277': 'display terminal', '3505': 'card reader', '3525': 'card punch', '3420': 'tape drive', '3330': 'disk drive, 100 MB', '3350': 'disk drive'}
 def state():
@@ -312,16 +329,19 @@ class Web(http.server.BaseHTTPRequestHandler):
         if part == ['prints']:
             body = '<h1>Print history</h1>'
             for n in names:
-                rows = ''.join(f"<tr><td><a href='/{n}/{j['job']}'>Job {j['job']}</a><td>{e(j['machine_date'])}<td>{j['pages']}<td>{j['lines']}" for j in reversed(jobs(n)))
+                rows = ''.join(f"<tr><td><a href='{n}/{j['job']}'>Job {j['job']}</a><td>{e(j['machine_date'])}<td>{j['pages']}<td>{j['lines']}" for j in reversed(jobs(n)))
                 body += f"<h2 id={n}>{n}</h2><p>{e(dev[n]['where'])} ({dev[n]['type']} at {dev[n]['addr']}, output class {dev[n]['cls']}, from {dev[n]['since']})</p>" + (f'<table><tr><th>Job<th>Date on the machine<th>Pages<th>Lines{rows}</table>' if rows else '<p>Nothing printed yet.</p>')
         elif len(part) == 2 and part[0] in names and part[1].isdigit() and (PRINTS / part[0] / f'{int(part[1]):05d}.txt').exists():
             body = f'<h1>{part[0]}, job {int(part[1])}</h1>' + ''.join(f'<div class=sheet>{e(s)}</div>' for s in paper(*part))
         else: self.send_error(404); return
-        self.reply(f'<!doctype html><meta charset=utf-8><title>Print history</title><style>{STYLE}</style>{NAV}{body}'.encode())
+        self.reply(f'<!doctype html><meta charset=utf-8><title>Print history</title><style>{STYLE}</style>{NAV.format("../" if len(part) == 2 else "")}{body}'.encode())
 
 def web():
-    m, _ = config(); http.server.ThreadingHTTPServer((m['listen'], int(m['web_port'])), Web).serve_forever()
+    m, _ = config(); http.server.ThreadingHTTPServer((m['web_listen'], int(m['web_port'])), Web).serve_forever()
 def web_start():
+    m, _ = config()
+    with socket.socket() as s:                     # already there, for example as a service of its own
+        if s.connect_ex(('127.0.0.1' if m['web_listen'] == '0.0.0.0' else m['web_listen'], int(m['web_port']))) == 0: return
     p = subprocess.Popen([sys.executable, __file__, 'web'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=open(WORK / 'web.log', 'w'))
     (WORK / 'web.pid').write_text(str(p.pid))
 

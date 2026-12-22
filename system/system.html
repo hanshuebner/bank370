@@ -19,7 +19,7 @@ ul.tree ul.leaves{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:0 0 0 0;
 .plan{border-style:dashed;opacity:.62}.dev.live.plan{opacity:1}a.box:hover{background:#eef5ee}
 code{background:#e4e7e1;padding:.1rem .3rem}
 </style>
-<nav><a href="/">System</a> <a href="/prints">Print history</a></nav>
+<nav><a href="./">System</a> <a href="prints">Print history</a></nav>
 <h1>Ebersbrücker Bank AG, computer system</h1>
 <p id="facts" aria-live="polite">Loading…</p>
 <div class="bar"><label>Show the system as of <select id="when"></select></label>
@@ -36,7 +36,7 @@ function box(d,at){
   const l2=ctl?`${/^\d/.test(d.type)?d.type+' ':''}${d.what}`:`${d.type} ${d.what}, ${d.addr}`;
   let l3=plan?'from '+day(d.since):d.user?'in use from '+esc(d.user):d.kind==='printers'?`class ${d.cls}, ${d.jobs} print job${d.jobs===1?'':'s'}`:d.kind==='disks'?'volume '+esc(d.cls):'';
   const inner=`<b>${d.name}</b><small>${esc(l2)}</small><small>${esc(d.where)}</small>${l3?`<small>${l3}</small>`:''}`;
-  return d.kind==='printers'?`<a class="${c}" href="/prints#${d.name}">${inner}</a>`:`<div class="${c}">${inner}</div>`;
+  return d.kind==='printers'?`<a class="${c}" href="prints#${d.name}">${inner}</a>`:`<div class="${c}">${inner}</div>`;
 }
 function branch(parent,s,at){
   const kids=s.devices.filter(d=>d.parent===parent),ctl=kids.filter(d=>d.kind==='controllers'),dev=kids.filter(d=>d.kind!=='controllers');
@@ -53,7 +53,7 @@ function draw(s){
   $('system').innerHTML=`<ul class="tree"><li><div class="cpu"><b>IBM System/370 Model 145</b><br>${at<s.own?'Rented time at IBM\'s data centre. Our own machine is planned for '+day(s.own)+'.':'Machine room, Marktplatz'}<br>VM/370</div>${branch('CPU',s,at)}</li></ul>`;
 }
 let last=null;
-async function load(){try{const x=await(await fetch('/state.json')).text();if(x!==old){old=x;last=JSON.parse(x);draw(last)}}catch{$('facts').textContent='The machine room does not answer. Start it with ./system/bankctl start';old=''}}
+async function load(){try{const x=await(await fetch('state.json')).text();if(x!==old){old=x;last=JSON.parse(x);draw(last)}}catch{$('facts').textContent='The machine room does not answer. Start it with ./system/bankctl start';old=''}}
 $('when').onchange=e=>{chosen=e.target.value;if(last)draw(last)};
 load();setInterval(load,3000);
 </script>

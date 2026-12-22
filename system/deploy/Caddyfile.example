@@ -1,0 +1,15 @@
+# On a name of its own:
+bank.example.org {
+	# The pages have no login. Make a hash with: caddy hash-password
+	# (Caddy before 2.8 calls this directive basicauth.)
+	basic_auth {
+		director HASH
+	}
+	reverse_proxy 127.0.0.1:8081
+}
+
+# Or below a path of an existing site. The redirect is needed:
+#	redir /bank /bank/
+#	handle_path /bank/* {
+#		reverse_proxy 127.0.0.1:8081
+#	}

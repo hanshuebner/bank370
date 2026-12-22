@@ -1,0 +1,14 @@
+# System page and print history. Runs whether or not the mainframe is on.
+[Unit]
+Description=Ebersbruecker Bank system page
+After=network.target
+Before=bank370.service
+
+[Service]
+User=BANK_USER
+WorkingDirectory=BANK_DIR
+ExecStart=BANK_DIR/system/bankctl web
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

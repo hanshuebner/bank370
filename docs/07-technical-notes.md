@@ -20,7 +20,8 @@ What we learned while getting the machine to run. For whoever works on it next.
 | 3330 disk | from 150, 250, 350, 630, 640 |
 
 - When a terminal seems to hang, look for `MORE...` in the corner and press Clear.
-- After a power cut VM may say `NO WARM START DATA`. Always use `bankctl stop`.
+- After a power cut VM says `NO WARM START DATA` and asks how to start. `bankctl start` answers
+  CKPT, then FORCE, then COLD; the last one loses queued output. Still, always stop properly.
 - `cp force USER` takes about ten seconds to finish.
 - Detach a tape in VM (`cp detach 181`) before taking it off the drive.
 

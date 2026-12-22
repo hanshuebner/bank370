@@ -12,6 +12,8 @@ cd sixties-bank
 ./system/bankctl start
 ```
 
+For a server with Ansible, systemd and Caddy, and all requirements, see [INSTALL.md](INSTALL.md).
+
 ## Use it
 
 | To | Do |
@@ -55,8 +57,8 @@ Then `./system/bankctl tape unmount BAND1` and
 write ring until its keep date has passed. What we keep and for how long is in
 [the storage plan](../docs/06-storage-and-backup.md).
 
-To use terminals from other computers set `listen = 0.0.0.0`. The traffic is not
-encrypted, the print history has no password, and the VM passwords are the well-known
+To use terminals from other computers set `listen = 0.0.0.0`, or better, use an SSH tunnel. The traffic is not
+encrypted, and the VM passwords are the well-known
 defaults, so do this only on a network you trust.
 
 ## Good to know
