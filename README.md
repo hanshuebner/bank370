@@ -1,4 +1,4 @@
-# sixties-bank
+# bank370
 
 A simulation of a West German regional retail bank that moves from paper ledgers to its
 first computer, an IBM mainframe running VM. The bank, its people and its

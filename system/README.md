@@ -6,8 +6,8 @@ An emulated IBM System/370 Model 145 running VM/370. Tested on Ubuntu 24.04 (x86
 
 ```
 sudo apt-get install hercules tmux skopeo jq faketime c3270 x3270
-git clone https://github.com/hanshuebner/sixties-bank
-cd sixties-bank
+git clone https://github.com/hanshuebner/bank370
+cd bank370
 ./system/bankctl setup      # once; downloads VM/370
 ./system/bankctl start
 ```

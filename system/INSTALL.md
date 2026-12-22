@@ -34,7 +34,7 @@ tried when Docker Hub refuses. Docker itself is not needed.
 |---|---|---|
 | 1. Packages | as above | |
 | 2. User | an ordinary user with a home directory | |
-| 3. Project | `git clone https://github.com/hanshuebner/sixties-bank` | see the warning below |
+| 3. Project | `git clone https://github.com/hanshuebner/bank370` | see the warning below |
 | 4. Download VM | `./system/bankctl setup` as that user | does nothing if `system/vm/work/machine/disks` exists |
 | 5. Services | `deploy/bank370.service` and `deploy/bank370-web.service`, with `BANK_USER` and `BANK_DIR` replaced | |
 | 6. Caddy | `deploy/Caddyfile.example` | |
