@@ -7,10 +7,10 @@ Facts for an automated installation, for example with Ansible. For daily use see
 
 | | |
 |---|---|
-| System | Linux on x86-64. Tested on Ubuntu 24.04 in a container. Other systems and ARM: not tested |
+| System | Linux on x86-64 or 64-bit ARM. Tested on Ubuntu 24.04 (x86-64, in a container) and Debian 13 (Raspberry Pi 5) |
 | Packages to run | `git python3 hercules tmux skopeo jq faketime tar ca-certificates` |
 | Packages for terminals | `c3270`, or `x3270` with a graphical desktop; only where somebody sits |
-| Hercules | Version 3.13, as packaged by Ubuntu. Hyperion 4 is not tested |
+| Hercules | Version 3.13, as packaged by Ubuntu and Debian. Hyperion 4 is not tested |
 | Python | 3.12 and 3.13 tested, standard library only |
 | Memory | About 20 MB for the emulator, plus Python; 512 MB free is plenty |
 | Processor | About a fifth of one core, even when idle |
@@ -78,6 +78,9 @@ git. Copy it while the machine is off. `./system/bankctl backup` makes such a co
 
 ## How far this was tested
 
-Tested: setup, start, stop and web pages as an ordinary user without a login; recovery after
+Tested on the Raspberry Pi 5: setup, the COBOL test, start, stop, web pages and recovery after
+the emulator was killed.
+
+Tested on Ubuntu: setup, start, stop and web pages as an ordinary user without a login; recovery after
 the emulator was killed; Caddy 2.6 with a login and below a path. The systemd units passed
 `systemd-analyze verify`, but have not run under a real systemd.
