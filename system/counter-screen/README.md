@@ -73,6 +73,7 @@ place (1-4 dialled, A-Q fixed; A = VORST1, B = RECHN1, C = RECHN2, D = SPAR1, E 
 The entries of 2 July are tests with other people's numbers.  Those of the visitor on 1 August are tests too.
 
 Who does nothing for five minutes is signed off (`ABMELDUNG PAUSE`).
+A terminal that is switched off and on again shows the sign-on form by itself; tried on 3 May 1976 at three head-office terminals, six times, with the visitor's number.
 
 `month-end.sh` erases the file that is a year old, first July 1973 on 1 August 1974. Still to do: the name of the terminal instead of the line; blocking a staff number after many wrong attempts.
 
