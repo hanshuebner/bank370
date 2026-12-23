@@ -267,11 +267,18 @@ def tape(a):
     c = catalogue(); TAPES.mkdir(parents=True, exist_ok=True)
     if a[:1] == ['new'] and len(a) == 2 and a[1].isdigit():
         for _ in range(int(a[1])):
-            v = f"B{1 + max([int(k[1:]) for k in c] or [0]):05d}"
+            v = f"B{1 + max([int(k[1:]) for k in c if k < 'B00100'] or [0]):05d}"
             r = run('hetinit', '-n', '-d', str(TAPES / f'{v}.het'))
             if r.returncode: sys.exit(r.stdout + r.stderr)
             c[v] = dict(zip(TAPE_HEAD, (v, '', 'scratch', '', 'Machine room')))
         save_catalogue(c); print(len(c), 'tapes in the library')
+    elif a[:1] == ['free'] and len(a) == 2:         # a tape that may be written on this day; five new ones are bought when there is none
+        dt.date.fromisoformat(a[1]); pick = lambda: next((k for k in sorted(c) if c[k]['contents'] == 'scratch'), None) or next((k for k in sorted(c) if ' copy of ' in c[k]['contents'] and c[k]['keep_until'] < a[1]), None)
+        if not pick():
+            for v in (f"B{n:05d}" for n in range(1 + max(int(k[1:]) for k in c if k < 'B00100'), 6 + max(int(k[1:]) for k in c if k < 'B00100'))):
+                run('hetinit', '-n', '-d', str(TAPES / f'{v}.het')); c[v] = dict(zip(TAPE_HEAD, (v, '', 'scratch', '', 'Machine room')))
+            save_catalogue(c)
+        v = pick(); c[v].update(contents='scratch', keep_until='', location='Machine room'); save_catalogue(c); print(v)
     elif a[:1] == ['mount'] and (len(a) == 3 or len(a) == 4 and a[3] == 'ring'):
         n, v, ring = a[1].upper(), a[2].upper(), len(a) == 4
         addr = drive(n)
@@ -289,7 +296,7 @@ def tape(a):
         c[v].update(contents=a[2], keep_until=a[3], location=a[4]); save_catalogue(c)
     elif not a:
         for t in c.values(): print(f"  {t['volume']}  {t['last_written'] or '-':10}  keep until {t['keep_until'] or '-':10}  {t['location']:18}{t['contents']}")
-    else: sys.exit('tape | tape new N | tape mount DRIVE VOLUME [ring] | tape unmount DRIVE | tape note VOLUME "CONTENTS" KEEP-UNTIL LOCATION')
+    else: sys.exit('tape | tape new N | tape free DATE | tape mount DRIVE VOLUME [ring] | tape unmount DRIVE | tape note VOLUME "CONTENTS" KEEP-UNTIL LOCATION')
 
 def in_use():
     """Terminal addresses with somebody sitting at them, from the machine log."""

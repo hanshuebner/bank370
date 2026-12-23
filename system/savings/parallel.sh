@@ -50,13 +50,8 @@ while IFS=, read -r d cards refused paper want <&3; do
   if [ "$d" != "$end" ]; then kind=; elif [ -n "$WEEKLY" ] || [ "$(date -d "$d" +%u)" = 5 ]; then kind='Friday copy'; what='* * a'; keep=35; fi
   if [ "$d" = "$LAST" ] && [[ "$d" > 1974-10 ]]; then kind='month-end copy'; what='* * a'; keep=396; fi
   if [ -n "$kind" ]; then dumps=(); IFS=';' read -ra W <<< "$what"; for x in "${W[@]}"; do dumps+=("tape dump $x"); done
-    volume=$(python3 - "$d" <<'PY'
-import csv, sys
-rows = list(csv.DictReader(open('sim/tapes/catalogue.csv', encoding='utf-8')))
-print(next((r['volume'] for r in rows if r['contents'] == 'scratch'), None) or next(r['volume'] for r in rows if ' copy of ' in r['contents'] and r['keep_until'] < sys.argv[1]))
-PY
-)
-    grep -q "^$volume,.*Machine room" sim/tapes/catalogue.csv || $B tape note "$volume" 'scratch' "$(date -d "$d - 1 day" +%F)" 'Machine room'; $B tape mount BAND1 "$volume" ring && $B console '/attach 480 to sparen as 181' > /dev/null; sleep 1.5
+    volume=$($B tape free "$d"); [ -n "$volume" ] || { echo "$d: no tape"; exit 1; }
+    $B tape mount BAND1 "$volume" ring || exit 1; $B console '/attach 480 to sparen as 181' > /dev/null; sleep 1.5
     cms 'tape rew' "${dumps[@]}" 'tape wtm 2' 'tape rew' 'tape load sparalt daten c' 'compare sparalt daten a sparalt daten c' 'tape rew' 'cp detach 181' > "$P/$d.tape" || exit 1
     grep -q 'COMPARING' "$P/$d.tape" && ! grep -qi 'DMS[A-Z]*[0-9]*[ES]\|do not compare\|not found' "$P/$d.tape" || { cat "$P/$d.tape"; exit 1; }
     $B tape unmount BAND1 > /dev/null; $B tape note "$volume" "Savings accounts, $kind of $d" "$(date -d "$d + $keep days" +%F)" "Bahnhofstraße vault"
