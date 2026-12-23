@@ -64,6 +64,8 @@ After a cancelled job the initiator does not come back by itself: `mvsdown.sh`, 
 ## Still missing
 The keyed file for the screen, correction of the system's year.
 - `giroausz` checks every statement of a private customer (old balance and items give the new balance) and ends with RC 16 if one is wrong. The largest day of the waiting lines (`GIRO.WARTEN`) is the last evening of the month.
+- Tapes: `save.sh` writes accounts, waiting lines and standing orders to a tape of the library, reads it back and compares; `save.sh check VOLUME` restores the accounts and compares them with the books. `TAPES=1 parallel.sh` does it every week.
+- `handover.sh` leaves the balances in the reader of SCHALTER; `system/month-end.sh` enters them there when they wait (from October 1975 every month).
 - A test of a closing includes the evening after it: only then the statements show whether the settlement has arrived.
 - `parallel.sh` starts the guest again by itself when an evening was not made valid, at most twice a week, and goes on with that evening.
 - On the evening an account is closed, its last orders are marked as promised by the branch: the rest is paid out before ordinary orders.

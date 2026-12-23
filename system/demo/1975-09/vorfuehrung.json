@@ -1,0 +1,95 @@
+{
+ "titel": "Die ersten Programme für die Darlehen",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. September 1975: die ersten Programme für die Darlehen, mit einem Fehler, den sie an den Tag gebracht haben. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Zuerst der Fehler. Beim Entwurf der neuen Datei fiel auf, dass Kunden mit zwei Girokonten ihre Rate zweimal bezahlt haben, seit Januar 1974. Das Geld ist zurückgezahlt:",
+   "tippe": "type doppelt bericht"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Jetzt die neuen Programme, mit allen Darlehen einer Geschäftsstelle. Das erste lädt die Darlehen, das zweite rechnet die Raten für August und schreibt die Aufträge für die Girokonten:",
+   "tippe": "raten"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^DARLEHENSNUMMER, ODER ENDE",
+   "sagt": "Alte Restschuld weniger Raten gibt die neue Restschuld, ohne Differenz. Nun die Auskunft zu einem einzelnen Darlehen:",
+   "tippe": "darlehen"
+  },
+  {
+   "vor": "^DARLEHENSNUMMER, ODER ENDE",
+   "bis": "^DARLEHENSNUMMER, ODER ENDE",
+   "sagt": "Ein Privatdarlehen. Die Auskunft nennt das eine Konto, von dem die Rate kommt, und den Monat der letzten Rate.",
+   "tippe": "10534598",
+   "leer": true
+  },
+  {
+   "vor": "^DARLEHENSNUMMER, ODER ENDE",
+   "bis": "^DARLEHENSNUMMER, ODER ENDE",
+   "sagt": "Ein Firmenkredit.",
+   "tippe": "10019375",
+   "leer": true
+  },
+  {
+   "vor": "^DARLEHENSNUMMER, ODER ENDE",
+   "bis": "^DARLEHENSNUMMER, ODER ENDE",
+   "sagt": "Ein Kunde ohne Girokonto bei uns, er zahlt am Schalter. Sie können auch selbst eine Nummer eintippen, zum Beispiel die Hypothek 10010769.",
+   "tippe": "10486941",
+   "leer": true
+  },
+  {
+   "vor": "^DARLEHENSNUMMER, ODER ENDE",
+   "bis": "^Ready",
+   "sagt": "Das genügt.",
+   "tippe": "ende"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Bis Mai 1976 sollen alle 17.500 Darlehen auf der Maschine sein. Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. November."
+}

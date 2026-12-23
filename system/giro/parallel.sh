@@ -1,6 +1,6 @@
 #!/bin/bash
 # The current accounts side by side with the paper, under OS/360: parallel.sh DIRECTORY [FIRST-WEEK]. DIRECTORY comes from evenings.py. Needs the guest up
-# (system/mvt/guest/mvsup.sh, warm.sh). DRUCK=N prints statements after week N. Week by week: a tape with orders and changes, load, one job per evening, every figure against the plan; at the end every account.
+# (system/mvt/guest/mvsup.sh, warm.sh). DRUCK=N prints statements after week N. TAPES=1 writes a tape after every week (save.sh). Week by week: a tape with orders and changes, load, one job per evening, every figure against the plan; at the end every account.
 # When a week does not get through (the initiator of OS/360 may end), the guest is started again, at most twice a week, and goes on with the first evening that is not valid.
 cd "$(dirname "$0")/../.." || exit 1; D=$1; W=${2:-1}; B=./system/bankctl; G_=system/mvt/guest; export S=${S:-$PWD/system/work/mvt-run}; mkdir -p $S; A=system/work/tapes/giro.aws; READY=
 again() { grep -h 'S804\|ABEND\|DUPLICATE\|RC=00[01][1-9]' $w/console | sort -u | tail -3; echo "guest started again, week $W goes on with evening $1"; bash $G_/mvsdown.sh > /dev/null 2>&1; bash $G_/mvsup.sh > $S/up.out 2>&1; bash $G_/warm.sh cold > $S/up2.out 2>&1; READY=; }
@@ -16,4 +16,6 @@ while [ -d "$D/w$W" ]; do w=$D/w$W; files=$(python3 -c "import sys; sys.path.ins
     submit $J; first=$(python3 system/giro/week_check.py $w first); grep -q "IEF280E K 580,GIROEI,WLAD" $w/console && loaded=1
     [ "$first" = 0 ] && break
     [ $try = 3 ] || again $first; done
-  python3 system/giro/week_check.py $w || exit 1; W=$((W + 1)); done
+  python3 system/giro/week_check.py $w || exit 1
+  if [ -n "$TAPES" ]; then d=$(grep ^evening $w/plan | tail -1 | cut -d' ' -f3); if [ -f $w/soll ]; then bash system/giro/save.sh $d 396 'month-end copy'; else bash system/giro/save.sh $d 35 'Friday copy'; fi || exit 1; fi
+  W=$((W + 1)); done

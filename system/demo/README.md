@@ -117,3 +117,8 @@ To prepare it: `extract.py LISTING > auszuege.txt`, `python3 system/demo/1975-05
 Totals of the second quarter beside the first one by hand, and single settlements of 30 June as OS/360 printed them (job `qabr`).
 Commands: `type quartal bericht`, `abrech` (try `10019200`, `10000607`, `10015515`; end with `ende`), `cp logoff`.
 To prepare it: `extract.py LISTING > auszuege.txt`, `python3 system/demo/1975-07/deck.py > DECK`, read it on CMSUSER, `cobol abfrag`.
+
+# The first programs for the loans, 1 September 1975 (`1975-09/`)
+
+All loans of one branch: loaded, the instalments of August, inquiry for one loan; before that the instalments charged twice. The programs are those of `system/darlehen/`, run under CMS.
+To prepare it: `python3 system/demo/1975-09/deck.py > DECK` (needs the closed month August), read it on CMSUSER, `cobol darlneu`, `cobol darlrate`, `cobol darlausk`, `cobol girodat`.

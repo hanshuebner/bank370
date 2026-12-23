@@ -8,7 +8,7 @@ OLD=$(python3 -c "import json,datetime as d; x=d.date.fromisoformat(json.load(op
 pw(){ awk -v k="$1" '$1==k{print $2}' system/work/vm-passwords; }
 key(){ tmux send-keys -t $T "$@"; }; shows(){ tmux capture-pane -p -t $T | grep -q "$1"; }
 free(){ for i in $(seq 240); do $B status | grep -q "in use" || return 0; sleep 5; done; echo "Somebody is still at a terminal."; exit 1; }
-deck(){ $B console "/purge $(echo $2 | tr A-Z a-z) rdr all" >/dev/null; $B read "$1" "$2" | sed -n "s/.*INPUT FOR $2 *FILE *= *0*\([0-9]*\).*/\1/p"; }
+deck(){ [ -n "$H" ] || $B console "/purge $(echo $2 | tr A-Z a-z) rdr all" >/dev/null; $B read "$1" "$2" | sed -n "s/.*INPUT FOR $2 *FILE *= *0*\([0-9]*\).*/\1/p"; }
 await(){ for i in $(seq 10); do shows 'CP READ' && return; key Enter; sleep 1; done; echo "No terminal"; exit 1; }
 cms(){ for c in "$@"; do key C-c; sleep .3; key -l "$c"; key Enter
   for i in $(seq 200); do sleep .25; shows 'MORE\.\.\.\|HOLDING' && { key C-c; sleep .3; continue; }
@@ -23,7 +23,10 @@ free; tmux kill-session -t $T 2>/dev/null; tmux new-session -d -s $T -x 90 -y 30
 load(){ # USER DECK COMMAND...: its program stands still while the new files come in
   local U=$1 u=$(echo $1 | tr A-Z a-z); $B console "/force $u" > /dev/null; N=$(deck "$2" $U); [ -n "$N" ] || { echo "The deck did not arrive."; exit 1; }; shift 2
   key "logon $u $(pw $U) noipl" Enter; sleep 1.5; key 'ipl cms' Enter; sleep 1.5; key 'access (noprof' Enter; sleep 1.2; cms "cp order rdr $N" 'readcard *' "$@"; }
-load SCHALTER "$D/counter" "bericht $OLD"; shows 'BERICHTE FERTIG' && echo "Reports for the departments made."; off; await
+# balances of the current accounts from OS/360 (system/giro/handover.sh), when they wait in SCHALTER's reader; from October 1975 every month
+H=$($B console '/query rdr schalter all' | sed -n 's/.*MVS  *\([0-9]\{4\}\) .*PUN.*/\1/p' | tail -1); R=("bericht $OLD")
+if [ -n "$H" ]; then for x in cobol exec; do echo ":READ SALDEN ${x^^} A1"; cat system/counter-screen/salden.$x; done >> "$D/counter"; R=('cobol salden' "cp order rdr $H" 'readcard *' "salden $OLD"); fi
+load SCHALTER "$D/counter" "${R[@]}"; [ -n "$H" ] && tmux capture-pane -p -t $T | grep 'SALDEN\|KARTE\|\*\*\*'; H=; shows 'BERICHTE FERTIG' && echo "Reports for the departments made."; off; await
 load VERWALT "$D/admin"; off; await
 key "logon maint $(pw MAINT)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
 cms "cp autolog schalter $(pw SCHALTER)" 'cp query schalter'; shows 'SCHALTER - DSC' && echo "Counter screen loaded and running."

@@ -239,4 +239,36 @@ def qausk(d=None):
 //STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
 //KARTEN   DD SYSOUT=B,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
 """)
+SAVED = (GEN(0), 120, 6000), ('GIRO.SAMMEL(0)', 80, 6400), ('GIRO.DAUER', 80, 6400)
+def cards(volume, n, l, b): return f"UNIT=581,\n//             VOL=(,RETAIN,SER={volume}),LABEL=({n},NL),\n//             {FB(l, b)}"
+def qsich(volume):
+    """The accounts, the waiting lines of the private customers and the standing orders to tape 581, then the tape read back and compared with the disk (save.sh)."""
+    text = ''
+    for i, (dsn, l, b) in enumerate(SAVED, 1): text += f"""//AUF{i}     EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN={dsn},DISP=SHR
+//SYSUT2   DD DISP=(NEW,PASS),{cards(volume, i, l, b)}
+"""
+    for i, (dsn, l, b) in enumerate(SAVED, 1): text += f"""//VERGL{i}   EXEC PGM=IEBCOMPR,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD DSN={dsn},DISP=SHR
+//SYSUT2   DD DISP=(OLD,PASS),{cards(volume, i, l, b)}
+//SYSIN    DD *
+ COMPARE TYPORG=PS
+/*
+"""
+    return mvt.job('QSICH', text)
+def qhol(volume):
+    """Restore test: the accounts from the tape into a data set of their own, compared with the balances expected (GIRO.SOLL)."""
+    return mvt.job('QHOL', mvt.weg('GIRO.STAMPROB') + f"""//HOLEN    EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DISP=(OLD,PASS),{cards(volume, 1, 120, 6000)}
+//SYSUT2   DD {new('GIRO.STAMPROB', 25, 120, 6000).replace('BANK03', 'WORK02')}
+//PRUEFEN  EXEC PGM=GIROPRUF,COND=(0,NE)
+{LIB}//STAMALT  DD DSN=GIRO.STAMPROB,DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//SOLL     DD DSN=GIRO.SOLL,DISP=SHR
+""")
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))
