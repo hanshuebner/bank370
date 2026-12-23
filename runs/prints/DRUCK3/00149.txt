@@ -1,0 +1,2834 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/30/75 *** 18:20:22 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/30/75 18:19:37                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0456                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          2550                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/30/75 *** 18:20:22 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/30/75 18:19:37                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0456                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          2550                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XX        XX  XX             XXXXXXXXXX   XXXXXXXXX
+          XX        XX  XX            XXXXXXXXXXXX  XXXXXXXXXX
+          XX        XX  XX            XX        XX  XX       XX
+          XX        XX  XX            XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX
+          XX        XX  XX            XXXXXXXXXXXX  XX        XX
+          XX   XX   XX  XX            XXXXXXXXXXXX  XX        XX
+          XX  XXXX  XX  XX            XX        XX  XX        XX
+          XX XX  XX XX  XX            XX        XX  XX        XX
+          XXXX    XXXX  XX            XX        XX  XX       XX
+          XXX      XXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XX        XX  XXXXXXXXX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                               XX   XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                           XX                 XX                                            XX        XX
+                                         XX                   XX                                            XX        XX
+                                       XX           XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.16.07 JOB   29 -- WLAD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.16.07 JOB   29 IEF281I 581   NOW OFFLINE
+ 21.16.07 JOB   29 STEP: WLAD     WEG               ET=00.00.00 RC=0000
+ 21.16.07 JOB   29 IEF234E R 580,,WLAD
+ 21.16.07 JOB   29 IEF233A M 580,GIROEI,,WLAD,L1
+ 21.16.08 JOB   29 STEP: WLAD     L1                ET=00.00.00 RC=0000
+ 21.16.08 JOB   29 STEP: WLAD     L2                ET=00.00.00 RC=0000
+ 21.16.08 JOB   29 STEP: WLAD     L3                ET=00.00.00 RC=0000
+ 21.16.08 JOB   29 STEP: WLAD     L4                ET=00.00.00 RC=0000
+ 21.16.09 JOB   29 STEP: WLAD     L5                ET=00.00.00 RC=0000
+ 21.16.09 JOB   29 IEF280E K 580,GIROEI,WLAD,L5,SYS35272.T210958.RV000.WLAD.R0000864
+$21.16.09 JOB   29 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       66 CARDS READ
+
+
+
+      309 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.03 MINUTES EXECUTION TIME
+//WLAD     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   29
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=GIRO.AUFTR1,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D1       DD DSN=GIRO.AEND1,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D2       DD DSN=GIRO.AUFTR2,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D3       DD DSN=GIRO.AEND2,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D4       DD DSN=GIRO.AUFTR3,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D5       DD DSN=GIRO.AEND3,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D6       DD DSN=GIRO.AUFTR4,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D7       DD DSN=GIRO.AEND4,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D8       DD DSN=GIRO.AUFTR5,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D9       DD DSN=GIRO.AEND5,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D10       DD DSN=GIRO.SOLL,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR WLAD     WEG
+IEF237I 155   ALLOCATED TO D0
+IEF237I 155   ALLOCATED TO D1
+IEF237I 155   ALLOCATED TO D2
+IEF237I 155   ALLOCATED TO D3
+IEF237I 155   ALLOCATED TO D4
+IEF237I 155   ALLOCATED TO D5
+IEF237I 155   ALLOCATED TO D6
+IEF237I 155   ALLOCATED TO D7
+IEF237I 155   ALLOCATED TO D8
+IEF237I 155   ALLOCATED TO D9
+IEF237I 155   ALLOCATED TO D10
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.AUFTR1                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR1                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND1                                   UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND1                                   DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR2                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR2                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND2                                   UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND2                                   DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR3                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR3                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND3                                   UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND3                                   DELETEDIEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR4                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR4                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND4                                   UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND4                                   DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR5                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUFTR5                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND5                                   UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AEND5                                   DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.SOLL                                    UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.SOLL                                    DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /WEG     / START 35272.2116
+IEF374I STEP /WEG     / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:16:07.42   ALLOC START    21:16:07.42   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:16:07.49   PGM START TIME 21:16:07.44   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.07   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0155 ------------ 0       0155 ------------ 0       0155 ------------ 0       0155 ------------ 0       0155 ------------ 0    *
+*   0155 ------------ 0       0155 ------------ 0       0155 ------------ 0       0155 ------------ 0       0155 ------------ 0    *
+*   0155 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//L1       EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=GIRO.AUFTR1,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=(1,NL),
+//             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)
+IEF236I ALLOC. FOR WLAD     L1
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 580   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.AUFTR1                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000864         PASSED
+IEF285I   VOL SER NOS= GIROEI.
+IEF373I STEP /L1      / START 35272.2116
+IEF374I STEP /L1      / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:16:07.49   ALLOC START    21:16:07.50   MAIN REGION ----- 512K                          **   STEP NAME L1         STEP END TIME  21:16:08.38   PGM START TIME 21:16:07.51   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.89   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ---------- 269       0580 ---------- 216                                                        *
+************************************************************************************************************************************
+
+//L2       EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=GIRO.AEND1,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=(2,NL),
+//             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)
+IEF236I ALLOC. FOR WLAD     L2
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 580   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.AEND1                                   CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000866         PASSED
+IEF285I   VOL SER NOS= GIROEI.
+IEF373I STEP /L2      / START 35272.2116
+IEF374I STEP /L2      / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 21:16:08.38   ALLOC START    21:16:08.39   MAIN REGION ----- 512K                          *
+*   STEP NAME L2         STEP END TIME  21:16:08.44   PGM START TIME 21:16:08.40   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.06   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0580 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//L3       EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=GIRO.AUFTR2,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=(3,NL),
+//             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)
+IEF236I ALLOC. FOR WLAD     L3
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 580   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.AUFTR2                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000868         PASSED
+IEF285I   VOL SER NOS= GIROEI.
+IEF373I STEP /L3      / START 35272.2116
+IEF374I STEP /L3      / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 21:16:08.44   ALLOC START    21:16:08.45   MAIN REGION ----- 512K                          *
+*   STEP NAME L3         STEP END TIME  21:16:08.80   PGM START TIME 21:16:08.46   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.36   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ---------- 734       0580 ---------- 588                                                        *
+************************************************************************************************************************************
+
+//L4       EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=GIRO.AEND2,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=(4,NL),
+//             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)
+IEF236I ALLOC. FOR WLAD     L4
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 580   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.AEND2                                   CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000870         PASSED
+IEF285I   VOL SER NOS= GIROEI.
+IEF373I STEP /L4      / START 35272.2116
+IEF374I STEP /L4      / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  005        STEP INIT TIME 21:16:08.81   ALLOC START    21:16:08.81   MAIN REGION ----- 512K                          *
+*   STEP NAME L4         STEP END TIME  21:16:08.87   PGM START TIME 21:16:08.84   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.06   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0580 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//L5       EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=GIRO.SOLL,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(20,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=(5,NL),
+//             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)
+//
+IEF236I ALLOC. FOR WLAD     L5
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 580   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.SOLL                                    CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000872         PASSEDIEF285I   VOL SER NOS= GIROEI.
+IEF373I STEP /L5      / START 35272.2116
+IEF374I STEP /L5      / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  006        STEP INIT TIME 21:16:08.87   ALLOC START    21:16:08.88   MAIN REGION ----- 512K                          *
+*   STEP NAME L5         STEP END TIME  21:16:09.16   PGM START TIME 21:16:08.89   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.29   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ---------- 533       0580 ---------- 427                                                        *
+************************************************************************************************************************************
+
+IEF280E K 580,GIROEI,WLAD,L5,SYS35272.T210958.RV000.WLAD.R0000864
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000864         KEPT
+IEF285I   VOL SER NOS= GIROEI.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000866         KEPT
+IEF285I   VOL SER NOS= GIROEI.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000868         KEPT
+IEF285I   VOL SER NOS= GIROEI.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000870         KEPT
+IEF285I   VOL SER NOS= GIROEI.
+IEF285I   SYS35272.T210958.RV000.WLAD.R0000872         KEPT
+IEF285I   VOL SER NOS= GIROEI.
+IEF375I  JOB /WLAD    / START 35272.2116
+IEF376I  JOB /WLAD    / STOP  35272.2116 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  WLAD       JOB READ TIME 21:16:07.38   JOB READ DATE 2035.272 2035/09/29 SATURDAY    JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:16:07.42   JOB INIT DATE 1935.272 1935/09/29 SUNDAY      JOB ELAPSED TIME  00:00:01.75   *
+*   JOB ID    JOB00029   JOB END TIME  21:16:09.17   JOB END DATE  2035.272 2035/09/29 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EODDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EODDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EODDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EODDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX  XX             XXXXXXXXXX   XXXXXXXXX
+          XX        XX  XX            XXXXXXXXXXXX  XXXXXXXXXX
+          XX        XX  XX            XX        XX  XX       XX
+          XX        XX  XX            XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX
+          XX        XX  XX            XXXXXXXXXXXX  XX        XX
+          XX   XX   XX  XX            XXXXXXXXXXXX  XX        XX
+          XX  XXXX  XX  XX            XX        XX  XX        XX
+          XX XX  XX XX  XX            XX        XX  XX        XX
+          XXXX    XXXX  XX            XX        XX  XX       XX
+          XXX      XXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XX        XX  XXXXXXXXX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                               XX   XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                           XX                 XX                                            XX        XX
+                                         XX                   XX                                            XX        XX
+                                       XX           XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   29.....9.16.09 PM 29 SEP 35....ROOM     ....WLAD    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX    XXXXXXXXXX        XX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX      XXX
+          XX        XX       XX       XX        XX  XX        XX     XXXX
+          XX        XX       XX       XX        XX  XX                 XX
+          XX        XX       XX       XX        XX  XX                 XX
+          XX        XX       XX       XXXXXXXXXXXX  XX                 XX
+          XX        XX       XX       XXXXXXXXXXXX  XX     XXXXX       XX
+          XX    XX  XX       XX       XX        XX  XX     XXXXX       XX
+          XX     XX XX       XX       XX        XX  XX        XX       XX
+          XX      XXXX       XX       XX        XX  XX        XX       XX
+          XXXXXXXXXXX        XX       XX        XX  XXXXXXXXXXXX   XXXXXXXXXX
+           XXXXXXXX XX       XX       XX        XX   XXXXXXXXXX    XXXXXXXXXX
+
+
+
+                                       XXXXXXXXXX     XXXXXXXX                                               XXXXXXXXXX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                             XXXX   XX        XX                                            XXXXXXXXXXXX
+                                             XXXX   XX        XX                                            XXXXXXXXXXXX
+                                                XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                      XX        XX  XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+                                       XXXXXXXXXX     XXXXXXXX                                              XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.16.10 JOB   30 -- QTAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.16.10 JOB   30 STEP: QTAG1    SORTFREI          ET=00.00.00 RC=0000
+ 21.16.10 JOB   30 STEP: QTAG1    WEG               ET=00.00.00 RC=0000
+ 21.16.11 JOB   30 STEP: QTAG1    AENDERN           ET=00.00.00 RC=0000
+ 21.16.11 JOB   30 STEP: QTAG1    DAUER             ET=00.00.00 RC=0000
+ 21.16.11 JOB   30 STEP: QTAG1    TEILEN            ET=00.00.00 RC=0000
+ 21.16.12 JOB   30 STEP: QTAG1    SORT1             ET=00.00.00 RC=0000
+ 21.16.12 JOB   30 STEP: QTAG1    DISPO             ET=00.00.00 RC=0000
+ 21.16.13 JOB   30 STEP: QTAG1    SORT2             ET=00.00.00 RC=0000
+ 21.16.14 JOB   30 STEP: QTAG1    BUCHEN            ET=00.00.01 RC=0000
+ 21.16.15 JOB   30 STEP: QTAG1    SORT4             ET=00.00.00 RC=0000
+ 21.16.17 JOB   30 STEP: QTAG1    PRIVAT            ET=00.00.01 RC=0000
+ 21.16.17 JOB   30 STEP: QTAG1    SICH1             ET=00.00.00 RC=0000
+ 21.16.19 JOB   30 STEP: QTAG1    SICH2             ET=00.00.01 RC=0000
+$21.16.19 JOB   30 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      185 CARDS READ
+
+
+
+      751 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.14 MINUTES EXECUTION TIME
+//QTAG1    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   30
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//SORTFREI EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=2314,VOL=SER=SORTA0,DISP=OLD
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG1    SORTFREI
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 130   ALLOCATED TO DD1
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000874        KEPT
+IEF285I   VOL SER NOS= SORTA0.
+IEF373I STEP /SORTFREI/ START 35272.2116
+IEF374I STEP /SORTFREI/ STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:16:10.56   ALLOC START    21:16:10.57   MAIN REGION ----- 512K                          *
+*   STEP NAME SORTFREI   STEP END TIME  21:16:10.64   PGM START TIME 21:16:10.58   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.08   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEHPROGM   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 8       0130 ---------- 251       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=GIRO.DAUF,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D1       DD DSN=GIRO.TEIL,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D2       DD DSN=GIRO.TEILS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D3       DD DSN=GIRO.BUCH,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D4       DD DSN=GIRO.BUCHS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D5       DD DSN=GIRO.OFFEN,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D6       DD DSN=GIRO.AUSZUG,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D7       DD DSN=GIRO.AUSZUGS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D8       DD DSN=GIRO.SAMHEUT,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D9       DD DSN=GIRO.DIVERSE,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D10       DD DSN=GIRO.SAMS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D11       DD DSN=GIRO.PRIVAT,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D12       DD DSN=GIRO.WARTEN,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D13       DD DSN=GIRO.ABSAM,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D14       DD DSN=GIRO.ABSAMS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D15       DD DSN=GIRO.WARTEN2,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))//D16       DD DSN=GIRO.STAMA,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D17       DD DSN=GIRO.STAMB,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D18       DD DSN=GIRO.STAMC,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR QTAG1    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF237I 157   ALLOCATED TO D1
+IEF237I 157   ALLOCATED TO D2
+IEF237I 158   ALLOCATED TO D3
+IEF237I 157   ALLOCATED TO D4
+IEF237I 157   ALLOCATED TO D5
+IEF237I 155   ALLOCATED TO D6
+IEF237I 159   ALLOCATED TO D7
+IEF237I 157   ALLOCATED TO D8
+IEF237I 157   ALLOCATED TO D9
+IEF237I 158   ALLOCATED TO D10
+IEF237I 155   ALLOCATED TO D11
+IEF237I 157   ALLOCATED TO D12
+IEF237I 159   ALLOCATED TO D13
+IEF237I 157   ALLOCATED TO D14
+IEF237I 158   ALLOCATED TO D15
+IEF237I 157   ALLOCATED TO D16
+IEF237I 157   ALLOCATED TO D17
+IEF237I 159   ALLOCATED TO D18
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.DAUF                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DAUF                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEIL                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCH                                    DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.BUCHS                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCHS                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.OFFEN                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.OFFEN                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.AUSZUG                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUSZUG                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUSZUGS                                 DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.SAMHEUT                                 DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DIVERSE                                 UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DIVERSE                                 DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMS                                    DELETED
+IEF285I   VOL SER NOS= PERMA0.IEF285I   GIRO.PRIVAT                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.PRIVAT                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.WARTEN                                  UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN                                  DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABSAM                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.ABSAMS                                  DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN2                                 DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.STAMA                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMA                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMB                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMB                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMC                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /WEG     / START 35272.2116
+IEF374I STEP /WEG     / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:16:10.64   ALLOC START    21:16:10.64   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:16:10.77   PGM START TIME 21:16:10.70   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.13   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0157 ------------ 0       0157 ------------ 0       0157 ------------ 0       0158 ------------ 0       0157 ------------ 0    *
+*   0157 ------------ 0       0155 ------------ 0       0159 ------------ 0       0157 ------------ 0       0157 ------------ 0    *
+*   0158 ------------ 0       0155 ------------ 0       0157 ------------ 0       0159 ------------ 0       0157 ------------ 0    *
+*   0158 ------------ 0       0157 ------------ 0       0157 ------------ 0       0159 ------------ 0                              *
+************************************************************************************************************************************
+
+//AENDERN  EXEC PGM=GIROAEND
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMM(0),DISP=SHR
+//STAMNEU  DD DSN=GIRO.STAMA,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//KARTEN   DD DSN=GIRO.AEND1,DISP=SHR
+//DATUMK   DD *
+IEF236I ALLOC. FOR QTAG1    AENDERN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 153   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO STAMNEU
+IEF237I 155   ALLOCATED TO KARTEN
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMM.G0261V00                          KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.STAMA                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.AEND1                                   KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /AENDERN / START 35272.2116
+IEF374I STEP /AENDERN / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 21:16:10.77   ALLOC START    21:16:10.77   MAIN REGION ----- 512K                          *
+*   STEP NAME AENDERN    STEP END TIME  21:16:11.36   PGM START TIME 21:16:10.79   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.59   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROAEND   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 7       0722 ------------ 0       0153 ---------- 854       0157 ---------- 852    *
+*   0155 ------------ 3       0701 ------------ 2                                                                                  *
+************************************************************************************************************************************
+
+//DAUER    EXEC PGM=GIRODAUE,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//DAUER    DD DSN=GIRO.DAUER,DISP=SHR
+//AUFTRAG  DD DSN=GIRO.DAUF,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(6,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DATUMK   DD *
+IEF236I ALLOC. FOR QTAG1    DAUER
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 153   ALLOCATED TO DAUER
+IEF237I 157   ALLOCATED TO AUFTRAG
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.DAUER                                   KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.DAUF                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /DAUER   / START 35272.2116
+IEF374I STEP /DAUER   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 21:16:11.36   ALLOC START    21:16:11.36   MAIN REGION ----- 512K                          *
+*   STEP NAME DAUER      STEP END TIME  21:16:11.48   PGM START TIME 21:16:11.38   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.12   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODAUE   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 3       0722 ------------ 0       0153 ---------- 189       0157 ------------ 0    *
+*   0701 ------------ 2                                                                                                            *************************************************************************************************************************************
+
+//TEILEN   EXEC PGM=GIROTEIL,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//AUFTRAG  DD DSN=GIRO.AUFTR1,DISP=SHR
+//         DD DSN=GIRO.DAUF,DISP=SHR
+//TEIL     DD DSN=GIRO.TEIL,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR QTAG1    TEILEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 155   ALLOCATED TO AUFTRAG
+IEF237I 157   ALLOCATED TO
+IEF237I 157   ALLOCATED TO TEIL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUFTR1                                  KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.DAUF                                    KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEIL                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /TEILEN  / START 35272.2116
+IEF374I STEP /TEILEN  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  005        STEP INIT TIME 21:16:11.48   ALLOC START    21:16:11.49   MAIN REGION ----- 512K                          *
+*   STEP NAME TEILEN     STEP END TIME  21:16:11.71   PGM START TIME 21:16:11.53   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.23   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROTEIL   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0155 ---------- 271       0157 ------------ 2    *
+*   0157 ---------- 269                                                                                                            *
+************************************************************************************************************************************
+
+//SORT1    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.TEIL,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.TEILS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG1    SORT1
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTINIEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000885        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000886        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000887        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.TEIL                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEIL                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT1   / START 35272.2116
+IEF374I STEP /SORT1   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  006        STEP INIT TIME 21:16:11.71   ALLOC START    21:16:11.71   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT1      STEP END TIME  21:16:12.47   PGM START TIME 21:16:11.75   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.76   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 ---------- 530       0130 ---------- 739       0130 ---------- 234    *
+*   0157 ---------- 271       0157 ---------- 269       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//DISPO    EXEC PGM=GIRODISP,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMA,DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//TEIL     DD DSN=GIRO.TEILS,DISP=SHR
+//BUCHUNG  DD DSN=GIRO.BUCH,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//OFFEN    DD DSN=GIRO.OFFEN,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR QTAG1    DISPO
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO TEIL
+IEF237I 157   ALLOCATED TO BUCHUNG
+IEF237I 157   ALLOCATED TO OFFEN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMA                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   KEPT
+IEF285I   VOL SER NOS= WORK02.IEF285I   GIRO.BUCH                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.OFFEN                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /DISPO   / START 35272.2116
+IEF374I STEP /DISPO   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  66K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  007        STEP INIT TIME 21:16:12.47   ALLOC START    21:16:12.47   MAIN REGION ----- 512K                          *
+*   STEP NAME DISPO      STEP END TIME  21:16:12.93   PGM START TIME 21:16:12.50   MAIN STORAGE ----- 66K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.46   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODISP   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 4       0722 ------------ 0       0157 ---------- 853       0157 ---------- 271    *
+*   0157 ---------- 303       0157 ------------ 5                                                                                  *
+************************************************************************************************************************************
+
+//SORT2    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.BUCH,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.BUCHS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG1    SORT2
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000892        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000893        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000894        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.BUCH                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCH                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCHS                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT2   / START 35272.2116
+IEF374I STEP /SORT2   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  008        STEP INIT TIME 21:16:12.94   ALLOC START    21:16:12.94   MAIN REGION ----- 512K                          **   STEP NAME SORT2      STEP END TIME  21:16:13.60   PGM START TIME 21:16:12.97   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.66   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 ---------- 475       0130 ---------- 548       0130 ----------- 78    *
+*   0157 ---------- 305       0157 ---------- 303       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//BUCHEN   EXEC PGM=GIROBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMA,DISP=SHR
+//STAMNEU  DD DSN=GIRO.STAMB,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
+//AUSZUG   DD DSN=GIRO.AUSZUG,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(30,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SAMMEL   DD DSN=GIRO.SAMHEUT,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(40,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DIVERSE  DD DSN=GIRO.DIVERSE,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DATUMK   DD *
+IEF236I ALLOC. FOR QTAG1    BUCHEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO STAMNEU
+IEF237I 157   ALLOCATED TO BUCHUNG
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 157   ALLOCATED TO SAMMEL
+IEF237I 157   ALLOCATED TO DIVERSE
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMA                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMB                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCHS                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.AUSZUG                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.SAMHEUT                                 CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DIVERSE                                 CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /BUCHEN  / START 35272.2116
+IEF374I STEP /BUCHEN  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  98K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  009        STEP INIT TIME 21:16:13.60   ALLOC START    21:16:13.61   MAIN REGION ----- 512K                          **   STEP NAME BUCHEN     STEP END TIME  21:16:14.71   PGM START TIME 21:16:13.65   MAIN STORAGE ----- 98K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROBUCH   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 6       0722 ------------ 0       0157 ---------- 854       0157 ---------- 852    *
+*   0157 ---------- 305       0155 ---------- 409       0157 ---------- 293       0157 ------------ 0       0701 ------------ 2    *
+************************************************************************************************************************************
+
+//SORT4    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTIN   DD DSN=GIRO.SAMHEUT,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.SAMS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(40,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG1    SORT4
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000900        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000901        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG1.R0000902        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.SAMHEUT                                 UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMHEUT                                 DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMS                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT4   / START 35272.2116
+IEF374I STEP /SORT4   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  010        STEP INIT TIME 21:16:14.71   ALLOC START    21:16:14.72   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT4      STEP END TIME  21:16:15.56   PGM START TIME 21:16:14.75   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.85   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 ---------- 619       0130 ---------- 779       0130 ---------- 230    *
+*   0157 ---------- 295       0157 ---------- 293       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+//PRIVAT   EXEC PGM=GIROAUSZ,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//ZEILEN   DD DSN=GIRO.SAMMEL(0),DISP=SHR
+//NEUE     DD DSN=GIRO.SAMS,DISP=(OLD,DELETE)
+//WARTEN   DD DSN=GIRO.WARTEN,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(120,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//AUSZUG   DD DSN=GIRO.PRIVAT,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(40,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGKART  DD *
+IEF236I ALLOC. FOR QTAG1    PRIVAT
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 156   ALLOCATED TO ZEILEN
+IEF237I 157   ALLOCATED TO NEUE
+IEF237I 157   ALLOCATED TO WARTEN
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 701   ALLOCATED TO TAGKART
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.SAMMEL.G0190V00                         KEPT
+IEF285I   VOL SER NOS= BANK05.
+IEF285I   GIRO.SAMS                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMS                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN                                  CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.PRIVAT                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /PRIVAT  / START 35272.2116
+IEF374I STEP /PRIVAT  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  72K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  011        STEP INIT TIME 21:16:15.56   ALLOC START    21:16:15.57   MAIN REGION ----- 512K                          *
+*   STEP NAME PRIVAT     STEP END TIME  21:16:17.28   PGM START TIME 21:16:15.63   MAIN STORAGE ----- 72K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.72   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROAUSZ   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 5       0722 ------------ 0       0156 --------- 2499       0157 ---------- 295    *
+*   0157 --------- 2605       0155 ------------ 0       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//SICH1    EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=GIRO.STAMB,DISP=SHR
+//SYSUT2   DD DSN=GIRO.STAMM(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK03,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=120,BLKSIZE=6000)
+IEF236I ALLOC. FOR QTAG1    SICH1
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1IEF237I 153   ALLOCATED TO SYSUT2
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.STAMB                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMM.G0262V00                          CATALOGED
+IEF285I   VOL SER NOS= BANK03.
+IEF373I STEP /SICH1   / START 35272.2116
+IEF374I STEP /SICH1   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  012        STEP INIT TIME 21:16:17.28   ALLOC START    21:16:17.29   MAIN REGION ----- 512K                          *
+*   STEP NAME SICH1      STEP END TIME  21:16:17.83   PGM START TIME 21:16:17.34   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.55   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0157 ---------- 853       0153 ---------- 852                                                        *
+************************************************************************************************************************************
+
+//SICH2    EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=GIRO.WARTEN,DISP=SHR
+//SYSUT2   DD DSN=GIRO.SAMMEL(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK05,SPACE=(CYL,(120,5),RLSE),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=80,BLKSIZE=6400)
+//
+IEF236I ALLOC. FOR QTAG1    SICH2
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 156   ALLOCATED TO SYSUT2
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.WARTEN                                  KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMMEL.G0191V00                         CATALOGED
+IEF285I   VOL SER NOS= BANK05.
+IEF373I STEP /SICH2   / START 35272.2116
+IEF374I STEP /SICH2   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  013        STEP INIT TIME 21:16:17.83   ALLOC START    21:16:17.84   MAIN REGION ----- 512K                          *
+*   STEP NAME SICH2      STEP END TIME  21:16:19.23   PGM START TIME 21:16:17.86   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.40   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0157 --------- 2606       0156 --------- 2605                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /QTAG1   / START 35272.2116
+IEF376I  JOB /QTAG1   / STOP  35272.2116 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QTAG1      JOB READ TIME 21:16:10.48   JOB READ DATE 2035.272 2035/09/29 SATURDAY    JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:16:10.56   JOB INIT DATE 1935.272 1935/09/29 SUNDAY      JOB ELAPSED TIME  00:00:08.68   *
+*   JOB ID    JOB00030   JOB END TIME  21:16:19.24   JOB END DATE  2035.272 2035/09/29 SATURDAY    JOB PRIORITY -------------- 7   *************************************************************************************************************************************
+
+SYSTEM SUPPORT UTILITIES ---- IEHPROGM                                                                   PAGE 0001
+
+
+
+ SCRATCH VTOC,VOL=2314=SORTA0,PURGE,SYS
+ IEH209I  STATUS OF USERS REQUEST TO SCRATCH THE VOLUME TABLE OF CONTENTS
+                 DATA SET NAME                ACTION TAKEN     REASON FOR TAKING THIS ACTION                    ERROR
+END OF SCRATCH VTOC
+
+
+
+UTILITY END
+KARTEN                 6
+ABGELEHNT              0
+NEUE KONTEN            6
+AUFGELOEST             0
+LIMITE GEAENDERT       0
+KONTEN IM STAMM   42.582
+
+DAUERAUFTRAEGE    14.914
+HEUTE FAELLIG          0             0,00
+
+AUFTRAEGE 0021469 SUMME 000001835661725
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  143460
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   21469,OUT   21469
+IER052I - EOJ
+
+BEZAHLT           21.144
+NICHT BEZAHLT        325       65.855,33
+KONTO UNBEKANNT        0
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  143460
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   24223,OUT   24223
+IER052I - EOJ
+
+ALTER BESTAND     42.582   111.751.116,19
+BUCHUNGEN, EIN    24.223    12.828.591,76
+AUSZUEGE, AUS     10.611     6.959.296,46
+IRRLAEUFER, NEU        0   117.620.411,49
+DIFFERENZ                    0,00
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  229860
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   23399,OUT   23399
+IER052I - EOJ
+
+AUSZUEGE PRIVATKUNDEN       0
+ZEILEN                      0
+ZEILEN, DIE WARTEN     208342
+AUSZUEGE FALSCH             0
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EODDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX    XXXXXXXXXX        XX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX      XXX
+          XX        XX       XX       XX        XX  XX        XX     XXXX
+          XX        XX       XX       XX        XX  XX                 XX
+          XX        XX       XX       XX        XX  XX                 XX
+          XX        XX       XX       XXXXXXXXXXXX  XX                 XX
+          XX        XX       XX       XXXXXXXXXXXX  XX     XXXXX       XX
+          XX    XX  XX       XX       XX        XX  XX     XXXXX       XX
+          XX     XX XX       XX       XX        XX  XX        XX       XX
+          XX      XXXX       XX       XX        XX  XX        XX       XX
+          XXXXXXXXXXX        XX       XX        XX  XXXXXXXXXXXX   XXXXXXXXXX
+           XXXXXXXX XX       XX       XX        XX   XXXXXXXXXX    XXXXXXXXXX
+
+
+
+                                       XXXXXXXXXX     XXXXXXXX                                               XXXXXXXXXX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                             XXXX   XX        XX                                            XXXXXXXXXXXX
+                                             XXXX   XX        XX                                            XXXXXXXXXXXX
+                                                XX  XX        XX                                            XX        XX
+                                                XX  XX        XX                                            XX        XX
+                                      XX        XX  XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+                                       XXXXXXXXXX     XXXXXXXX                                              XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   30.....9.16.19 PM 29 SEP 35....ROOM     ....QTAG1   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX    XXXXXXXXXX    XXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX       XX       XX        XX  XX        XX  XX        XX
+          XX        XX       XX       XX        XX  XX                      XX
+          XX        XX       XX       XX        XX  XX                      XX
+          XX        XX       XX       XXXXXXXXXXXX  XX                     XX
+          XX        XX       XX       XXXXXXXXXXXX  XX     XXXXX         XX
+          XX    XX  XX       XX       XX        XX  XX     XXXXX       XX
+          XX     XX XX       XX       XX        XX  XX        XX     XX
+          XX      XXXX       XX       XX        XX  XX        XX   XX
+          XXXXXXXXXXX        XX       XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX
+           XXXXXXXX XX       XX       XX        XX   XXXXXXXXXX   XXXXXXXXXXXX
+
+
+
+                                       XXXXXXXXXX        XX                                                  XXXXXXXXXX
+                                      XXXXXXXXXXXX      XXX                                                 XXXXXXXXXXXX
+                                      XX        XX     XXXX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                      XX        XX       XX                                                 XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+                                       XXXXXXXXXX    XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.16.19 JOB   31 -- QTAG2    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.16.19 JOB   31 STEP: QTAG2    SORTFREI          ET=00.00.00 RC=0000
+ 21.16.19 JOB   31 STEP: QTAG2    WEG               ET=00.00.00 RC=0000
+ 21.16.20 JOB   31 STEP: QTAG2    AENDERN           ET=00.00.00 RC=0000
+ 21.16.20 JOB   31 STEP: QTAG2    DAUER             ET=00.00.00 RC=0000
+ 21.16.20 JOB   31 STEP: QTAG2    TEILEN            ET=00.00.00 RC=0000
+ 21.16.22 JOB   31 STEP: QTAG2    SORT1             ET=00.00.01 RC=0000
+ 21.16.23 JOB   31 STEP: QTAG2    DISPO             ET=00.00.00 RC=0000
+ 21.16.25 JOB   31 STEP: QTAG2    SORT2             ET=00.00.02 RC=0000
+ 21.16.27 JOB   31 STEP: QTAG2    BUCHEN            ET=00.00.02 RC=0000
+ 21.16.32 JOB   31 STEP: QTAG2    SORT4             ET=00.00.04 RC=0000
+ 21.16.34 JOB   31 STEP: QTAG2    PRIVAT            ET=00.00.02 RC=0000
+ 21.16.37 JOB   31 STEP: QTAG2    ABSCHL            ET=00.00.02 RC=0000
+ 21.16.39 JOB   31 STEP: QTAG2    ABSAMMEL          ET=00.00.01 RC=0000
+ 21.16.46 JOB   31 STEP: QTAG2    SORT5             ET=00.00.07 RC=0000
+ 21.16.49 JOB   31 STEP: QTAG2    WARTET            ET=00.00.03 RC=0000
+ 21.16.49 JOB   31 STEP: QTAG2    SICH1             ET=00.00.00 RC=0000
+ 21.16.51 JOB   31 STEP: QTAG2    SICH2             ET=00.00.02 RC=0000
+$21.16.52 JOB   31 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      238 CARDS READ
+
+
+
+      968 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.54 MINUTES EXECUTION TIME
+//QTAG2    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   31
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//SORTFREI EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=2314,VOL=SER=SORTA0,DISP=OLD
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG2    SORTFREI
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 130   ALLOCATED TO DD1
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000910        KEPT
+IEF285I   VOL SER NOS= SORTA0.
+IEF373I STEP /SORTFREI/ START 35272.2116
+IEF374I STEP /SORTFREI/ STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:16:19.41   ALLOC START    21:16:19.41   MAIN REGION ----- 512K                          *
+*   STEP NAME SORTFREI   STEP END TIME  21:16:19.49   PGM START TIME 21:16:19.42   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.08   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEHPROGM   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 8       0130 ---------- 251       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=GIRO.DAUF,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D1       DD DSN=GIRO.TEIL,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D2       DD DSN=GIRO.TEILS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D3       DD DSN=GIRO.BUCH,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D4       DD DSN=GIRO.BUCHS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D5       DD DSN=GIRO.OFFEN,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D6       DD DSN=GIRO.AUSZUG,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D7       DD DSN=GIRO.AUSZUGS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D8       DD DSN=GIRO.SAMHEUT,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D9       DD DSN=GIRO.DIVERSE,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D10       DD DSN=GIRO.SAMS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D11       DD DSN=GIRO.PRIVAT,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D12       DD DSN=GIRO.WARTEN,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D13       DD DSN=GIRO.ABSAM,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D14       DD DSN=GIRO.ABSAMS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D15       DD DSN=GIRO.WARTEN2,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))//D16       DD DSN=GIRO.STAMA,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D17       DD DSN=GIRO.STAMB,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D18       DD DSN=GIRO.STAMC,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D19       DD DSN=GIRO.ABRECH,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR QTAG2    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF237I 157   ALLOCATED TO D1
+IEF237I 157   ALLOCATED TO D2
+IEF237I 158   ALLOCATED TO D3
+IEF237I 157   ALLOCATED TO D4
+IEF237I 157   ALLOCATED TO D5
+IEF237I 155   ALLOCATED TO D6
+IEF237I 159   ALLOCATED TO D7
+IEF237I 157   ALLOCATED TO D8
+IEF237I 157   ALLOCATED TO D9
+IEF237I 158   ALLOCATED TO D10
+IEF237I 155   ALLOCATED TO D11
+IEF237I 157   ALLOCATED TO D12
+IEF237I 159   ALLOCATED TO D13
+IEF237I 157   ALLOCATED TO D14
+IEF237I 158   ALLOCATED TO D15
+IEF237I 157   ALLOCATED TO D16
+IEF237I 157   ALLOCATED TO D17
+IEF237I 159   ALLOCATED TO D18
+IEF237I 155   ALLOCATED TO D19
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.DAUF                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DAUF                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEIL                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCH                                    DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.BUCHS                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCHS                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.OFFEN                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.OFFEN                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.AUSZUG                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUSZUG                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUSZUGS                                 DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.SAMHEUT                                 DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DIVERSE                                 UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DIVERSE                                 DELETEDIEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMS                                    DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.PRIVAT                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.PRIVAT                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.WARTEN                                  UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN                                  DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABSAM                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.ABSAMS                                  DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN2                                 DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   GIRO.STAMA                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMA                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMB                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMB                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMC                                   DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.ABRECH                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.ABRECH                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /WEG     / START 35272.2116
+IEF374I STEP /WEG     / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:16:19.49   ALLOC START    21:16:19.49   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:16:19.62   PGM START TIME 21:16:19.55   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.13   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0157 ------------ 0       0157 ------------ 0       0157 ------------ 0       0158 ------------ 0       0157 ------------ 0    *
+*   0157 ------------ 0       0155 ------------ 0       0159 ------------ 0       0157 ------------ 0       0157 ------------ 0    *
+*   0158 ------------ 0       0155 ------------ 0       0157 ------------ 0       0159 ------------ 0       0157 ------------ 0    *
+*   0158 ------------ 0       0157 ------------ 0       0157 ------------ 0       0159 ------------ 0       0155 ------------ 0    *
+************************************************************************************************************************************
+
+//AENDERN  EXEC PGM=GIROAEND
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMM(0),DISP=SHR
+//STAMNEU  DD DSN=GIRO.STAMA,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//KARTEN   DD DSN=GIRO.AEND2,DISP=SHR
+//DATUMK   DD *
+IEF236I ALLOC. FOR QTAG2    AENDERN
+IEF237I 159   ALLOCATED TO STEPLIBIEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 153   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO STAMNEU
+IEF237I 155   ALLOCATED TO KARTEN
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMM.G0262V00                          KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.STAMA                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.AEND2                                   KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /AENDERN / START 35272.2116
+IEF374I STEP /AENDERN / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 21:16:19.63   ALLOC START    21:16:19.63   MAIN REGION ----- 512K                          *
+*   STEP NAME AENDERN    STEP END TIME  21:16:20.27   PGM START TIME 21:16:19.65   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.64   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROAEND   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 7       0722 ------------ 0       0153 ---------- 854       0157 ---------- 852    *
+*   0155 ------------ 3       0701 ------------ 2                                                                                  *
+************************************************************************************************************************************
+
+//DAUER    EXEC PGM=GIRODAUE,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//DAUER    DD DSN=GIRO.DAUER,DISP=SHR
+//AUFTRAG  DD DSN=GIRO.DAUF,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(6,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DATUMK   DD *
+IEF236I ALLOC. FOR QTAG2    DAUER
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 153   ALLOCATED TO DAUER
+IEF237I 157   ALLOCATED TO AUFTRAG
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.DAUER                                   KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.DAUF                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /DAUER   / START 35272.2116
+IEF374I STEP /DAUER   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 21:16:20.27   ALLOC START    21:16:20.28   MAIN REGION ----- 512K                          *
+*   STEP NAME DAUER      STEP END TIME  21:16:20.40   PGM START TIME 21:16:20.30   MAIN STORAGE ----- 62K    CONDITION CODE 0000   **   PSTP NAME            ELAPSED TIME   00:00:00.13   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODAUE   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 3       0722 ------------ 0       0153 ---------- 189       0157 ------------ 0    *
+*   0701 ------------ 2                                                                                                            *
+************************************************************************************************************************************
+
+//TEILEN   EXEC PGM=GIROTEIL,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//AUFTRAG  DD DSN=GIRO.AUFTR2,DISP=SHR
+//         DD DSN=GIRO.DAUF,DISP=SHR
+//TEIL     DD DSN=GIRO.TEIL,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR QTAG2    TEILEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 155   ALLOCATED TO AUFTRAG
+IEF237I 157   ALLOCATED TO
+IEF237I 157   ALLOCATED TO TEIL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUFTR2                                  KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.DAUF                                    KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEIL                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /TEILEN  / START 35272.2116
+IEF374I STEP /TEILEN  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  005        STEP INIT TIME 21:16:20.40   ALLOC START    21:16:20.40   MAIN REGION ----- 512K                          *
+*   STEP NAME TEILEN     STEP END TIME  21:16:20.89   PGM START TIME 21:16:20.44   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.49   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROTEIL   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0155 ---------- 736       0157 ------------ 2    *
+*   0157 ---------- 734                                                                                                            *
+************************************************************************************************************************************
+
+//SORT1    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.TEIL,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.TEILS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *IEF236I ALLOC. FOR QTAG2    SORT1
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000921        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000922        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000923        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.TEIL                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEIL                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT1   / START 35272.2116
+IEF374I STEP /SORT1   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  006        STEP INIT TIME 21:16:20.89   ALLOC START    21:16:20.90   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT1      STEP END TIME  21:16:22.80   PGM START TIME 21:16:20.94   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.91   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 1316       0130 --------- 2068       0130 ---------- 693    *
+*   0157 ---------- 736       0157 ---------- 734       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//DISPO    EXEC PGM=GIRODISP,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMA,DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//TEIL     DD DSN=GIRO.TEILS,DISP=SHR
+//BUCHUNG  DD DSN=GIRO.BUCH,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//OFFEN    DD DSN=GIRO.OFFEN,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR QTAG2    DISPO
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO TEIL
+IEF237I 157   ALLOCATED TO BUCHUNG
+IEF237I 157   ALLOCATED TO OFFENIEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMA                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.TEILS                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCH                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.OFFEN                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /DISPO   / START 35272.2116
+IEF374I STEP /DISPO   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  66K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  007        STEP INIT TIME 21:16:22.81   ALLOC START    21:16:22.83   MAIN REGION ----- 512K                          *
+*   STEP NAME DISPO      STEP END TIME  21:16:23.60   PGM START TIME 21:16:22.85   MAIN STORAGE ----- 66K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.79   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODISP   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 4       0722 ------------ 0       0157 ---------- 850       0157 ---------- 736    *
+*   0157 ---------- 843       0157 ------------ 5                                                                                  *
+************************************************************************************************************************************
+
+//SORT2    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.BUCH,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.BUCHS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG2    SORT2
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000928        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000929        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000930        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.BUCH                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCH                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCHS                                   CATALOGEDIEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT2   / START 35272.2116
+IEF374I STEP /SORT2   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  008        STEP INIT TIME 21:16:23.61   ALLOC START    21:16:23.61   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT2      STEP END TIME  21:16:25.84   PGM START TIME 21:16:23.65   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.23   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 1790       0130 --------- 2138       0130 ---------- 618    *
+*   0157 ---------- 845       0157 ---------- 843       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//BUCHEN   EXEC PGM=GIROBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMA,DISP=SHR
+//STAMNEU  DD DSN=GIRO.STAMB,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
+//AUSZUG   DD DSN=GIRO.AUSZUG,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(30,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SAMMEL   DD DSN=GIRO.SAMHEUT,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(40,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DIVERSE  DD DSN=GIRO.DIVERSE,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//DATUMK   DD *
+IEF236I ALLOC. FOR QTAG2    BUCHEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO STAMNEU
+IEF237I 157   ALLOCATED TO BUCHUNG
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 157   ALLOCATED TO SAMMEL
+IEF237I 157   ALLOCATED TO DIVERSE
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMA                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMB                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.BUCHS                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.AUSZUG                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.SAMHEUT                                 CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.DIVERSE                                 CATALOGEDIEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /BUCHEN  / START 35272.2116
+IEF374I STEP /BUCHEN  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  98K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  009        STEP INIT TIME 21:16:25.85   ALLOC START    21:16:25.85   MAIN REGION ----- 512K                          *
+*   STEP NAME BUCHEN     STEP END TIME  21:16:27.89   PGM START TIME 21:16:25.88   MAIN STORAGE ----- 98K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.04   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROBUCH   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 6       0722 ------------ 0       0157 ---------- 854       0157 ---------- 852    *
+*   0157 ---------- 845       0155 ---------- 527       0157 --------- 1580       0157 ------------ 0       0701 ------------ 2    *
+************************************************************************************************************************************
+
+//SORT4    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTIN   DD DSN=GIRO.SAMHEUT,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.SAMS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(40,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG2    SORT4
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000936        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000937        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000938        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.SAMHEUT                                 UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMHEUT                                 DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMS                                    CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT4   / START 35272.2116
+IEF374I STEP /SORT4   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  010        STEP INIT TIME 21:16:27.90   ALLOC START    21:16:27.90   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT4      STEP END TIME  21:16:32.66   PGM START TIME 21:16:27.93   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:04.76   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          **..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 3079       0130 --------- 5801       0130 --------- 2722    *
+*   0157 --------- 1582       0157 --------- 1580       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//PRIVAT   EXEC PGM=GIROAUSZ,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//ZEILEN   DD DSN=GIRO.SAMMEL(0),DISP=SHR
+//NEUE     DD DSN=GIRO.SAMS,DISP=(OLD,DELETE)
+//WARTEN   DD DSN=GIRO.WARTEN,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(120,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//AUSZUG   DD DSN=GIRO.PRIVAT,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(40,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGKART  DD *
+IEF236I ALLOC. FOR QTAG2    PRIVAT
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 156   ALLOCATED TO ZEILEN
+IEF237I 157   ALLOCATED TO NEUE
+IEF237I 157   ALLOCATED TO WARTEN
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 701   ALLOCATED TO TAGKART
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.SAMMEL.G0191V00                         KEPT
+IEF285I   VOL SER NOS= BANK05.
+IEF285I   GIRO.SAMS                                    UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.SAMS                                    DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN                                  CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.PRIVAT                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /PRIVAT  / START 35272.2116
+IEF374I STEP /PRIVAT  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  72K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  011        STEP INIT TIME 21:16:32.67   ALLOC START    21:16:32.67   MAIN REGION ----- 512K                          *
+*   STEP NAME PRIVAT     STEP END TIME  21:16:34.98   PGM START TIME 21:16:32.73   MAIN STORAGE ----- 72K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.31   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROAUSZ   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 5       0722 ------------ 0       0156 --------- 2607       0157 --------- 1582    *
+*   0157 --------- 3243       0155 ------------ 0       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//ABSCHL   EXEC PGM=GIROABSL,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMB,DISP=SHR
+//STAMNEU  DD DSN=GIRO.STAMC,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//AUSZUG   DD DSN=GIRO.ABRECH,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(70,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SATZK    DD *
+IEF236I ALLOC. FOR QTAG2    ABSCHL
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO STAMNEU
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 701   ALLOCATED TO SATZK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMB                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMC                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABRECH                                  CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /ABSCHL  / START 35272.2116
+IEF374I STEP /ABSCHL  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  012        STEP INIT TIME 21:16:35.03   ALLOC START    21:16:35.03   MAIN REGION ----- 512K                          *
+*   STEP NAME ABSCHL     STEP END TIME  21:16:37.26   PGM START TIME 21:16:35.06   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.23   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROABSL   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 7       0722 ------------ 0       0157 ---------- 854       0157 ---------- 852    *
+*   0155 --------- 2799       0701 ------------ 2                                                                                  *
+************************************************************************************************************************************
+
+//ABSAMMEL EXEC PGM=GIROABSA,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMC,DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//ABRECH   DD DSN=GIRO.ABRECH,DISP=SHR
+//SAMMEL   DD DSN=GIRO.ABSAM,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(60,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+IEF236I ALLOC. FOR QTAG2    ABSAMMEL
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO STAMALT
+IEF237I 155   ALLOCATED TO ABRECH
+IEF237I 157   ALLOCATED TO SAMMEL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPTIEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMC                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABRECH                                  KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.ABSAM                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /ABSAMMEL/ START 35272.2116
+IEF374I STEP /ABSAMMEL/ STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  013        STEP INIT TIME 21:16:37.27   ALLOC START    21:16:37.27   MAIN REGION ----- 512K                          *
+*   STEP NAME ABSAMMEL   STEP END TIME  21:16:39.13   PGM START TIME 21:16:37.29   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.86   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROABSA   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 3       0722 ------------ 0       0157 ---------- 853       0155 --------- 2801    *
+*   0157 --------- 2452                                                                                                            *
+************************************************************************************************************************************
+
+//SORT5    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTIN   DD DSN=GIRO.ABSAM,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.ABSAMS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(60,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QTAG2    SORT5
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000949        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000950        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35272.T210958.RV000.QTAG2.R0000951        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.ABSAM                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABSAM                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABSAMS                                  CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORT5   / START 35272.2116
+IEF374I STEP /SORT5   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  014        STEP INIT TIME 21:16:39.14   ALLOC START    21:16:39.14   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT5      STEP END TIME  21:16:46.17   PGM START TIME 21:16:39.17   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:07.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 4667       0130 --------- 8986       0130 --------- 4326    *
+*   0157 --------- 2454       0157 --------- 2452       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//WARTET   EXEC PGM=GIROAUSZ,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//ZEILEN   DD DSN=GIRO.WARTEN,DISP=SHR
+//NEUE     DD DSN=GIRO.ABSAMS,DISP=(OLD,DELETE)
+//WARTEN   DD DSN=GIRO.WARTEN2,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK03,SPACE=(CYL,(120,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//AUSZUG   DD DUMMY,DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGKART  DD *
+IEF236I ALLOC. FOR QTAG2    WARTET
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO ZEILEN
+IEF237I 157   ALLOCATED TO NEUE
+IEF237I 153   ALLOCATED TO WARTEN
+IEF237I 701   ALLOCATED TO TAGKART
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.WARTEN                                  KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABSAMS                                  UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.ABSAMS                                  DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.WARTEN2                                 CATALOGED
+IEF285I   VOL SER NOS= BANK03.
+IEF373I STEP /WARTET  / START 35272.2116
+IEF374I STEP /WARTET  / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  72K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  015        STEP INIT TIME 21:16:46.17   ALLOC START    21:16:46.18   MAIN REGION ----- 512K                          *
+*   STEP NAME WARTET     STEP END TIME  21:16:49.17   PGM START TIME 21:16:46.23   MAIN STORAGE ----- 72K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:03.00   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROAUSZ   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 5       0722 ------------ 0       0157 --------- 3245       0157 --------- 2454    *
+*   0153 --------- 4381       0701 ------------ 2                                                                                  *
+************************************************************************************************************************************
+
+//SICH1    EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=GIRO.STAMC,DISP=SHR
+//SYSUT2   DD DSN=GIRO.STAMM(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK03,SPACE=(CYL,(25,5),RLSE),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=120,BLKSIZE=6000)
+IEF236I ALLOC. FOR QTAG2    SICH1
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 153   ALLOCATED TO SYSUT2
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.STAMC                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.STAMM.G0263V00                          CATALOGED
+IEF285I   VOL SER NOS= BANK03.
+IEF373I STEP /SICH1   / START 35272.2116
+IEF374I STEP /SICH1   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  016        STEP INIT TIME 21:16:49.18   ALLOC START    21:16:49.18   MAIN REGION ----- 512K                          *
+*   STEP NAME SICH1      STEP END TIME  21:16:49.68   PGM START TIME 21:16:49.24   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.50   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0157 ---------- 853       0153 ---------- 852                                                        *
+************************************************************************************************************************************
+
+//SICH2    EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=GIRO.WARTEN2,DISP=SHR
+//SYSUT2   DD DSN=GIRO.SAMMEL(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK05,SPACE=(CYL,(120,5),RLSE),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=80,BLKSIZE=6400)
+//
+IEF236I ALLOC. FOR QTAG2    SICH2
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 153   ALLOCATED TO SYSUT1
+IEF237I 156   ALLOCATED TO SYSUT2
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.WARTEN2                                 KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.SAMMEL.G0192V00                         CATALOGED
+IEF285I   VOL SER NOS= BANK05.
+IEF373I STEP /SICH2   / START 35272.2116
+IEF374I STEP /SICH2   / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  017        STEP INIT TIME 21:16:49.68   ALLOC START    21:16:49.69   MAIN REGION ----- 512K                          *
+*   STEP NAME SICH2      STEP END TIME  21:16:51.96   PGM START TIME 21:16:49.71   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:02.28   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0153 --------- 4382       0156 --------- 4381                                                        *
+************************************************************************************************************************************
+IEF375I  JOB /QTAG2   / START 35272.2116
+IEF376I  JOB /QTAG2   / STOP  35272.2116 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QTAG2      JOB READ TIME 21:16:13.59   JOB READ DATE 2035.272 2035/09/29 SATURDAY    JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:16:19.41   JOB INIT DATE 1935.272 1935/09/29 SUNDAY      JOB ELAPSED TIME  00:00:32.56   *
+*   JOB ID    JOB00031   JOB END TIME  21:16:51.97   JOB END DATE  2035.272 2035/09/29 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+SYSTEM SUPPORT UTILITIES ---- IEHPROGM                                                                   PAGE 0001
+
+
+
+ SCRATCH VTOC,VOL=2314=SORTA0,PURGE,SYS
+ IEH209I  STATUS OF USERS REQUEST TO SCRATCH THE VOLUME TABLE OF CONTENTS
+                 DATA SET NAME                ACTION TAKEN     REASON FOR TAKING THIS ACTION                    ERROR
+END OF SCRATCH VTOC
+
+
+
+UTILITY END
+KARTEN                69
+ABGELEHNT              0
+NEUE KONTEN            0
+AUFGELOEST            69
+LIMITE GEAENDERT       0
+KONTEN IM STAMM   42.582
+
+DAUERAUFTRAEGE    14.914
+HEUTE FAELLIG          0             0,00
+
+AUFTRAEGE 0058669 SUMME 000006320682593
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  143460
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   58669,OUT   58669
+IER052I - EOJ
+
+BEZAHLT           58.295
+NICHT BEZAHLT        374      126.859,39
+KONTO UNBEKANNT        0
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  143460
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   67384,OUT   67384
+IER052I - EOJ
+
+ALTER BESTAND     42.582   117.620.411,49
+BUCHUNGEN, EIN    67.384    34.657.999,84
+AUSZUEGE, AUS     33.699    37.257.962,03
+IRRLAEUFER, NEU        0   115.020.449,30
+DIFFERENZ                    0,00
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  229860
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN  126374,OUT  126374
+IER052I - EOJ
+
+AUSZUEGE PRIVATKUNDEN       0
+ZEILEN                      0
+ZEILEN, DIE WARTEN     259425
+AUSZUEGE FALSCH             0
+
+ALTER BESTAND     42.168   115.020.449,30
+HABENZINSEN                    176.837,26
+SOLLZINSEN                   1.043.785,76
+GEBUEHREN                      550.589,70
+NEUER BESTAND              113.602.911,10
+DIFFERENZ                            0,00
+
+ABGERECHNETE PRIVATKONTEN    36880
+ZEILEN FUER DEN AUSZUG      196083
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  229860
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN  196083,OUT  196083
+IER052I - EOJ
+
+AUSZUEGE PRIVATKUNDEN       0
+ZEILEN                      0
+ZEILEN, DIE WARTEN     350439
+AUSZUEGE FALSCH             0
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EODDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX    XXXXXXXXXX    XXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX       XX       XX        XX  XX        XX  XX        XX
+          XX        XX       XX       XX        XX  XX                      XX
+          XX        XX       XX       XX        XX  XX                      XX
+          XX        XX       XX       XXXXXXXXXXXX  XX                     XX
+          XX        XX       XX       XXXXXXXXXXXX  XX     XXXXX         XX
+          XX    XX  XX       XX       XX        XX  XX     XXXXX       XX
+          XX     XX XX       XX       XX        XX  XX        XX     XX
+          XX      XXXX       XX       XX        XX  XX        XX   XX
+          XXXXXXXXXXX        XX       XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX
+           XXXXXXXX XX       XX       XX        XX   XXXXXXXXXX   XXXXXXXXXXXX
+
+
+
+                                       XXXXXXXXXX        XX                                                  XXXXXXXXXX
+                                      XXXXXXXXXXXX      XXX                                                 XXXXXXXXXXXX
+                                      XX        XX     XXXX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                      XX        XX       XX                                                 XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+                                       XXXXXXXXXX    XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31.....9.16.52 PM 29 SEP 35....ROOM     ....QTAG2   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+           XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXX
+          XX        XX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXX
+          XX    XX  XX  XX            XX    XX      XX        XX  XX
+          XX     XX XX  XX            XX     XX     XX        XX  XX
+          XX      XXXX  XX            XX      XX    XX        XX  XX
+          XXXXXXXXXXX   XX            XX       XX   XXXXXXXXXXXX  XX
+           XXXXXXXX XX  XX            XX        XX   XXXXXXXXXX   XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                             XXXX            XX                                             XXXXXXXXXXXX
+                                             XXXX          XX                                               XXXXXXXXXXXX
+                                                XX       XX                                                 XX        XX
+                                                XX     XX                                                   XX        XX
+                                      XX        XX   XX                                                     XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                       XXXXXXXXXX   XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.16.51 JOB   32 -- QPRUF    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.16.52 JOB   32 STEP: QPRUF    PRUEFEN           ET=00.00.00 RC=0000
+$21.16.52 JOB   32 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       10 CARDS READ
+
+
+
+       54 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//QPRUF    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   32
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//PRUEFEN  EXEC PGM=GIROPRUF
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMM(0),DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//SOLL     DD DSN=GIRO.SOLL,DISP=SHR
+//
+IEF236I ALLOC. FOR QPRUF    PRUEFEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 153   ALLOCATED TO STAMALT
+IEF237I 155   ALLOCATED TO SOLL
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMM.G0263V00                          KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.SOLL                                    KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /PRUEFEN / START 35272.2116
+IEF374I STEP /PRUEFEN / STOP  35272.2116 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:16:52.08   ALLOC START    21:16:52.08   MAIN REGION ----- 512K                          *
+*   STEP NAME PRUEFEN    STEP END TIME  21:16:52.43   PGM START TIME 21:16:52.10   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.35   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROPRUF   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0153 ---------- 854       0155 ---------- 535    *
+************************************************************************************************************************************
+
+IEF375I  JOB /QPRUF   / START 35272.2116
+IEF376I  JOB /QPRUF   / STOP  35272.2116 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QPRUF      JOB READ TIME 21:16:16.69   JOB READ DATE 2035.272 2035/09/29 SATURDAY    JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:16:52.08   JOB INIT DATE 1935.272 1935/09/29 SUNDAY      JOB ELAPSED TIME  00:00:00.35   *
+*   JOB ID    JOB00032   JOB END TIME  21:16:52.43   JOB END DATE  2035.272 2035/09/29 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+KONTEN VERGLICHEN 0042582 ANDERS 0000000
+           XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXX
+          XX        XX  XXXXXXXXXXX   XXXXXXXXXXX   XX        XX  XXXXXXXX
+          XX    XX  XX  XX            XX    XX      XX        XX  XX
+          XX     XX XX  XX            XX     XX     XX        XX  XX
+          XX      XXXX  XX            XX      XX    XX        XX  XX
+          XXXXXXXXXXX   XX            XX       XX   XXXXXXXXXXXX  XX
+           XXXXXXXX XX  XX            XX        XX   XXXXXXXXXX   XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                             XXXX            XX                                             XXXXXXXXXXXX
+                                             XXXX          XX                                               XXXXXXXXXXXX
+                                                XX       XX                                                 XX        XX
+                                                XX     XX                                                   XX        XX
+                                      XX        XX   XX                                                     XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                       XXXXXXXXXX   XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   32.....9.16.52 PM 29 SEP 35....ROOM     ....QPRUF   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

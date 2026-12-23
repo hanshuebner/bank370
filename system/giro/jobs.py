@@ -271,4 +271,8 @@ def qhol(volume):
 //STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
 //SOLL     DD DSN=GIRO.SOLL,DISP=SHR
 """)
+def qplatz(d=None):
+    """The contents of the bank's four OS/360 packs, for tools/measure.py."""
+    vols = 'BANK03', 'BANK04', 'BANK05', 'WORK02'
+    return mvt.job('QPLATZ', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(vols, 1)) + '//SYSIN    DD *\n' + ''.join(f' LISTVTOC VOL=3330={v}\n' for v in vols) + '/*\n')
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

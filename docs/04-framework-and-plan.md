@@ -105,6 +105,8 @@ This is a rolling plan with no fixed end. Near phases are firm, later ones are i
 | 5a. Cost accounting | From about mid-1976, after the general ledger | Once a year: cost per posting, account and branch against charges and interest margin (decision 59). Quantities from the machine, the spreading of costs assumed and marked; no continuous cost centres | One branch: what it costs and what it earns |
 | 6. Tellers online | From Jun 1976 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
 | 7. Services | When capacity allows | Payroll and billing for local firms | A local firm's payroll run |
+| 8. Savings to OS/360 | Before the change to MVS, at the latest 1977 | The savings programs move from CMS to OS/360, side by side for a while | An evening of savings under OS/360, equal to the one under CMS |
+| 9. MVS on new hardware | Intention, nothing ordered (decision 60): autumn 1976 need and offers, early 1977 proposal to both boards, 1977/78 change | Conversion with a parallel run; until then run times, disks and storage are measured every month | The monthly measurements |
 
 Savings comes first because its daily volume is low and it removes the December
 crisis. Its deadline is hard: if the October cutover fails, the staff calculates

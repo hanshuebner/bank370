@@ -24,3 +24,4 @@ steps=$(grep -a "STEP: ${job^^} .*RC=" $S/$job.txt | sort -u); good=$(echo "$ste
 if [ $job = qhol ]; then $B tape note $V "${fetch%|*}" "${fetch#*|}" "Bahnhofstraße vault" > /dev/null; grep -a '^KONTEN VERGLICHEN' $S/$job.txt || { echo "$steps"; exit 1; }; exit; fi
 [ $good = 6 ] || { echo "$steps"; echo "tape $V is not good"; exit 1; }
 $B tape note $V "Current accounts, $3 of $D" "$(date -d "$D + $2 days" +%F)" "Bahnhofstraße vault" > /dev/null; echo "tape $V: current accounts of $D written, read back and compared"
+sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv      # the clock stands at the end of the month while the weeks are caught up

@@ -76,6 +76,7 @@ protected tape was refused.
 
 **Restore test on 30 September 1974:** all of SPAREN's disk from tape B00006 (27 September) onto the test disk, then the cards of 30 September posted, with a crash on purpose. Total equal to the live accounts. Next test in December.
 **Restore test on 30 June 1975:** the accounts from tape B00013 (30 June) onto the test disk, 54,760 accounts, none different from the books. The tests of December and March had been forgotten. Next test in September.
+**Restore tests on 30 September 1975:** savings from tape B00027 (55,940 accounts) and current accounts from tape B00018 (42,582), none different. Next in December.
 Since October 1974 the evening run writes a tape every day: the accounts and the day's cards, on Fridays and at the month's end the whole disk.
 
 First real backup on 4 March 1974: tape B00001 holds everything on SPAREN's accounts disk. The accounts were loaded onto another pack and compared: no difference.
