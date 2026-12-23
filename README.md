@@ -18,7 +18,7 @@ mainframe (Hercules).
 | [docs/09-money-model.md](docs/09-money-model.md) | How money moves on current accounts: wages, rent, shops, checks, foreign payments |
 | [docs/10-failures.md](docs/10-failures.md) | Every failure of the machine: how long, why, who noticed, what was changed |
 
-**Simulated date: 1 March 1976.** Start with the
+**Simulated date: 1 April 1976.** Start with the
 [report for December](papers/1975-12-31-monthly-report.md).
 
 | Path | Contents |

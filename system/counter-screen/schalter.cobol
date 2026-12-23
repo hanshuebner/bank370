@@ -793,7 +793,7 @@
            MOVE UT-MM TO UZ-MM.
            MOVE P-ART (J) TO ART.
            MOVE SPACES TO UZ-TEXT.
-           IF ART GREATER ZERO AND ART LESS 22
+           IF ART GREATER ZERO AND ART LESS 23
                MOVE U-TEXT (ART) TO UZ-TEXT.
            MOVE P-BELEG (J) TO UZ-BELEG.
            MOVE P-BETRAG (J) TO UZ-BETRAG.

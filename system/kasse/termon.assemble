@@ -1,0 +1,382 @@
+         TITLE 'TERMON - ALLE BILDSCHIRME DER SCHALTER UNTER OS/360'
+* CALL 'TERMON' USING FUNKTION PLATZ TASTE MARKE BILD.
+* FUNKTION  AUF    ALLE PLAETZE OEFFNEN, PLATZ = WIE VIELE
+*           WART   AUF IRGENDEINE TASTE WARTEN, HOECHSTENS 1 SEKUNDE
+*                  (DANN PLATZ = 0). BILD = SCHIRM MIT DER EINGABE
+*           ZEIG   BILD AUF DEN PLATZ; NUR WAS SICH AENDERT, WIRD
+*                  UEBERTRAGEN
+*           NEU    BILD VON GRUND AUF NEU
+*           ZAHL   MARKE = GESENDETE ZEICHEN SEIT DEM LETZTEN ZAHL
+*           ZU     SCHLUSS
+* BILD: 24 ZEILEN ZU 80. FELDANFAENGE IM BILD:
+*   _ TEXT   | TEXT HELL   < EINGABE   > EINGABE ZIFFERN  " DUNKEL
+* MARKE: STELLE DER SCHREIBMARKE IM BILD, 0 = ERSTES EINGABEFELD.
+* NUR DIESES PROGRAMM KENNT DAS GERAET (ENTSCHEIDUNG 48).
+TERMON   CSECT
+         STM   14,12,12(13)
+         LR    12,15
+         LA    11,4095(12)
+         LA    11,1(11)
+         USING TERMON,12,11
+         ST    13,SAVE+4
+         LA    15,SAVE
+         ST    15,8(13)
+         LR    13,15
+         LM    2,6,0(1)            FUNKTION PLATZ TASTE MARKE BILD
+         CLC   0(4,2),=C'WART'
+         BE    WART
+         CLC   0(4,2),=C'ZEIG'
+         BE    ZEIG
+         CLC   0(4,2),=C'NEU '
+         BE    NEU
+         CLC   0(4,2),=C'ZAHL'
+         BE    ZAHL
+         CLC   0(4,2),=C'AUF '
+         BE    AUF
+         CLOSE (TERM)
+ZURUECK  L     13,4(13)
+         LM    14,12,12(13)
+         SR    15,15
+         BR    14
+*
+AUF      OPEN  (TERM,(INOUT))
+         TM    TERM+48,X'10'
+         BO    AUFGUT
+         WTO   'TERMON: KEIN BILDSCHIRM'
+         ABEND 101
+AUFGUT   L     7,TERM+44           DEB
+         SR    8,8
+         IC    8,16(7)             ZAHL DER GERAETE IM DEB
+         STH   8,PLAETZE
+         STH   8,0(3)
+         LR    0,8
+         MH    0,=H'1920'
+         ST    0,LAENGE
+         L     0,LAENGE
+         GETMAIN R,LV=(0)
+         ST    1,BILDER            JE PLATZ DAS BILD, WIE ES DORT STEHT
+         L     9,LAENGE
+         LR    8,1
+AUFLEER  MVI   0(8),0              0 = DORT STEHT NICHTS VON UNS
+         LA    8,1(8)
+         BCT   9,AUFLEER
+         B     ZURUECK
+* ---------------------------------------------------------------------
+WART     TM    LESELAEUFT,1
+         BO    WARTUHR
+         MVI   LESELAEUFT,1
+         XC    LESEN(4),LESEN
+         XC    PUFFER,PUFFER
+         READ  LESEN,TI,TERM,PUFFER,L'PUFFER,,1,MF=E
+         LTR   15,15
+         BNZ   LESEFEHL
+WARTUHR  XC    UHRECB,UHRECB
+         STIMER REAL,UHRENDE,BINTVL=SEKUNDE
+         WAIT  1,ECBLIST=ECBS
+         TTIMER CANCEL
+         TM    LESEN,X'40'
+         BO    TASTE
+         XC    0(2,3),0(3)         NUR DIE UHR
+         MVI   0(4),C' '
+         B     ZURUECK
+TASTE    MVI   LESELAEUFT,0
+         CLI   LESEN,X'7F'
+         BE    TASTEGUT
+         CLI   LESEN,X'41'         GERAET WEG ODER NOCH NICHT DA
+         BE    WART
+         BAL   14,MELDEN
+         B     WART
+LESEFEHL ST    15,LESEN+16
+         BAL   14,MELDEN
+         ABEND 102
+TASTEGUT L     7,LESEN+36          WELCHER PLATZ
+         LA    7,0(7)
+         STH   7,0(3)
+         BAL   14,BILDVON          R8 = SEIN BILD
+         LA    9,L'PUFFER
+         SH    9,LESEN+18          WIE VIELE ZEICHEN KAMEN AN
+         LA    7,PUFFER
+         MVC   0(1,4),0(7)         TASTE
+         LTR   9,9
+         BNP   TASTEAUS
+         CLI   0(8),0              NOCH KEIN BILD DORT
+         BE    TASTEAUS
+         SH    9,=H'3'             TASTE UND SCHREIBMARKE
+         BNP   TASTEAUS
+         LA    7,3(7)
+         LA    9,0(7,9)            ENDE DER DATEN
+FELD     CR    7,9
+         BNL   TASTEAUS
+         CLI   0(7),X'11'          SBA
+         BNE   ZEICHEN
+         SR    1,1
+         IC    1,1(7)
+         N     1,=F'63'
+         SLL   1,6
+         SR    0,0
+         IC    0,2(7)
+         N     0,=F'63'
+         OR    1,0                 STELLE IM BILD
+         LA    10,0(8,1)
+         LA    7,3(7)
+         LR    1,10                DAS ALTE IM FELD LOESCHEN
+         LA    15,1920(8)
+LOESCHE  CR    1,15
+         BNL   FELD
+         CLI   0(1),C'_'
+         BE    FELD
+         CLI   0(1),C'|'
+         BE    FELD
+         CLI   0(1),C'<'
+         BE    FELD
+         CLI   0(1),C'>'
+         BE    FELD
+         CLI   0(1),C'"'
+         BE    FELD
+         MVI   0(1),C' '
+         LA    1,1(1)
+         B     LOESCHE
+ZEICHEN  LA    15,1920(8)
+         CR    10,15
+         BNL   TASTEAUS
+         MVC   0(1,10),0(7)
+         OI    0(10),C' '          KLEINE BUCHSTABEN WERDEN GROSS
+         LA    10,1(10)
+         LA    7,1(7)
+         B     FELD
+TASTEAUS LR    14,6
+         LH    15,=H'1920'
+         LR    0,8
+         LR    1,15
+         MVCL  14,0
+         B     ZURUECK
+UHRENDE  DS    0H
+         USING *,15
+         LA    1,UHRECB
+         DROP  15
+         POST  (1)
+         BR    14
+* ---------------------------------------------------------------------
+NEU      LH    7,0(3)
+         BAL   14,BILDVON
+         B     ALLES
+ZEIG     LH    7,0(3)
+         BAL   14,BILDVON
+         CLI   0(8),0
+         BE    ALLES
+         MVI   LADEN,2             WRITE TI
+         LA    9,STROM             NUR DIE UNTERSCHIEDE
+         MVI   0(9),X'C3'          TASTATUR FREI, EINGABEN VERGESSEN
+         LA    9,1(9)
+         SR    7,7
+         LA    10,STROMEND
+SUCHE    LA    1,0(7,6)
+         LA    15,0(7,8)
+SUCHE2   CH    7,=H'1920'
+         BNL   MARKE
+         CLC   0(1,1),0(15)
+         BNE   ANDERS
+         LA    7,1(7)
+         LA    1,1(1)
+         LA    15,1(15)
+         B     SUCHE2
+ANDERS   BAL   14,STELLE           SBA
+STUECK   LA    1,0(7,6)
+         LA    15,0(7,8)
+         BAL   14,EIN              EIN ZEICHEN
+         LA    7,1(7)
+         CR    9,10                PASST NICHT MEHR
+         BNL   ALLES
+         CH    7,=H'1916'
+         BNL   SUCHE
+         LA    1,0(7,6)            VIER GLEICHE: DAS STUECK IST ZU ENDE
+         LA    15,0(7,8)
+         CLC   0(4,1),0(15)
+         BE    SUCHE
+         B     STUECK
+*
+ALLES    MVI   LADEN,14            WRITE TS
+         LA    9,STROM
+         MVI   0(9),X'C3'
+         LA    9,1(9)
+         SR    7,7
+         BAL   14,STELLE
+ALLES1   CH    7,=H'1920'
+         BNL   MARKE
+         LA    1,0(7,6)
+         CLI   0(1),C' '
+         BNE   ALLES2
+         LA    15,1(1)             WIE VIELE LEERSTELLEN
+         LA    10,1920(6)
+LEER     CR    15,10
+         BNL   LEERENDE
+         CLI   0(15),C' '
+         BNE   LEERENDE
+         LA    15,1(15)
+         B     LEER
+LEERENDE LR    0,15
+         SR    0,1
+         CH    0,=H'5'
+         BL    ALLES2
+         LR    7,15                RA BIS DORTHIN
+         SR    7,6
+         MVI   0(9),X'3C'
+         LR    1,7
+         CH    1,=H'1920'
+         BL    *+6
+         SR    1,1
+         BAL   14,ADRESSE
+         MVI   3(9),X'40'
+         LA    9,4(9)
+         B     ALLES1
+ALLES2   BAL   14,EIN
+         LA    7,1(7)
+         B     ALLES1
+* DIE SCHREIBMARKE, DANN SENDEN
+MARKE    LH    7,0(5)
+         LTR   7,7
+         BNZ   MARKE2
+         LR    1,6
+         LA    15,1920(6)
+MARKE1   CR    1,15
+         BNL   SENDEN
+         CLI   0(1),C'<'
+         BE    MARKE3
+         CLI   0(1),C'>'
+         BE    MARKE3
+         CLI   0(1),C'"'
+         BE    MARKE3
+         LA    1,1(1)
+         B     MARKE1
+MARKE3   LR    7,1
+         SR    7,6
+         LA    7,1(7)
+MARKE2   BAL   14,STELLE
+         MVI   0(9),X'13'
+         LA    9,1(9)
+SENDEN   LR    14,8                SO STEHT ES JETZT DORT
+         LH    15,=H'1920'
+         LR    0,6
+         LR    1,15
+         MVCL  14,0
+         LA    1,STROM
+         SR    9,1                 LAENGE
+         L     0,GESENDET
+         AR    0,9
+         ST    0,GESENDET
+         LH    7,0(3)
+         CLI   LADEN,14
+         BE    SENDE14
+         XC    SCHREIB(4),SCHREIB
+         WRITE SCHREIB,TI,TERM,STROM,(9),,(7),MF=E
+         B     GESANDT
+SENDE14  XC    SCHREIB(4),SCHREIB
+         WRITE SCHREIB,TS,TERM,STROM,(9),,(7),MF=E
+GESANDT  LTR   15,15
+         BNZ   SENDFEHL
+         WAIT  ECB=SCHREIB
+         CLI   SCHREIB,X'7F'
+         BE    ZURUECK
+         MVI   0(8),0              DORT IST NIEMAND MEHR
+         MVI   0(4),C'?'
+         B     ZURUECK
+SENDFEHL MVI   0(8),0
+         MVI   0(4),C'?'
+         B     ZURUECK
+ZAHL     L     0,GESENDET
+         STH   0,0(5)
+         XC    GESENDET,GESENDET
+         B     ZURUECK
+* ---------------------------------------------------------------------
+* R7 = PLATZ (AB 1), R8 = SEIN BILD
+BILDVON  LR    8,7
+         BCTR  8,0
+         MH    8,=H'1920'
+         A     8,BILDER
+         BR    14
+* SBA AUF DIE STELLE R7
+STELLE   MVI   0(9),X'11'
+         LR    1,7
+         ST    14,STELLSAV
+         BAL   14,ADRESSE
+         L     14,STELLSAV
+         LA    9,3(9)
+         BR    14
+* ADRESSE R1 NACH 1(R9), 2(R9)
+ADRESSE  LR    0,1
+         SRL   1,6
+         IC    1,CODE(1)
+         STC   1,1(9)
+         LR    1,0
+         N     1,=F'63'
+         IC    1,CODE(1)
+         STC   1,2(9)
+         BR    14
+* EIN ZEICHEN VON 0(R1), FELDANFAENGE WERDEN SF
+EIN      SR    0,0
+         CLI   0(1),C'_'
+         BE    EINT
+         CLI   0(1),C'|'
+         BE    EINH
+         CLI   0(1),C'<'
+         BE    EINE
+         CLI   0(1),C'>'
+         BE    EINZ
+         CLI   0(1),C'"'
+         BE    EIND
+         MVC   0(1,9),0(1)
+         CLI   0(9),C' '
+         BNL   *+8
+         MVI   0(9),C' '           STEUERZEICHEN NIE
+         LA    9,1(9)
+         BR    14
+EINT     MVC   0(2,9),=X'1D60'
+         B     EIN2
+EINH     MVC   0(2,9),=X'1DE8'
+         B     EIN2
+EINE     MVC   0(2,9),=X'1DC8'
+         B     EIN2
+EINZ     MVC   0(2,9),=X'1DD8'
+         B     EIN2
+EIND     MVC   0(2,9),=X'1D4C'
+EIN2     LA    9,2(9)
+         BR    14
+* EINE STOERUNG AUF DIE KONSOLE
+MELDEN   ST    14,MELDSAV
+         UNPK  MELD+22(9),LESEN(5)
+         UNPK  MELD+32(9),LESEN+16(5)
+         UNPK  MELD+42(9),LESEN+28(5)
+         MVI   MELD+30,C' '
+         MVI   MELD+40,C' '
+         MVI   MELD+50,C' '
+         TR    MELD+22(28),HEX-240
+MELD     WTO   'TERMON GESTOERT                                  '
+         L     14,MELDSAV
+         BR    14
+HEX      DC    C'0123456789ABCDEF'
+CODE     DC    X'40C1C2C3C4C5C6C7C8C94A4B4C4D4E4F'
+         DC    X'50D1D2D3D4D5D6D7D8D95A5B5C5D5E5F'
+         DC    X'6061E2E3E4E5E6E7E8E96A6B6C6D6E6F'
+         DC    X'F0F1F2F3F4F5F6F7F8F97A7B7C7D7E7F'
+SAVE     DS    18F
+STELLSAV DS    F
+MELDSAV  DS    F
+BILDER   DS    A
+LAENGE   DS    F
+GESENDET DC    F'0'
+PLAETZE  DS    H
+LADEN    DC    X'0'
+LESELAEUFT DC  X'0'
+SEKUNDE  DC    F'100'
+UHRECB   DC    F'0'
+         READ  LESEN,TI,TERM,PUFFER,500,,1,MF=L
+         WRITE SCHREIB,TI,TERM,STROM,0,,1,MF=L
+ECBS     DC    A(LESEN)
+         DC    X'80',AL3(UHRECB)
+TERM     DCB   DDNAME=TERM,DSORG=CX,MACRF=(R,W),EROPT=N
+PUFFER   DS    CL500
+         LTORG
+STROM    DS    CL2400
+STROMEND EQU   *-20
+         DS    CL80
+         END

@@ -375,19 +375,19 @@ def qzwei(request, *volumes):
 REDO = os.environ.get('NACHLAUF')
 def redo(text):
     if REDO:
-        for x in ('STAMM', 'SAMMEL', 'DAUER', 'AUFTR', 'AEND', 'SOLL', 'ABRECH', 'PRIVAT', 'AUSZUG', 'ARCH'): text = text.replace(f'GIRO.{x}', f'NACH.{x}')
+        for x in ('STAMM', 'SAMMEL', 'DAUER', 'AUFTR', 'AEND', 'SOLL', 'ABRECH', 'PRIVAT', 'AUSZUG', 'ARCH', 'SPERR'): text = text.replace(f'GIRO.{x}', f'NACH.{x}')
     return text
 def nidx(volume):
-    """Once, for NACHLAUF: the indexes, and accounts, waiting lines and standing orders of the month-end tape 581 the run starts from."""
+    """Once, for NACHLAUF: the indexes, and accounts, waiting lines and standing orders of the month-end tape 581 the run starts from. The indexes may be there already (8)."""
     out = master(1), new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'), new('GIRO.DAUER', 6)
-    return mvt.job('NIDX', """//INDEX    EXEC PGM=IEHPROGM
+    return mvt.job('NIDX', mvt.weg('NACH.DAUER') + """//INDEX    EXEC PGM=IEHPROGM
 //SYSPRINT DD SYSOUT=A
 //DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
 //SYSIN    DD *
  BLDG INDEX=NACH.STAMM,ENTRIES=4,DELETE
  BLDG INDEX=NACH.SAMMEL,ENTRIES=1,DELETE
 /*
-""" + ''.join(f"""//HOL{i}     EXEC PGM=IEBGENER,COND=(4,LT)
+""" + ''.join(f"""//HOL{i}     EXEC PGM=IEBGENER,COND=(8,LT)
 //SYSPRINT DD SYSOUT=A
 //SYSIN    DD DUMMY
 //SYSUT1   DD DISP=(OLD,PASS),{cards(volume, i, l, b)}

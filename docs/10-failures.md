@@ -105,6 +105,10 @@ The console shows "TAPE 48x BAD SENSE" 52 times since this morning, about once p
 
 **Next: 3 (alarm), 12 (rehearsal), 9.**
 
+**1 April 1976, a trial wrote over a tape.** The trial of the blocks used the same work tape as the evening runs. The orders of 29 to 31 March were on it and had not
+yet been given a number in the library. Nothing was lost: the orders are kept as files (`system/work/orders`, checksums right), the tape was written again from them, and the same
+method gives B00138 back character for character. No downtime, no customer affected. It was against decision 63 all the same. From now on a trial has a tape of its own (`parallel.sh`, `TEST=1`).
+
 ## What I could not find out
 
 - **Why CP fails.** No dump was read. In the current log one of about 260 vary-offline commands failed, so a few good runs prove nothing.

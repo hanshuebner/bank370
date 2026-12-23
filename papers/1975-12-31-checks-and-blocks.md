@@ -105,3 +105,9 @@ All checks of October to December 1975 were counted (`tools/check_checks.py`).
 - Interest and charges of the quarter are still booked on a blocked account.
 - **An account that is blocked is not closed.**
 - Still to come by 30 April: the deck is replaced by the screen, with two signatures and the record for Internal Audit. Until then two people sign the list of the cards.
+
+## Trial before 1 April 1976
+
+The new programs posted the evenings of 1 and 2 April in data sets of their own, starting from the tape of 31 March. Both evenings came out as planned, to the pfennig:
+85,639 orders, 562 not paid, 113 held by a blocked account, 6 for a third party with a claim, 1 stopped check, 31 fees. The real accounts were not touched. The programs are in use from 1 April.
+The morning list was not part of the trial; it is checked in the first real run.

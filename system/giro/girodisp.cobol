@@ -66,6 +66,7 @@
        77  S-NEIN              PICTURE S9(13)V99 COMPUTATIONAL-3
                                VALUE 0.
        77  A-N                 PICTURE ZZZ.ZZ9.
+       77  A-S                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
        77  N-SPERREN           PICTURE S9(4) COMPUTATIONAL VALUE 0.
        77  N-VOLL              PICTURE S9(4) COMPUTATIONAL VALUE 0.
        77  I                   PICTURE S9(4) COMPUTATIONAL VALUE 1.
@@ -86,7 +87,6 @@
                03  S-BIS       PICTURE X(8).
        01  VOLL-TAFEL.
            02  VOLL-KONTO      PICTURE X(8) OCCURS 200 TIMES.
-       77  A-S                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
       *    NACH DEM SCHREIBEN GEHOERT DER PUFFER NICHT MEHR UNS, DARUM
       *    WIRD DER SATZ HIER AUFGEBAUT
        01  BSATZ.
