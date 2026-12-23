@@ -12,6 +12,8 @@ IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
 CODE = [0x40] + list(range(0xC1, 0xCA)) + list(range(0x4A, 0x50)) + [0x50] + list(range(0xD1, 0xDA)) + list(range(0x5A, 0x60)) + [0x60, 0x61] + list(range(0xE2, 0xEA)) + list(range(0x6A, 0x70)) + list(range(0xF0, 0xFA)) + list(range(0x7A, 0x80))
 AID = {'enter': 0x7D, 'pf3': 0xF3, 'pf4': 0xF4, 'pf5': 0xF5, 'pf6': 0xF6, 'pf9': 0xF9, 'clear': 0x6D}
 TEST = {f'{9000 + i}': f'{(7919 * i) % 900000 + 100000:06d}' for i in range(1, 51)}
+import os
+BLOCKS = float(os.environ.get('BLOCKS', 0))      # share of the transactions at every fourth terminal that enter a stop, a block or a release
 class Terminal:
     """A 3277: 1,920 places, fields, modified fields."""
     def __init__(s, name, port=3270):
@@ -87,6 +89,8 @@ class Terminal:
         s.attr[a] |= 1; s.cur = a + 1 + len(value.rstrip())
     def key(s, k, seconds=30):
         """Press a key; returns the seconds until the keyboard is free again, None if no answer came."""
+        t = s.press(k); return time.monotonic() - t if s.wait(seconds) else None
+    def press(s, k):
         ad = lambda p: bytes((CODE[p >> 6], CODE[p & 63])); out = bytearray((AID[k],))
         if k != 'clear':
             out += ad(s.cur)
@@ -95,8 +99,8 @@ class Terminal:
                     e = a + 1
                     while e < 1920 and e not in s.attr: e += 1
                     out += b'\x11' + ad(a + 1) + bytes(b for b in s.buf[a + 1:e] if b)
-        s.queue.clear(); t = time.monotonic(); s.n = 0; s.sock.sendall(bytes(out).replace(b'\xff', b'\xff\xff') + bytes((IAC, EOR)))
-        return time.monotonic() - t if s.wait(seconds) else None
+        s.queue.clear(); t = time.monotonic(); s.n = 0; s.sock.sendall(bytes(out).replace(b'\xff', b'\xff\xff') + bytes((IAC, EOR))); return t
+BREAK = float(os.environ.get('BREAK', 0))        # share of the postings at every third terminal in which the line breaks
 def signed(v, n):
     t = f'{abs(v):0{n}d}'; return t if v >= 0 else t[:-1] + '}JKLMNOPQR'[int(t[-1])]
 def unsigned(t):
@@ -130,7 +134,10 @@ def signon(t, person):
     t.fill(5, person, 4); t.fill(7, TEST[person], 6); t.key('enter'); return 'KASSE' in t.line(1)
 def work(d, i, seconds, pace, seed, rows, stops, tell, first):
     r = random.Random(f'{seed}-{i}'); t = Terminal(f'LAST{i:02d}'); me = f'{9000 + i}'
-    if not t.wait(20): tell(i, what='no form'); return
+    end = time.monotonic() + 90
+    while 'EBERSBRUECKER' not in t.line(1):          # first the emulator's own greeting
+        if time.monotonic() > end: tell(i, what='no form'); return
+        t.wait(5) or t.key('clear', 5)          # who comes later presses a key
     before = t.line(19)
     if not signon(t, me): tell(i, what='no sign-on', screen=t.text()); return
     tell(i, what='on', last=t.line(19)); hot = random.Random(seed).sample(rows, 12); end = time.monotonic() + seconds
@@ -138,11 +145,25 @@ def work(d, i, seconds, pace, seed, rows, stops, tell, first):
         if pace: time.sleep(r.expovariate(1 / pace))
         k = r.random(); row = r.choice(hot if k < .35 else rows); check = ''
         if k > .985 and stops: s = r.choice(stops); row = [x for x in rows if x[:8] == s[1:9]]; row = row[0] if row else r.choice(rows); check = s[9:17]
+        if BLOCKS and i % 4 == 0 and r.random() < BLOCKS:          # a block, with the second signature, on one of the busy accounts
+            t.key('pf9'); art, no = r.choice('CCVF'), r.choice(hot)[:8]; ck = f'{r.randrange(10 ** 8):08d}'; t.fill(5, no, 8); t.fill(7, art, 1); t.fill(9, ck, 8); t.fill(11, '9041', 4); t.fill(13, TEST['9041'], 6); s = t.key('enter')
+            if s is None: tell(i, what='silence', account=no, block=art); return
+            tell(i, what='block', s=round(s, 3), n=t.n, account=no, art=art, check=ck, message=t.line(22).strip())
+            if 'EINGETRAGEN,' not in t.line(22): tell(i, what='WRONG', screen=t.text()); return
+            art == 'C' and stops.append(f'S{no}{ck}{ck}'); continue
         no = row[:8]; t.fill(5, no, 8); t.fill(7, '', 11); t.fill(9, '', 8); s = t.key('enter')
         if s is None: tell(i, what='silence', account=no); return
         tell(i, what='inquiry', s=round(s, 3), n=t.n, account=no, name=t.line(11)[20:].strip(), balance=money(t.line(14)[20:40]) if 'SALDO' in t.line(14) else None)
+        if 'JOURNAL VOLL' in t.line(22): tell(i, what='journal full'); break
         if 'SALDO' not in t.line(14): tell(i, what='WRONG', screen=t.text()); return
         if r.random() < .35 and not check: continue
+        if BREAK and i % 3 == 0 and r.random() < BREAK:          # the line breaks at the moment of the posting; after a new sign-on the screen shows the last posting of this place
+            n = r.randrange(1000, 60000); t.fill(7, german(n), 11); t.fill(9, '', 8); sent = time.time(); t.press('pf5'); t.sock.close(); tell(i, what='cut', account=no, amount=n, sent=sent); time.sleep(r.choice((.1, 1, 4)))
+            t = Terminal(f'LAST{i:02d}'); t.wait(2); end2 = time.monotonic() + 40
+            while 'EBERSBRUECKER' not in t.line(1) and time.monotonic() < end2: t.key('clear', 3)
+            t.key('clear', 3); 'ANMELDUNG' in t.line(1) or tell(i, what='still signed on')
+            if not signon(t, me): tell(i, what='no sign-on', screen=t.text()); return
+            tell(i, what='on again', last=t.line(19), account=no, amount=n); continue
         v = r.randrange(1000, 60000); v = v if r.random() < .5 else v // 100 * 100; key = 'pf6' if check or r.random() < .5 else 'pf5'
         t.fill(7, german(v), 11); check and t.fill(9, check, 8); sent = time.time(); s = t.key(key)
         if s is None: tell(i, what='silence', account=no, amount=v, key=key, sent=sent); return
@@ -156,18 +177,18 @@ def run(d, n, seconds, pace=0, seed='1', first=1):
     def one(i):
         try: work(d, i, seconds, pace, seed, rows, stops, tell, first)
         except OSError as e: tell(i, what='line gone', why=str(e))
-    th = [threading.Thread(target=one, args=(i,)) for i in range(first, first + n)]; t0 = time.time(); [x.start() for x in th]; [x.join() for x in th]
+    th = [threading.Thread(target=one, args=(i,)) for i in range(first, first + n)]; t0 = time.time(); [(x.start(), time.sleep(.15)) for x in th]; [x.join() for x in th]
     summary(d, t0)
 def summary(d, since=0):
-    x = [y for y in map(json.loads, open(d / 'told.jsonl')) if y['at'] >= since]; span = max(y['at'] for y in x) - min(y['at'] for y in x) or 1
+    x = [y for y in map(json.loads, open(d / 'told.jsonl')) if y['at'] >= since] or sys.exit('nothing told'); span = max(y['at'] for y in x) - min(y['at'] for y in x) or 1
     for w in ('inquiry', 'posting', 'refused'):
         s = sorted(y['s'] for y in x if y['what'] == w); c = [y['n'] for y in x if y['what'] == w]
         if s: print(f'{w:8} {len(s):6}  9 of 10 within {s[int(len(s) * .9)]:.2f} s, longest {s[-1]:.2f} s, characters {sum(c) / len(c):.0f}, at most {max(c)}')
-    print('a second:', round(sum(y['what'] in ('inquiry', 'posting', 'refused') for y in x) / span, 1), {w: sum(y['what'] == w for y in x) for w in sorted({y['what'] for y in x})})
+    s = [y['s'] for y in x if y['what'] == 'block']; s and print(f'block    {len(s):6}  longest {max(s):.2f} s'); print('a second:', round(sum(y['what'] in ('inquiry', 'posting', 'refused') for y in x) / span, 1), {w: sum(y['what'] == w for y in x) for w in sorted({y['what'] for y in x})})
     for y in x:
         if y['what'] in ('WRONG', 'no sign-on'): print(y['place'], y['what'], '\n'.join(y['screen'][i:i + 80].rstrip() for i in range(0, 1920, 80) if y['screen'][i:i + 80].strip()))
 def stop(d, n):
-    t = Terminal(f'LAST{int(n):02d}'); t.wait(20); signon(t, '9050'); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
+    t = Terminal(f'LAST{int(n):02d}'); t.wait(3); 'EBERSBRUECKER' in t.line(1) or t.key('clear', 5); signon(t, '9050'); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
 def check(d, listing):
     """Start plus journal, against the accounts on the disk and against what the tellers were told."""
     start = {r[:8]: r for r in (d / 'konten').read_text().splitlines()}; now = {k: unsigned(r[13:26]) for k, r in start.items()}; blocked = {k for k, r in start.items() if r[10] != ' '}
@@ -206,6 +227,13 @@ def check(d, listing):
         if not j or j[26:34] != x['account'] or unsigned(j[42:53]) != x['amount'] or int(j[19:21]) != x['place'] or unsigned(j[66:79]) != x['balance']: bad.append(f'told but not so in the journal: {x}')
         if x['number'] in seen: bad.append(f"{x['number']} told twice")
         seen.add(x['number'])
+    cuts = [x for x in told if x['what'] == 'cut']; back = [x for x in told if x['what'] == 'on again']; got = 0
+    for c, y in zip(sorted(cuts, key=lambda x: (x['place'], x['at'])), sorted(back, key=lambda x: (x['place'], x['at']))):      # what the teller reads after a broken line must be true
+        shown = int(y['last'][20:28] or 0) if y['last'].strip() else 0; j = journal.get(shown); mine = bool(j) and shown not in seen
+        there = [nr for nr, j in journal.items() if nr not in seen and j[25] in '+-' and int(j[19:21]) == c['place'] and j[26:34] == c['account'] and unsigned(j[42:53]) == c['amount']]
+        if (shown in there) != bool(there): bad.append(f'after a broken line: shown {shown}, journal {there}, {c}')
+        got += bool(there)
+    cuts and print(len(cuts), 'times the line broke,', len(back), 'times signed on again,', got, 'of these postings are in the journal and were shown')
     open_ = [nr for nr in journal if journal[nr][25] in '+-' and nr not in seen]; print(f'{len(journal)} lines, {n} postings, {len(sure)} confirmed at the terminals, {len(open_)} in the journal without an answer to the teller {open_[:20]}, {sum(x["what"] == "silence" for x in told)} times silence')
     print('\n'.join(bad[:15]) if bad else 'everything right'); print(len(bad), 'differences'); sys.exit(bool(bad))
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Card decks for the counters under OS/360 (user MVS): jobs.py JOB [ARGUMENTS] > DECK
 kueb [kasse|klade|klist|termon ...]   assemble TERMON and compile the programs (nothing named: the library anew)
-kdat FILE     the accounts (load.py accounts) from the card deck FILE into the counters' file, index, empty journal
+kdat          the accounts (load.py accounts, tape on drive 581) into the counters' file, index, empty journal
 kasse DAY N FIRST CARDS   the counters open: day YYMMDD, N terminals from address FIRST on, staff and stopped checks from the file CARDS
 klist         journal of the day and every account that moved
 Data sets KASSE.* on WORK02 (trial; BANK04 has no room for them beside the evenings)."""
@@ -22,6 +22,7 @@ def kueb(*names):
     steps, data = '', []
     if not names: steps = weg('KASSE.LOAD') + "//LIB      EXEC PGM=IEFBR14\n//LOAD     DD DSN=KASSE.LOAD,DISP=(NEW,CATLG),UNIT=3330,\n//             VOL=SER=WORK02,SPACE=(CYL,(3,1,20)),\n//             DCB=(RECFM=U,BLKSIZE=7294)\n"
     names = names or ('termon', 'klade', 'klist', 'kasse')
+    if "termon" in names and "kasse" not in names: names += ("kasse",)      # TERMON is linked into KASSE
     if 'termon' in names:
         steps += """//ASM      EXEC PGM=IFOX00,PARM='NODECK,LOAD'
 //SYSLIB   DD DSN=SYS1.MACLIB,DISP=SHR
@@ -46,9 +47,9 @@ def kueb(*names):
         if n == 'termon': continue
         steps += mvt.schritte(n.upper(), len(data), n=str(len(data))).replace('BANK.LOAD', 'KASSE.LOAD').replace('//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR', '//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR\n//         DD DSN=KASSE.LOAD,DISP=SHR'); data.append(source(n))
     return mvt.job('KUEB', steps, *data)
-def kdat(f):
+def kdat():
     return mvt.job('KDAT', weg('KASSE.KASSDAT', 'KASSE.INDEXD', 'KASSE.JOURNAL') + f"""//LADEN    EXEC PGM=KLADE
-{LIB}//INDEXD   DD {pack('WORK02', 1, 'RECFM=FB,LRECL=80,BLKSIZE=6400', 'KASSE.INDEXD')}
+{LIB}//INDEXD   DD {pack('WORK02', 3, 'RECFM=FB,LRECL=80,BLKSIZE=6400', 'KASSE.INDEXD')}
 //KASSDAT  DD {pack('WORK02', 58, 'DSORG=DA', 'KASSE.KASSDAT', ',,CONTIG')}
 //JOURNAL  DD {pack('WORK02', 30, 'DSORG=DA', 'KASSE.JOURNAL', ',,CONTIG')}
 //KONTEN   DD UNIT=581,VOL=(,RETAIN,SER=KASSEI),LABEL=(1,NL),

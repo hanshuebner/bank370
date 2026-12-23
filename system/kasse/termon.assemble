@@ -23,6 +23,7 @@ TERMON   CSECT
          ST    15,8(13)
          LR    13,15
          LM    2,6,0(1)            FUNKTION PLATZ TASTE MARKE BILD
+         LA    6,0(6)              OHNE DAS ZEICHEN DER LETZTEN ADRESSE
          CLC   0(4,2),=C'WART'
          BE    WART
          CLC   0(4,2),=C'ZEIG'
@@ -33,6 +34,16 @@ TERMON   CSECT
          BE    ZAHL
          CLC   0(4,2),=C'AUF '
          BE    AUF
+         TM    LESEAN,1            DAS WARTEN AUF EINE TASTE BEENDEN,
+         BNO   ZUMACHEN            SONST BLEIBT CLOSE STEHEN
+         RESETPL LESEN,ATTENT
+         MVI   LESEAN,0
+* CLOSE SCHICKT JEDER LEITUNG NOCH EINEN HALT UND WARTET DARAUF OHNE
+* ENDE. LEITUNGEN, DIE X'80' TRAGEN, LAESST ES AUS (IGG0203M)
+ZUMACHEN LH    8,PLAETZE
+         LA    0,0
+         LA    1,X'80'
+         BAL   14,LEITUNG
          CLOSE (TERM)
 ZURUECK  L     13,4(13)
          LM    14,12,12(13)
@@ -44,11 +55,22 @@ AUF      OPEN  (TERM,(INOUT))
          BO    AUFGUT
          WTO   'TERMON: KEIN BILDSCHIRM'
          ABEND 101
-AUFGUT   L     7,TERM+44           DEB
+* FEHLER BEHANDELT DIESES PROGRAMM, NICHT DAS SYSTEM: SONST FRAGT ES
+* BEI EINER GESTOERTEN LEITUNG AN DER KONSOLE (IEC804A), UND ALLE
+* KASSEN STEHEN, BIS JEMAND ANTWORTET
+AUFGUT   OI    TERM+44,X'0C'       DCBIFLGS
+         L     7,TERM+44           DEB
+         LA    7,0(7)
          SR    8,8
          IC    8,16(7)             ZAHL DER GERAETE IM DEB
          STH   8,PLAETZE
          STH   8,0(3)
+* WAR EIN BILDSCHIRM BEIM OEFFNEN NICHT DA (ANTWORT POST), GILT SEINE
+* LEITUNG ALS NICHT OFFEN (X'80', IGG0194P). SIE WIRD GEOEFFNET, DAMIT
+* ER SPAETER KOMMEN KANN
+         LA    0,X'C2'
+         LA    1,0
+         BAL   14,LEITUNG
          LR    0,8
          MH    0,=H'1920'
          ST    0,LAENGE
@@ -62,11 +84,10 @@ AUFLEER  MVI   0(8),0              0 = DORT STEHT NICHTS VON UNS
          BCT   9,AUFLEER
          B     ZURUECK
 * ---------------------------------------------------------------------
-WART     TM    LESELAEUFT,1
+WART     TM    LESEAN,1
          BO    WARTUHR
-         MVI   LESELAEUFT,1
+         MVI   LESEAN,1
          XC    LESEN(4),LESEN
-         XC    PUFFER,PUFFER
          READ  LESEN,TI,TERM,PUFFER,L'PUFFER,,1,MF=E
          LTR   15,15
          BNZ   LESEFEHL
@@ -79,7 +100,7 @@ WARTUHR  XC    UHRECB,UHRECB
          XC    0(2,3),0(3)         NUR DIE UHR
          MVI   0(4),C' '
          B     ZURUECK
-TASTE    MVI   LESELAEUFT,0
+TASTE    MVI   LESEAN,0
          CLI   LESEN,X'7F'
          BE    TASTEGUT
          CLI   LESEN,X'41'         GERAET WEG ODER NOCH NICHT DA
@@ -152,10 +173,16 @@ TASTEAUS LR    14,6
          B     ZURUECK
 UHRENDE  DS    0H
          USING *,15
-         LA    1,UHRECB
+         ST    14,UHRSAV
+         LR    2,15
          DROP  15
+         USING UHRENDE,2
+         LA    1,UHRECB
          POST  (1)
+         L     14,UHRSAV
+         DROP  2
          BR    14
+UHRSAV   DS    F
 * ---------------------------------------------------------------------
 NEU      LH    7,0(3)
          BAL   14,BILDVON
@@ -341,6 +368,22 @@ EINZ     MVC   0(2,9),=X'1DD8'
 EIND     MVC   0(2,9),=X'1D4C'
 EIN2     LA    9,2(9)
          BR    14
+* AN ALLEN R8 LEITUNGEN IM IOB BYTE 28 DIE BITS R0 LOESCHEN, R1 SETZEN
+LEITUNG  X     0,=F'255'
+         STM   7,10,LEITSAV
+         L     7,TERM+28           DCBIOBAD
+         LA    7,0(7)
+         SR    9,9
+         IC    9,TERM+36           LAENGE EINES IOB
+LEITUNG1 AR    7,9
+         SR    10,10
+         IC    10,28(7)
+         NR    10,0
+         OR    10,1
+         STC   10,28(7)
+         BCT   8,LEITUNG1
+         LM    7,10,LEITSAV
+         BR    14
 * EINE STOERUNG AUF DIE KONSOLE
 MELDEN   ST    14,MELDSAV
          UNPK  MELD+22(9),LESEN(5)
@@ -361,12 +404,13 @@ CODE     DC    X'40C1C2C3C4C5C6C7C8C94A4B4C4D4E4F'
 SAVE     DS    18F
 STELLSAV DS    F
 MELDSAV  DS    F
+LEITSAV  DS    4F
 BILDER   DS    A
 LAENGE   DS    F
 GESENDET DC    F'0'
 PLAETZE  DS    H
 LADEN    DC    X'0'
-LESELAEUFT DC  X'0'
+LESEAN   DC    X'0'
 SEKUNDE  DC    F'100'
 UHRECB   DC    F'0'
          READ  LESEN,TI,TERM,PUFFER,500,,1,MF=L
