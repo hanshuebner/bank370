@@ -2,6 +2,7 @@
 """The load program of decision 61: imitated terminals at the counters' program KASSE under OS/360, on a copy of the accounts.
 load.py accounts DIR            accounts of the last month-end (DIR/konten), staff and stopped checks (DIR/karten). The staff numbers 9001 to 9050 are invented.
 load.py run DIR N SECONDS [PACE] [SEED] [FROM]   N terminals LAST01.. at work; PACE seconds between two transactions of one terminal (0 = as fast as it goes)
+load.py places DIR N            the first N places: real address, address in the guest, name
 load.py stop DIR N              sign off and close the program
 load.py check DIR LISTING       the second calculation: start plus all postings, compared with the job klist
 What the terminals were told goes to DIR/told.jsonl, one line for each answer."""
@@ -11,6 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
 CODE = [0x40] + list(range(0xC1, 0xCA)) + list(range(0x4A, 0x50)) + [0x50] + list(range(0xD1, 0xDA)) + list(range(0x5A, 0x60)) + [0x60, 0x61] + list(range(0xE2, 0xEA)) + list(range(0x6A, 0x70)) + list(range(0xF0, 0xFA)) + list(range(0x7A, 0x80))
 AID = {'enter': 0x7D, 'pf3': 0xF3, 'pf4': 0xF4, 'pf5': 0xF5, 'pf6': 0xF6, 'pf9': 0xF9, 'clear': 0x6D}
+def places():
+    """Real address, address in the guest, name at the emulator of the 47 places of the trial: 31 free lines of VM, in the evening also the 14 terminals of the head office and two of the programmers."""
+    real = [f'{0xC0 + i:03X}' for i in range(16)] + ['1CE'] + [f'{0x2C8 + i:03X}' for i in range(7)] + [f'{0x3C8 + i:03X}' for i in range(7)] + ['010', '011', '012', '013', '014', '015', '016'] + [f'{0x1C0 + i:03X}' for i in range(7)] + ['1CC', '1CA']
+    own = dict(zip(real[31:], 'VORST1 RECHN1 RECHN2 SPAR1 REV1 SEKR1 ZAHL1 ZAHL2 KREDIT1 KREDIT2 KREDIT3 AUSL1 AUSL2 PERS1 PROG3 PROG1'.split()))
+    return [(r, f'{(0xC0 if i < 32 else 0x3C0 - 32) + i:03X}', own.get(r, f'LAST{i + 1:02d}')) for i, r in enumerate(real)]
+NAME = lambda i: places()[int(i) - 1][2]
 TEST = {f'{9000 + i}': f'{(7919 * i) % 900000 + 100000:06d}' for i in range(1, 51)}
 import os
 BLOCKS = float(os.environ.get('BLOCKS', 0))      # share of the transactions at every fourth terminal that enter a stop, a block or a release
@@ -133,7 +140,7 @@ def signon(t, person):
     if 'ANMELDUNG' not in t.line(1): t.key('pf3')
     t.fill(5, person, 4); t.fill(7, TEST[person], 6); t.key('enter'); return 'KASSE' in t.line(1)
 def work(d, i, seconds, pace, seed, rows, stops, tell, first):
-    r = random.Random(f'{seed}-{i}'); t = Terminal(f'LAST{i:02d}'); me = f'{9000 + i}'
+    r = random.Random(f'{seed}-{i}'); t = Terminal(NAME(i)); me = f'{9000 + i}'
     end = time.monotonic() + 90
     while 'EBERSBRUECKER' not in t.line(1):          # first the emulator's own greeting
         if time.monotonic() > end: tell(i, what='no form'); return
@@ -159,9 +166,10 @@ def work(d, i, seconds, pace, seed, rows, stops, tell, first):
         if r.random() < .35 and not check: continue
         if BREAK and i % 3 == 0 and r.random() < BREAK:          # the line breaks at the moment of the posting; after a new sign-on the screen shows the last posting of this place
             n = r.randrange(1000, 60000); t.fill(7, german(n), 11); t.fill(9, '', 8); sent = time.time(); t.press('pf5'); t.sock.close(); tell(i, what='cut', account=no, amount=n, sent=sent); time.sleep(r.choice((.1, 1, 4)))
-            t = Terminal(f'LAST{i:02d}'); t.wait(2); end2 = time.monotonic() + 40
+            t = Terminal(NAME(i)); t.wait(2); end2 = time.monotonic() + 40
             while 'EBERSBRUECKER' not in t.line(1) and time.monotonic() < end2: t.key('clear', 3)
             t.key('clear', 3); 'ANMELDUNG' in t.line(1) or tell(i, what='still signed on')
+            if 'EBERSBRUECKER' not in t.line(1): tell(i, what='no form'); return
             if not signon(t, me): tell(i, what='no sign-on', screen=t.text()); return
             tell(i, what='on again', last=t.line(19), account=no, amount=n); continue
         v = r.randrange(1000, 60000); v = v if r.random() < .5 else v // 100 * 100; key = 'pf6' if check or r.random() < .5 else 'pf5'
@@ -188,7 +196,7 @@ def summary(d, since=0):
     for y in x:
         if y['what'] in ('WRONG', 'no sign-on'): print(y['place'], y['what'], '\n'.join(y['screen'][i:i + 80].rstrip() for i in range(0, 1920, 80) if y['screen'][i:i + 80].strip()))
 def stop(d, n):
-    t = Terminal(f'LAST{int(n):02d}'); t.wait(3); 'EBERSBRUECKER' in t.line(1) or t.key('clear', 5); signon(t, '9050'); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
+    t = Terminal(NAME(n)); t.wait(3); 'EBERSBRUECKER' in t.line(1) or t.key('clear', 5); signon(t, '9050'); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
 def check(d, listing):
     """Start plus journal, against the accounts on the disk and against what the tellers were told."""
     start = {r[:8]: r for r in (d / 'konten').read_text().splitlines()}; now = {k: unsigned(r[13:26]) for k, r in start.items()}; blocked = {k for k, r in start.items() if r[10] != ' '}
@@ -228,7 +236,9 @@ def check(d, listing):
         if x['number'] in seen: bad.append(f"{x['number']} told twice")
         seen.add(x['number'])
     cuts = [x for x in told if x['what'] == 'cut']; back = [x for x in told if x['what'] == 'on again']; got = 0
-    for c, y in zip(sorted(cuts, key=lambda x: (x['place'], x['at'])), sorted(back, key=lambda x: (x['place'], x['at']))):      # what the teller reads after a broken line must be true
+    pairs = [(c, next((y for y in back if y['place'] == c['place'] and y['at'] > c['at']), None)) for c in cuts]
+    for c, y in pairs:      # what the teller reads after a broken line must be true
+        if not y: continue          # the machine stopped before the new sign-on
         shown = int(y['last'][20:28] or 0) if y['last'].strip() else 0; j = journal.get(shown); mine = bool(j) and shown not in seen
         there = [nr for nr, j in journal.items() if nr not in seen and j[25] in '+-' and int(j[19:21]) == c['place'] and j[26:34] == c['account'] and unsigned(j[42:53]) == c['amount']]
         if (shown in there) != bool(there): bad.append(f'after a broken line: shown {shown}, journal {there}, {c}')
@@ -240,5 +250,6 @@ if __name__ == '__main__':
     a = sys.argv; d = Path(a[2]); d.mkdir(exist_ok=True)
     if a[1] == 'accounts': accounts(d)
     elif a[1] == 'run': run(d, int(a[3]), float(a[4]), float(a[5]) if len(a) > 5 else 0, a[6] if len(a) > 6 else '1', int(a[7]) if len(a) > 7 else 1)
+    elif a[1] == 'places': [print(*x) for x in places()[:int(a[3])]]
     elif a[1] == 'stop': stop(d, a[3])
     elif a[1] == 'check': check(d, a[3])

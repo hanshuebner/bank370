@@ -1,0 +1,577 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 04/30/76 *** 19:36:38 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         04/30/76 19:36:34                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         2000                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0355                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 04/30/76 *** 19:36:38 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         04/30/76 19:36:34                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         2000                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0355                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+           XXXXXXXXXX   XX        XX   XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX
+          XXXXXXXXXXXX  XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX      XX    XX        XX       XX       XX        XX
+          XX        XX  XX     XX     XX        XX       XX       XX
+          XX        XX  XX    XX      XX        XX       XX       XXX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX        XXXXXXXXX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX         XXXXXXXXX
+          XX    XX  XX  XX    XX      XX        XX       XX                XXX
+          XX     XX XX  XX     XX     XX        XX       XX                 XX
+          XX      XXXX  XX      XX    XX        XX       XX       XX        XX
+          XXXXXXXXXXX   XX       XX   XX        XX       XX       XXXXXXXXXXXX
+           XXXXXXXX XX  XX        XX  XX        XX       XX        XXXXXXXXXX
+
+
+
+                                            XXX      XXXXXXXXXX                                              XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                          XX XX     XX        XX                                            XX        XX
+                                         XX  XX     XX        XX                                            XX        XX
+                                        XX   XX     XX        XX                                            XX        XX
+                                       XXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX               XX                                            XX        XX
+                                             XX               XX                                            XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XXXXXXXXXXXX                                            XX        XX
+                                             XX      XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$22.33.05 JOB   49 -- QKATS    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 22.33.06 JOB   49 STEP: QKATS    L                 ET=00.00.00 RC=0000
+$22.33.06 JOB   49 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       13 CARDS READ
+
+
+
+      238 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//QKATS    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,MSGLEVEL=(1,1),     JOB   49
+//             REGION=256K
+//L        EXEC PGM=IEHLIST
+//SYSPRINT DD SYSOUT=A
+//D1       DD UNIT=3330,VOL=SER=ASPRES,DISP=OLD
+//D2       DD UNIT=3330,VOL=SER=ASPDLB,DISP=OLD
+//D3       DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//SYSIN    DD *
+//
+IEF236I ALLOC. FOR QKATS    L
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 150   ALLOCATED TO D1
+IEF237I 250   ALLOCATED TO D2
+IEF237I 159   ALLOCATED TO D3
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS36120.T223114.RV000.QKATS.R0000004        KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS36120.T223114.RV000.QKATS.R0000005        KEPT
+IEF285I   VOL SER NOS= ASPDLB.
+IEF285I   SYS36120.T223114.RV000.QKATS.R0000006        KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /L       / START 36120.2233
+IEF374I STEP /L       / STOP  36120.2233 CPU   0MIN 00.21SEC MAIN  32K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 22:33:05.99   ALLOC START    22:33:05.99   MAIN REGION ----- 256K                          *
+*   STEP NAME L          STEP END TIME  22:33:06.21   PGM START TIME 22:33:06.00   MAIN STORAGE ----- 32K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.22   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEHLIST    STEP CPU TIME  00:00:00.21   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ---------- 187       0150 ----------- 12       0250 ---------- 704       0159 ---------- 704       0701 ------------ 4    *
+************************************************************************************************************************************
+
+IEF375I  JOB /QKATS   / START 36120.2233
+IEF376I  JOB /QKATS   / STOP  36120.2233 CPU   0MIN 00.21SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QKATS      JOB READ TIME 22:33:05.97   JOB READ DATE 2036.120 2036/04/29 TUESDAY     JOB CPU TIME      00:00:00.21   *
+*   JOB CLASS A          JOB INIT TIME 22:33:05.99   JOB INIT DATE 1936.120 1936/04/29 WEDNESDAY   JOB ELAPSED TIME  00:00:00.22   *
+*   JOB ID    JOB00049   JOB END TIME  22:33:06.21   JOB END DATE  2036.120 2036/04/29 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    1
+
+
+                CONTENTS OF VTOC ON VOL ASPDLB
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+SYS1.TCAMMAC                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.TSOMAC                                    24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CQ548                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CI555                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DUADS                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DHELP                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DCMDLIB                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DN554                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.AL531                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.AS037                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CB545                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CI505                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CI535                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DCOBLIB                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CO503                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CQ513                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.CQ519                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DM508                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DM509                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DN527                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DN533                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DN539                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.ED521                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DFORTLIB                                  24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DMACLIB                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.FO500                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.FO520                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.FO550                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.IO523                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.IO526                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LD547                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LM501                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LM512                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LM532                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LM537                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LM542                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.LM546                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.NL511                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DPL1LIB                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.PL552                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.RC536                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.RC541                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.RC543                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.RC551                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.RG038                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.SM023                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DSORTLIB                                  24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.UT506                                     24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DPARMLIB                                  24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DPROCLIB                                  24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.TSOGEN                                    24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.GENLIB                                    24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.MODGEN                                    24078   00000    PARTITIONED   00001     ASPDLB       00001      NO                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    2
+
+
+SYS1.SAMPLIB                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.DN554A                                    24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.MODGEN2                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.ACDS                                      24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.ASP                                       24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+SYS1.PVTMACS                                   24078   00000    PARTITIONED   00001     ASPDLB       00001      NO
+ THERE ARE 0162 EMPTY CYLINDERS PLUS 0009 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0641 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    3
+
+
+                CONTENTS OF VTOC ON VOL WORKA0
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+GIRO.LOAD                                      21135   00000    PARTITIONED   00001     WORKA0       00001      NO
+GIRO.MODELL                                    00135   00000    NOT DEFINED   00000     WORKA0       00001      NO
+BANK.ZINSSATZ                                  21234   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+BANK.LOAD                                      21234   00000    PARTITIONED   00001     WORKA0       00001      NO
+NACH.ARCH1                                     09136   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+NACH.ARCH2                                     09136   00000    SEQUENTIAL    00002     WORKA0       00001      NO
+NACH.ARCH3                                     36435   00000    SEQUENTIAL    00012     WORKA0       00001      NO
+NACH.ARCH4                                     36435   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+NACH.ARCH5                                     36435   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+GIRO.ARCH3                                     12036   00000    SEQUENTIAL    00002     WORKA0       00001      NO
+GIRO.ARCH4                                     12036   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+GIRO.ARCH5                                     12036   00000    SEQUENTIAL    00002     WORKA0       00001      NO
+GIRO.ARCH1                                     12036   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+GIRO.ARCH2                                     12036   00000    SEQUENTIAL    00002     WORKA0       00001      NO
+BANK.IOSTUFE2                                  12036   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+ THERE ARE 0114 EMPTY CYLINDERS PLUS 0000 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0684 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    4
+
+
+ GENERAL INFORMATION FOR CATALOG ON VOL ASPRES
+ DS OR INDEX NAME         ENTRY TYPE              VOL.ID.   SEQ.NO.   DEV.TYPE  ALIAS OF
+   LISTING OF CATALOG BELOW NODE POINT SYS1
+SYS1.ACDS                                         ASPDLB    000000    30502009
+SYS1.ALGLIB                                       ASPRES    000000    30502009
+SYS1.AL531                                        ASPDLB    000000    30502009
+SYS1.ASP                                          ASPDLB    000000    30502009
+SYS1.ASRLIB                                       ASPRES    000000    30502009
+SYS1.AS037                                        ASPDLB    000000    30502009
+SYS1.BRODCAST                                     ASPRES    000000    30502009
+SYS1.CB545                                        ASPDLB    000000    30502009
+SYS1.CI505                                        ASPDLB    000000    30502009
+SYS1.CI535                                        ASPDLB    000000    30502009
+SYS1.CI555                                        ASPDLB    000000    30502009
+SYS1.CMDLIB                                       ASPRES    000000    30502009
+SYS1.COBLIB                                       ASPRES    000000    30502009
+SYS1.CO503                                        ASPDLB    000000    30502009
+SYS1.CQ513                                        ASPDLB    000000    30502009
+SYS1.CQ519                                        ASPDLB    000000    30502009
+SYS1.CQ548                                        ASPDLB    000000    30502009
+SYS1.DCMDLIB                                      ASPDLB    000000    30502009
+SYS1.DCMLIB                                       ASPRES    000000    30502009
+SYS1.DCOBLIB                                      ASPDLB    000000    30502009
+SYS1.DFORTLIB                                     ASPDLB    000000    30502009
+SYS1.DHELP                                        ASPDLB    000000    30502009
+SYS1.DMACLIB                                      ASPDLB    000000    30502009
+SYS1.DM508                                        ASPDLB    000000    30502009
+SYS1.DM509                                        ASPDLB    000000    30502009
+SYS1.DN527                                        ASPDLB    000000    30502009
+SYS1.DN533                                        ASPDLB    000000    30502009
+SYS1.DN539                                        ASPDLB    000000    30502009
+SYS1.DN554                                        ASPDLB    000000    30502009
+SYS1.DN554A                                       ASPDLB    000000    30502009
+SYS1.DPARMLIB                                     ASPDLB    000000    30502009
+SYS1.DPL1LIB                                      ASPDLB    000000    30502009
+SYS1.DPROCLIB                                     ASPDLB    000000    30502009
+SYS1.DSORTLIB                                     ASPDLB    000000    30502009
+SYS1.DUADS                                        ASPDLB    000000    30502009
+SYS1.DUMP                                         ASPRES    000000    30502009
+SYS1.ED521                                        ASPDLB    000000    30502009
+SYS1.FORTLIB                                      ASPRES    000000    30502009
+SYS1.FO500                                        ASPDLB    000000    30502009
+SYS1.FO520                                        ASPDLB    000000    30502009
+SYS1.FO550                                        ASPDLB    000000    30502009
+SYS1.GENLIB                                       ASPDLB    000000    30502009
+SYS1.HASPACE                                      SPOOL1    000000    30502009
+SYS1.HASPAPAR                                     ASPSUP    000000    30502009
+SYS1.HASPIBM                                      ASPSUP    000000    30502009
+SYS1.HASPMOD                                      ASPSUP    000000    30502009
+SYS1.HASPOBJ                                      ASPSUP    000000    30502009
+SYS1.HASPOLIB                                     ASPSUP    000000    30502009
+SYS1.HASPRFIT                                     ASPSUP    000000    30502009
+SYS1.HASPSRC                                      ASPSUP    000000    30502009
+SYS1.HASPSUP                                      ASPSUP    000000    30502009
+SYS1.HELP                                         ASPRES    000000    30502009                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    5
+
+
+SYS1.IMAGELIB                                     ASPRES    000000    30502009
+SYS1.IO523                                        ASPDLB    000000    30502009
+SYS1.IO526                                        ASPDLB    000000    30502009
+SYS1.LD547                                        ASPDLB    000000    30502009
+SYS1.LINKLIB                                      ASPRES    000000    30502009
+SYS1.LM501                                        ASPDLB    000000    30502009
+SYS1.LM512                                        ASPDLB    000000    30502009
+SYS1.LM532                                        ASPDLB    000000    30502009
+SYS1.LM537                                        ASPDLB    000000    30502009
+SYS1.LM542                                        ASPDLB    000000    30502009
+SYS1.LM546                                        ASPDLB    000000    30502009
+SYS1.LOGREC                                       ASPRES    000000    30502009
+SYS1.MACLIB                                       ASPRES    000000    30502009
+SYS1.MANX                                         ASPRES    000000    30502009
+SYS1.MANY                                         ASPRES    000000    30502009
+SYS1.MODGEN                                       ASPDLB    000000    30502009
+SYS1.MODGEN2                                      ASPDLB    000000    30502009
+SYS1.NL511                                        ASPDLB    000000    30502009
+SYS1.NUCLEUS                                      ASPRES    000000    30502009
+SYS1.OBJPDS                                       ASPSUP    000000    30502009
+SYS1.PARMLIB                                      ASPRES    000000    30502009
+SYS1.PL1LIB                                       ASPRES    000000    30502009
+SYS1.PL552                                        ASPDLB    000000    30502009
+SYS1.PROCLIB                                      ASPRES    000000    30502009
+SYS1.RC536                                        ASPDLB    000000    30502009
+SYS1.RC541                                        ASPDLB    000000    30502009
+SYS1.RC543                                        ASPDLB    000000    30502009
+SYS1.RC551                                        ASPDLB    000000    30502009
+SYS1.RG038                                        ASPDLB    000000    30502009
+SYS1.SAMPLIB                                      ASPDLB    000000    30502009
+SYS1.SM023                                        ASPDLB    000000    30502009
+SYS1.SORTLIB                                      ASPRES    000000    30502009
+SYS1.SVCLIB                                       ASPRES    000000    30502009
+SYS1.SWAP0                                        ASPRES    000000    30502009
+SYS1.SYSJOBQE                                     ASPRES    000000    30502009
+SYS1.SYSUT1                                       ASPSUP    000000    30502009
+SYS1.SYSUT2                                       ASPSUP    000000    30502009
+SYS1.SYSUT3                                       ASPSUP    000000    30502009
+SYS1.SYSUT4                                       ASPSUP    000000    30502009
+SYS1.TCAMMAC                                      ASPDLB    000000    30502009
+SYS1.TELCMLIB                                     ASPRES    000000    30502009
+SYS1.TSOGEN                                       ASPDLB    000000    30502009
+SYS1.TSOMAC                                       ASPDLB    000000    30502009
+SYS1.UADS                                         ASPRES    000000    30502009
+SYS1.UT506                                        ASPDLB    000000    30502009           XXXXXXXXXX   XX        XX   XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX
+          XXXXXXXXXXXX  XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX      XX    XX        XX       XX       XX        XX
+          XX        XX  XX     XX     XX        XX       XX       XX
+          XX        XX  XX    XX      XX        XX       XX       XXX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX        XXXXXXXXX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX         XXXXXXXXX
+          XX    XX  XX  XX    XX      XX        XX       XX                XXX
+          XX     XX XX  XX     XX     XX        XX       XX                 XX
+          XX      XXXX  XX      XX    XX        XX       XX       XX        XX
+          XXXXXXXXXXX   XX       XX   XX        XX       XX       XXXXXXXXXXXX
+           XXXXXXXX XX  XX        XX  XX        XX       XX        XXXXXXXXXX
+
+
+
+                                            XXX      XXXXXXXXXX                                              XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                          XX XX     XX        XX                                            XX        XX
+                                         XX  XX     XX        XX                                            XX        XX
+                                        XX   XX     XX        XX                                            XX        XX
+                                       XXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX               XX                                            XX        XX
+                                             XX               XX                                            XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XXXXXXXXXXXX                                            XX        XX
+                                             XX      XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49....10.33.06 PM 29 APR 36....ROOM     ....QKATS   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

@@ -32,3 +32,12 @@ CMS stays for development. Result and recommendation: `papers/1974-08-01-operati
   Never clean up a generation with `(+1),DISP=(MOD,DELETE)`: it catalogues an empty one and pushes out the oldest.
 - Never stop the guest while a job runs (first `C job`, or wait), and leave no decks in its reader (`/purge mvs rdr NUMBER`): they run at the next start.
   A job cut off while it sorts leaves its sort files on SORTA0. Then there is no room for new ones, and the initiator ends with S804 at the next sort step, every time. The evening job of the current accounts clears SORTA0 first (step SORTFREI: `IEHPROGM`, `SCRATCH VTOC,VOL=2314=SORTA0,PURGE,SYS`).
+
+## 48 displays (April 1976)
+
+OS/360 was made for 16 displays 3277. For 47 terminals the device tables were made again: `iogen/stage1.jcl` (0C0-0DF and 3C0-3CF) punches the decks of the second stage into BANK.IOSTUFE2.
+The second stage as IBM means it would build nearly every system library again from the distribution libraries, and our changes would be lost. We run only the parts with device tables:
+`ioa` (nucleus: devices and I/O supervisor), `iob` to `ioe` (tables for allocation), then `iof` (new nucleus from the old one) and `iog` (allocation programs). Start OS/360 again directly after `iog`: tables and nucleus must fit together.
+- All of it was done on copies of the packs ASPRES and ASPSUP: `system/work/mvt/iog47.150.cckd` and `iog47.151.cckd`. The evenings still run with the old packs (`aspres.150.cckd`, `aspsup.151.cckd`). Changing over: `mvsdown.sh`, `bankctl console 'devinit 0250 mvt/iog47.150.cckd'` and `'devinit 0251 mvt/iog47.151.cckd'`, `mvsup.sh`.
+- Copy a pack only when the emulator has closed it (after `devinit` with another file), never while it is on the drive.
+- Wait state 021 at the start: OS/360 has no console 010. After a trial with terminals VM had put one of them there; `mvsup.sh` now frees 010 first.

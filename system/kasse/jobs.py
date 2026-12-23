@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Card decks for the counters under OS/360 (user MVS): jobs.py JOB [ARGUMENTS] > DECK
 kueb [kasse|klade|klist|termon ...]   assemble TERMON and compile the programs (nothing named: the library anew)
-kdat          the accounts (load.py accounts, tape on drive 581) into the counters' file, index, empty journal
-kasse DAY N FIRST CARDS   the counters open: day YYMMDD, N terminals from address FIRST on, staff and stopped checks from the file CARDS
+kdat          the accounts (load.py accounts, tape on drive 581) into the counters' file, index, empty journal; kdat only: the journal stays, the accounts are made again from it at the next start
+kasse DAY N CARDS   the counters open: day YYMMDD, N terminals (0C0-0DF, then 3C0 on), staff and stopped checks from the file CARDS
 klist         journal of the day and every account that moved
 Data sets KASSE.* on WORK02 (trial; BANK04 has no room for them beside the evenings)."""
 import sys
@@ -47,21 +47,22 @@ def kueb(*names):
         if n == 'termon': continue
         steps += mvt.schritte(n.upper(), len(data), n=str(len(data))).replace('BANK.LOAD', 'KASSE.LOAD').replace('//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR', '//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR\n//         DD DSN=KASSE.LOAD,DISP=SHR'); data.append(source(n))
     return mvt.job('KUEB', steps, *data)
-def kdat():
-    return mvt.job('KDAT', weg('KASSE.KASSDAT', 'KASSE.INDEXD', 'KASSE.JOURNAL') + f"""//LADEN    EXEC PGM=KLADE
+def kdat(only=''):
+    t = mvt.job('KDAT', weg('KASSE.KASSDAT', 'KASSE.INDEXD', *([] if only else ['KASSE.JOURNAL'])) + f"""//LADEN    EXEC PGM=KLADE
 {LIB}//INDEXD   DD {pack('WORK02', 3, 'RECFM=FB,LRECL=80,BLKSIZE=6400', 'KASSE.INDEXD')}
 //KASSDAT  DD {pack('WORK02', 58, 'DSORG=DA', 'KASSE.KASSDAT', ',,CONTIG')}
 //JOURNAL  DD {pack('WORK02', 30, 'DSORG=DA', 'KASSE.JOURNAL', ',,CONTIG')}
 //KONTEN   DD UNIT=581,VOL=(,RETAIN,SER=KASSEI),LABEL=(1,NL),
 //             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)
 """)
-def kasse(day, n, first, cards):
-    n, a = int(n), int(first, 16)
+    return t.replace('DSN=KASSE.JOURNAL,DISP=(NEW,CATLG,DELETE)', 'DSN=&&JLEER,DISP=(NEW,DELETE)') if only else t
+def kasse(day, n, cards):
+    n = int(n); a = [0xC0 + i if i < 32 else 0x3C0 + i - 32 for i in range(n)]
     return mvt.job('KASSE', f"""//KASSE    EXEC PGM=KASSE,REGION=512K
 {LIB}//INDEXD   DD DSN=KASSE.INDEXD,DISP=SHR
 //KASSDAT  DD DSN=KASSE.KASSDAT,DISP=OLD
 //JOURNAL  DD DSN=KASSE.JOURNAL,DISP=OLD
-""" + ''.join(f"//{'TERM' if i == 0 else '':8} DD UNIT={a + i:03X}\n" for i in range(n)) + """//KARTEN   DD *
+""" + ''.join(f"//{'TERM' if i == 0 else '':8} DD UNIT={a[i]:03X}\n" for i in range(n)) + """//KARTEN   DD *
 ##0
 /*
 """, f'T{day}{n:02d}\n' + Path(cards).read_text().rstrip('\n'))

@@ -1,0 +1,721 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 04/30/76 *** 19:50:53 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         04/30/76 19:50:50                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         2017                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0444                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 04/30/76 *** 19:50:53 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         04/30/76 19:50:50                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         2017                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0444                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX
+           XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX
+               XX       XX        XX  XX        XX
+               XX       XX        XX  XX
+               XX       XX        XX  XX
+               XX       XX        XX  XX
+               XX       XX        XX  XX     XXXXX
+               XX       XX        XX  XX     XXXXX
+               XX       XX        XX  XX        XX
+               XX       XX        XX  XX        XX
+           XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX
+           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX
+
+
+
+                                                    XXXXXXXXXXXX                                             XXXXXXXXXX
+                                                    XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                                    XX      XX                                              XX        XX
+                                                           XX                                               XX        XX
+                                                          XX                                                XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$22.47.22 JOB    7 -- IOG      -- BEGINNING EXEC - INIT 1 - CLASS A
+ 22.47.22 JOB    7 STEP: IOG      SG25              ET=00.00.00 RC=0000
+$22.47.22 JOB    7 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       40 CARDS READ
+
+
+
+      327 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//IOG      JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    7
+//             MSGLEVEL=(1,1),REGION=512K
+*** *** RELEASE 21.8  MVT  RELEASE 21.8 ***
+//SG25 EXEC PGM=IEWL,COND=(8,LT),REGION=200K,                       XXXXXXXXXX
+//             PARM='NCAL,LIST,XREF,LET'
+//SYSUT1 DD DISP=OLD,VOLUME=(,RETAIN),DSNAME=SYS1.SYSUT3
+//SYSPRINT DD SPACE=(121,(850,100),RLSE),
+// DCB=(RECFM=FB,LRECL=121,BLKSIZE=605),
+//             SYSOUT=A
+//SYSLMOD DD DISP=OLD,UNIT=3330,VOLUME=SER=ASPRES,                 XXXXXXXX
+//             DSNAME=SYS1.LINKLIB
+//CI505 DD DISP=SHR,VOLUME=(,RETAIN),DSNAME=SYS1.CI505
+//CI535 DD DISP=SHR,VOLUME=(,RETAIN),DSNAME=SYS1.CI535
+//DN539 DD DISP=SHR,VOLUME=(,RETAIN),DSNAME=SYS1.DN539
+//CI555 DD DISP=SHR,VOLUME=(,RETAIN),DSNAME=SYS1.CI555
+//SYSPUNCH DD DISP=OLD,VOLUME=(,RETAIN),DSNAME=SYS1.OBJPDS
+//SYSLIN  DD  *
+//
+IEF236I ALLOC. FOR IOG      SG25
+IEF237I 151   ALLOCATED TO SYSUT1
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 150   ALLOCATED TO SYSLMOD
+IEF237I 250   ALLOCATED TO CI505
+IEF237I 250   ALLOCATED TO CI535
+IEF237I 250   ALLOCATED TO DN539
+IEF237I 250   ALLOCATED TO CI555
+IEF237I 151   ALLOCATED TO SYSPUNCH
+IEF237I 701   ALLOCATED TO SYSLIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SYSUT3                                  KEPT
+IEF285I   VOL SER NOS= ASPSUP.
+IEF285I   SYS1.LINKLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS1.CI505                                   KEPT
+IEF285I   VOL SER NOS= ASPDLB.
+IEF285I   SYS1.CI535                                   KEPT
+IEF285I   VOL SER NOS= ASPDLB.
+IEF285I   SYS1.DN539                                   KEPT
+IEF285I   VOL SER NOS= ASPDLB.
+IEF285I   SYS1.CI555                                   KEPT
+IEF285I   VOL SER NOS= ASPDLB.
+IEF285I   SYS1.OBJPDS                                  KEPT
+IEF285I   VOL SER NOS= ASPSUP.
+IEF373I STEP /SG25    / START 36120.2247
+IEF374I STEP /SG25    / STOP  36120.2247 CPU   0MIN 00.11SEC MAIN 130K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 22:47:22.67   ALLOC START    22:47:22.67   MAIN REGION ----- 512K                          *
+*   STEP NAME SG25       STEP END TIME  22:47:22.82   PGM START TIME 22:47:22.69   MAIN STORAGE ---- 130K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.15   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEWL       STEP CPU TIME  00:00:00.11   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0151 ----------- 20       0721 ---------- 285       0150 ---------- 142       0250 ------------ 0       0250 ------------ 0    *
+*   0250 ------------ 0       0250 ------------ 0       0151 ----------- 74       0701 ----------- 22                              *
+************************************************************************************************************************************
+
+IEF375I  JOB /IOG     / START 36120.2247
+IEF376I  JOB /IOG     / STOP  36120.2247 CPU   0MIN 00.11SEC
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  IOG        JOB READ TIME 22:47:15.69   JOB READ DATE 2036.120 2036/04/29 TUESDAY     JOB CPU TIME      00:00:00.11   *
+*   JOB CLASS A          JOB INIT TIME 22:47:22.67   JOB INIT DATE 1936.120 1936/04/29 WEDNESDAY   JOB ELAPSED TIME  00:00:00.15   *
+*   JOB ID    JOB00007   JOB END TIME  22:47:22.82   JOB END DATE  2036.120 2036/04/29 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+F128-LEVEL LINKAGE EDITOR OPTIONS SPECIFIED NCAL,LIST,XREF,LET
+          DEFAULT OPTION(S) USED -  SIZE=(131072,18432)
+IEW0000     INCLUDE SYSPUNCH(CHLOADTB)
+IEW0000     INCLUDE SYSPUNCH(IEFDEVPT)
+IEW0000     INCLUDE SYSLMOD(IEFW21SD)
+IEW0000     ALIAS IEFVM1,IEFXA,IEFVMCVL
+IEW0000     ENTRY IEFW21SD
+IEW0000     NAME IEFW21SD(R)
+****IEFW21SD  NOW REPLACED IN DATA SET
+****IEFVMCVL  IS AN ALIAS FOR THIS MEMBER
+****IEFXA     IS AN ALIAS FOR THIS MEMBER
+****IEFVM1    IS AN ALIAS FOR THIS MEMBER
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  CHLOADTB      00      20
+  IEFDEVPT      20      3C
+  IEFW21SD      60     538
+  IEFVM1       598    1118
+                                        IEFVM        598    VM7000       598    VM1BASE      59A    VM7030D      6D6
+                                        VM7055AA     A58    VM7055       A7A    VM1R1        A90    VM7060       AC4
+                                        VM7070       B26    VM1R2        D5C    VM7090       DC2    VM7370       F66
+                                        VM7750      111A    VM7850      14D0
+  IEFVMVTE    16B0     3D8
+                                        VM7130      16B0    VM7700      1878
+  IEFVMQMI    1A88      78
+                                        VM7742      1A88
+  IEFVMPDQ    1B00     41C
+                                        VM7900      1B00    VM7950      1D94    IEFVMCVL    1EC8
+  IEFSD180    1F20     374
+                                        IEFSD18     1F20
+  IEFR102     2298      67
+  IEFW41SD    2300      16
+                                        IEFW1FAK    2300    IEFW2FAK    2300
+  IEFWSTRT    2318      EB
+                                        WTERM040    234C    WTERM045    238C    WSTRTFOR    23D0
+  IEFVM3      2408     338
+                                        VM7150      2408    VM3BASE     2412    VM3LOC      2618
+  IEFVM5      2740     20E
+                                        VM7300      2740    VM5BASE     274A    VM5LOC      27AC
+  IEFVM2      2950      C8
+                                        VM7100      2950
+  IEFVM4      2A18     44E
+                                        VM7200      2A18
+  IEFQMSSS    2E68      1C
+  IEFYS       2E88     17C
+  IEFVM76     3008      DC
+  IEFQASGN    30E8     56A
+  IEFQASNM    3658      7E
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  IEFQMRAW    36D8     1D4
+  IEFQMWTO    38B0      42
+  IEFSD111    38F8     268
+  CHFILRDW    3B60     36C
+  IEFCVOL1    3ED0      4A
+                                        IEFCVOL2    3EEA    IEFCVOL3    3F02
+  IEFXA       3F20     9FC
+  IEFXAB00    4920     EF0
+  IEFSCAN     5810      E4
+                                        UCBSCAN     5892    UCBCONT     5892
+  IEFVKMSG    58F8      92
+                                        IEFVKMJ1    58F8    IEFVKMJ3    593C
+  IEFWA000    5990      18
+  IEFXAMSG    59A8      88
+                                        WTOMSG1     59F8
+  IEFWC000    5A30      18
+  IEFWD000    5A48      18
+  IEFVK       5A60     247
+  IEFVM6      5CA8      16
+  IEFACTLK    5CC0       2
+
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+      528            IEFACTLK        IEFACTLK                     52C            IEFQMRAW        IEFQMRAW
+      530            IEFVK           IEFVK                        534            IEFVM1          IEFVM1
+      538            IEFWD000        IEFWD000                     53C            IEFYS           IEFYS
+      540            IEFR102         IEFR102                      544            IEFWSTRT        IEFWSTRT
+      548            WTERM040        IEFWSTRT                     54C            WSTRTFOR        IEFWSTRT
+      E80            IEFVM2          IEFVM2                       E88            IEFQMSSS        IEFQMSSS
+      E8C            IEFXA           IEFXA                        E90            IEFVM2          IEFVM2
+      E94            IEFVM3          IEFVM3                       E98            IEFVM4          IEFVM4
+      E9C            IEFVM5          IEFVM5                       EA0            IEFVM6          IEFVM6
+      EA4            IEFVM76         IEFVM76                      EA8            IEFCVOL1        IEFCVOL1
+      EAC            IEFSD18         IEFSD180                    10AC            IEFVMVTE        IEFVMVTE
+     10B4            IEFVMVTE        IEFVMVTE                    10BC            IEFVMVTE        IEFVMVTE
+     10B8            IEFVMQMI        IEFVMQMI                    10A4            IEFVMPDQ        IEFVMPDQ
+     10A8            IEFVMPDQ        IEFVMPDQ                    1688            IEFQMSSS        IEFQMSSS
+     168C            IEFXA           IEFXA                       1690            IEFVM2          IEFVM2
+     1694            IEFVM3          IEFVM3                      1698            IEFVM4          IEFVM4
+     169C            IEFVM5          IEFVM5                      16A0            IEFVM6          IEFVM6
+     16A4            IEFVM76         IEFVM76                     16A8            IEFCVOL1        IEFCVOL1
+     16AC            IEFSD18         IEFSD180                    1648            IEFVMVTE        IEFVMVTE
+     1650            IEFVMVTE        IEFVMVTE                    1658            IEFVMVTE        IEFVMVTE
+     165C            IEFVMVTE        IEFVMVTE                    1654            IEFVMQMI        IEFVMQMI
+     1640            IEFVMPDQ        IEFVMPDQ                    1644            IEFVMPDQ        IEFVMPDQ
+     1A80            IEFVM1          IEFVM1                      1744            IEFVMQMI        IEFVMQMI
+     179C            IEFVMQMI        IEFVMQMI                    1A84            IEFVMQMI        IEFVMQMI
+     1AF4            IEFVM1          IEFVM1                      1AF8            IEFVM1          IEFVM1
+     1AFC            IEFQMSSS        IEFQMSSS                    1EF8            IEFVM1          IEFVM1
+     1EFC            IEFVM1          IEFVM1                      1EBC            IEFVMQMI        IEFVMQMI
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+     1F00            IEFVM1          IEFVM1                      1F0C            IEFVM1          IEFVM1
+     1F10            IEFVM1          IEFVM1                      1F04            VM3LOC          IEFVM3
+     1F08            VM5LOC          IEFVM5                      1F14            VM3BASE         IEFVM3
+     1F18            VM5BASE         IEFVM5                      2254            VM7030D         IEFVM1
+     2258            VM7742          IEFVMQMI                    225C            VM7900          IEFVMPDQ
+     2260            VM7950          IEFVMPDQ                    2264            VM7850          IEFVM1
+     273C            VM1BASE         IEFVM1                      293C            VM1R1           IEFVM1
+     2940            VM1R2           IEFVM1                      2E3C            IEFVKMJ3        IEFVKMSG
+     2E40            IEFYS           IEFYS                       2E7C            IEFQMRAW        IEFQMRAW
+     2E80            IEFQASGN        IEFQASGN                    2FE8            IEFQASGN        IEFQASGN
+     2FEC            IEFQMRAW        IEFQMRAW                    30C8            VM7742          IEFVMQMI
+     30CC            VM7850          IEFVM1                      30D0            VM7090          IEFVM1
+     35FC            IEFQASNM        IEFQASNM                    361C            IEFSD111        IEFSD111
+     3898            IEFSD111        IEFSD111                    3894            IEFQMWTO        IEFQMWTO
+     3B5C            CHFILRDW        CHFILRDW                    47E8            IEFWA000        IEFWA000
+     47F4            IEFWC000        IEFWC000                    481C            IEFW41SD        IEFW41SD
+     4820            IEFXAMSG        IEFXAMSG                    4844            IEFYS           IEFYS
+     4880            IEFQMSSS        IEFQMSSS                    48EC            UCBCONT         IEFSCAN
+     48F0            IEFDEVPT        IEFDEVPT                    48F4            IEFSCAN         IEFSCAN
+     4914            CHLOADTB        CHLOADTB                    48F8            IEFXAB00        IEFXAB00
+     58F0            IEFDEVPT        IEFDEVPT                    5C7C            IEFQMSSS        IEFQMSSS
+     5C80            IEFVM           IEFVM1                      5C84            IEFYS           IEFYS
+     5C88            IEFVKMJ1        IEFVKMSG
+ ENTRY ADDRESS       60
+ TOTAL LENGTH      5CC8
+
+
+IEW0000     INCLUDE SYSPUNCH(IEFWMAS1)
+IEW0000     NAME DEVNAMET(R)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  DEVNAMET      00     1A8
+
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH       1A8
+
+****DEVNAMET  NOW REPLACED IN DATA SET
+
+IEW0000     INCLUDE SYSPUNCH(IEFWMSKA)
+IEW0000     NAME DEVMASKT(R)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  DEVMASKT      00     7E4
+
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH       7E8
+
+****DEVMASKT  NOW REPLACED IN DATA SET
+
+IEW0000     INCLUDE SYSPUNCH(CHLOADTB)
+IEW0000     NAME CHLOADTB(R)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  CHLOADTB      00      20
+
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH        20
+
+****CHLOADTB  NOW REPLACED IN DATA SET
+
+IEW0000     INCLUDE SYSPUNCH(IEFDEVPT)
+IEW0000     INCLUDE SYSLMOD(IEFWA000)
+IEW0000     ALIAS IEFWC000
+IEW0000     ENTRY IEFWA000
+IEW0000     NAME IEFWA000(R)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  IEFDEVPT      00      3C
+  IEFWA7        40     BC4
+                                        IEFWA000      40
+  IEFWA002     C08    104C
+                                        XDF595      1B0A    XDF600      1B10    XDF630      1B74    CVDMT       1B8C
+  IEFUCBL     1C58     2E4
+  IEFX3000    1F40     B38
+                                        X33B42      26A4
+  IEFWSWIT    2A78      68
+  IEFSGOPT    2AE0      1C
+  IEFSCAN     2B00      E4
+                                        UCBCONT     2B82    UCBSCAN     2B82
+  IEFXDPTH    2BE8     172
+                                        IEFXDP3     2BE8    IEFXDP1     2BF0    IEFXDP2     2C16
+  IEFXJX5A    2D60      16
+  IEFX5000    2D78     DF0
+                                        XIIB32      2E2A    X55C86      323C    X55D3G      349C
+  IEFWC000    3B68     FFE
+  IEFWC002    4B68     B0A
+  IEFXH000    5678     6F0
+  IEFSD111    5D68     268
+  CHFILRDW    5FD0     36C
+  IEFQMSSS    6340      1C
+  IEFYS       6360     17C
+  IEFQASGN    64E0     56A
+  IEFQASNM    6A50      7E
+  IEFQMRAW    6AD0     1D4
+  IEFQMWTO    6CA8      42
+  IEFWD000    6CF0      18
+  IEFXJ000    6D08      18
+  IEFW41SD    6D20      16
+                                        IEFW2FAK    6D20    IEFW1FAK    6D20
+  IEFV15XL    6D38      16
+
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+      17C            XDF630          IEFWA002                     180            XDF595          IEFWA002
+      188            CVDMT           IEFWA002                     18C            XDF600          IEFWA002
+      47C            IEFUCBL         IEFUCBL                      BF8            IEFWA002        IEFWA002
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+     1B90            IEFX3000        IEFX3000                    1B94            IEFWSWIT        IEFWSWIT
+     1B98            IEFWC000        IEFWC000                    1B9C            IEFXJ000        IEFXJ000
+     1BA0            IEFV15XL        IEFV15XL                    1E5C            IEFDEVPT        IEFDEVPT
+     1E60            IEFSCAN         IEFSCAN                     1E64            UCBCONT         IEFSCAN
+     29AC            IEFV15XL        IEFV15XL                    2A30            IEFXDP1         IEFXDPTH
+     2A34            IEFXDP2         IEFXDPTH                    2A38            IEFXDP3         IEFXDPTH
+     2AD0            IEFX5000        IEFX5000                    2AD4            IEFX5000        IEFX5000
+     2AD8            IEFSGOPT        IEFSGOPT                    2AF4            IEFW41SD        IEFW41SD
+     2AF8            IEFW41SD        IEFW41SD                    2BE0            IEFDEVPT        IEFDEVPT
+     3B38            IEFXJX5A        IEFXJX5A                    3B3C            IEFXH000        IEFXH000
+     3B40            IEFWC000        IEFWC000                    3B44            IEFXJ000        IEFXJ000
+     3B48            IEFX3000        IEFX3000                    3B4C            X33B42          IEFX3000
+     3B50            IEFXDP1         IEFXDPTH                    3B54            IEFXDP2         IEFXDPTH
+     49CC            IEFXH000        IEFXH000                    49D0            IEFXJ000        IEFXJ000
+     49D4            IEFWD000        IEFWD000                    49D8            IEFXDP1         IEFXDPTH
+     49DC            IEFXDP3         IEFXDPTH                    4B10            IEFQMSSS        IEFQMSSS
+     49BC            IEFWC002        IEFWC002                    49C0            IEFWC002        IEFWC002
+     49C4            IEFWC002        IEFWC002                    49C8            IEFWC002        IEFWC002
+     566C            IEFWC000        IEFWC000                    5CFC            IEFXDP1         IEFXDPTH
+     5D00            IEFXDP2         IEFXDPTH                    5D04            IEFXDP3         IEFXDPTH
+     5FCC            CHFILRDW        CHFILRDW                    6354            IEFQMRAW        IEFQMRAW
+     6358            IEFQASGN        IEFQASGN                    64C0            IEFQASGN        IEFQASGN
+     64C4            IEFQMRAW        IEFQMRAW                    69F4            IEFQASNM        IEFQASNM
+     6A14            IEFSD111        IEFSD111                    6C90            IEFSD111        IEFSD111
+     6C8C            IEFQMWTO        IEFQMWTO
+ ENTRY ADDRESS       40
+ TOTAL LENGTH      6D50
+
+****IEFWA000  NOW REPLACED IN DATA SET
+****IEFWC000  IS AN ALIAS FOR THIS MEMBER
+
+IEW0000     INCLUDE SYSPUNCH(IEFDEVPT)
+IEW0000     INCLUDE SYSLMOD(IEEVPRES)
+IEW0000     ENTRY IEEVPRES
+IEW0000     NAME IEEVPRES(R)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  IEFDEVPT      00      3C
+  IEEVPRES      40     1DC
+  IEFK1MSG     220     1BB
+  IEFPRES      3E0     D51
+  IEFSCAN     1138      E4
+                                        UCBCONT     11BA    UCBSCAN     11BA
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+      160            IEFPRES         IEFPRES                     1054            UCBCONT         IEFSCAN
+     1058            IEFSCAN         IEFSCAN                     1080            IEFK1MSG        IEFK1MSG
+     1218            IEFDEVPT        IEFDEVPT
+ ENTRY ADDRESS       40
+ TOTAL LENGTH      1220
+
+****IEEVPRES  NOW REPLACED IN DATA SET
+
+
+           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX
+           XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX
+               XX       XX        XX  XX        XX
+               XX       XX        XX  XX
+               XX       XX        XX  XX
+               XX       XX        XX  XX
+               XX       XX        XX  XX     XXXXX
+               XX       XX        XX  XX     XXXXX
+               XX       XX        XX  XX        XX
+               XX       XX        XX  XX        XX
+           XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX
+           XXXXXXXXXX   XXXXXXXXXXXX   XXXXXXXXXX
+
+
+
+                                                    XXXXXXXXXXXX                                             XXXXXXXXXX
+                                                    XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                                    XX      XX                                              XX        XX
+                                                           XX                                               XX        XX
+                                                          XX                                                XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    7....10.47.22 PM 29 APR 36....ROOM     ....IOG     ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

@@ -111,3 +111,7 @@ All checks of October to December 1975 were counted (`tools/check_checks.py`).
 The new programs posted the evenings of 1 and 2 April in data sets of their own, starting from the tape of 31 March. Both evenings came out as planned, to the pfennig:
 85,639 orders, 562 not paid, 113 held by a blocked account, 6 for a third party with a claim, 1 stopped check, 31 fees. The real accounts were not touched. The programs are in use from 1 April.
 The morning list was not part of the trial; it is checked in the first real run.
+
+## Added on 30 April 1976
+
+The first month in the evening run is without a difference (figures in the [monthly report](1976-04-30-monthly-report.md)). Stops and blocks at the screen, with a second signature, passed in the [load program](1976-04-30-load-program.md). The deck of cards stays until the evening run takes the journal of the counters (12 May).
