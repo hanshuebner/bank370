@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A day at the counters and its evening, worked out a second time from the journal, the orders and the blocks alone (trials and rehearsal).
-evening_check.py opening DIR LISTING                the accounts as the counters got them (job kkont) as DIR/konten for load.py, and compared with what is there from load.py accounts
+evening_check.py opening DIR LISTING [BLOCKS]       the accounts as the counters got them (job kkont) as DIR/konten for load.py, and compared with what is there from load.py accounts; BLOCKS: blocks.want of the day before, its stopped checks go into DIR/karten
 evening_check.py plan DIR DAY LAST ORDERS SOLL BLOCKS ACCOUNTS CARDS   from DIR/list (job klist): DIR/w1 for system/giro/parallel.sh (NACHLAUF=1 TEST=1), DIR/savings.deck and DIR/savings.want, DIR/blocks.want.
    DAY, LAST: YYYY-MM-DD; ORDERS: an auftrag file of evenings.py; SOLL: every current account on the evening LAST; BLOCKS: the deck of that evening; ACCOUNTS: how many are in the master file; CARDS: a savings deck, its deposits are used
 evening_check.py blocks DIR LISTING                 the blocks of the evening (job kkont KASSE.SPERRE(0))
@@ -14,7 +14,10 @@ def journal(d):
         if 'JRN*' in l: x = l[l.index('JRN*') + 4:].rstrip('\n').ljust(100); j[int(x[6:13])] = x
     assert sorted(j) == list(range(1, len(j) + 1)); return [j[n] for n in sorted(j)]
 def dm(v): s = f'{abs(v):,}'; return f'{abs(v) // 100:,}'.replace(',', '.') + f',{abs(v) % 100:02d}' + ('-' if v < 0 else '')
-def opening(d, listing):
+def opening(d, listing, blocks=None):
+    if blocks:
+        q = [l for l in (d / 'karten').read_text().splitlines() if l[0] != 'S']
+        (d / 'karten').write_text('\n'.join(q + sorted({'S' + l[:8] + l[9:25] for l in open(blocks) if l[8] == 'S'})) + '\n')
     b = {}
     for l in open(listing, encoding='latin-1'):
         l = l.rstrip('\n').ljust(80)

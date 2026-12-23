@@ -9,9 +9,12 @@
 cd "$(dirname "$0")/../.." || exit 1; B=./system/bankctl; G_=system/mvt/guest; export S=${S:?}; . $G_/tk.sh; X=$1; D=$2; N=$3
 job() { python3 system/kasse/jobs.py "$@" > $S/$1.jcl && NOLIST=1 KEEP=1 MAX=${MAX:-150} bash $G_/sub.sh $1 > $S/$1.out; bash $G_/lst.sh $S/$1.txt > /dev/null; grep -a "STEP: \|ABEND" $S/$1.out | awk '!x[$0]++' | cut -c1-90; }
 case $X in
-lines) python3 system/kasse/load.py places $S $2 > $S/places; while read u v name; do [ -n "$3" ] && [ $((++c)) -le $3 ] && continue      # lines N FROM: the first FROM are there already
-    case $name in LAST*) $B console "attach $u 3270 $name" > /dev/null;; PROG*) ;; *) $B console "/detach $u from schalter" > /dev/null;; esac
-    $B console "/vary online $u" > /dev/null; $B console "/disable $u" > /dev/null; k mvs "#cp detach $v" 1 .3 > /dev/null; $B console "/attach $u to mvs as $v" | tail -1 | cut -c1-80; k mvs "v $v,online" 1 .3 > /dev/null; done < $S/places;;
+lines) python3 system/kasse/load.py places $S $2 | tail -n +$((${3:-0} + 1)) > $S/places      # lines N FROM: the first FROM are there already
+    while read u v name; do case $name in LAST*) echo "attach $u 3270 $name";; PROG*) ;; *) echo "/detach $u from schalter";; esac; done < $S/places | $B console - > $S/lines.out; sleep 2
+    while read u v name; do tmux send-keys -t mvs -l "#cp detach $v"; tmux send-keys -t mvs Enter; sleep .25; k mvs "" 1 0 > /dev/null; done < $S/places
+    while read u v name; do echo "/vary online $u"; echo "/disable $u"; echo "/attach $u to mvs as $v"; done < $S/places | $B console - >> $S/lines.out
+    while read a; do k mvs "v ($a),online" 1 .8 > /dev/null; done < <(cut -d' ' -f2 $S/places | paste -sd,,,,,,,'\n')
+    $B console '/query graf' | grep "TO MVS" > $S/graf; while read u v name; do grep -q "GRAF $u ATTACH TO MVS  *$v" $S/graf || echo "$name ($u) is not connected"; done < $S/places; echo "$(wc -l < $S/graf) terminals at OS/360, its console included";;
 data) python3 system/giro/tape.py system/work/tapes/kasse-trial.aws $D/konten; $B console '/attach 481 to mvs as 581' > /dev/null; k mvs 'v 581,online' 1 1 > /dev/null
   (for i in $(seq 120); do sleep .5; tmux capture-pane -p -t mvs | grep -q "IEF233A" && { sleep .4; $B console 'devinit 481 tapes/kasse-trial.aws ro' > /dev/null; break; }; done) &
   job kdat $3; wait; grep -a "KONTEN IN DER\|FALSCHE" $S/kdat.txt; k mvs 'v 581,offline' 1 1 > /dev/null; $B console '/detach 481 from mvs' > /dev/null; $B console 'devinit 481 *' > /dev/null;;

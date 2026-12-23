@@ -335,7 +335,11 @@ def terminal(name):
 def console(words):
     if not alive(): sys.exit('The machine is off.')
     if not words: os.execvp('tmux', ['tmux', 'attach', '-t', SESSION])
-    n = LOG.stat().st_size; type_line(' '.join(words)); time.sleep(1.5); print(log(n), end='')
+    n = LOG.stat().st_size
+    if words == ['-']:      # many commands at once, one a line
+        for l in sys.stdin.read().splitlines(): type_line(l); time.sleep(.2)
+    else: type_line(' '.join(words))
+    time.sleep(1.5); print(log(n), end='')
 
 def read_deck(path, user):
     """Card images for one user; the deck must not hold more than 80 columns."""
