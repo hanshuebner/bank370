@@ -28,6 +28,11 @@ newrate(){ local f r; while IFS=, read -r f r _ <&4; do                # a new r
     [ "${f:0:7}" = "$M" ] && [ "$1" = "$(sed -n 2p "$P/plan.csv" | cut -d, -f1)" ] || continue; local t=${f:8:2}${f:5:2}
     { echo ':READ NEUSATZ EXEC A1'; cat system/savings/neusatz.exec; echo ':READ TAGLAUF EXEC A1'; cat system/savings/taglauf.exec; echo ':READ SATZNEU COBOL A1'; cat system/savings/satzneu.cobol; echo ':READ AENDER DATEN A1'; printf '%s%04d\n' "$t" "$r"; } > "$P/rate.deck"
     deck "$P/rate.deck"; cms 'readcard *' 'cobol satzneu' "neusatz $t${f:2:2}" > "$P/rate.out"; grep -q 'ZINSSATZ EINGETRAGEN\|SCHON EINGETRAGEN' "$P/rate.out" || { cat "$P/rate.out"; exit 1; }; echo "New rate $r from $f"; done 4< sim/bank/savings-rates.csv; }
+# from October 1976: the totals of every evening for the general ledger (system/hauptbuch/). A failure here is told and does not stop the savings: they are posted already
+ledger() { local tag="${1//-/}" f aus=$2; tag=${tag:2}; [[ "$1" < 1976-10 ]] && return
+  { printf ':READ HTAG DATEN A1\n%s\n' "$tag"; [ -n "$HSPAR" ] || for f in 'hspar cobol' 'hspar exec' 'hauptaus exec' 'hstanz exec'; do set -- $f; echo ":READ ${1^^} ${2^^} A1"; cat system/savings/$1.$2; done; [ -n "$LFIRST" ] || LFIRST=$tag; [ "$aus" != aus ] || python3 system/hauptbuch/jobs.py hkopf $LFIRST $tag; } > "$P/ledger.deck"
+  deck "$P/ledger.deck"; if [ -z "$HSPAR" ]; then cms 'readcard *' 'cobol hspar' > "$P/hspar.out"; HSPAR=1; else cms 'readcard *' > /dev/null; fi
+  cms "exec hspar $tag" > "$P/$tag.haupt"; grep 'HAUPTBUCH 200' "$P/$tag.haupt" | tail -1 | grep -q "$W3" || echo "$tag: LEDGER totals of the savings missing or wrong"; }
 OPEN=; LAST=$(tail -1 "$P/plan.csv" | cut -d, -f1)
 while IFS=, read -r d cards refused paper want <&3; do
   [ "$d" = date ] && continue; [[ "$d" < "$FROM" || "$d" > "$TO" ]] && continue
@@ -52,6 +57,8 @@ while IFS=, read -r d cards refused paper want <&3; do
   got=$(pick 'NEUER BESTAND' | sed 's/^NEUERBESTAND//'); n=$(pick 'ABGEWIESENE POSTEN' | sed 's/.*POSTEN//; s/0,00$//'); [ -n "$n" ] || n=0
   w=$(printf '%d,%02d' $((want / 100)) $((want % 100))); volume=
   if [[ "$got" != *"$w" ]] || [ "$n" != "$wrong" ] || ! grep -q TAGESLISTE "$P/$d.out"; then echo "$d: machine $got refused $n, expected $w refused $wrong"; tail -30 "$P/$d.out"; exit 1; fi
+  W3=$(sed -E ':a;s/^([0-9]+)([0-9]{3})/\1.\2/;ta' <<< "$w"); ledger "$d" $([ "$d" = "$end" ] && echo aus)
+  if [ "$d" = "$end" ] && [[ ! "$d" < 1976-10 ]]; then cms 'exec hauptaus' > "$P/hauptaus.out"; grep -q 'SUMMEN AN DAS HAUPTBUCH' "$P/hauptaus.out" || echo "$d: LEDGER totals of the week not handed over"; LFIRST=; fi
   kind=; what="sparalt daten a;letzter daten a"; keep=8; [[ "$d" > 1974-10 ]] && kind='daily copy'
   if [ "$d" != "$end" ]; then kind=; elif [ -n "$WEEKLY" ] || [ "$(date -d "$d" +%u)" = 5 ]; then kind='Friday copy'; what='* * a'; keep=35; fi
   if [ "$d" = "$LAST" ] && [[ "$d" > 1974-10 ]]; then kind='month-end copy'; what='* * a'; keep=396; fi
@@ -63,7 +70,7 @@ while IFS=, read -r d cards refused paper want <&3; do
     $B tape unmount $DRIVE > /dev/null; $B tape note "$volume" "Savings accounts, $kind of $d" "$(date -d "$d + $keep days" +%F)" "Bahnhofstraße vault"
     flock system/work/tapes.lock sed -i "s/^$volume,[0-9-]*,/$volume,$d,/" sim/tapes/catalogue.csv
   fi
-  if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null
+  if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p nohold nocont' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null
     [[ "$d" > 1974-09-27 ]] && { cms bestlist > "$P/bestlist.out" && [[ "$(grep 'ALLE GESCHAEFTSSTELLEN' "$P/bestlist.out" | tail -1 | tr -d '. ')" == *"$w"* ]] || { cat "$P/bestlist.out"; echo "$d: the balance lists do not agree"; exit 1; }; }; fi
   [ "$d" != "$end" ] || off; echo "$d,$cards,$refused,$paper,$want,$((want - paper)),$volume" >> "$REC"; echo "$d: $cards cards, $refused refused, as expected; off the paper books by $((want - paper)) pf ${volume:+, tape $volume}"
   if [ "$d" = "$LAST" ]; then

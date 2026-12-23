@@ -315,6 +315,17 @@ def qtag(d, n, lines=200):
     text += keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', SAMMEL1.replace('(NEW,CATLG,DELETE)', '(OLD,CATLG,DELETE)').replace(f"UNIT=3330,VOL=SER={pack('GIRO.SAMMEL')},", ''))
     # after the copies: a list that fails does not undo an evening
     if day >= '1976-02' and not REDO: text += morning('GIRO.STAMC' if close else 'GIRO.STAMB', c(day))
+    if day >= '1976-10' and not REDO: text += mvt.weg(f'HAUPT.G{day[2:].replace("-", "")}').replace('//WEG  ', '//WEGH ') + f"""//HAUPT    EXEC PGM=HSUMME,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={'GIRO.STAMC' if close else 'GIRO.STAMB'},DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//SPAREIN  DD DUMMY,{FB(80, 6400)}
+//SUMMEN   DD DSN=HAUPT.G{day[2:].replace('-', '')},DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             {FB(80, 6400)}
+//WAHL     DD *
+G{day[2:].replace('-', '')}
+/*
+"""      # the totals of the evening for the general ledger (hauptbuch/)
     return redo(mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1000' if day >= '1975-10' else '1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}', '0000000'))
 def qdruck(lines=3000):
     """Print the statements of the last evening: private customers, then business customers; at most so many lines each (0: all)."""

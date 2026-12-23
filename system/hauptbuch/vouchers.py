@@ -4,11 +4,13 @@ opening   the ledger accounts at the end of that month, one card each (first day
 vouchers  Accounting's vouchers for the whole month, two sides each. What the customers' accounts moved comes from the books, not from the machine: if a run
           left something out, clearing account 900 is not zero
 expected  what every ledger account must show at the end of the month
+evenings YYYY-MM GDIR PDIR DIR   the same evening by evening from the plans of evenings.py and parallel.py: DIR/YYMMDD.belege and DIR/plan (day, week, current accounts, savings)
 Debit is plus, credit is minus. The split of cash is invented: 9 million DM in the tills, 45 million at the Bundesbank, the rest at other banks."""
 import collections, sys, calendar
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from books import *
+from movements import LIVE
 CHART = {'010': ('H', 'KASSENBESTAND'), '020': ('H', 'GUTHABEN BEI DER LZB'), '030': ('H', 'GUTHABEN BEI BANKEN'), '040': ('H', 'WERTPAPIERE'), '100': ('N', 'GIROKONTEN, GUTHABEN'), '200': ('N', 'SPAREINLAGEN'),
   '210': ('H', 'TERMINEINLAGEN'), '220': ('H', 'VERBINDLICHKEITEN BEI BANKEN'), '230': ('H', 'SONSTIGE VERBINDLICHKEITEN'), '310': ('N', 'UEBERZIEHUNGEN'), '320': ('N', 'PRIVATDARLEHEN'), '330': ('N', 'HYPOTHEKEN'),
   '340': ('N', 'GESCHAEFTSDARLEHEN'), '345': ('H', 'DARLEHEN, NOCH NICHT IM BESTAND'), '400': ('H', 'GRUNDSTUECKE, ANLAGEN, SONSTIGE'), '500': ('H', 'GRUNDKAPITAL UND RUECKLAGEN'), '510': ('H', 'ERGEBNIS DER VORJAHRE'),
@@ -47,4 +49,29 @@ def vouchers(month):
     v('KUNDENGELDER UND KREDITE', ('900', n), ('030', -n)); v('NEUE DARLEHEN', ('345', d['345']), ('030', -d['345']))
     for k in ('040', '210', '220', '230', '400', '500', '510', '520', '530', '600', '700', '710', '720', '730'): v(CHART[k][1], (k, d[k]), ('030', -d[k]))
     return out
-if __name__ == '__main__': print('\n'.join(globals()[sys.argv[1]](sys.argv[2])))
+def evenings(month, g, p, out):
+    import csv, datetime as dt, re
+    pf = lambda x: int(x.replace('.', '').replace(',', '')); G = {}; S = {r['date']: int(r['machine_pf']) for r in csv.DictReader(open(Path(p) / 'plan.csv'))}; week = {}; out = Path(out); out.mkdir(exist_ok=True)
+    for f in sorted(Path(g).glob('w*/plan'), key=lambda f: int(f.parent.name[1:])):
+        for l in open(f):
+            w = l.split()
+            if w[0] in ('evening', 'closing'): G[w[2] if w[0] == 'evening' else w[1]] = pf(w[w.index('new') + 1])
+    days = sorted(G); assert days == sorted(S), 'the plans have different days'
+    for d in days: week[d] = max(x for x in days if dt.date.fromisoformat(x).isocalendar()[:2] == dt.date.fromisoformat(d).isocalendar()[:2]) if d not in LIVE else d      # a day played at the counters hands over its own totals
+    a, b = ledger(before(month)), ledger(month); D = {k: b[k] - a[k] for k in CHART}; short = lambda d: d[2:].replace('-', '')
+    have = a['100'] + a['200'] + a['310']; pay = [d for d in days if d[8:] <= '15'][-1]; plan = []; loans = sum(D[k] for k in ('320', '330', '340'))
+    for d in days:
+        rows = []; now = -(G[d] + S[d]); n = now - have + (loans if d == days[-1] else 0); have = now; no = 0
+        def v(text, *sides):
+            nonlocal no; no += 1
+            for k, x in sides:
+                if x: rows.append(f"{d[8:]}{no:04d}{k}{'S' if x > 0 else 'H'}{abs(x):015d}{text:30.30}BUHABULE".ljust(80))
+        v('KUNDENGELDER UND KREDITE', ('900', n), ('030', -n))
+        if d == pay: v(CHART['700'][1], ('700', D['700']), ('030', -D['700']))
+        if d == days[-1]:
+            v('NEUE DARLEHEN', ('345', D['345']), ('030', -D['345']))
+            for k in ('040', '210', '220', '230', '400', '500', '510', '520', '530', '600', '710', '720', '730'): v(CHART[k][1], (k, D[k]), ('030', -D[k]))
+        (out / f'{short(d)}.belege').write_text('\n'.join(rows) + '\n'); plan.append(f'{short(d)} {short(week[d])} {G[d]} {S[d]}')
+    assert have == b['100'] + b['200'] + b['310'], 'the last evening is not the end of the month in the books'
+    (out / 'plan').write_text('\n'.join(plan) + '\n'); return [f'{len(days)} evenings']
+if __name__ == '__main__': print('\n'.join(globals()[sys.argv[1]](*sys.argv[2:])))

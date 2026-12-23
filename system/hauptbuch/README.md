@@ -13,4 +13,11 @@ Jobs: `jobs.py hueb` compiles, `jobs.py hsum YYMMDD` runs. The savings come from
 
 The ledger of a day is `HAUPT.B<YYMMDD>` on BANK04 and is never written twice. Accounting's side comes from `vouchers.py` (opening, vouchers of a month, expected), from the books and not from the machine: then clearing account 900 shows whatever a run has left out. First day: `jobs.py hlad`; then `jobs.py hbuch DAY OLD FILE`, with a last word `copy` for a trial that keeps nothing. `compare.py LISTING YYYY-MM` compares every ledger account with the books.
 
-Not yet done: result accounts at the change of the year (`vouchers.py` stops in January), one evening instead of a month at a time.
+## Every evening (from November 1976)
+
+- Current accounts: last step `HAUPT` of the evening job writes `HAUPT.G<YYMMDD>`.
+- Savings: `hspar` after `taglauf` in `savings/parallel.sh`; at the end of a week `hauptaus` punches the cards as a job for user MVS. The file waits on hold until the evenings are over.
+- Loans: `hdarl` after the month's run.
+- `evenings.sh before|after YYYY-MM` (called by `system/after-evenings.sh`) posts all evenings and compares: every evening current accounts, savings and clearing account, at the end every ledger account. `system/work/ledger.day` is the last day posted. `ONEDAY=1` takes the month as one day (October 1976).
+
+Not yet done: result accounts at the change of the year (`vouchers.py` stops in January).
