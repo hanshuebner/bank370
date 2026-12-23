@@ -20,6 +20,7 @@
 
 Devices are defined in system/config/machine.conf.
 """
+import contextlib, fcntl
 import configparser, csv, datetime as dt, html, http.server, json, os, re, select, shutil, signal, socket, subprocess, sys, time, urllib.parse
 from pathlib import Path
 SYS = Path(__file__).resolve().parent
@@ -54,7 +55,11 @@ def powered_all(): return (WORK / 'all-devices').exists()
 def run(*a, **k): return subprocess.run(a, text=True, capture_output=True, **k)
 def alive(): return run('tmux', 'has-session', '-t', SESSION).returncode == 0
 def type_line(s):
-    run('tmux', 'send-keys', '-t', SESSION, '-l', s); run('tmux', 'send-keys', '-t', SESSION, 'Enter')
+    with lock('console'): run('tmux', 'send-keys', '-t', SESSION, '-l', s); run('tmux', 'send-keys', '-t', SESSION, 'Enter')
+@contextlib.contextmanager
+def lock(what):
+    """Two runs may work at the same time (savings and current accounts): one after the other at the console and in the tape catalogue."""
+    with open(LOG.parent / f'{what}.lock', 'w') as f: fcntl.flock(f, fcntl.LOCK_EX); yield
 def log(start=0):
     if not LOG.exists(): return ''
     return re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', LOG.read_bytes()[start:].decode('latin-1'))
@@ -261,8 +266,10 @@ def scratch(c): v = number(c); run('hetinit', '-n', '-d', str(TAPES / f'{v}.het'
 def catalogue(): return {t['volume']: {'hold': '', **{k: v or '' for k, v in t.items() if k}} for t in csv.DictReader(open(CATALOGUE))} if CATALOGUE.exists() else {}
 def save_catalogue(c):
     CATALOGUE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CATALOGUE, 'w', newline='') as f:
+    new = CATALOGUE.with_suffix('.new')
+    with open(new, 'w', newline='') as f:
         w = csv.DictWriter(f, TAPE_HEAD, lineterminator='\n'); w.writeheader(); w.writerows(c[k] for k in sorted(c))
+    new.replace(CATALOGUE)
 def drive(name):
     tapes = {n: d for n, d in config()[1].items() if d['kind'] == 'tapes'}
     if name not in tapes: sys.exit('Drives: ' + ' '.join(tapes))
@@ -554,7 +561,8 @@ def main():
     elif a[:1] == ['advance'] and len(a) <= 2 and all(x.isdigit() for x in a[1:]): advance(*map(int, a[1:]))
     elif a[:1] == ['console']: console(a[1:])
     elif a[:1] == ['read'] and len(a) == 3: read_deck(a[1], a[2].upper())
-    elif a[:1] == ['tape']: tape(a[1:])
+    elif a[:1] == ['tape']:
+        with lock('tapes'): tape(a[1:])
     elif a[:1] == ['prints']: prints([x.upper() for x in a[1:]])
     elif a[:1] == ['show'] and len(a) in (2, 3): show(a[1].upper(), *a[2:])
     elif a[:1] == ['_spool']: spool(a[1])

@@ -90,7 +90,7 @@ All checks of October to December 1975 were counted (`tools/check_checks.py`).
 
 - **The morning list runs** from the evening of 2 February (`giromorg`, `giromdru`, last step of the evening run). Tested with the evening of 30 January: 397 unpaid items, 363 of them withdrawals and cash checks the teller had already refused; those are only counted. The other 34 agree with the books in
   balance, limit and branch.
-- **29 of the 34 are covered in the morning,** because credits from other customers count only from the next day. They carry a G and are to be paid the next evening without a question; the program for it comes with the returned checks, 27 February. Five need a decision.
+- **29 of the 34 are covered in the morning,** because credits from other customers count only from the next day. They carry a G and are to be paid the next evening without a question; the program for it comes with the returned checks, 27 February. Five need a decision. *(February showed that this was the last evening of a month and not typical: of 2,910 items on the lists 127 were covered, about 140 a day need a decision.)*
 - "Before" counts items of twelve months. The history begins with 30 January 1976.
 - The check number is still missing on the list; it comes with the stops, 31 March.
 - Legal points and fees: confirmed on 16 January without a change *(invented)*.

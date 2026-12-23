@@ -31,7 +31,7 @@ counters can keep their limits, but only with a new screen program.**
 
 From today every branch gets a list at seven of what could not be paid in the evening ([decision 64](1975-12-31-checks-and-blocks.md)): balance, limit, who decides, how often before.
 
-- **It is short.** On 30 January 397 items were not paid. 363 of them were withdrawals the teller had already refused. Of the 34 left, 29 are covered in the morning, because the evening's money has come in. **Five need a decision.**
+- **It is short** *(corrected in February: not on ordinary days, there it has about 140 items for all branches, and few are covered)*. On 30 January 397 items were not paid. 363 of them were withdrawals the teller had already refused. Of the 34 left, 29 are covered in the morning, because the evening's money has come in. **Five need a decision.**
 - Items that are covered in the morning are marked G. From 27 February the machine pays them the next evening by itself, together with the postings for returned checks; until then Payments writes a new voucher.
 
 ## Before the counters go live

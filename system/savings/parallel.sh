@@ -6,11 +6,12 @@
 # the books of the simulation, and the balance lists for the branches are printed.
 # Uses SYSPROG; throws nobody out, waits up to 20 minutes for a free terminal. Stops at the first surprise; to go on, name the next day.
 cd "$(dirname "$0")/../.." || exit 1
+DRIVE=BAND1; DA=480; [ -z "$TOGETHER" ] || { DRIVE=BAND3; DA=482; }      # TOGETHER=1: the clock already stands at the end of the month and the current accounts run at the same time (system/month.sh); own drive
 M=$1; P=$2; FROM=${3:-0}; TO=${4:-9}; B=./system/bankctl; T=parallel; REC=sim/bank/parallel/$M-evenings.csv; PUNCH=system/work/cards/STANZER1.punched
 trap 'tmux kill-session -t =$T 2>/dev/null' EXIT; [ -s "$REC" ] || echo "date,cards,refused,paper_pf,machine_pf,difference_pf,tape" > "$REC"
 pw(){ awk -v k="$1" 'NF==2&&$1==k{print $2}' system/work/vm-passwords; }
 key(){ tmux send-keys -t $T "$@"; }; scr(){ tmux capture-pane -p -t $T | grep -v '^ *$'; }
-free(){ for i in $(seq 400); do $B status | grep -q "in use" || return 0; sleep 3; done; echo "Somebody is still at a terminal."; exit 1; }
+free(){ [ -z "$TOGETHER" ] || return 0; for i in $(seq 400); do $B status | grep -q "in use" || return 0; sleep 3; done; echo "Somebody is still at a terminal."; exit 1; }
 cms(){ for c in "$@"; do key C-c; sleep .3; key -l "$c"; key Enter; local ok=
   for i in $(seq 1800); do sleep .1; X=$(scr); if grep -q 'MORE\.\.\.\|HOLDING' <<< "$X"; then echo "$X"; key C-c; sleep .3; continue; fi
     tail -4 <<< "$X" | grep -q '^ *Ready' && { ok=1; break; }; done
@@ -32,7 +33,7 @@ while IFS=, read -r d cards refused paper want <&3; do
   [ "$d" = date ] && continue; [[ "$d" < "$FROM" || "$d" > "$TO" ]] && continue
   # WEEKLY=1 (from January 1975, to save our time): the evenings of a week one after another on its last evening, one tape a week
   week=$(date -d "$d" +%G%V); end=$d; [ -z "$WEEKLY" ] || end=$(cut -d, -f1 "$P/plan.csv" | grep '^1' | while read -r x; do [ "$(date -d "$x" +%G%V)" = "$week" ] && [[ ! "$x" > "$TO" ]] && echo "$x"; done | tail -1)
-  if [ "$week" != "$OPEN" ] || [ -z "$WEEKLY" ]; then python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$end')"; free; $B advance 18:00 | tail -1; on; OPEN=$week; fi
+  if [ "$week" != "$OPEN" ] || [ -z "$WEEKLY" ]; then [ -n "$TOGETHER" ] || { python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$end')"; free; $B advance 18:00 | tail -1; }; on; OPEN=$week; fi
   newrate "$d"
   deck "$P/$d.deck"; : > "$P/$d.pruef"
   if [ -f "$P/$d-gut.deck" ]; then             # packs with head cards: check, put right, check again, and only then post
@@ -51,10 +52,11 @@ while IFS=, read -r d cards refused paper want <&3; do
   if [ "$d" = "$LAST" ] && [[ "$d" > 1974-10 ]]; then kind='month-end copy'; what='* * a'; keep=396; fi
   if [ -n "$kind" ]; then dumps=(); IFS=';' read -ra W <<< "$what"; for x in "${W[@]}"; do dumps+=("tape dump $x"); done
     volume=$($B tape free "$d"); [ -n "$volume" ] || { echo "$d: no tape"; exit 1; }
-    $B tape mount BAND1 "$volume" ring || exit 1; $B console '/attach 480 to sparen as 181' > /dev/null; sleep 1.5
+    $B tape mount $DRIVE "$volume" ring || exit 1; $B console "/attach $DA to sparen as 181" > /dev/null; sleep 1.5
     cms 'tape rew' "${dumps[@]}" 'tape wtm 2' 'tape rew' 'tape load sparalt daten c' 'compare sparalt daten a sparalt daten c' 'tape rew' 'cp detach 181' > "$P/$d.tape" || exit 1
     grep -q 'COMPARING' "$P/$d.tape" && ! grep -qi 'DMS[A-Z]*[0-9]*[ES]\|do not compare\|not found' "$P/$d.tape" || { cat "$P/$d.tape"; exit 1; }
-    $B tape unmount BAND1 > /dev/null; $B tape note "$volume" "Savings accounts, $kind of $d" "$(date -d "$d + $keep days" +%F)" "Bahnhofstraße vault"
+    $B tape unmount $DRIVE > /dev/null; $B tape note "$volume" "Savings accounts, $kind of $d" "$(date -d "$d + $keep days" +%F)" "Bahnhofstraße vault"
+    flock system/work/tapes.lock sed -i "s/^$volume,[0-9-]*,/$volume,$d,/" sim/tapes/catalogue.csv
   fi
   if [ "$d" = "$LAST" ]; then : > $PUNCH; cms 'cp spool 00d off class p' 'punch sparalt daten a (noheader' 'cp close 00d' > /dev/null
     [[ "$d" > 1974-09-27 ]] && { cms bestlist > "$P/bestlist.out" && [[ "$(grep 'ALLE GESCHAEFTSSTELLEN' "$P/bestlist.out" | tail -1 | tr -d '. ')" == *"$w"* ]] || { cat "$P/bestlist.out"; echo "$d: the balance lists do not agree"; exit 1; }; }; fi

@@ -10,7 +10,10 @@ from movements import current_accounts
 def tag(d): return d.year % 100 * 360 + (d.month - 1) * 30 + min(d.day, 30)
 def opening(a):
     d = dt.date.fromisoformat(a['opened'])                          # from April 1975 the day of the first posting, as on the machine
-    return next_business_day(d - dt.timedelta(1)) if a['opened'] >= '1975-04' else d
+    if a['opened'] < '1975-04': return d
+    n = next_business_day(d - dt.timedelta(1))
+    while n.month != d.month or not business_day(n): n -= dt.timedelta(1)      # opened on the last weekend of a month (28 February 1976): the Friday before
+    return n
 def one_month(month, acc, cust, seed):
     """postings of a closed month, from the books before it: base, [(day, account, credit, debit, kind)]"""
     before = [m for m in months() if m.stem < month][-1]; base = {x['account']: int(x['closing_pf']) for x in read(before)}; gone = {x['account'] for x in read(BANK / 'closures.csv') if x['month'] < month}

@@ -36,6 +36,7 @@
            02  FILLER          PICTURE X(42).
        WORKING-STORAGE SECTION.
        77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-UEBER             PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  SUMME               PICTURE S9(13)V99 COMPUTATIONAL-3
                                VALUE 0.
        PROCEDURE DIVISION.
@@ -56,10 +57,16 @@
                MOVE A-SOLL TO T-KONTO
                MOVE A-HABEN TO T-GEGEN
                MOVE '3' TO T-STUFE
-               IF A-MUSS = 'J' MOVE '2' TO T-STUFE.
+               IF A-MUSS = 'J' MOVE '2' TO T-STUFE
+      *    GARANTIERT IST EIN EC-SCHECK NUR BIS 300 DM, WAS AUCH IMMER
+      *    AUF DEM BELEG STEHT (ENTSCHEIDUNG 64)
+                   IF A-ART = '11' AND A-BETRAG GREATER 300
+                       MOVE '3' TO T-STUFE
+                       ADD 1 TO N-UEBER.
            WRITE TSATZ.
            GO TO LESEN.
        SCHLUSS.
            CLOSE AUFTRAG TEIL.
            DISPLAY 'AUFTRAEGE ' N ' SUMME ' SUMME.
+           DISPLAY 'EC-SCHECKS UEBER 300 DM ' N-UEBER.
            STOP RUN.

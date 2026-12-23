@@ -9,10 +9,11 @@ rest() { local j; for j in qkat qsammel qrest; do python3 system/giro/jobs.py $j
 # the tape with the week's orders is never written over (decision 63): before a new week it goes into the library under a number of its own
 keep_orders() { local f=system/work/tapes/giro.week d N; d=$(cat $f 2>/dev/null); if [ -n "$d" ] && [ -f $A ] && ! grep -q "Orders for the current accounts, week to $d" sim/tapes/catalogue.csv; then
     N=$($B tape free "$d"); [ -n "$N" ] && hetupd $A system/work/tapes/$N.het > /dev/null 2>&1 || { echo "orders of $d not kept"; return 1; }
-    $B tape note $N "Orders for the current accounts, week to $d$([ -n "$NACHLAUF" ] && [[ $d < 1975-12 ]] && echo ', nachträglich erstellt')" 2005-12-31 'Bahnhofstraße vault'; sed -i "s/^$N,[0-9-]*,/$N,$d,/" sim/tapes/catalogue.csv; echo "orders of the week to $d are kept on $N"; fi
+    $B tape note $N "Orders for the current accounts, week to $d$([ -n "$NACHLAUF" ] && [[ $d < 1975-12 ]] && echo ', nachträglich erstellt')" 2005-12-31 'Bahnhofstraße vault'; flock system/work/tapes.lock sed -i "s/^$N,[0-9-]*,/$N,$d,/" sim/tapes/catalogue.csv; echo "orders of the week to $d are kept on $N"; fi
   [ -z "$1" ] || grep ^evening $1/plan | tail -1 | cut -d' ' -f3 > $f; }
 submit() { NOLIST=1 KEEP=1 MAX=400 bash $G_/sub.sh "$@" >> $w/console; wait; bash $G_/lst.sh $w/list1 > /dev/null; cat $w/list1 >> $w/list; }
 cpu() { local i; for i in 1 2 3; do (. $G_/tk.sh; k mvs '#cp q time' 8 $i) | grep -o 'VIRTCPU= *[0-9:.]*' | tail -1 | tr -dc '0-9:.' | awk -F: '{print $1 * 60 + $2}' > $D/cpu$1; [ -s $D/cpu$1 ] && break; done; }      # computing time of the guest, for tools/runtimes.py
+[ -f "$D/w$W/plan" ] || { echo "no plan in $D/w$W: evenings.py did not finish"; exit 1; }
 cpu 1
 while [ -d "$D/w$W" ]; do w=$D/w$W; files=$(python3 -c "import sys; sys.path.insert(0,'system/giro'); import jobs; print(*jobs.week_files('$w')[1])"); n=$(grep -c ^evening $w/plan); loaded=; first=${FIRST:-1}; [ -n "$FIRST" ] || { : > $w/list; : > $w/console; }; FIRST=     # FIRST=n: go on inside a week that was left
   python3 system/giro/jobs.py wlad $w > $S/wlad.jcl; for i in $(seq $n); do python3 system/giro/jobs.py qtag $w $i > $S/qtag$i.jcl; done; python3 system/giro/jobs.py qdruck > $S/qdruck.jcl; python3 system/giro/jobs.py qpruf > $S/qpruf.jcl

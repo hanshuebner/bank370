@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.." || exit 1; B=./system/bankctl; G_=system/mvt/guest; e
 job=qsich; D=$1; X=$2
 if [ "$1" = counter ]; then job=quab; V=B00100      # a tape of its own for the way to the counter; the reel written before goes into the archive under a new number (decision 63)
   W=$(grep "^$V,[0-9]" sim/tapes/catalogue.csv | cut -d, -f2); if [ -n "$W" ] && [ -f system/work/tapes/$V.het ]; then N=$($B tape free "$W"); [ -n "$N" ] || exit 1
-    mv system/work/tapes/$V.het system/work/tapes/$N.het; $B tape note $N "Movements for the counter screen of $W" 2005-12-31 'Bahnhofstraße vault'; sed -i "s/^$N,[0-9-]*,/$N,$W,/" sim/tapes/catalogue.csv; echo "the reel of $W is kept as $N"; fi
+    mv system/work/tapes/$V.het system/work/tapes/$N.het; $B tape note $N "Movements for the counter screen of $W" 2005-12-31 'Bahnhofstraße vault'; flock system/work/tapes.lock sed -i "s/^$N,[0-9-]*,/$N,$W,/" sim/tapes/catalogue.csv; echo "the reel of $W is kept as $N"; fi
   [ -f system/work/tapes/$V.het ] || hetinit -n -d system/work/tapes/$V.het > /dev/null; grep -q ^$V, sim/tapes/catalogue.csv || echo "$V,,Movements for the counter screen,,Machine room" >> sim/tapes/catalogue.csv
 elif [ "$1" = archive ]; then job=qarch; days=($(grep ^evening $2/plan | cut -d' ' -f3)); D=${days[-1]}; V=$($B tape free "$D"); [ -n "$V" ] || { echo "no tape"; exit 1; }
 elif [ "$1" = loans ]; then job=qdarl; D=$2; V=$($B tape free "$D"); [ -n "$V" ] || { echo "no tape"; exit 1; }
@@ -30,11 +30,11 @@ if [ $job = qhol ]; then $B tape note $V "${fetch%|*}" "${fetch#*|}" "Bahnhofstr
 if [ $job = nidx ]; then $B tape note $V "${fetch%|*}" "${fetch#*|}" "Bahnhofstraße vault" > /dev/null; echo "$steps"; [ $good = 4 ] || exit 1; echo "start of the rerun: tape $V"; exit; fi
 if [ $job = nvgl ]; then $B tape note $V "${fetch%|*}" "${fetch#*|}" "Bahnhofstraße vault" > /dev/null; echo "$steps"; grep -a "RECORDS COMPARED\|NOT EQUAL\|IEB2[0-9]*I" $S/$job.txt | sort | uniq -c | head; [ $good = 2 ] || exit 1; echo "rerun and tape $V are the same, record by record"; exit; fi
 if [ $job = qarch ]; then [ $good = 2 ] || { echo "$steps"; echo "archive tape $V is not good"; exit 1; }
-  $B tape note $V "Statements of the current accounts, ${days[0]} to $D$([ -n "$NACHLAUF" ] && echo ', nachträglich erstellt')" "$D" "Bahnhofstraße vault"; sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv
+  $B tape note $V "Statements of the current accounts, ${days[0]} to $D$([ -n "$NACHLAUF" ] && echo ', nachträglich erstellt')" "$D" "Bahnhofstraße vault"; flock system/work/tapes.lock sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv
   echo "archive tape $V: statements of ${days[0]} to $D written, read back and compared"; exit; fi
 if [ $job = qdarl ]; then [ $good = 2 ] || { echo "$steps"; echo "tape $V is not good"; exit 1; }
-  $B tape note $V "Loans, month-end copy of $D" "$(date -d "$D + 396 days" +%F)" "Bahnhofstraße vault" > /dev/null; sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv; echo "tape $V: loans of $D written, read back and compared"; exit; fi
+  $B tape note $V "Loans, month-end copy of $D" "$(date -d "$D + 396 days" +%F)" "Bahnhofstraße vault" > /dev/null; flock system/work/tapes.lock sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv; echo "tape $V: loans of $D written, read back and compared"; exit; fi
 if [ $job = quab ]; then [ $good = 2 ] && echo "movements for the counter on tape $V" || { echo "$steps"; exit 1; }; exit; fi
 [ $good = 6 ] || { echo "$steps"; echo "tape $V is not good"; exit 1; }
 $B tape note $V "Current accounts, $3 of $D" "$(date -d "$D + $2 days" +%F)" "Bahnhofstraße vault" > /dev/null; echo "tape $V: current accounts of $D written, read back and compared"
-sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv      # the clock stands at the end of the month while the weeks are caught up
+flock system/work/tapes.lock sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv      # the clock stands at the end of the month while the weeks are caught up

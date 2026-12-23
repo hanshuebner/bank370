@@ -92,3 +92,5 @@ Cost: about 60 more tapes a year at 45 DM, 2,700 DM *(assumed)*.
 Still open before the stop can end: Internal Audit repeats the test (Amsel, 16 January), auditors and Works Council (30 January). Until then no tape is released.
 
 **Added on 2 February 1976:** Internal Audit's test (16 January), the auditors on ten years and the Works Council (30 January) are done *(outcomes invented)*. January is on five archive tapes; a second copy of 10461817 from December to January agrees with the second calculation. The stop stays: the savings postings on tape (27 February) and the form (1 March) are still open.
+
+**Added on 1 March 1976:** the savings cards of every month since October 1975 are on tapes of their own (`system/savings/cards.sh`), ten years. Form, fee and procedure are at all branches since 1 March *(invented)*. All points of the table are done; Internal Audit has the list.
