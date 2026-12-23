@@ -90,3 +90,9 @@ Who does nothing for five minutes is signed off (`ABMELDUNG PAUSE`).
 
 100 accounts compared with the books, among them the first and last of both files: all right, 0.1 seconds each. Wrong check digits, letters,
 short numbers and empty input are refused. A caller who hangs up leaves nothing for the next one to see.
+
+## Balances from OS/360
+
+From October 1975 the current accounts are kept under OS/360. After the last evening run `system/giro/handover.sh` lets OS/360 punch their balances (job `qausk`, program `giroausk`, four accounts on a card), and VM puts the cards into SCHALTER's reader. `SALDEN EXEC` enters them in `KONTEN1` and `KONTEN2` and makes the reports again. The new files count only if number and total on the last card agree. It needs room for a second copy of both files.
+
+Tried on SPTEST with 30 June 1975: 41,871 balances, the whole file equal to the books. OS/360 puts a separator card in front, CMS keeps it as `READCARD CMSUT1`; harmless.

@@ -111,3 +111,9 @@ To prepare it: `python3 system/demo/1975-03/deck.py > DECK`, read it on CMSUSER,
 The first month of the current accounts side by side with the paper, and statements of the evening of 18 April as OS/360 printed them (job `qdruck`): business customers every day with a movement, private customers once a month.
 Commands: `type april bericht`, `auszug` (the numbers are in `vorfuehrung.json`; end with `ende`), `cp logoff`.
 To prepare it: `extract.py LISTING > auszuege.txt`, `python3 system/demo/1975-05/deck.py > DECK`, read it on CMSUSER, `cobol abfrag`.
+
+# The first quarterly closing on the machine, 1 July 1975 (`1975-07/`)
+
+Totals of the second quarter beside the first one by hand, and single settlements of 30 June as OS/360 printed them (job `qabr`).
+Commands: `type quartal bericht`, `abrech` (try `10019200`, `10000607`, `10015515`; end with `ende`), `cp logoff`.
+To prepare it: `extract.py LISTING > auszuege.txt`, `python3 system/demo/1975-07/deck.py > DECK`, read it on CMSUSER, `cobol abfrag`.

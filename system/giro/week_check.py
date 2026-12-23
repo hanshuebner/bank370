@@ -17,12 +17,15 @@ def total(job):
 def saved(job):
     """0 when the last step, the copy that makes the evening valid, has run without an error"""
     l = part.get(job, []); i = next((i for i, x in enumerate(l) if x.startswith('IEF373I STEP /SICH2')), 0); return next((int(x.split()[-1]) for x in reversed(l[:i]) if 'COND CODE' in x), 99) if i else 99
+stand = max((m[1] for l in lines for m in [re.search(r'DER STAMM STEHT AUF DEM ABEND (\d{6})', l)] if m), default='')     # a refused job says how far the master file is
+posted = lambda n, day: saved('QTAG' + n) == 0 or day[2:].replace('-', '') <= stand
 if len(sys.argv) > 2:       # the first evening that is not valid; 0 when all are
-    print(next((l.split()[1] for l in open(d / 'plan') if l.startswith('evening') and saved('QTAG' + l.split()[1]) != 0), 0)); sys.exit()
+    print(next((l.split()[1] for l in open(d / 'plan') if l.startswith('evening') and not posted(*l.split()[1:3])), 0)); sys.exit()
 bad = 0
 for l in open(d / 'plan'):
     x = l.split()
     if x[0] == 'evening':
+        if saved('QTAG' + x[1]) != 0 and posted(x[1], x[2]): print(x[2], 'orders', x[5], 'new total', x[15], '- posted, its listing is lost'); continue
         job = 'QTAG' + x[1]; want = dict(standing=int(x[7]), unpaid=int(x[10]), unpaid_pf=num(x[11]), old=num(x[13]), new=num(x[15]), refused=int(x[19]), accounts=int(x[21]), saved=0, statements_wrong=0)
         got = dict(standing=get(job, 'HEUTE FAELLIG', 0, -2), unpaid=get(job, 'NICHT BEZAHLT', 0, -2), unpaid_pf=get(job, 'NICHT BEZAHLT'), old=get(job, 'ALTER BESTAND'), new=total(job), refused=get(job, 'ABGELEHNT  '), accounts=get(job, 'KONTEN IM STAMM'), saved=saved(job), statements_wrong=get(job, 'AUSZUEGE FALSCH'))
         wrong = {k: (want[k], got[k]) for k in want if want[k] != got[k]}; bad += bool(wrong)

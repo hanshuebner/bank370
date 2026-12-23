@@ -202,6 +202,15 @@ def qdruck(lines=3000):
 /*
 """
     return mvt.job('QDRUCK', mvt.weg('GIRO.AUSZUGS') + sort('SORT3', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 60, '1,15,CH,A', 64) + step('PRIV', 'GIRO.PRIVAT') + step('GESCH', 'GIRO.AUSZUGS'), f'{int(lines):07d}')
+def qabr(lines=6000):
+    """Print the first settlements of the quarterly closing."""
+    return mvt.job('QABR', f"""//DRUCK    EXEC PGM=GIRODRUC
+{LIB}//AUSZUG   DD DSN=GIRO.ABRECH,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+##0
+/*
+""", f'{int(lines):07d}')
 def qpruf(d=None):
     return gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0))
 def qausk(d=None):

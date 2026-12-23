@@ -1,0 +1,79 @@
+{
+ "titel": "Der erste Quartalsabschluss auf der Maschine",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. Juli 1975: der erste Quartalsabschluss der Girokonten auf der Maschine. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Gestern Abend hat die Maschine zum ersten Mal ein ganzes Quartal abgerechnet, alle Girokonten nach dem letzten Buchungslauf. Bisher brauchte die Buchhaltung dafür drei Tage. Die Summen neben dem letzten Quartal von Hand:",
+   "tippe": "type quartal bericht"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Jeder Kunde bekommt eine Abrechnung. Wir sehen in die gedruckten Abrechnungen von gestern:",
+   "tippe": "abrech"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Ein Geschäftskunde: Zinsen für Guthaben, Zinsen für die Tage im Minus, Grundgebühr und Gebühr je Posten.",
+   "tippe": "10019200"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Ein zweiter, mit wenig Überziehung. Sie können auch selbst eine Nummer eintippen, zum Beispiel 10015515.",
+   "tippe": "10000607"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^Ready",
+   "sagt": "Das genügt.",
+   "tippe": "ende"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Ab heute stehen neun weitere Bildschirme in der Hauptverwaltung, bei Krediten, Ausland, Zahlungsverkehr, Personal und im Vorstandssekretariat. Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. September."
+}
