@@ -47,5 +47,15 @@ To repeat: `quarter.py DIR 1974-09-30 1974-09-27 1974-09-30 1974-10-01 1974-10-0
 - Accounts to be closed get card kind `S` on the last evening: what is left is paid out and `girobuch` closes them.
 - Private customers' lines wait in `GIRO.SAMMEL`; `giroausz` takes out those whose day it is (decision 54).
 
+**January 1975 as a rehearsal, a whole month:** 22 evenings, 608,506 orders and 14,657 standing orders, `parallel.sh DIR`. Every evening's totals agree, and at the end 41,445 accounts, none different. About ten seconds an evening, half of it for sorting the statements.
+
+What the rehearsal showed, and what was changed:
+- **An evening is valid only with its last two steps.** All programs write to work files; `SICH1` makes the new generation of the master file, `SICH2` the one of the waiting lines. Until then a failed job simply runs again from the start; between the two it goes on with `RESTART=SICH2`. Before, a job that failed late would have posted the evening twice.
+- **No evening twice, none left out.** Every account carries the day of its last posting (`K-BUCHTAG`). `giroaend` stops when the newest one in the file is not the evening before.
+- A program that finds an error now ends with code 16; the following steps do not run.
+- The disks BANK03 to BANK05 and WORK02 are in use: master file and waiting lines on BANK03, orders and statements on BANK04, sorting on WORK02. WORKA0 alone was too small.
+- SORT cannot merge two files here (abend 0C1); `giroausz` does it itself.
+- `week_check.py` compares the listing with the plan.
+
 ## Still missing
 The keyed file for the screen, correction of the system's year.

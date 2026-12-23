@@ -70,7 +70,9 @@
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT DATUMK DAUER OUTPUT AUFTRAG.
-           READ DATUMK AT END DISPLAY '*** DATUM FEHLT' STOP RUN.
+           READ DATUMK AT END DISPLAY '*** DATUM FEHLT'
+               MOVE 16 TO RETURN-CODE
+               STOP RUN.
            COMPUTE M-LETZT = H-JJ * 12 + H-MM - 1.
            COMPUTE M-ERST = V-JJ * 12 + V-MM - 1.
            COMPUTE HEUTE = M-LETZT * 31 + H-TT.

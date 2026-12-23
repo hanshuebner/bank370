@@ -80,7 +80,9 @@
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT SATZK OUTPUT AUSZUG.
-           READ SATZK AT END DISPLAY '*** SATZKARTE FEHLT' STOP RUN.
+           READ SATZK AT END DISPLAY '*** SATZKARTE FEHLT'
+               MOVE 16 TO RETURN-CODE
+               STOP RUN.
            COMPUTE HEUTE = D-JJ * 360 + (D-MM - 1) * 30 + D-TT.
            IF D-TT = 31 SUBTRACT 1 FROM HEUTE.
            MOVE D-TT TO P-TT.
@@ -98,6 +100,7 @@
            IF TAGE LESS ZERO
                DISPLAY '*** ABGERECHNET BIS NACH DEM STICHTAG '
                    K-NUMMER
+               MOVE 16 TO RETURN-CODE
                STOP RUN.
            IF K-SALDO GREATER ZERO
                COMPUTE K-HABENZAHL = K-HABENZAHL + K-SALDO * 100 * TAGE

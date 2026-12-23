@@ -22,7 +22,10 @@
            02  D-TT            PICTURE 99.
            02  D-MM            PICTURE 99.
            02  D-JJ            PICTURE 99.
-           02  FILLER          PICTURE X(74).
+           02  V-TT            PICTURE 99.
+           02  V-MM            PICTURE 99.
+           02  V-JJ            PICTURE 99.
+           02  FILLER          PICTURE X(68).
        FD  KARTEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
            RECORDING MODE IS F  DATA RECORD IS C.
        01  C.
@@ -34,6 +37,9 @@
            02  C-LIMIT         PICTURE 9(9)V99.
            02  FILLER          PICTURE X(27).
        WORKING-STORAGE SECTION.
+      *    LETZTER ABEND, DER IM STAMM STEHT. MUSS DER VORIGE SEIN: EIN
+      *    ABEND DARF WEDER FEHLEN NOCH ZWEIMAL GEBUCHT WERDEN
+       77  LETZTER             PICTURE X(6) VALUE SPACES.
        77  WAS                 PICTURE X(8).
        77  ZUSTAND             PICTURE 9 VALUE 0.
        77  HEUTE               PICTURE S9(5) COMPUTATIONAL-3.
@@ -48,13 +54,22 @@
        77  N-KONTEN            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  A-N                 PICTURE ZZZ.ZZ9.
        01  ALTES-KONTO         PICTURE X(120).
+       01  VORHER.
+           02  VO-JJ           PICTURE 99.
+           02  VO-MM           PICTURE 99.
+           02  VO-TT           PICTURE 99.
            COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT DATUMK KARTEN.
-           READ DATUMK AT END DISPLAY '*** DATUM FEHLT' STOP RUN.
+           READ DATUMK AT END DISPLAY '*** DATUM FEHLT'
+               MOVE 16 TO RETURN-CODE
+               STOP RUN.
            COMPUTE HEUTE = D-JJ * 360 + (D-MM - 1) * 30 + D-TT.
            IF D-TT = 31 SUBTRACT 1 FROM HEUTE.
+           MOVE V-TT TO VO-TT.
+           MOVE V-MM TO VO-MM.
+           MOVE V-JJ TO VO-JJ.
            MOVE 'AUF' TO WAS.
            CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
            PERFORM STAMM-LESEN.
@@ -130,6 +145,8 @@
            MOVE 'LIES' TO WAS.
            CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
            IF ZUSTAND = 1 MOVE 'J' TO STAMM-ENDE.
+           IF ZUSTAND = 0 AND K-BUCHTAG GREATER LETZTER
+               MOVE K-BUCHTAG TO LETZTER.
        STAMM-SCHREIBEN.
            ADD 1 TO N-KONTEN.
            MOVE 'SCHREIB' TO WAS.
@@ -154,4 +171,8 @@
            DISPLAY 'LIMITE GEAENDERT ' A-N.
            MOVE N-KONTEN TO A-N.
            DISPLAY 'KONTEN IM STAMM  ' A-N.
+           IF LETZTER NOT = SPACES AND LETZTER NOT = VORHER
+               DISPLAY '*** DER STAMM STEHT AUF DEM ABEND ' LETZTER
+                   ', ERWARTET ' VORHER
+               MOVE 16 TO RETURN-CODE.
            STOP RUN.

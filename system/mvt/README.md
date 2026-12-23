@@ -23,3 +23,7 @@ CMS stays for development. Result and recommendation: `papers/1974-08-01-operati
 - `BLOCK CONTAINS 0 RECORDS` in every sequential FD. EXCP needs an IOB of 40 bytes, with the seek address.
 - An attention at the VM console while the card reader runs can lose the reader's interrupt; start over with a warm start.
 - A terminal is dialled in before the job starts; a lost line is not handled yet.
+- The screen console fills up, and then every message waits for it. `warm.sh` takes it out of service after the start (`V 010,OFFLINE`); from then on the line console on OPER is the only one.
+- HASP asks once per job that was running at the last stop, and does nothing until every question is answered. With old jobs in the way: `warm.sh cold`.
+- Three initiators are defined; two are drained at the start, since our jobs depend on each other. REGION=512K; with 1024K a second one waits for storage without a word.
+- The packs BANK03, BANK04, BANK05 (private) and WORK02 (public) were built with `dasdload` (IEHDASDR is refused by the drives here) and stand in `SYS1.PARMLIB(PRESRES)`.

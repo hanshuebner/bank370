@@ -120,15 +120,23 @@
            02  Z-ZEILE         PICTURE 9(5).
            02  Z-VORSCHUB      PICTURE X.
            02  Z-TEXT          PICTURE X(64).
+       01  BUCHTAG.
+           02  BT-JJ           PICTURE 99.
+           02  BT-MM           PICTURE 99.
+           02  BT-TT           PICTURE 99.
            COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
            OPEN INPUT DATUMK BUCHUNG OUTPUT AUSZUG SAMMEL
                DIVERSE.
-           READ DATUMK AT END DISPLAY '*** DATUM FEHLT' STOP RUN.
+           READ DATUMK AT END DISPLAY '*** DATUM FEHLT'
+               MOVE 16 TO RETURN-CODE
+               STOP RUN.
            COMPUTE HEUTE = D-JJ * 360 + (D-MM - 1) * 30 + D-TT.
            IF D-TT = 31 SUBTRACT 1 FROM HEUTE.
-           MOVE D-TT TO P-TT.
+           MOVE D-TT TO P-TT BT-TT.
+           MOVE D-MM TO BT-MM.
+           MOVE D-JJ TO BT-JJ.
            MOVE D-MM TO P-MM.
            PERFORM BUCHUNG-LESEN.
            MOVE 'AUF' TO WAS.
@@ -152,6 +160,7 @@
            IF BEWEGT = 'N' PERFORM AUSZUG-KOPF.
            ADD 1 TO N-BUCH K-POSTEN.
            ADD B-BETRAG TO K-SALDO.
+           MOVE BUCHTAG TO K-BUCHTAG.
            IF B-BETRAG LESS ZERO SUBTRACT B-BETRAG FROM S-AUS
            ELSE ADD B-BETRAG TO S-EIN.
            MOVE ART-TEXT (B-ART) TO P-TEXT.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A closed month of the current accounts as the document reader and the branches deliver it, evening by evening, and what must come out.
 Usage: evenings.py YYYY-MM DIR [conv] [test]. DIR/w1, w2 ... one directory per week (tape.py writes each on a tape): plan, auftragN, aenderN, in the first one dauer
-(the standing orders of the month), in the last one soll. conv: also DIR/stamm, the accounts at the conversion before this month. test: a month before April 1975 with
+(the standing orders of the month), in the last one soll. conv: also stamm in the first one, the accounts at the conversion before this month. test: a month before April 1975 with
 the rule of the machine; then soll comes from settle_machine and not from the books."""
 import collections, sys
 from pathlib import Path
@@ -50,7 +50,8 @@ unpaid = collections.defaultdict(list)
 for i in back: unpaid[i.day].append(i.pf)
 out.mkdir(parents=True, exist_ok=True); total = sum(start.values())
 if 'conv' in sys.argv:
-    with open(out / 'stamm', 'w') as f:
+    (out / 'w1').mkdir(exist_ok=True)
+    with open(out / 'w1/stamm', 'w') as f:
         for k in sorted(start, key=num.get): f.write(f"{num[k]}{off.index(acc[k]['office']) + 1:02d}{acc[k]['product'][1]}O{ascii_(cust[acc[k]['customer']]['name'])[:30]:30}{signed(start[k], 13)}{signed(int(acc[k]['limit_pf'] or 0), 11)}{y % 100 * 360 + (m - 1) * 30:05d}\n")
 count = len(start) + sum(giro(k) and '1975-04' <= v < month for k, v in when.items()); before = next(d for d in (days[0] - dt.timedelta(i) for i in range(1, 9)) if business_day(d)); weeks = []
 for n, d in enumerate(days, 1):

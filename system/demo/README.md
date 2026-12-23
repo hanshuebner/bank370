@@ -99,3 +99,9 @@ When the corner says `MORE...`, press Clear (Esc in the browser, Ctrl-C in c3270
 A copy of all savings accounts of 31 December before the interest, the year-end run, the same run a second time (refused), single accounts, two statements from the test of the current accounts.
 Commands: `type jahr bericht`, `anfang`, `jahrzins 74` (twice), `zinsfrag` (try `10000003` and `10354026`, end with `ende`), `type auszug muster`.
 To prepare it: `python3 system/demo/1975-01/deck.py > DECK`, read it on CMSUSER, `cobol zinsen`, `cobol zinsfrag`.
+
+# The closing of a quarter for the current accounts, 3 March 1975 (`1975-03/`)
+
+The fourth quarter of 1974 by hand and by machine, the closing for the 3,957 accounts of Bahnhofstraße with the programs written for OS/360, single settlements.
+Commands: `type quartal bericht`, `quartal`, `abfrag` (try `10341684` and `10835806`, end with `ende`).
+To prepare it: `python3 system/demo/1975-03/deck.py > DECK`, read it on CMSUSER, `cobol girodat`, `giroabsl`, `quartlad`, `abfrag`.
