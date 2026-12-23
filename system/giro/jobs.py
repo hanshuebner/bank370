@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
 PACK = {'BANK03': ('GIRO.STAMM', 'GIRO.DAUER'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
@@ -204,4 +204,11 @@ def qdruck(lines=3000):
     return mvt.job('QDRUCK', mvt.weg('GIRO.AUSZUGS') + sort('SORT3', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 60, '1,15,CH,A', 64) + step('PRIV', 'GIRO.PRIVAT') + step('GESCH', 'GIRO.AUSZUGS'), f'{int(lines):07d}')
 def qpruf(d=None):
     return gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0))
+def qausk(d=None):
+    """The balances for the counter screen, punched (class B); VM hands the cards to SCHALTER when the guest's punch is spooled there (handover.sh)."""
+    return mvt.job('QAUSK', f"""//AUSKUNFT EXEC PGM=GIROAUSK
+{LIB}//STAMALT  DD DSN={GEN(0)},DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//KARTEN   DD SYSOUT=B,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
+""")
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

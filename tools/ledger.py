@@ -29,6 +29,7 @@ if month >= '1973-10':       # decided on 3 September 1973: savings 5.5% (Rodena
         if prod[x['account']] == 'SP': sp[x['account'][0]] += int(x['closing_pf'])
     less = .005 if month >= '1975-04' else 0        # decided on 28 February 1975: savings 5.0%, business loans and overdrafts half a percent less
     inc += round((-t['BL'] * (.01 - less) - (sp['E'] + sp['G']) * (.01 - less) - sp['R'] * (.0125 - less)) / 12)
+if month >= '1975-06': inc += round(80 * M * .03 / 12)     # decided on 30 May 1975: 80 million DM of bonds instead of balances at other banks (difference of 3% assumed)
 rows.append([month, inc, staff, other, project, inc - staff - other - project])
 with open(res, 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['month', 'income_pf', 'staff_pf', 'other_pf', 'project_pf', 'result_pf']); w.writerows(rows)

@@ -57,6 +57,7 @@
 | 53 | Savings evenings by the week (from January 1975) | To keep the pace of the simulation, the evenings of a week are posted one after another on its last evening, with one tape a week. Every card is still posted, every account compared at the end of the month |
 | 54 | Statements of the current accounts (3 February 1975) | Business customers on every day with a movement; private customers once a month, spread over 18 business days by the account number; at the counter on request. Programs `giroausz`, `girobuch` ([report](../papers/1975-01-31-monthly-report.md)) |
 | 55 | Lower rates from 1 April 1975 (28 February 1975) | Savings 5.0% after 5.5%, business loans and overdrafts half a percent less, after the Bundesbank's discount rate fell to 5.5% on 7 February ([list](https://www.bundesbank.de/resource/blob/650692/4c494f43a79b5d3ef351b575017711eb/472B63F073F071307366337C94F8C870/s510ttdiskont-data.pdf)). Our own rates are assumptions. On balance about 0.3 million DM a year better for the bank ([report](../papers/1975-02-28-monthly-report.md)) |
+| 56 | Bonds (30 May 1975) | 80 million DM from balances at the Bundesbank and other banks into federal and mortgage bonds on 2 June 1975; 3% a year more than at other banks (assumed) ([report](../papers/1975-05-30-monthly-report.md)) |
 
 ## Assumptions made by the chief engineer
 
