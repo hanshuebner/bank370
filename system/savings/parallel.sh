@@ -35,11 +35,16 @@ while IFS=, read -r d cards refused paper want <&3; do
   week=$(date -d "$d" +%G%V); end=$d; [ -z "$WEEKLY" ] || end=$(cut -d, -f1 "$P/plan.csv" | grep '^1' | while read -r x; do [ "$(date -d "$x" +%G%V)" = "$week" ] && [[ ! "$x" > "$TO" ]] && echo "$x"; done | tail -1)
   if [ "$week" != "$OPEN" ] || [ -z "$WEEKLY" ]; then [ -n "$TOGETHER" ] || { python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$end')"; free; $B advance 18:00 | tail -1; }; on; OPEN=$week; fi
   newrate "$d"
+  KASSE=
+  if [ -f "$P/$d.kasse" ]; then      # a day at the counters: their cards (kabend) wait in the reader, first of all into KASSE DATEN
+    F=$($B console '/query rdr sparen all' | sed -n 's/.*MVS  *\([0-9]\{4\}\) .*PUN.*/\1/p' | tail -1); [ -n "$F" ] || { echo "$d: the journal of the counters did not come"; exit 1; }
+    cms "cp order rdr $F" 'readcard *' > "$P/$d.journal" || exit 1; cms 'erase rest daten a' > /dev/null; KASSE=1; fi
   deck "$P/$d.deck"; : > "$P/$d.pruef"
   if [ -f "$P/$d-gut.deck" ]; then             # packs with head cards: check, put right, check again, and only then post
     cms 'readcard *' pruefen > "$P/$d.pruef" || exit 1; bad=$(grep 'DAVON MIT DIFFERENZ' "$P/$d.pruef" | tail -1 | tr -dc 0-9)
     [ "$bad" = "$refused" ] || { cat "$P/$d.pruef"; echo "$d: $bad branches with a difference, expected $refused"; exit 1; }
     [ "$bad" = 0 ] || { deck "$P/$d-gut.deck"; cms 'readcard *' pruefen >> "$P/$d.pruef" || exit 1; }
+    [ -z "$KASSE" ] || { cms 'pruefen kasse' > "$P/$d.pruef2" || exit 1; grep -q 'ES KANN GEBUCHT WERDEN' "$P/$d.pruef2" || { cat "$P/$d.pruef2"; exit 1; }; }
     grep -q 'ES KANN GEBUCHT WERDEN' "$P/$d.pruef" || { cat "$P/$d.pruef"; exit 1; }; wrong=0
     cms taglauf > "$P/$d.out" || { cat "$P/$d.out"; exit 1; }
   else wrong=$refused; cms 'readcard *' taglauf > "$P/$d.out" || { cat "$P/$d.out"; exit 1; }; fi

@@ -35,6 +35,8 @@ State: 23 December 2026, 13:05 (31 March 1976 on the machine). Times are CET. **
 | 11 | 31 Mar 1976, 18:17 (clock) | 23 Dec, 12:57:28 | **VM failed, PRG001** | Tenth pack (155) varied offline, 20 s after the forced logoff | Script asked for the time and got no answer | **1 min 46 s** down (M), inside no. 10 | None: after hours |
 | 12 | 5 Apr 1976, evening | 23 Dec, 13:47:17 | **OS/360: the first job of the week was chosen but never ran,** like no. 7 | Not proved. At the same moment the chief engineer had cards read for a trial compile at another VM user, and the savings run beside it read its own. The guest waited, no command brought it back | Looked at it after 3 min; time limit of 5½ min | ~6 min | None |
 | 13 | 3 May 1976, 07:50 | 23 Dec, 15:53 | **The disk of the counter program was full at the month-end load.** Balances and movements of April did not go in, and nobody was told | Old movements, accounts twice and the new files together needed all 53,580 blocks. `month-end.sh` did not recognise the message (severity T instead of E) | The rehearsal of the demonstration stopped at the list of movements | No stop: the counters showed the right balances, only the list of movements was empty, **about 6 minutes** (07:50 to 07:56 by the clock) | Nobody had asked for movements yet |
+| 14 | 10 May 1976, evening | 23 Dec, 18:03 | **The card reader of OS/360 stood still** at the second of six decks; the jobs behind it never came, nothing ran. The restart failed as well | Most likely an interrupt lost while one deck after another arrived, as in nos. 4 and 5 (not proved). After the restart the old decks were still in VM and were read again | `sub.sh` gave up after 90 seconds without a message; the second attempt ended by itself | **~12 min** (4 until the end of the retry, 8 until looked at and repaired) | None: before the first posting |
+| 15 | 1 June 1976, 07:30 | 23 Dec, 18:26 | **The month-end load of the inquiry screen stopped** although everything had arrived | The check added after no. 13 looked for a word CMS cuts to eight characters, and only after the screen had been cleared | The test after the load got no form | **about 7 minutes** without the inquiry screen (07:30 to 07:37 by the clock) | None: before opening |
 
 Notes:
 
@@ -98,16 +100,16 @@ The console shows "TAPE 48x BAD SENSE" 52 times since this morning, about once p
 | 2 | Before every evening: free room on each pack against what the job needs, plus reserve; do not start if short | Would have prevented nos. 6, 8 and 10 | Small to medium | **In place:** `system/giro/room.py`, before the month, after every week and after every restart, for six packs |
 | 3 | Alarm after 60 to 90 s without progress, and at once if a script fails | Saves most of the ~35 min of waiting | Small | **In place** since no. 12: after 90 s without a message OS/360 is started again (`sub.sh`); a missing plan stops the run |
 | 4 | Restart only for a standstill. For B37 or "no space": stop and report | Saves 2½ min per useless restart | Small | **Mostly in place:** after a restart the room is checked, and too little ends the run |
-| 5 | If VM does not answer, every script stops, and one tested command restarts VM, counters and guest | Restart in about 2 min, also by an operator | Small | **The stop is in place** for the current accounts; one command for everything is missing |
+| 5 | If VM does not answer, every script stops, and one tested command restarts VM, counters and guest | Restart in about 2 min, also by an operator | Small | **In place** since the rehearsal of 15 May: `system/kasse/restart.sh`, counters open after 4½ minutes |
 | 6 | Accounts and waiting lines valid only together | Would have prevented no. 8's follow-up | - | **In place** since 6 January |
-| 7 | All cards read before the first job starts | No standstill of that kind found since 8 December; no. 7 was different | - | **In place** |
+| 7 | All cards read before the first job starts | No standstill of that kind found since 8 December; no. 7 was different | - | **In place;** since no. 14 all jobs of a week in one deck |
 | 8 | Half-written files removed after a restart; sort disk cleared first | Would have shortened no. 5 by up to 20 min | - | **In place** |
 | 9 | Temporary files get an expiry date and are deleted at month-end | Would have prevented no. 10 | Small | **Missing.** The old files were deleted by hand today |
 | 10 | Read the VM dump of the next PRG001 before restarting | The real cause | Medium | **Missing** |
 | 11 | Failure book: every stop with time, cause, duration, for the monthly report | Shows repeats early | Small | **In place:** this file |
-| 12 | Before 1 June: a VM failure during opening hours in the rehearsal of 15 May, with the way back to paper lists | Proves the 15-minute limit | Medium | A machine stop is planned; this fault should be the one used |
+| 12 | Before 1 June: a VM failure during opening hours in the rehearsal of 15 May, with the way back to paper lists | Proves the 15-minute limit | Medium | **Done** on 15 May 1976 ([paper](../papers/1976-05-21-rehearsal.md)) |
 
-**Next: 3 (alarm), 12 (rehearsal), 9.**
+**Next: 9, 10.**
 
 **1 April 1976, a trial wrote over a tape.** The trial of the blocks used the same work tape as the evening runs. The orders of 29 to 31 March were on it and had not
 yet been given a number in the library. Nothing was lost: the orders are kept as files (`system/work/orders`, checksums right), the tape was written again from them, and the same

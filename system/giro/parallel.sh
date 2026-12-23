@@ -2,6 +2,7 @@
 # The current accounts side by side with the paper, under OS/360: parallel.sh DIRECTORY [FIRST-WEEK]. DIRECTORY comes from evenings.py. Needs the guest up
 # (system/mvt/guest/mvsup.sh, warm.sh). DRUCK=N prints statements after week N. TAPES=1 writes a tape after every week (save.sh). Week by week: a tape with orders and changes, load, one job per evening, every figure against the plan; at the end every account.
 # NACHLAUF=1: evenings of the past once more in data sets of their own, only for the archive (README, "Second copies").
+# ONLY=1: one week and no further (a day at the counters, system/kasse/week.sh).
 # TEST=1 (with NACHLAUF=1): a trial of new programs; no tape goes into the library.
 # When a week does not get through (the initiator of OS/360 may end), the guest is started again, at most twice a week, and goes on with the first evening that is not valid.
 cd "$(dirname "$0")/../.." || exit 1; D=$1; W=${2:-1}; B=./system/bankctl; G_=system/mvt/guest; export S=${S:-$PWD/system/work/mvt-run}; mkdir -p $S; A=system/work/tapes/giro.aws; READY=
@@ -32,5 +33,5 @@ while [ -d "$D/w$W" ]; do w=$D/w$W; files=$(python3 -c "import sys; sys.path.ins
   python3 system/giro/room.py $w/list1 | grep FULL && { echo 'no room for the next evening'; exit 1; }
   # the statements of the week go into the archive before anything of the next week is written over them (decision 63)
   if grep -q '^evening [0-9]* 1976-0*[1-9]\|^evening [0-9]* 197[7-9]' $w/plan || [ -n "$NACHLAUF" ]; then [ -n "$TEST" ] || bash system/giro/save.sh archive $w || exit 1; fi
-  if [ -n "$TAPES" ]; then d=$(grep ^evening $w/plan | tail -1 | cut -d' ' -f3); if [ -f $w/soll ]; then bash system/giro/save.sh $d 396 'month-end copy'; else bash system/giro/save.sh $d 35 'Friday copy'; fi || exit 1; fi
-  W=$((W + 1)); done; cpu 2
+  if [ -n "$TAPES" ]; then d=$(grep ^evening $w/plan | tail -1 | cut -d' ' -f3); if [ -f $w/soll ] && [ ! -f $w/kasse ]; then bash system/giro/save.sh $d 396 'month-end copy'; else bash system/giro/save.sh $d 35 'Friday copy'; fi || exit 1; fi
+  W=$((W + 1)); [ -z "$ONLY" ] || break; done; cpu 2

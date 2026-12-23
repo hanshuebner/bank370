@@ -6,7 +6,7 @@ load.py places DIR N            the first N places: real address, address in the
 load.py stop DIR N              sign off and close the program
 load.py check DIR LISTING       the second calculation: start plus all postings, compared with the job klist
 What the terminals were told goes to DIR/told.jsonl, one line for each answer."""
-import json, random, socket, sys, threading, time
+import json, os, random, socket, sys, threading, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
@@ -15,11 +15,14 @@ AID = {'enter': 0x7D, 'pf3': 0xF3, 'pf4': 0xF4, 'pf5': 0xF5, 'pf6': 0xF6, 'pf9':
 def places():
     """Real address, address in the guest, name at the emulator of the 47 places of the trial: 31 free lines of VM, in the evening also the 14 terminals of the head office and two of the programmers."""
     real = [f'{0xC0 + i:03X}' for i in range(16)] + ['1CE'] + [f'{0x2C8 + i:03X}' for i in range(7)] + [f'{0x3C8 + i:03X}' for i in range(7)] + ['010', '011', '012', '013', '014', '015', '016'] + [f'{0x1C0 + i:03X}' for i in range(7)] + ['1CC', '1CA']
+    if os.environ.get('PLACES'):      # real terminals by name, in this order
+        from configparser import ConfigParser
+        c = ConfigParser(inline_comment_prefixes=(';',)); c.optionxform = str; c.read(ROOT / 'system/config/machine.conf')
+        return [(c['terminals'][n].split()[0], f'{0xC0 + i:03X}', n) for i, n in enumerate(os.environ['PLACES'].split(','))]
     own = dict(zip(real[31:], 'VORST1 RECHN1 RECHN2 SPAR1 REV1 SEKR1 ZAHL1 ZAHL2 KREDIT1 KREDIT2 KREDIT3 AUSL1 AUSL2 PERS1 PROG3 PROG1'.split()))
     return [(r, f'{(0xC0 if i < 32 else 0x3C0 - 32) + i:03X}', own.get(r, f'LAST{i + 1:02d}')) for i, r in enumerate(real)]
 NAME = lambda i: places()[int(i) - 1][2]
 TEST = {f'{9000 + i}': f'{(7919 * i) % 900000 + 100000:06d}' for i in range(1, 51)}
-import os
 BLOCKS = float(os.environ.get('BLOCKS', 0))      # share of the transactions at every fourth terminal that enter a stop, a block or a release
 class Terminal:
     """A 3277: 1,920 places, fields, modified fields."""
@@ -131,7 +134,7 @@ def accounts(d):
         name = ''.join(ch if ch.isalnum() and ch.isascii() or ch in ' .,&-/' else ' ' for ch in name)
         rows.append(f"{num[k]}{'S' if p[0] == 'S' else 'G'} {blocked.get(k, ' ')}{off.index(a['office']) + 1:02d}{signed(v, 13)}{int(a['limit_pf'] or 0):011d}{0:011d}{name[:30]:30}  ")
     rows.sort(); (d / 'konten').write_text('\n'.join(rows) + '\n')
-    (d / 'karten').write_text(''.join(f"P{n}{c}{'E' if n == '9050' else 'L' if n >= '9040' else 'K'}\n" for n, c in TEST.items()) + '\n'.join(sorted(set(stops))) + '\n')
+    (d / 'karten').write_text(''.join(f"P{n}{c}{'E' if n == '9050' else 'D' if n >= '9040' else 'K'}\n" for n, c in TEST.items()) + '\n'.join(sorted(set(stops))) + '\n')
     print(len(rows), 'accounts', sum(r[8] == 'S' for r in rows), 'savings', len(set(stops)), 'stopped checks', len(blocked), 'blocked', 'total', sum(unsigned(r[13:26]) for r in rows))
 def money(t): t = t.strip().replace('.', '').replace(',', ''); return -int(t[:-1]) if t.endswith('-') else int(t or 0)
 def german(v): return f'{v // 100},{v % 100:02d}'

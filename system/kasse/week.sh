@@ -1,0 +1,26 @@
+#!/bin/bash
+# week.sh YYYY-MM PREV [FIRST]: the days of the month that are really played at the bank's counters (LIVE in tools/movements.py): every morning the accounts, the business of the day at the terminals,
+# the second calculation, the evening for current accounts and savings, every account compared. Before month.sh, which goes on with the evenings after them (WEEK=, DAY=). PREV: the month before, YYMM.
+# Work files in $S as for month.sh; the guest is started here and stays up. PLACES: counters first, the last one is Lending's. FIRST=n: go on with the n-th day.
+cd "$(dirname "$0")/../.." || exit 1; export S=${S:?}; M=$1; n=${M:2:2}${M:5:2}; PV=$2; G=system/mvt/guest; B=./system/bankctl; K=system/kasse; export PLACES=${PLACES:-G1K1,G1K2,KREDIT1}; N=$(tr , '\n' <<< "$PLACES" | wc -l)
+W=$S/g$n; P=$S/p$n; t() { echo "$(date +%T) $*"; }; stop_() { t "$*"; echo week-done WRONG; exit 1; }; short() { echo "${1:2:2}${1:5:2}${1:8:2}"; }
+job() { python3 $K/jobs.py "$@" > $S/$1.jcl; NOLIST=1 KEEP=1 MAX=120 bash $G/sub.sh $1 > $S/$1.out; bash $G/lst.sh $S/$1.txt > /dev/null; grep -q "STEP: .*RC=0000" $S/$1.out && ! grep "STEP: " $S/$1.out | grep -vq 'RC=000[04]'; }
+i=${3:-1}; export LIVE_DAYS=$(python3 -c "import sys,json; sys.path.insert(0,'tools'); import movements; print(json.dumps(sorted(d for d in movements.LIVE if d[:7]=='$M')))")
+[ $i = 1 ] && names=names || names=; $B console '/query names' | grep -q 'MVS ' || { t guest; bash $G/mvsup.sh > $S/up.out 2>&1; bash $G/warm.sh > $S/up2.out 2>&1; }
+t lines; bash $K/test.sh lines $N | tee $S/lines.log; grep -q 'not connected' $S/lines.log && stop_ 'lines'
+while [ -f $W/w$i/kasse ]; do read -r _ _ day last _ < <(grep ^evening $W/w$i/plan); D=$S/day-$day; mkdir -p $D; t "$day, the evening before was $last"
+  prev=$(ls $S/g$PV/w*/sperre* | sort -V | tail -1); [ $i = 1 ] && { job kblock $prev || stop_ 'blocks of the last evening'; }      # from here on the counters keep them
+  bash $K/day.sh morning $(short $last) $(short $day) SPAREN $names > $D/morning.out 2>&1 || { cat $D/morning.out; stop_ 'no accounts for the counters'; }; names=
+  job kkont && python3 $K/desk.py opening $D $S/kkont.txt > $D/opening.out || stop_ 'opening'; cat $D/opening.out
+  python3 - $D/opening.out $W/w$i/plan $P/plan.csv $day $S/p$PV/plan.csv <<'PY' || stop_ 'the accounts of the morning are not those of the books'
+import re, sys
+x = open(sys.argv[1]).read().split(); giro = int(re.search(r'old ([\d.,-]+)', open(sys.argv[2]).read())[1].replace('.', '').replace(',', '')); rows = [l.split(',') for l in open(sys.argv[3])][1:]
+before = [r for r in rows if r[0] < sys.argv[4]] or [l.split(',') for l in open(sys.argv[5])][1:]; sav = int(before[-1][4]); print('current accounts', giro, 'savings', sav, 'in the books'); sys.exit(int(x[4]) != giro or int(x[2]) != giro + sav)
+PY
+  python3 $K/desk.py cards $D > /dev/null; rm -f $D/told.jsonl; (sleep 1; LIVE=live timeout 90 bash $K/test.sh open $D $N $(short $day) > $D/open.out 2>&1) & python3 $K/desk.py play $D $day $W/w$i/kasse $P/$day.kasse | cut -c1-600; r=${PIPESTATUS[0]}; wait
+  python3 $K/desk.py stop $D; sleep 4; bash $G/lst.sh $S/kasse.txt > /dev/null; grep -a "^KASSE GESCHL\|ABEND" $S/kasse.txt; bash $K/test.sh list $D | tail -3; [ $r = 0 ] || stop_ 'the counters did not do what the books say'; tail -1 <(python3 $K/load.py check $D $D/list) | grep -q '^0 diff' || stop_ 'second calculation'
+  bash $K/day.sh evening $(short $day) 1 SPAREN > $D/evening.out || { cat $D/evening.out; stop_ 'the journal was not taken over'; }
+  ONLY=1 TAPES=1 bash system/giro/parallel.sh $W $i > $D/giro.out 2>&1 || { tail -5 $D/giro.out; stop_ 'current accounts'; }; grep "expected\|ANDERS\|tape" $D/giro.out | cut -c1-160; grep -q 'ANDERS 0000000' $D/giro.out || stop_ 'current accounts'
+  TOGETHER=1 WEEKLY=1 bash system/savings/parallel.sh $M $P $day $day > $D/savings.out 2>&1 || { tail -5 $D/savings.out; stop_ 'savings'; }; tail -1 $D/savings.out | cut -c1-160
+  job kkont 'KASSE.SPERRE(0)' && python3 $K/desk.py blocks $D $W/w$i/sperre1 $S/kkont.txt || stop_ 'blocks'; rm -f $D/karten; i=$((i + 1)); done
+t lines back; bash $K/test.sh away $N | tail -3; echo "week-done WEEK=$i"

@@ -33,11 +33,17 @@ MOOD = [.94, .93, .98, 1.0, 1.0, 1.02, 1.12, 1.04, .97, .99, 1.03, 1.18]
 
 class Item:
     """One movement of money. An empty side is another bank, the post office or cash."""
-    __slots__ = ('day', 'debit', 'credit', 'pf', 'kind', 'must', 'no', 'free', 'late')
+    __slots__ = ('day', 'debit', 'credit', 'pf', 'kind', 'must', 'no', 'free', 'late', 'desk')
     def __init__(self, day, debit, credit, pf, kind, must=False, no='', free=False, late=False):
         self.day, self.debit, self.credit, self.pf, self.kind, self.must = day, debit, credit, int(pf), kind, must
         self.no, self.free, self.late = no, free, late      # number of the check; released in spite of a block; comes from a decision of the morning
+        self.desk = ''      # decided at a screen before the evening: J, or why it was refused
 
+# The branches whose counters post at the screen, and since when (decision 61, released by both boards stage by stage)
+COUNTERS = {'G1': '1976-06-01'}
+AT_THE_DESK = 'EINZAHLUNG', 'AUSZAHLUNG', 'BARSCHECK'
+# Days whose counter business is really played at the terminals, morning to evening (system/kasse/week.sh). On all other days the evening run gets the same postings as orders already paid (F).
+LIVE = {'1976-06-01', '1976-06-02', '1976-06-03', '1976-06-04'}
 def trade(name): return next((t for t in TRADE if t in name), 'Elektro')
 
 def habits(k, a, c, seed):
@@ -237,6 +243,14 @@ def settle_blocks(month, items, base, acc, cust, seed, store=False):
             return 'V' if i.no and any(a <= i.no <= b for a, b in stop.get(i.debit, ())) else ''
         def give(i): bal[i.credit] += i.pf; posts.append((day, i.credit, i.pf, 0, CREDIT_KIND.get(i.kind, i.kind)))
         def no(i, w): back.append(i); refused.append((i, w)); count[w] += 1
+        # Where the counter has a screen, cash is decided on the spot: balance of the morning and what was paid in and out since. What is refused never reaches the evening
+        cash = collections.Counter()
+        for i in today:
+            k = i.debit or i.credit
+            if i.kind not in AT_THE_DESK or i.late or i.must or str(day) < COUNTERS.get(acc[k]['office'], '9999'): continue
+            i.desk = why(i) or ('D' if i.debit and bal[k] + cash[k] - i.pf < -limit[k] else 'J')
+            if i.desk == 'J': i.must = i.free = True; cash[k] += -i.pf if i.debit else i.pf
+        today = [i for i in today if i.desk in ('', 'J')]
         for i in today:
             if not i.debit: no(i, 'S') if why(i) else give(i)
         for part in ([i for i in today if i.debit and i.must], [i for i in today if i.debit and not i.must and i.kind != 'DAUERAUFTRAG'], [i for i in today if i.debit and not i.must and i.kind == 'DAUERAUFTRAG']):

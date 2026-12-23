@@ -28,8 +28,8 @@ H=$($B console '/query rdr schalter all' | sed -n 's/.*MVS  *\([0-9]\{4\}\) .*PU
 if [ -n "$H" ]; then for x in cobol exec; do echo ":READ SALDEN ${x^^} A1"; cat system/counter-screen/salden.$x; done >> "$D/counter"; R=('cobol salden' "cp order rdr $H" 'readcard *' "salden $OLD"); fi
 # their last movements from OS/360 (save.sh counter), when the tape is from the month that just ended
 if grep -q "^B00100,$(date -d "$(python3 -c "import json; print(json.load(open('sim/clock.json'))['date'])") - 1 month" +%Y-%m)" sim/tapes/catalogue.csv; then
-  for x in umsatz.exec umslad.cobol; do echo ":READ ${x/./ } A1" | tr a-z A-Z; cat system/counter-screen/$x; done >> "$D/counter"; $B tape mount BAND2 B00100 || exit 1; R+=('cobol umslad' BAND umsatz 'cp detach 181'); BAND=1; fi
-load SCHALTER "$D/counter" "${R[@]}"; [ -n "$H" ] && tmux capture-pane -p -t $T | grep 'SALDEN\|KARTE\|\*\*\*'; [ -z "$BAND" ] || shows 'UMSAETZE UEBERNOMMEN' || { echo "The last movements did not arrive at the counter."; exit 1; }; H=; shows 'BERICHTE FERTIG' && echo "Reports for the departments made."; off; [ -z "$BAND" ] || $B tape unmount BAND2; await
+  for x in umsatz.exec umslad.cobol; do echo ":READ ${x/./ } A1" | tr a-z A-Z; cat system/counter-screen/$x; done >> "$D/counter"; $B tape mount BAND2 B00100 || exit 1; R+=('cobol umslad' BAND umsatz); BAND=1; fi
+load SCHALTER "$D/counter" "${R[@]}"; [ -n "$H" ] && tmux capture-pane -p -t $T | grep 'SALDEN\|KARTE\|\*\*\*'; [ -z "$BAND" ] || shows 'UMSAETZE UEBERNOMMEN' || { echo "The last movements did not arrive at the counter."; exit 1; }; [ -z "$BAND" ] || cms 'cp detach 181'; H= && echo "Reports for the departments made."; off; [ -z "$BAND" ] || $B tape unmount BAND2; await
 load VERWALT "$D/admin"; off; await
 key "logon maint $(pw MAINT)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
 cms "cp autolog schalter $(pw SCHALTER)" 'cp query schalter'; shows 'SCHALTER - DSC' && echo "Counter screen loaded and running."

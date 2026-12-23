@@ -1,6 +1,7 @@
 : ${S:=$PWD/system/work/mvt-run}; mkdir -p $S; G_=system/mvt/guest
 # mvsup.sh: log the guest on at OPER (session mvs), give it disks, a real terminal as console 010 (session con), IPL
 cd /home/bank370/bank370; . $G_/tk.sh; B=./system/bankctl; pw(){ awk -v k=$1 '$1==k{print $2}' system/work/vm-passwords; }
+$B console '/purge mvs rdr all' > /dev/null      # decks left over from before would be read at the start, among others evenings out of turn
 tmux new-session -d -s mvs -x 90 -y 30 './system/bankctl terminal OPER'; for i in 1 2 3 4 5 6; do sleep .8; tmux capture-pane -p -t mvs | grep -q 'CP READ' && break; tmux send-keys -t mvs Enter; done
 tmux send-keys -t mvs "logon mvs $(pw MVS) noipl" Enter; sleep 1.5; k mvs "" 1; k mvs 'detach 480' 1; k mvs 'query set' 1
 for x in "250 150 aspres48.150" "251 151 aspsup48.151" "252 152 spool1.152" "254 154 aspqvs.154" "255 158 perma0.158" "256 159 worka0.159" "257 250 aspdlb.250" "230 130 sorta0.130" "154 153 BANK03" "155 155 BANK04" "156 156 BANK05" "157 157 WORK02"; do set -- $x      # after a start of the machine the packs are not on the drives yet

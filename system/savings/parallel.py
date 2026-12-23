@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'tools'))
 from books import *
 from daily import month_postings
+from movements import COUNTERS, LIVE
 month, out = sys.argv[1], Path(sys.argv[2]); CHECK = month >= '1974-07' or sys.argv[3:] == ['check']; out.mkdir(parents=True, exist_ok=True); r = random.Random(f"{clock()['seed']}/{month}/parallel")
 acc, off = accounts(), [o['office'] for o in read(BANK / 'offices.csv')]; branch = lambda k: off.index(acc[k]['office']) + 1
 num = {x['account']: x['new_number'] for x in read(BANK / 'new-numbers.csv')}; name = {o['office']: o['name'] for o in read(BANK / 'offices.csv')}
@@ -28,6 +29,10 @@ def card(n, t, v, j, d, k): return f"{n}{t}{0 if t == 'L' else v:09d}{j:06d}{d:%
 late, book, plan = [], [], []; machine = paper; worth = lambda t, v: v if t in 'ENR' else -v
 for d in days:
     today = sorted((x for x in rows if x[0] == d), key=lambda x: num[x[1]]); cards, late = late, []
+    # deposits and withdrawals at a counter with a screen come from its journal and not as cards (DATE.kasse; system/kasse/week.sh)
+    desk = [x for x in today if str(d) in LIVE and x[2] in 'EA' and str(d) >= COUNTERS.get(acc[x[1]]['office'], '9999')]; today = [x for x in today if x not in desk]
+    if str(d) in LIVE: (out / f'{d}.kasse').write_text(''.join(f"{num[k]} {'+' if t == 'E' else '-'} {v} - J\n" for _, k, t, v in desk))
+    both = sum(worth(t, v) for _, _, t, v in desk); paper += both; machine += both
     refused, raw, fine = 0, [], []
     for j, (_, k, t, v) in enumerate(today, 1):
         n = num[k]; good = (card(n, t, v, j, d, k), (d, k, t, v)); wrong = None; fine.append((branch(k), good[0])); raw.append((branch(k), good[0]))
