@@ -102,6 +102,7 @@ This is a rolling plan with no fixed end. Near phases are firm, later ones are i
 | 3. Savings | May-Dec 1974 | Conversion, parallel run, cutover in October, year-end interest | Interest for 52,000 accounts, compared with a hand-checked sample |
 | 4. Current accounts | Jan-Sep 1975 | Transfers, standing orders, direct debits, overdrafts, statements | A month-end day: 52,000 postings to finished statements |
 | 5. Loans and ledger | Oct 1975-May 1976 | Personal loans, mortgages, general ledger, customer file | One customer, all accounts; daily balance sheet |
+| 5a. Cost accounting | From about mid-1976, after the general ledger | Once a year: cost per posting, account and branch against charges and interest margin (decision 59). Quantities from the machine, the spreading of costs assumed and marked; no continuous cost centres | One branch: what it costs and what it earns |
 | 6. Tellers online | From Jun 1976 | Balance inquiry, then posting, at the counter | You sit at a teller's terminal |
 | 7. Services | When capacity allows | Payroll and billing for local firms | A local firm's payroll run |
 

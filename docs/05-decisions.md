@@ -60,6 +60,7 @@
 | 56 | Bonds (30 May 1975) | 80 million DM from balances at the Bundesbank and other banks into federal and mortgage bonds on 2 June 1975; 3% a year more than at other banks (assumed) ([report](../papers/1975-05-30-monthly-report.md)) |
 | 57 | Lower rates from 1 October 1975 (29 August 1975) | Savings 4.5% after 5.0%, business loans and overdrafts another half percent less. Our own rates are assumptions. About 0.3 million DM a year better for the bank ([report](../papers/1975-08-29-monthly-report.md)) |
 | 58 | Loan instalments charged twice (August 1975) | A mistake in the model (`tools/movements.py`) since January 1974: every current account of a borrower paid the instalment. 404 customers got 696,206.35 DM back on 18 August with 7% interest; from August the oldest current account alone pays. The earlier months stay as they were ([report](../papers/1975-08-29-monthly-report.md)) |
+| 59 | Simple cost accounting (the director, September 1975) | After the general ledger, from about mid-1976. Once a year: the cost per posting, per account and per branch, against charges and interest margin. The quantities come from the machine; how staff and other costs are spread is an assumption and is marked as one. No continuous accounting by cost centre |
 
 ## Assumptions made by the chief engineer
 
