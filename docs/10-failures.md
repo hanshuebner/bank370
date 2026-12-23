@@ -34,6 +34,7 @@ State: 23 December 2026, 13:05 (31 March 1976 on the machine). Times are CET. **
 | 10 | 1 Mar 1976, evening | 23 Dec, 12:42 | **Pack BANK03 full,** SB37 and S804, three attempts | Files of the December catch-up (`NACH.STAMM`, four generations, and `NACH.DAUER`) never deleted: 94 cylinders free, 121 needed | Abend message, then the end of the background job | **~21 min** with no. 11. Evenings 1-5 March valid by 13:04:46 | None |
 | 11 | 31 Mar 1976, 18:17 (clock) | 23 Dec, 12:57:28 | **VM failed, PRG001** | Tenth pack (155) varied offline, 20 s after the forced logoff | Script asked for the time and got no answer | **1 min 46 s** down (M), inside no. 10 | None: after hours |
 | 12 | 5 Apr 1976, evening | 23 Dec, 13:47:17 | **OS/360: the first job of the week was chosen but never ran,** like no. 7 | Not proved. At the same moment the chief engineer had cards read for a trial compile at another VM user, and the savings run beside it read its own. The guest waited, no command brought it back | Looked at it after 3 min; time limit of 5½ min | ~6 min | None |
+| 13 | 3 May 1976, 07:50 | 23 Dec, 15:53 | **The disk of the counter program was full at the month-end load.** Balances and movements of April did not go in, and nobody was told | Old movements, accounts twice and the new files together needed all 53,580 blocks. `month-end.sh` did not recognise the message (severity T instead of E) | The rehearsal of the demonstration stopped at the list of movements | No stop: the counters showed the right balances, only the list of movements was empty, **about 6 minutes** (07:50 to 07:56 by the clock) | Nobody had asked for movements yet |
 
 Notes:
 
@@ -121,3 +122,5 @@ method gives B00138 back character for character. No downtime, no customer affec
 - **Exact lost minutes in nos. 1 and 3 to 10:** worked out from card, list and logon times, ±1 to 3 minutes each.
 
 The server's `/tmp` was 88% full; old working copies were deleted, now 64%.
+
+**Since no. 13:** the old movements are deleted before the new balances come (`salden.exec`), and `month-end.sh` stops with a message when balances or movements do not arrive.

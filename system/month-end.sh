@@ -13,7 +13,7 @@ await(){ for i in $(seq 10); do shows 'CP READ' && return; key Enter; sleep 1; d
 cms(){ for c in "$@"; do [ "$c" = BAND ] && { $B console '/attach 481 to schalter as 181' > /dev/null; sleep 1.5; continue; }; key C-c; sleep .3; key -l "$c"; key Enter
   for i in $(seq 200); do sleep .25; shows 'MORE\.\.\.\|HOLDING' && { key C-c; sleep .3; continue; }
     tmux capture-pane -p -t $T | grep -v '^ *$' | tail -4 | grep -q '^ *Ready' && break; done
-  tmux capture-pane -p -t $T | grep -E '^ *Ready\(|DMS[A-Z]+[0-9]+E' && { echo "Failed: ${c%% *}"; exit 1; }; done; true; }
+  tmux capture-pane -p -t $T | grep -E '^ *Ready\(|DMS[A-Z]+[0-9]+[EST]' && { echo "Failed: ${c%% *}"; exit 1; }; done; true; }
 off(){ key C-c; sleep .3; key 'cp logoff' Enter; sleep 2; }
 python3 tools/check.py | tail -1
 python3 system/counter-screen/deck.py data > "$D/counter" && python3 system/counter-screen/deck.py admin data > "$D/admin" && python3 system/demo/deck.py > "$D/demo" || exit 1
@@ -29,7 +29,7 @@ if [ -n "$H" ]; then for x in cobol exec; do echo ":READ SALDEN ${x^^} A1"; cat 
 # their last movements from OS/360 (save.sh counter), when the tape is from the month that just ended
 if grep -q "^B00100,$(date -d "$(python3 -c "import json; print(json.load(open('sim/clock.json'))['date'])") - 1 month" +%Y-%m)" sim/tapes/catalogue.csv; then
   for x in umsatz.exec umslad.cobol; do echo ":READ ${x/./ } A1" | tr a-z A-Z; cat system/counter-screen/$x; done >> "$D/counter"; $B tape mount BAND2 B00100 || exit 1; R+=('cobol umslad' BAND umsatz 'cp detach 181'); BAND=1; fi
-load SCHALTER "$D/counter" "${R[@]}"; [ -n "$H" ] && tmux capture-pane -p -t $T | grep 'SALDEN\|KARTE\|\*\*\*'; H=; shows 'BERICHTE FERTIG' && echo "Reports for the departments made."; off; [ -z "$BAND" ] || $B tape unmount BAND2; await
+load SCHALTER "$D/counter" "${R[@]}"; [ -n "$H" ] && tmux capture-pane -p -t $T | grep 'SALDEN\|KARTE\|\*\*\*'; [ -z "$BAND" ] || shows 'UMSAETZE UEBERNOMMEN' || { echo "The last movements did not arrive at the counter."; exit 1; }; H=; shows 'BERICHTE FERTIG' && echo "Reports for the departments made."; off; [ -z "$BAND" ] || $B tape unmount BAND2; await
 load VERWALT "$D/admin"; off; await
 key "logon maint $(pw MAINT)" Enter; sleep 2.5; key C-c; sleep .5; key Enter; sleep 1; key C-c; sleep .5
 cms "cp autolog schalter $(pw SCHALTER)" 'cp query schalter'; shows 'SCHALTER - DSC' && echo "Counter screen loaded and running."
