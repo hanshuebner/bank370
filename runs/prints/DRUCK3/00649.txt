@@ -1,0 +1,648 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/06/76 *** 08:08:50 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/06/76 08:08:03                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0912                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0404                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/06/76 *** 08:08:50 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/06/76 08:08:03                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0912                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0404                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XX        XX   XXXXXXXXXX    XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX
+          XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX      XX    XX        XX  XX        XX  XX        XX  XX
+          XX     XX     XX        XX  XX            XX            XX
+          XX    XX      XX        XX  XXX           XXX           XX
+          XXXXXXX       XXXXXXXXXXXX   XXXXXXXXX     XXXXXXXXX    XXXXXXXX
+          XXXXXXX       XXXXXXXXXXXX    XXXXXXXXX     XXXXXXXXX   XXXXXXXX
+          XX    XX      XX        XX           XXX           XXX  XX
+          XX     XX     XX        XX            XX            XX  XX
+          XX      XX    XX        XX  XX        XX  XX        XX  XX
+          XX       XX   XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX   XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX
+
+
+
+                                                    XXXXXXXXXXXX                                             XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX                                                      XX        XX
+                                                    XX                                                      XX        XX
+                                                    XX                                                      XX        XX
+                                                    XXXXXXXXX                                               XXXXXXXXXXXX
+                                                    XXXXXXXXXX                                              XXXXXXXXXXXX
+                                                             XX                                             XX        XX
+                                                              XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                    XXXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.01.40 JOB    5 -- KASSE    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 11.01.40 JOB    5 IEF281I 581   NOW OFFLINE
+ 11.01.41 JOB    5 IEC804A  0C0 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.01.44 JOB    5 IEC804A  0C1 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.01.45 JOB    5 IEC804A  0C2 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.01.45 JOB    5 IEC804A  0C3 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.01.46 JOB    5 IEC804A  0C4 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.01.46 JOB    5 IEC804A  0C5 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.01.47 JOB    5 IEC804A  0C6 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.02.51 JOB    5 IEC804A  0C7 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.02.51 JOB    5 IEC804A  0C8 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.03.02 JOB    5 IEC804A  0C9 DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.03.03 JOB    5 IEC804A  0CA DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.03.03 JOB    5 IEC804A  0CB DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.03.04 JOB    5 IEC804A  0CC DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.03.05 JOB    5 IEC804A  0CD DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.03.05 JOB    5 IEC804A  0CE DVC  NOT OPER. REPLY CONT, POST OR DROP
+ 11.04.28 JOB    5 BILDSCHIRME       15
+ 11.04.35 JOB    5 STEP: KASSE    KASSE             ET=00.02.55 RC=0000
+$11.04.35 JOB    5 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      292 CARDS READ
+
+
+
+      121 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     2.92 MINUTES EXECUTION TIME
+//KASSE    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    5
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//KASSE    EXEC PGM=KASSE,REGION=512K
+//STEPLIB  DD DSN=KASSE.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//INDEXD   DD DSN=KASSE.INDEXD,DISP=SHR
+//KASSDAT  DD DSN=KASSE.KASSDAT,DISP=OLD
+//JOURNAL  DD DSN=KASSE.JOURNAL,DISP=OLD
+//TERM     DD UNIT=0C0
+//         DD UNIT=0C1
+//         DD UNIT=0C2
+//         DD UNIT=0C3
+//         DD UNIT=0C4
+//         DD UNIT=0C5
+//         DD UNIT=0C6
+//         DD UNIT=0C7
+//         DD UNIT=0C8
+//         DD UNIT=0C9
+//         DD UNIT=0CA
+//         DD UNIT=0CB
+//         DD UNIT=0CC
+//         DD UNIT=0CD
+//         DD UNIT=0CE
+//STOPS    DD DSN=KASSE.STOPS,DISP=SHR
+//KARTEN   DD *
+//
+IEF236I ALLOC. FOR KASSE    KASSE
+IEF237I 157   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO INDEXD
+IEF237I 159   ALLOCATED TO KASSDAT
+IEF237I 158   ALLOCATED TO JOURNAL
+IEF237I 0C0   ALLOCATED TO TERM
+IEF237I 0C1   ALLOCATED TO
+IEF237I 0C2   ALLOCATED TO
+IEF237I 0C3   ALLOCATED TO
+IEF237I 0C4   ALLOCATED TO
+IEF237I 0C5   ALLOCATED TO
+IEF237I 0C6   ALLOCATED TO
+IEF237I 0C7   ALLOCATED TO
+IEF237I 0C8   ALLOCATED TO
+IEF237I 0C9   ALLOCATED TO
+IEF237I 0CA   ALLOCATED TO
+IEF237I 0CB   ALLOCATED TO
+IEF237I 0CC   ALLOCATED TO
+IEF237I 0CD   ALLOCATED TO
+IEF237I 0CE   ALLOCATED TO
+IEF237I 157   ALLOCATED TO STOPS
+IEF237I 701   ALLOCATED TO KARTEN
+BILDSCHIRME       15
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   KASSE.LOAD                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   KASSE.INDEXD                                 KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   KASSE.KASSDAT                                KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   KASSE.JOURNAL                                KEPT
+IEF285I   VOL SER NOS= PERMA0.IEF285I   KASSE.STOPS                                  KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /KASSE   / START 36249.1101
+IEF374I STEP /KASSE   / STOP  36249.1104 CPU   0MIN 00.00SEC MAIN 188K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:01:40.45   ALLOC START    11:01:40.45   MAIN REGION ----- 512K                          *
+*   STEP NAME KASSE      STEP END TIME  11:04:35.94   PGM START TIME 11:01:40.48   MAIN STORAGE ---- 188K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:02:55.49   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  KASSE      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0157 ------------ 0       0721 ------------ 8       0722 ------------ 0       0157 ----------- 65       0159 ------------ 0    *
+*   0158 ------------ 3       00C0 ------------ 2       00C1 ------------ 2       00C2 ------------ 2       00C3 ------------ 2    *
+*   00C4 ------------ 2       00C5 ------------ 2       00C6 ------------ 2       00C7 ------------ 2       00C8 ------------ 2    *
+*   00C9 ------------ 2       00CA ------------ 2       00CB ------------ 2       00CC ------------ 2       00CD ------------ 2    *
+*   00CE ------------ 8       0157 ------------ 5       0701 ---------- 266                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /KASSE   / START 36249.1101
+IEF376I  JOB /KASSE   / STOP  36249.1104 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  KASSE      JOB READ TIME 11:01:40.42   JOB READ DATE 2036.249 2036/09/05 FRIDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:01:40.45   JOB INIT DATE 1936.249 1936/09/05 SATURDAY    JOB ELAPSED TIME  00:02:55.49   *
+*   JOB ID    JOB00005   JOB END TIME  11:04:35.94   JOB END DATE  2036.249 2036/09/05 FRIDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+KASSE 760906, IM JOURNAL        0, NACHGEHOLT        0
+KASSE GESCHLOSSEN, IM JOURNAL        2
+AUSKUENFTE         0 ZUGRIFFE        0
+BUCHUNGEN          0 ZUGRIFFE        0
+ABGELEHNT          0
+SPERREN            0
+ZEICHEN JE ANTWORT        0 HOECHSTENS        0
+          XX        XX   XXXXXXXXXX    XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX
+          XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX      XX    XX        XX  XX        XX  XX        XX  XX
+          XX     XX     XX        XX  XX            XX            XX
+          XX    XX      XX        XX  XXX           XXX           XX
+          XXXXXXX       XXXXXXXXXXXX   XXXXXXXXX     XXXXXXXXX    XXXXXXXX
+          XXXXXXX       XXXXXXXXXXXX    XXXXXXXXX     XXXXXXXXX   XXXXXXXX
+          XX    XX      XX        XX           XXX           XXX  XX
+          XX     XX     XX        XX            XX            XX  XX
+          XX      XX    XX        XX  XX        XX  XX        XX  XX
+          XX       XX   XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX   XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX
+
+
+
+                                                    XXXXXXXXXXXX                                             XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX                                                      XX        XX
+                                                    XX                                                      XX        XX
+                                                    XX                                                      XX        XX
+                                                    XXXXXXXXX                                               XXXXXXXXXXXX
+                                                    XXXXXXXXXX                                              XXXXXXXXXXXX
+                                                             XX                                             XX        XX
+                                                              XX                                            XX        XX
+                                                              XX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                    XXXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    5....11.04.35 AM  5 SEP 36....ROOM     ....KASSE   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+          XX        XX  XXXXXXXXXXX   XX            XXXXXXXXXXXX   XXXXXXXXXX   XX        XX
+          XX       XX   XXXXXXXXXXXX  XX            XXXXXXXXXXXX  XXXXXXXXXXXX  XX       XX
+          XX      XX    XX        XX  XX            XX        XX  XX        XX  XX      XX
+          XX     XX     XX        XX  XX            XX        XX  XX            XX     XX
+          XX    XX      XX       XX   XX            XX        XX  XX            XX    XX
+          XXXXXXX       XXXXXXXXXX    XX            XX        XX  XX            XXXXXXX
+          XXXXXXX       XXXXXXXXXX    XX            XX        XX  XX            XXXXXXX
+          XX    XX      XX       XX   XX            XX        XX  XX            XX    XX
+          XX     XX     XX        XX  XX            XX        XX  XX            XX     XX
+          XX      XX    XX        XX  XX            XX        XX  XX        XX  XX      XX
+          XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX       XX
+          XX        XX  XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX   XXXXXXXXXX   XX        XX
+
+
+
+                                                     XXXXXXXXXX                                              XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                    XX                                                      XX        XX
+                                                    XX                                                      XX        XX
+                                                    XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                    XX        XX                                            XX        XX
+                                                    XX        XX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.05.18 JOB    6 -- KBLOCK   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 11.05.18 JOB    6 STEP: KBLOCK   SPERREN           ET=00.00.00 RC=0000
+$11.05.18 JOB    6 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      269 CARDS READ
+
+
+
+       49 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//KBLOCK   JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    6
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//SPERREN  EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=KASSE.SPERRE(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(1)),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD *
+//
+IEF236I ALLOC. FOR KBLOCK   SPERREN
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT2
+IEF237I 701   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   KASSE.SPERRE.G0021V00                        CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SPERREN / START 36249.1105
+IEF374I STEP /SPERREN / STOP  36249.1105 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:05:18.11   ALLOC START    11:05:18.11   MAIN REGION ----- 512K                          *
+*   STEP NAME SPERREN    STEP END TIME  11:05:18.16   PGM START TIME 11:05:18.13   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0157 ------------ 4       0701 ---------- 259                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /KBLOCK  / START 36249.1105
+IEF376I  JOB /KBLOCK  / STOP  36249.1105 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  KBLOCK     JOB READ TIME 11:05:18.09   JOB READ DATE 2036.249 2036/09/05 FRIDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:05:18.11   JOB INIT DATE 1936.249 1936/09/05 SATURDAY    JOB ELAPSED TIME  00:00:00.05   *
+*   JOB ID    JOB00006   JOB END TIME  11:05:18.16   JOB END DATE  2036.249 2036/09/05 FRIDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX  XXXXXXXXXXX   XX            XXXXXXXXXXXX   XXXXXXXXXX   XX        XX
+          XX       XX   XXXXXXXXXXXX  XX            XXXXXXXXXXXX  XXXXXXXXXXXX  XX       XX
+          XX      XX    XX        XX  XX            XX        XX  XX        XX  XX      XX
+          XX     XX     XX        XX  XX            XX        XX  XX            XX     XX
+          XX    XX      XX       XX   XX            XX        XX  XX            XX    XX
+          XXXXXXX       XXXXXXXXXX    XX            XX        XX  XX            XXXXXXX
+          XXXXXXX       XXXXXXXXXX    XX            XX        XX  XX            XXXXXXX
+          XX    XX      XX       XX   XX            XX        XX  XX            XX    XX
+          XX     XX     XX        XX  XX            XX        XX  XX            XX     XX
+          XX      XX    XX        XX  XX            XX        XX  XX        XX  XX      XX
+          XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX       XX
+          XX        XX  XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXXX   XXXXXXXXXX   XX        XX
+
+
+
+                                                     XXXXXXXXXX                                              XXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                    XX                                                      XX        XX
+                                                    XX                                                      XX        XX
+                                                    XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                                    XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                                    XX        XX                                            XX        XX
+                                                    XX        XX                                            XX        XX
+                                                    XX        XX                                            XX        XX
+                                                    XXXXXXXXXXXX                                            XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    6....11.05.18 AM  5 SEP 36....ROOM     ....KBLOCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

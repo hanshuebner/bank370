@@ -16,7 +16,7 @@
 - Movements for the counter screen: 43,257 accounts compared, none different.
 - Loans: 7.70 million DM instalments, 471 new, 306.7 million DM at the end.
 - Not paid: 7,533 items for lack of cover, 736 on blocked accounts, 81 with a blocked receiver, 14 stopped checks. 1,166 paid after a decision, 380 checks returned.
-- **One disturbance:** OS/360 stood still on the evening of 11 August and was started again; about eight minutes lost, nothing wrong. It is the third time of this kind since December, and the cause is not found ([failures](../docs/10-failures.md), no. 20).
+- **One disturbance:** OS/360 stood still on the evening of 11 August and was started again; about eight minutes lost, nothing wrong. It is the sixth standstill since December, and the cause is not found ([failures](../docs/10-failures.md), no. 20).
 
 ## The general ledger
 

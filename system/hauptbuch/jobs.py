@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Card decks for the general ledger under OS/360 (user MVS). Usage: jobs.py JOB [ARGUMENTS] > DECK
 hueb [PROGRAM...]   compile into GIRO.LOAD (they share GIRODAT with the current accounts)
-hsum DAY            after the evening: totals of current accounts, loans and savings by branch, as cards on HAUPT.SUMMEN (DAY YYMMDD). Savings from the counters' tape (kasse/day.sh morning) on drive 581"""
+hsum DAY            after the evening: totals of current accounts, loans and savings by branch, as cards on HAUPT.SUMMEN (DAY YYMMDD). Savings from the counters' tape (kasse/day.sh morning) on drive 581
+hlad DAY FILE       the first day: the ledger accounts from the cards of vouchers.py opening
+hbuch DAY OLD FILE [COPY]   post the totals and the vouchers in FILE on the ledger of OLD: HAUPT.B<DAY>, never written twice. COPY: a trial with bad cards, nothing is kept"""
 import importlib.util, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 def load(name, p): spec = importlib.util.spec_from_file_location(name, p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-giro = load('giro_jobs', HERE.parent / 'giro/jobs.py'); mvt = giro.mvt; PROGRAMS = 'hsumme',
+giro = load('giro_jobs', HERE.parent / 'giro/jobs.py'); mvt = giro.mvt; PROGRAMS = 'hsumme', 'hbuch'
 def hueb(*names):
     names = names or PROGRAMS; steps = ''.join(mvt.schritte(p.upper(), i, n=str(i)) for i, p in enumerate(names)).replace('BANK.LOAD', 'GIRO.LOAD').replace('//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR', '//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR\n//         DD DSN=GIRO.LOAD,DISP=SHR')
     return mvt.job('HUEB', steps, *((HERE / f'{p}.cobol').read_text() for p in names))
@@ -25,4 +27,19 @@ def hsum(day):
     return mvt.job('HSUM', mvt.weg('HAUPT.SUMMEN') + step('GIRO', 0, f'DSN={giro.GEN(0)},DISP=SHR') + step('DARLEHEN', 1, 'DSN=DARL.STAMM,DISP=SHR')
         + step('SPAREN', 2, empty, 'UNIT=581,VOL=(,RETAIN,SER=KASSEI),LABEL=(1,NL),\n//             DISP=(OLD,PASS),DCB=(RECFM=FB,LRECL=80,BLKSIZE=8000)')
         + '//ZEIGEN   EXEC PGM=IEBGENER,COND=(0,NE)\n//SYSPRINT DD SYSOUT=A\n//SYSIN    DD DUMMY\n//SYSUT1   DD DSN=HAUPT.SUMMEN,DISP=SHR\n//SYSUT2   DD SYSOUT=A,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)\n', *(b + day for b in 'GDS'))
+LEDGER = lambda day: f'HAUPT.B{day}'
+def fresh(day): return f"DSN={LEDGER(day)},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),\n//             DCB=({CARDS})"
+def hlad(day, path): return mvt.job('HLAD', f"//LAD      EXEC PGM=IEBGENER\n//SYSPRINT DD SYSOUT=A\n//SYSIN    DD DUMMY\n//SYSUT1   DD *\n##0\n/*\n//SYSUT2   DD {fresh(day)}\n", Path(path).read_text())
+def hbuch(day, old, path, copy=''): return mvt.job('HBUCH', f"""//BUCH     EXEC PGM=HBUCH
+{giro.LIB}//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN={LEDGER(old)},DISP=SHR
+//SUMMEN   DD DSN=HAUPT.SUMMEN,DISP=SHR
+//NEU      DD {f"DUMMY,DCB=({CARDS})" if copy else fresh(day)}
+//TAGK     DD *
+{day}
+/*
+//BELEGE   DD *
+##0
+/*
+""", Path(path).read_text())
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

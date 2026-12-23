@@ -1,0 +1,639 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/06/76 *** 08:17:36 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/06/76 08:17:31                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0960                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0425                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/06/76 *** 08:17:36 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/06/76 08:17:31                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0960                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0425                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XX        XX  XX        XX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX       XX   XX       XX   XXXXXXXXXXXX  XXX       XX  XXXXXXXXXXXX
+          XX      XX    XX      XX    XX        XX  XXXX      XX       XX
+          XX     XX     XX     XX     XX        XX  XX XX     XX       XX
+          XX    XX      XX    XX      XX        XX  XX  XX    XX       XX
+          XXXXXXX       XXXXXXX       XX        XX  XX   XX   XX       XX
+          XXXXXXX       XXXXXXX       XX        XX  XX    XX  XX       XX
+          XX    XX      XX    XX      XX        XX  XX     XX XX       XX
+          XX     XX     XX     XX     XX        XX  XX      XXXX       XX
+          XX      XX    XX      XX    XX        XX  XX       XXX       XX
+          XX       XX   XX       XX   XXXXXXXXXXXX  XX        XX       XX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XX         X       XX
+
+
+
+                                       XXXXXXXXXX        XX                                                  XXXXXXXXXX
+                                      XXXXXXXXXXXX      XXX                                                 XXXXXXXXXXXX
+                                      XX        XX     XXXX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                      XX        XX       XX                                                 XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+                                       XXXXXXXXXX    XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$11.14.04 JOB   31 -- KKONT    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 11.14.04 JOB   31 IEF281I 581   NOW OFFLINE
+ 11.14.04 JOB   31 STEP: KKONT    DRUCK             ET=00.00.00 RC=0000
+$11.14.04 JOB   31 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+        8 CARDS READ
+
+
+
+      308 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//KKONT    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   31
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//DRUCK    EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=KASSE.SPERRE(0),DISP=SHR
+//SYSUT2   DD SYSOUT=A,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
+//
+IEF236I ALLOC. FOR KKONT    DRUCK
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 722   ALLOCATED TO SYSUT2
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   KASSE.SPERRE.G0023V00                        KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /DRUCK   / START 36249.1114
+IEF374I STEP /DRUCK   / STOP  36249.1114 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 11:14:04.53   ALLOC START    11:14:04.53   MAIN REGION ----- 512K                          *
+*   STEP NAME DRUCK      STEP END TIME  11:14:04.57   PGM START TIME 11:14:04.54   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.04   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0157 ------------ 5       0722 ---------- 260                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /KKONT   / START 36249.1114
+IEF376I  JOB /KKONT   / STOP  36249.1114 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  KKONT      JOB READ TIME 11:14:04.51   JOB READ DATE 2036.249 2036/09/05 FRIDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 11:14:04.53   JOB INIT DATE 1936.249 1936/09/05 SATURDAY    JOB ELAPSED TIME  00:00:00.04   *
+*   JOB ID    JOB00031   JOB END TIME  11:14:04.57   JOB END DATE  2036.249 2036/09/05 FRIDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD10003479S7912803079128030760824770223
+10021108S4875300848753008760405761005
+10021183S3477500434775004760719770120
+10033327S5289093752890937760713770112
+10045848S3403297734032977760401761021
+10057005S2918300229183002760507761106
+10071482K                760401781231
+10134174S4898600048986000760701761231
+10148116S8115996081159960760504761103
+10151818S8990100789901007760421761022
+10161910S2235902522359025760726770125
+10170162K                760401781231
+10200975S5285391952853919760401761008
+10209549K                760623781231
+10212566S3325601033256010760523761123
+10221662S4740302447403024760826770226
+10231854S4457501044575010760505761106
+10235078S6458392864583928760602761202
+10239464S7661500776615007760609761209
+10250301S1689300316893003760813770212
+10283277S6861498668614986760702770101
+10293760S6493294864932948760401761022
+10305955S3563900435639004760406761006
+10317996K                760401781231
+10323384S5266700252667002760711770111
+10332693S1029300810293008760407761009
+10339558S1560492615604926760810770209
+10372857S6924393669243936760628761228
+10408088K                760513781231
+10418040S6989100469891004760907770307
+10421238S2617298926172989760716770115
+10440682S8862490488624904760401761005
+10453822S4295102542951025760524761124
+10461175S2020600520206005760423761023
+10465316S6265796562657965760727770126
+10470735S3622293336222933760401761027
+10471995S8196900081969000760629761229
+10475249S4324490743244907760401761008
+10479228D                760823761012
+10479686S1764296517642965760614761214
+10483888S2398300123983010760816770215
+10484884S7258191172581911760401761007
+10489959S7993895579938955760518761117
+10491201S2697292626972926760628761228
+10492747S6694392666943926760818770217
+10494081S4034891340348913760401761002
+10494448K                760401781231
+10497072S4811094148110941760401761009
+10497595S3369698433696984760816770215
+10497730S8050894680508946760713770112
+10497781S7359996773599967760520761119
+10503811S3263898332638983760401761014
+10513884S7586098175860981760604761204
+10516123S6490196964901969760401761006
+10516980D                760818761026
+10518924S2444697124446971760624761224
+10531378S7352493473524934760621761221
+10535993S5811196758111967760830770301
+10546545D                760826761006
+10551794S1066992810669928760401761022
+10552529S137939091379390976052876112710554386S4966200149662010760611761211
+10562427D                760830761010
+10568522S6900991169009911760401761005
+10573216D                760806760919
+10576274D                760712760910
+10576754S5516394555163945760707770106
+10577246S2537490725374907760716770115
+10584609D                760823760922
+10586202S6517791165177911760401761021
+10599584S7438690874386908760401761027
+10603751S8072990480729904760401761007
+10604693S4791100147911001760529761130
+10607218S1682500016825009760503761102
+10608133S3487497434874974760401761006
+10608753S7870394278703942760629761229
+10623353S7021900070219000760424761026
+10629270S3291692332916923760816770215
+10630805S8453793284537932760401761028
+10634142S5088595650885956760907770307
+10636463S6201991462019914760714770113
+10637818S6832300068323009760902770304
+10650784S3814595938145959760401761012
+10654062S3405498334054983760401761027
+10671498K                760803781231
+10679243S1518993515189935760401761009
+10684077S7219291072192910760401761015
+10691758D                760810761011
+10693327S5158091251580912760401761005
+10694234S8072700080727000760401761002
+10695028D                760803761031
+10696393S7133291871332918760603761203
+10704817D                760630760908
+10711449S5779492857794928760401761008
+10722416S5460200154602001760803770204
+10723846D                760818761025
+10724095S5477191754771917760719770118
+10724788S7888698678886986760720770119
+10727744S3990391639903916760401761002
+10728732S8584690985846909760401761006
+10729569S2867095428670954760608761208
+10735844D                760610760909
+10738126S8975900489759004760831770302
+10742131D                760819760930
+10742832D                760830761121
+10744657S6395391763953917760401761006
+10748695S8711795787117957760707770106
+10751823D                760708760909
+10753095S6475692064756920760609761209
+10753990S6871194568711945760521761120
+10760377S3505092735050927760401761027
+10762779S8080700180807010760415761015
+10763244S2406198124061981760401761006
+10765182S4124597141245971760401761009
+10770895S2501400125014010760428761028
+10772987S6830094768300947760705770104
+10776893D                760805760909
+10780122S2224200322242012760622761222
+10787070S2308095523080955760519761118
+10793259S4240497742404977760401761005
+10795464D                760729760911
+10796150S293920002939200076051676111610796312S5105200051052009760510761109
+10799478S2810996828109968760802770201
+10804188S7421595174215951760401761023
+10808353D                760820761101
+10809007S8133195181331951760401761007
+10810749S6119890161198901760401761007
+10816313S1205798512057985760819770218
+10834257S1871692918716929760506761105
+10837272S8241892682418926760806770205
+10838333S1807400418074013760719770118
+10840214S3950591939505919760401761020
+10841539S3758500037585009760721770120
+10842896S5726497057264970760401761002
+10854355D                760830761008
+10854703S2499492724994927760401761027
+10856927S6201693462016934760902770304
+10873295S6192596461925964760401761015
+10876383S2039594220395942760401761013
+10877703S8570495485704954760401761030
+10878289D                760628761006
+10879730S5932200159322010760827770226
+10881131S6436091564360915760531761130
+10881344S7135092171350921760810770209
+10882995D                760618760914
+10882995S8947492989474929760601761201
+10887008S7382190573821905760813770212
+10893601D                760816761029
+10914323S2070990820709908760401761008
+10915001S3892596738925967760401761012
+10916415S1305000113050010760608761208
+10916792S8451900484519004760609761211
+10917810S2936798029367980760401761030
+10920919S6999094469990944760401761021
+10929320S3385900233859011760603761203
+10931961S2719498727194987760401761012
+10936858S2174397521743975760729770128
+10947086S5831596358315963760602761202
+10948724S7971393979713939760401761007
+10953124S2153493721534937760401761022
+10955399S2589398625893986760401761012
+10956751D                760824761007
+10957650D                760809760930
+10958908S2793295127932951760401761027
+10965181S1835690218356902760401761001
+10972056S3836992738369927760401761023
+10973990S1390693213906932760506761105
+10984011S6076290560762905760511761110
+10986928S7150292471502924760401761026
+11007877S2756597927565979760401761009
+11008490S3761396137613961760401761008
+11008911S8130791681307916760401761028
+11015454S2821800328218012760716770115
+11020687S8427700084277000760816770215
+11023260D                760805760916
+11024615S4143000041430009760415761015
+11024658S2104192721041927760802770201
+11027436S3183292631832926760401761029
+11030909D                760903761115
+11043113S5483391354833913760401761006
+11044047S3745991637459916760601761201
+11044225S659870016598701076082477022311044624S8640397186403971760401761021
+11044632S6899795368997953760512761111
+11045728S8714690487146904760401761006
+11053038S1428695614286956760401761012
+11055111K                760727781231
+11059745S1192697811926978760401761029
+11061901S8525692985256929760401761015
+11068027S7741394177413941760401761028
+11071974S2315197523151975760401761030
+11074337S4770797147707971760604761204
+11075910S6725296667252966760401761023
+11081953D                760716761009
+11084359S1716793117167931760826770225
+11086823S5909696459096964760716770115
+11086874S3875393238753932760401761026
+11087226S4574600045746000760622761224
+11088095D                760730760908
+11090650S3629900136299010760413761013
+11099399D                760825761020
+11100664S1321496313214963760510761109
+11100729S3335300133353010760803770202
+11101857S8977195889771958760705770104
+11115424D                760804761003
+11119837S7963594879635948760401761012
+11124571S3925498139254981760602761202
+11126701D                760812761016
+11129972S3500090335000903760401761029
+11133430S7145900071459000760701761231
+11137177S1488597614885976760401761030
+11149434K                760401781231
+11151617S4284801442848014760506761106
+11157321S2109995121099951760401761008
+11161450S1236598712365987760401761014
+11162600S6976790769767907760401761015
+11169001S6217695762176957760401761008
+11170743S5379397053793970760401761005
+11176571S4490790344907903760826770225
+11177292S1126793811267938760511761110
+11183411S5746492357464923760608761208
+11191392D                760813761017
+11196173S2769797127697971760504761103
+11202807S2623390726233907760401761022
+11212926D                760715760909
+11220783D                760709760919
+11231726S6359000263590011760712770111
+11255781S4410990044109900760726770125
+11257644S1294891112948911760503761102
+11271833S6200000262000011760524761123
+11275618S3354190433541904760401761005
+11280816D                760723760924
+11295767S3603200536032005760601761203
+11296879S7061201370612013760621761221
+11303220S1427698214276982760823770222
+11315415D                760723760919
+11338873S3382796033827960760524761123
+11343818S2170192121701921760401761015
+11355956S7282200472822004760715770115
+11362863S4423990344239903760518761117
+11380578S1098994410989944760623761223
+11389966D                760720760925
+11391073S747429697474296976052576112411400595S5043000950430009760726770126
+11405503S7736194477361944760401761021
+11408634D                760906991231
+11411783S3706097037060970760401761005
+11428155S2720400827204008760823770222
+11428252S7269200072692009760503761102
+11438924S7652596876525968760715770114
+11450002S2761292827612928760401761020
+11453486S1243493812434938760813770212
+11480769S5022300150223001760906770306
+11485736S7656598676565986760812770211
+11502800D                760816761022
+11510846S6827600768276007760617761218
+11511907S5749696457496964760709770108
+11522909S1403397914033979760809770208
+11526718S6208496062084960760811770210
+          XX        XX  XX        XX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX       XX   XX       XX   XXXXXXXXXXXX  XXX       XX  XXXXXXXXXXXX
+          XX      XX    XX      XX    XX        XX  XXXX      XX       XX
+          XX     XX     XX     XX     XX        XX  XX XX     XX       XX
+          XX    XX      XX    XX      XX        XX  XX  XX    XX       XX
+          XXXXXXX       XXXXXXX       XX        XX  XX   XX   XX       XX
+          XXXXXXX       XXXXXXX       XX        XX  XX    XX  XX       XX
+          XX    XX      XX    XX      XX        XX  XX     XX XX       XX
+          XX     XX     XX     XX     XX        XX  XX      XXXX       XX
+          XX      XX    XX      XX    XX        XX  XX       XXX       XX
+          XX       XX   XX       XX   XXXXXXXXXXXX  XX        XX       XX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XX         X       XX
+
+
+
+                                       XXXXXXXXXX        XX                                                  XXXXXXXXXX
+                                      XXXXXXXXXXXX      XXX                                                 XXXXXXXXXXXX
+                                      XX        XX     XXXX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                             XXXX        XX                                                 XXXXXXXXXXXX
+                                                XX       XX                                                 XX        XX
+                                                XX       XX                                                 XX        XX
+                                      XX        XX       XX                                                 XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+                                       XXXXXXXXXX    XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   31....11.14.04 AM  5 SEP 36....ROOM     ....KKONT   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

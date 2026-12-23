@@ -28,17 +28,18 @@ def opening(d, listing):
         if re.match(r'\d{8}[SG] [ VK]\d\d\d{12}', l): b[l[:8]] = l[:13] + load.signed(unsigned(l[13:26]), 13) + f'{unsigned(l[26:37]):011d}{unsigned(l[37:48]):011d}' + l[48:80]
     (d / 'konten').write_text('\n'.join(b[k].rstrip() for k in sorted(b)) + '\n'); print(len(b), 'accounts', sum(unsigned(r[13:26]) for r in b.values()), 'giro', sum(unsigned(r[13:26]) for r in b.values() if r[8] == 'G'))
 def on(t, who):
-    end = time.monotonic() + 60
+    end = time.monotonic() + 180
     while 'EBERSBRUECKER' not in t.line(1):
         assert time.monotonic() < end, t.text(); t.wait(3) or t.key('clear', 5)
     if 'ANMELDUNG' not in t.line(1): t.key('pf3')
     t.fill(5, who, 4); t.fill(7, secret()[who], 6); t.key('enter'); assert 'KASSE' in t.line(1), (t.name, who, t.line(22))
 SAYS = {'J': 'GEBUCHT', 'D': 'NICHT GEBUCHT - BETRAG', 'S': 'NICHT GEBUCHT - KONTO', 'V': 'NICHT GEBUCHT - SCHECK'}
 def play(d, day, *files):
+    # all places are switched on before the program opens: OS/360 asks the operator about every dark one, and with 14 counters that took longer than Lending waited (6 September 1976)
     import books; P = places(); n = len(P) - 1; f = open(d / 'told.jsonl', 'a'); lock = threading.Lock(); bad = []; count = collections.Counter()
     def tell(**x):
         with lock: f.write(json.dumps({'at': round(time.time(), 3), **x}) + '\n'); f.flush()
-    num = {x['account']: x['new_number'] for x in books.read(books.BANK / 'new-numbers.csv')}; t = Terminal(NAME(n + 1)); mine = [x for x in books.read(books.BANK / 'blocks.csv') if day in (x['from'], x['until'])]
+    num = {x['account']: x['new_number'] for x in books.read(books.BANK / 'new-numbers.csv')}; T = [Terminal(NAME(i + 1)) for i in range(n + 1)]; [x.wait(5) for x in T]; t = T[n]; mine = [x for x in books.read(books.BANK / 'blocks.csv') if day in (x['from'], x['until'])]
     first = min(json.loads(os.environ.get('LIVE_DAYS', f'["{day}"]')))
     for pair, kinds in ((CHECKS, 'S'), (LEND, 'DK')):
         rows = [x for x in mine if x['kind'] in kinds and (x['from'] == day or x['kind'] == 'D' and x['from'] >= first)]
@@ -53,7 +54,7 @@ def play(d, day, *files):
     for p in files:
         for l in open(p): x = l.split(); todo[int(x[0][:7]) % n].append(x)
     def counter(i):
-        t = Terminal(NAME(i + 1)); who = tellers(P[i][2][:2]); on(t, who[i % len(who)])
+        t = T[i]; who = tellers(P[i][2][:2]); on(t, who[i % len(who)])
         for k, sign, v, check, ok in todo[i]:
             v = int(v); t.fill(5, k, 8); t.fill(7, '', 11); t.fill(9, '', 8); ask = t.key('enter')
             if 'SALDO' not in t.line(14): bad.append((k, 'no such account', t.line(22))); continue

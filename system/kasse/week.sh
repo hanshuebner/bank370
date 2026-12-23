@@ -18,7 +18,7 @@ import re, sys
 x = open(sys.argv[1]).read().split(); giro = int(re.search(r'old ([\d.,-]+)', open(sys.argv[2]).read())[1].replace('.', '').replace(',', '')); rows = [l.split(',') for l in open(sys.argv[3])][1:]
 before = [r for r in rows if r[0] < sys.argv[4]] or [l.split(',') for l in open(sys.argv[5])][1:]; sav = int(before[-1][4]); print('current accounts', giro, 'savings', sav, 'in the books'); sys.exit(int(x[4]) != giro or int(x[2]) != giro + sav)
 PY
-  python3 $K/desk.py cards $D > /dev/null; rm -f $D/told.jsonl; (sleep 1; LIVE=live timeout 90 bash $K/test.sh open $D $N $(short $day) > $D/open.out 2>&1 || { tail -3 $D/open.out; pkill -f "desk.py play $D"; }) & python3 $K/desk.py play $D $day $W/w$i/kasse $P/$day.kasse | cut -c1-600; r=${PIPESTATUS[0]}; wait
+  python3 $K/desk.py cards $D > /dev/null; rm -f $D/told.jsonl; (sleep 1; LIVE=live timeout 180 bash $K/test.sh open $D $N $(short $day) > $D/open.out 2>&1 || { tail -3 $D/open.out; pkill -f "desk.py play $D"; }) & python3 $K/desk.py play $D $day $W/w$i/kasse $P/$day.kasse | cut -c1-600; r=${PIPESTATUS[0]}; wait
   python3 $K/desk.py stop $D; sleep 4; bash $G/lst.sh $S/kasse.txt > /dev/null; grep -a "^KASSE GESCHL\|ABEND" $S/kasse.txt; bash $K/test.sh list $D | tail -3; [ $r = 0 ] || stop_ 'the counters did not do what the books say'; tail -1 <(python3 $K/load.py check $D $D/list) | grep -q '^0 diff' || stop_ 'second calculation'
   bash $K/day.sh evening $(short $day) 1 SPAREN > $D/evening.out || { cat $D/evening.out; stop_ 'the journal was not taken over'; }
   fi; EVENING= names= new=

@@ -1,0 +1,1353 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/30/76 *** 18:24:34 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/30/76 18:24:30                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1077                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          1097                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 09/30/76 *** 18:24:34 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         09/30/76 18:24:30                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1077                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          1097                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XX        XX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XX        XX  XX            XX       XX
+          XXXXXXXXXXXX  XX        XX  XXXXXXXX      XXXXXXXXXX
+          XXXXXXXXXXXX  XX        XX  XXXXXXXX      XXXXXXXXXX
+          XX        XX  XX        XX  XX            XX       XX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+
+
+
+                                                         XX                                                  XXXXXXXXXX
+                                                        XXX                                                 XXXXXXXXXXXX
+                                                       XXXX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.21.01 JOB    1 -- HUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.21.01 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 21.21.01 JOB    1 STEP: HUEB     COB0              ET=00.00.00 RC=0004
+ 21.21.02 JOB    1 STEP: HUEB     LKED0             ET=00.00.00 RC=0000
+ 21.21.02 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 21.21.02 JOB    1 STEP: HUEB     COB1              ET=00.00.00 RC=0004
+ 21.21.02 JOB    1 STEP: HUEB     LKED1             ET=00.00.00 RC=0000
+$21.21.02 JOB    1 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      493 CARDS READ
+
+
+
+      980 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.01 MINUTES EXECUTION TIME
+//HUEB     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    1
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//COB0     EXEC PGM=IKFCBL00,PARM='APOST,LOAD,SXREF'
+//SYSPRINT DD SYSOUT=A
+//SYSPUNCH DD DUMMY
+//SYSUT1   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT2   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT3   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT4   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSLIN   DD DSN=&&OBJ0,DISP=(MOD,PASS),UNIT=SYSDA,
+//             SPACE=(TRK,(10,5))
+//SYSIN    DD *
+IEF236I ALLOC. FOR HUEB     COB0
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 158   ALLOCATED TO SYSUT2
+IEF237I 159   ALLOCATED TO SYSUT3
+IEF237I 157   ALLOCATED TO SYSUT4
+IEF237I 158   ALLOCATED TO SYSLIN
+IEF237I 701   ALLOCATED TO SYSIN
+IEC130I SYSLIB   DD STATEMENT MISSING
+IEF142I - STEP WAS EXECUTED - COND CODE 0004
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000002         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000003         DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000004         DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000005         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36273.T212035.RV000.HUEB.OBJ0             PASSED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /COB0    / START 36273.2121
+IEF374I STEP /COB0    / STOP  36273.2121 CPU   0MIN 00.00SEC MAIN  84K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:21:01.67   ALLOC START    21:21:01.68   MAIN REGION ----- 512K                          *
+*   STEP NAME COB0       STEP END TIME  21:21:01.99   PGM START TIME 21:21:01.73   MAIN STORAGE ----- 84K    CONDITION CODE 0004   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.32   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IKFCBL00   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ---------- 246       0157 ----------- 51       0158 ----------- 34       0159 ----------- 33       0157 ----------- 13    *
+*   0158 ---------- 104       0701 ---------- 151                                                                                  *
+************************************************************************************************************************************
+
+//LKED0    EXEC PGM=IEWL,PARM='LIST,XREF,LET',COND=(5,LT)
+//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR
+//         DD DSN=GIRO.LOAD,DISP=SHR
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD UNIT=SYSDA,SPACE=(1024,(50,20))
+//SYSLMOD  DD DSN=GIRO.LOAD(HSUMME),DISP=OLD
+//SYSLIN   DD DSN=&&OBJ0,DISP=(OLD,DELETE)
+IEF236I ALLOC. FOR HUEB     LKED0
+IEF237I 150   ALLOCATED TO SYSLIB
+IEF237I 159   ALLOCATED TO
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 159   ALLOCATED TO SYSLMODIEF237I 158   ALLOCATED TO SYSLIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.COBLIB                                  KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000008         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.OBJ0             DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /LKED0   / START 36273.2121
+IEF374I STEP /LKED0   / STOP  36273.2121 CPU   0MIN 00.00SEC MAIN 130K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:21:01.99   ALLOC START    21:21:02.00   MAIN REGION ----- 512K                          *
+*   STEP NAME LKED0      STEP END TIME  21:21:02.08   PGM START TIME 21:21:02.02   MAIN STORAGE ---- 130K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.09   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEWL       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0150 ------------ 9       0159 ------------ 6       0721 ----------- 24       0157 ------------ 0       0159 ------------ 9    *
+*   0158 ---------- 105                                                                                                            *
+************************************************************************************************************************************
+
+//COB1     EXEC PGM=IKFCBL00,PARM='APOST,LOAD,SXREF'
+//SYSPRINT DD SYSOUT=A
+//SYSPUNCH DD DUMMY
+//SYSUT1   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT2   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT3   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT4   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSLIN   DD DSN=&&OBJ1,DISP=(MOD,PASS),UNIT=SYSDA,
+//             SPACE=(TRK,(10,5))
+//SYSIN    DD *
+IEF236I ALLOC. FOR HUEB     COB1
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 158   ALLOCATED TO SYSUT2
+IEF237I 159   ALLOCATED TO SYSUT3
+IEF237I 157   ALLOCATED TO SYSUT4
+IEF237I 158   ALLOCATED TO SYSLIN
+IEF237I 701   ALLOCATED TO SYSIN
+IEC130I SYSLIB   DD STATEMENT MISSING
+IEF142I - STEP WAS EXECUTED - COND CODE 0004
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000010         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000011         DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000012         DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000013         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36273.T212035.RV000.HUEB.OBJ1             PASSED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /COB1    / START 36273.2121
+IEF374I STEP /COB1    / STOP  36273.2121 CPU   0MIN 00.00SEC MAIN  84K LCS   0K
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 21:21:02.08   ALLOC START    21:21:02.09   MAIN REGION ----- 512K                          *
+*   STEP NAME COB1       STEP END TIME  21:21:02.43   PGM START TIME 21:21:02.12   MAIN STORAGE ----- 84K    CONDITION CODE 0004   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.35   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IKFCBL00   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ---------- 501       0157 ---------- 127       0158 ----------- 86       0159 ----------- 77       0157 ----------- 21    *
+*   0158 ---------- 232       0701 ---------- 305                                                                                  *
+************************************************************************************************************************************
+
+//LKED1    EXEC PGM=IEWL,PARM='LIST,XREF,LET',COND=(5,LT)
+//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR
+//         DD DSN=GIRO.LOAD,DISP=SHR
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD UNIT=SYSDA,SPACE=(1024,(50,20))
+//SYSLMOD  DD DSN=GIRO.LOAD(HBUCH),DISP=OLD
+//SYSLIN   DD DSN=&&OBJ1,DISP=(OLD,DELETE)
+//
+IEF236I ALLOC. FOR HUEB     LKED1
+IEF237I 150   ALLOCATED TO SYSLIB
+IEF237I 159   ALLOCATED TO
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 159   ALLOCATED TO SYSLMOD
+IEF237I 158   ALLOCATED TO SYSLIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.COBLIB                                  KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.R0000016         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36273.T212035.RV000.HUEB.OBJ1             DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /LKED1   / START 36273.2121
+IEF374I STEP /LKED1   / STOP  36273.2121 CPU   0MIN 00.00SEC MAIN 130K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 21:21:02.44   ALLOC START    21:21:02.44   MAIN REGION ----- 512K                          *
+*   STEP NAME LKED1      STEP END TIME  21:21:02.55   PGM START TIME 21:21:02.46   MAIN STORAGE ---- 130K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEWL       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0150 ----------- 15       0159 ------------ 0       0721 ----------- 23       0157 ----------- 36       0159 ----------- 13    *
+*   0158 ---------- 233                                                                                                            *
+************************************************************************************************************************************
+
+IEF375I  JOB /HUEB    / START 36273.2121
+IEF376I  JOB /HUEB    / STOP  36273.2121 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HUEB       JOB READ TIME 21:21:01.63   JOB READ DATE 2036.273 2036/09/29 MONDAY      JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:21:01.67   JOB INIT DATE 1936.273 1936/09/29 TUESDAY     JOB ELAPSED TIME  00:00:00.88   *
+*   JOB ID    JOB00001   JOB END TIME  21:21:02.55   JOB END DATE  2036.273 2036/09/29 MONDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+  CB545 V2 LVL78 01MAY72                 IBM OS AMERICAN NATIONAL STANDARD COBOL                       DATE SEP 29,1936
+
+
+   1
+
+
+00001          IDENTIFICATION DIVISION.
+00002          PROGRAM-ID. HSUMME.
+00003          REMARKS. HAUPTBUCH, ERSTER TEIL. ZAEHLT EIN NEBENBUCH AUS:
+00004                   GIRO (G), DARLEHEN (D) ODER SPAREN (S), JE GESCHAEFTS-
+00005                   STELLE UND HAUPTBUCHKONTO EINE KARTE. DIE SUMMEN KOMMEN
+00006                   NUR AUS DEN STAEMMEN, NIE VON HAND.
+00007                   100 GIRO HABEN  200 SPAREN  310 GIRO SOLL
+00008                   320 PRIVATDARLEHEN  330 HYPOTHEKEN
+00009                   340 GESCHAEFTSDARLEHEN
+00010          ENVIRONMENT DIVISION.
+00011          CONFIGURATION SECTION.
+00012          SOURCE-COMPUTER. IBM-370.
+00013          OBJECT-COMPUTER. IBM-370.
+00014          SPECIAL-NAMES.
+00015              DECIMAL-POINT IS COMMA.
+00016          INPUT-OUTPUT SECTION.
+00017          FILE-CONTROL.
+00018              SELECT WAHL    ASSIGN TO UT-S-WAHL.
+00019              SELECT SPAREIN ASSIGN TO UT-S-SPAREIN.
+00020              SELECT SUMMEN  ASSIGN TO UT-S-SUMMEN.
+00021          DATA DIVISION.
+00022          FILE SECTION.
+00023          FD  WAHL    LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00024              RECORDING MODE IS F  DATA RECORD IS WSATZ.
+00025         *    NEBENBUCH G, D ODER S, TAG JJMMTT
+00026          01  WSATZ.
+00027              02  W-BUCH          PICTURE X.
+00028              02  W-TAG           PICTURE X(6).
+00029              02  FILLER          PICTURE X(73).
+00030          FD  SPAREIN LABEL RECORDS ARE OMITTED BLOCK CONTAINS 0 RECORDS
+00031              RECORDING MODE IS F  DATA RECORD IS SSATZ.
+00032          01  SSATZ.
+00033              02  S-NUMMER        PICTURE X(8).
+00034              02  S-STELLE        PICTURE 99.
+00035              02  S-KUNDE         PICTURE X(6).
+00036              02  S-SALDO         PICTURE S9(9)V99.
+00037              02  FILLER          PICTURE X(45).
+00038              02  S-STATUS        PICTURE X.
+00039              02  FILLER          PICTURE X(7).
+00040          FD  SUMMEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00041              RECORDING MODE IS F  DATA RECORD IS AUSSATZ.
+00042          01  AUSSATZ             PICTURE X(80).
+00043          WORKING-STORAGE SECTION.
+00044          77  WAS                 PICTURE X(8).
+00045          77  ZUSTAND             PICTURE 9 VALUE 0.
+00046          77  BUCH                PICTURE X.
+00047          77  K                   PICTURE S9(4) COMPUTATIONAL.
+00048          77  G                   PICTURE S9(4) COMPUTATIONAL.
+00049          77  WERT                PICTURE S9(13)V99 COMPUTATIONAL-3.
+00050          77  G-N                 PICTURE S9(7) COMPUTATIONAL-3.
+00051          77  G-B                 PICTURE S9(13)V99 COMPUTATIONAL-3.
+00052          77  A-N                 PICTURE Z.ZZZ.ZZ9.
+00053          77  A-B                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00054          01  KONTO.   2
+
+
+00055              02  K-NUMMER        PICTURE X(8).
+00056              02  K-STELLE        PICTURE 99.
+00057              02  K-ART           PICTURE X.
+00058              02  K-STATUS        PICTURE X.
+00059              02  K-NAME          PICTURE X(30).
+00060              02  K-SALDO         PICTURE S9(11)V99 COMPUTATIONAL-3.
+00061              02  FILLER          PICTURE X(71).
+00062          01  DARLEHEN REDEFINES KONTO.
+00063              02  FILLER          PICTURE X(42).
+00064              02  D-URSPRUNG      PICTURE S9(9)V99  COMPUTATIONAL-3.
+00065              02  D-REST          PICTURE S9(9)V99  COMPUTATIONAL-3.
+00066              02  FILLER          PICTURE X(66).
+00067          01  NUMMERN             PICTURE X(18)
+00068                                      VALUE '100200310320330340'.
+00069          01  NUMMER-T REDEFINES NUMMERN.
+00070              02  H-NR            PICTURE 999 OCCURS 6 TIMES.
+00071          01  TABELLE.
+00072              02  HK OCCURS 6 TIMES.
+00073                  03  ST OCCURS 15 TIMES.
+00074                      04  T-N     PICTURE S9(7) COMPUTATIONAL-3.
+00075                      04  T-B     PICTURE S9(13)V99 COMPUTATIONAL-3.
+00076          01  AUS.
+00077              02  A-KONTO         PICTURE 999.
+00078              02  A-STELLE        PICTURE 99.
+00079              02  A-TAG           PICTURE X(6).
+00080              02  A-ZAHL          PICTURE 9(7).
+00081              02  A-BETRAG        PICTURE S9(13)V99.
+00082              02  FILLER          PICTURE X(47) VALUE SPACES.
+00083          PROCEDURE DIVISION.
+00084          ANFANG.
+00085              OPEN INPUT WAHL OUTPUT SUMMEN.
+00086              READ WAHL AT END GO TO FALSCH.
+00087              MOVE W-BUCH TO BUCH. MOVE W-TAG TO A-TAG.
+00088              PERFORM NULLEN VARYING K FROM 1 BY 1 UNTIL K GREATER 6
+00089                  AFTER G FROM 1 BY 1 UNTIL G GREATER 15.
+00090              IF BUCH = 'S' OPEN INPUT SPAREIN GO TO SPAREN.
+00091              IF BUCH NOT = 'G' AND BUCH NOT = 'D' GO TO FALSCH.
+00092              MOVE 'AUF' TO WAS.
+00093              CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+00094              MOVE 'LIES' TO WAS.
+00095          LESEN.
+00096              CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+00097              IF ZUSTAND = 1 GO TO FERTIG.
+00098              IF K-STATUS = 'G' GO TO LESEN.
+00099              MOVE K-STELLE TO G.
+00100              IF BUCH = 'D' GO TO DARL.
+00101              MOVE K-SALDO TO WERT. MOVE 1 TO K.
+00102              IF WERT LESS ZERO MOVE 3 TO K.
+00103              PERFORM ZAEHLEN.
+00104              GO TO LESEN.
+00105          DARL.
+00106              MOVE D-REST TO WERT. MOVE 4 TO K.
+00107              IF K-ART = 'M' MOVE 5 TO K.
+00108              IF K-ART = 'B' MOVE 6 TO K.
+00109              PERFORM ZAEHLEN.
+00110              GO TO LESEN.
+00111          SPAREN.   3
+
+
+00112              READ SPAREIN AT END CLOSE SPAREIN GO TO FERTIG.
+00113              IF S-STATUS = 'G' GO TO SPAREN.
+00114              MOVE S-STELLE TO G. MOVE S-SALDO TO WERT. MOVE 2 TO K.
+00115              PERFORM ZAEHLEN.
+00116              GO TO SPAREN.
+00117          ZAEHLEN.
+00118              IF G LESS 1 OR G GREATER 15
+00119                  DISPLAY '*** GESCHAEFTSSTELLE FALSCH ' KONTO
+00120                  GO TO FALSCH.
+00121              ADD 1 TO T-N (K, G).
+00122              ADD WERT TO T-B (K, G).
+00123          NULLEN.
+00124              MOVE ZERO TO T-N (K, G) T-B (K, G).
+00125          FERTIG.
+00126              PERFORM KONTO-AUS THRU KONTO-ENDE
+00127                  VARYING K FROM 1 BY 1 UNTIL K GREATER 6.
+00128              CLOSE WAHL SUMMEN.
+00129              STOP RUN.
+00130          KONTO-AUS.
+00131              MOVE ZERO TO G-N G-B.
+00132              PERFORM STELLE-AUS VARYING G FROM 1 BY 1 UNTIL G GREATER 15.
+00133              IF G-N = ZERO GO TO KONTO-ENDE.
+00134              MOVE G-N TO A-N. MOVE G-B TO A-B.
+00135              DISPLAY 'HAUPTBUCH ' H-NR (K) ' KONTEN ' A-N ' DM ' A-B.
+00136          KONTO-ENDE.
+00137              EXIT.
+00138          STELLE-AUS.
+00139              IF T-N (K, G) NOT = ZERO
+00140                  ADD T-N (K, G) TO G-N
+00141                  ADD T-B (K, G) TO G-B
+00142                  MOVE H-NR (K) TO A-KONTO
+00143                  MOVE G TO A-STELLE
+00144                  MOVE T-N (K, G) TO A-ZAHL
+00145                  MOVE T-B (K, G) TO A-BETRAG
+00146                  WRITE AUSSATZ FROM AUS.
+00147          FALSCH.
+00148              DISPLAY '*** KEINE SUMMEN FUER DAS HAUPTBUCH'.
+00149              MOVE 16 TO RETURN-CODE.
+00150              STOP RUN.   4
+
+
+
+*STATISTICS*     SOURCE RECORDS =   150     DATA DIVISION STATEMENTS =    54     PROCEDURE DIVISION STATEMENTS =    74
+*OPTIONS IN EFFECT*     SIZE =   81920  BUF =    2768  LINECNT = 57  SPACE1, FLAGW,   SEQ,   SOURCE
+*OPTIONS IN EFFECT*     NODMAP, NOPMAP, NOCLIST, NOSUPMAP,   XREF,   LOAD, NODECK, APOST, NOTRUNC, NOLIB, NOVERB
+*OPTIONS IN EFFECT*       ZWB   5
+
+
+                                              CROSS-REFERENCE DICTIONARY
+
+
+ DATA NAMES                       DEFN       REFERENCE
+
+ WAHL                             00018      00085  00085  00086  00128  00128
+ WSATZ                            00026
+ W-BUCH                           00027      00087
+ W-TAG                            00028      00087
+ FILLER                           00029
+ SPAREIN                          00019      00090  00090  00112  00112  00112
+ SSATZ                            00032
+ S-NUMMER                         00033
+ S-STELLE                         00034      00114
+ S-KUNDE                          00035
+ S-SALDO                          00036      00114
+ FILLER                           00037
+ S-STATUS                         00038      00113
+ FILLER                           00039
+ SUMMEN                           00020      00085  00085  00128  00128  00146  00146
+ AUSSATZ                          00042      00146  00146
+ WAS                              00044      00092  00092  00092  00092  00093  00094  00094  00094  00094  00096
+ ZUSTAND                          00045      00093  00096  00097
+ BUCH                             00046      00087  00090  00091  00091  00100
+ K                                00047      00088  00088  00088  00088  00101  00102  00106  00107  00108  00114  00121
+                                             00122  00124  00124  00126  00126  00126  00126  00135  00139  00141  00142
+ G                                00048      00088  00088  00088  00088  00099  00114  00118  00118  00121  00122  00124
+                                             00124  00132  00132  00132  00132  00139  00141  00143
+ WERT                             00049      00101  00102  00106  00114  00122
+ G-N                              00050      00131  00133  00134  00140
+ G-B                              00051      00131  00134  00141
+ A-N                              00052      00134  00135
+ A-B                              00053      00134  00135
+ KONTO                            00054      00093  00096  00119
+ K-NUMMER                         00055
+ K-STELLE                         00056      00099
+ K-ART                            00057      00107  00108
+ K-STATUS                         00058      00098
+ K-NAME                           00059
+ K-SALDO                          00060      00101
+ FILLER                           00061
+ DARLEHEN                         00062
+ FILLER                           00063
+ D-URSPRUNG                       00064
+ D-REST                           00065      00106
+ FILLER                           00066
+ NUMMERN                          00067
+ NUMMER-T                         00069
+ H-NR                             00070      00135  00135  00142  00142
+ TABELLE                          00071
+ HK                               00072
+ ST                               00073
+ T-N                              00074      00121  00121  00121  00124  00124  00139  00139  00140  00144
+ T-B                              00075      00122  00122  00122  00124  00124  00141  00141  00145
+ AUS                              00076      00146  00146
+ A-KONTO                          00077      00142  00142
+ A-STELLE                         00078      00143  00143   6
+
+
+ A-TAG                            00079      00087
+ A-ZAHL                           00080      00144  00144
+ A-BETRAG                         00081      00145
+ FILLER                           00082
+
+
+ PROCEDURE NAMES                  DEFN       REFERENCE
+
+ ANFANG                           00084
+ LESEN                            00095      00098  00104  00110
+ DARL                             00105      00100
+ SPAREN                           00111      00090  00113  00116
+ ZAEHLEN                          00117      00103  00109  00115
+ NULLEN                           00123      00088
+ FERTIG                           00125      00097  00112
+ KONTO-AUS                        00130      00126
+ KONTO-ENDE                       00136      00126  00133
+ STELLE-AUS                       00138      00132
+ FALSCH                           00147      00086  00091  00120   7
+
+
+ CARD   ERROR MESSAGE
+
+ 134    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 146    IKF4072I-W     EXIT FROM PERFORMED PROCEDURE ASSUMED BEFORE PROCEDURE-NAME .
+F128-LEVEL LINKAGE EDITOR OPTIONS SPECIFIED LIST,XREF,LET
+          DEFAULT OPTION(S) USED -  SIZE=(131072,18432)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  HSUMME        00    14F2
+  GIRODAT *   14F8     7BE
+  ILBOSTP0*   1CB8      35
+                                        ILBOSTP1    1CCE
+  ILBODSP0*   1CF0     700
+
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+      A50            ILBOSTP0        ILBOSTP0                     A54            GIRODAT         GIRODAT
+      A58            ILBODSP0        ILBODSP0                     A5C            ILBOSTP1        ILBOSTP0
+     18F0            ILBOSTP0        ILBOSTP0                    18F4            ILBOSTP1        ILBOSTP0
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH      23F0
+
+****HSUMME    NOW REPLACED IN DATA SET
+
+  CB545 V2 LVL78 01MAY72                 IBM OS AMERICAN NATIONAL STANDARD COBOL                       DATE SEP 29,1936
+
+
+   1
+
+
+00001          IDENTIFICATION DIVISION.
+00002          PROGRAM-ID. HBUCH.
+00003          REMARKS. HAUPTBUCH, ZWEITER TEIL. UEBERNIMMT DIE SUMMEN DER
+00004                   NEBENBUECHER, BUCHT DIE BELEGE DER BUCHHALTUNG UND
+00005                   DRUCKT DIE BILANZ DES ABENDS. SOLL IST PLUS, HABEN
+00006                   MINUS. EIN BELEG OHNE GEGENSEITE WIRD NICHT GEBUCHT.
+00007                   WAS SICH IN DEN NEBENBUECHERN BEWEGT HAT, STEHT GEGEN
+00008                   DAS VERRECHNUNGSKONTO 900. ABENDS MUSS ES NULL SEIN.
+00009          ENVIRONMENT DIVISION.
+00010          CONFIGURATION SECTION.
+00011          SOURCE-COMPUTER. IBM-370.
+00012          OBJECT-COMPUTER. IBM-370.
+00013          SPECIAL-NAMES.
+00014              DECIMAL-POINT IS COMMA.
+00015          INPUT-OUTPUT SECTION.
+00016          FILE-CONTROL.
+00017              SELECT TAGK    ASSIGN TO UT-S-TAGK.
+00018              SELECT ALT     ASSIGN TO UT-S-ALT.
+00019              SELECT SUMMEN  ASSIGN TO UT-S-SUMMEN.
+00020              SELECT BELEGE  ASSIGN TO UT-S-BELEGE.
+00021              SELECT NEU     ASSIGN TO UT-S-NEU.
+00022              SELECT LISTE   ASSIGN TO UT-S-LISTE.
+00023          DATA DIVISION.
+00024          FILE SECTION.
+00025          FD  TAGK    LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00026              RECORDING MODE IS F  DATA RECORD IS TSATZ.
+00027          01  TSATZ.
+00028              02  T-TAG           PICTURE X(6).
+00029              02  FILLER          PICTURE X(74).
+00030          FD  ALT     LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00031              RECORDING MODE IS F  DATA RECORD IS ALT-SATZ.
+00032          01  ALT-SATZ            PICTURE X(80).
+00033          FD  SUMMEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00034              RECORDING MODE IS F  DATA RECORD IS SSATZ.
+00035          01  SSATZ.
+00036              02  S-KONTO         PICTURE X(3).
+00037              02  S-STELLE        PICTURE XX.
+00038              02  S-TAG           PICTURE X(6).
+00039              02  S-ZAHL          PICTURE 9(7).
+00040              02  S-BETRAG        PICTURE S9(13)V99.
+00041              02  FILLER          PICTURE X(47).
+00042          FD  BELEGE  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00043              RECORDING MODE IS F  DATA RECORD IS BSATZ.
+00044         *    NACH BELEGNUMMERN SORTIERT
+00045          01  BSATZ.
+00046              02  B-NR            PICTURE X(6).
+00047              02  B-KONTO         PICTURE X(3).
+00048              02  B-SEITE         PICTURE X.
+00049              02  B-BETRAG        PICTURE 9(13)V99.
+00050              02  B-TEXT          PICTURE X(30).
+00051              02  B-ERSTER        PICTURE X(4).
+00052              02  B-ZWEITER       PICTURE X(4).
+00053              02  FILLER          PICTURE X(17).
+00054          FD  NEU     LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS   2
+
+
+00055              RECORDING MODE IS F  DATA RECORD IS NEU-SATZ.
+00056          01  NEU-SATZ            PICTURE X(80).
+00057          FD  LISTE   LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00058              RECORDING MODE IS F  DATA RECORD IS ZEILE.
+00059          01  ZEILE               PICTURE X(121).
+00060          WORKING-STORAGE SECTION.
+00061          77  N                   PICTURE S9(4) COMPUTATIONAL VALUE 0.
+00062          77  I                   PICTURE S9(4) COMPUTATIONAL.
+00063          77  P                   PICTURE S9(4) COMPUTATIONAL VALUE 0.
+00064          77  J                   PICTURE S9(4) COMPUTATIONAL.
+00065          77  V                   PICTURE S9(4) COMPUTATIONAL VALUE 0.
+00066          77  N-BELEG             PICTURE S9(5) COMPUTATIONAL-3 VALUE 0.
+00067          77  N-NICHT             PICTURE S9(5) COMPUTATIONAL-3 VALUE 0.
+00068          77  SUMME               PICTURE S9(13)V99 COMPUTATIONAL-3.
+00069          77  AKTIVA              PICTURE S9(13)V99 COMPUTATIONAL-3
+00070                                  VALUE 0.
+00071          77  PASSIVA             PICTURE S9(13)V99 COMPUTATIONAL-3
+00072                                  VALUE 0.
+00073          77  WERT                PICTURE S9(13)V99 COMPUTATIONAL-3.
+00074          77  WARUM               PICTURE X(28).
+00075          77  SUCHE               PICTURE X(3).
+00076          77  LETZTE-NR           PICTURE X(6) VALUE LOW-VALUES.
+00077          77  NR-NEU              PICTURE X(6).
+00078          77  ERGEBNIS            PICTURE S9(13)V99 COMPUTATIONAL-3
+00079                                  VALUE 0.
+00080          77  A-N                 PICTURE ZZ.ZZ9.
+00081          77  A-B                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00082          77  GRENZE              PICTURE S9(13)V99 COMPUTATIONAL-3
+00083                                  VALUE 100000,00.
+00084         *    N = NEBENBUCH, H = VON HAND, V = VERRECHNUNG
+00085          01  KONTO.
+00086              02  K-NR            PICTURE X(3).
+00087              02  K-ART           PICTURE X.
+00088              02  K-NAME          PICTURE X(30).
+00089              02  K-STAND         PICTURE S9(13)V99.
+00090              02  K-TAG           PICTURE X(6).
+00091              02  FILLER          PICTURE X(25).
+00092          01  BUCH.
+00093              02  HK OCCURS 90 TIMES.
+00094                  03  H-NR        PICTURE X(3).
+00095                  03  H-ART       PICTURE X.
+00096                  03  H-NAME      PICTURE X(30).
+00097                  03  H-STAND     PICTURE S9(13)V99 COMPUTATIONAL-3.
+00098                  03  H-SOLL      PICTURE S9(13)V99 COMPUTATIONAL-3.
+00099                  03  H-HABEN     PICTURE S9(13)V99 COMPUTATIONAL-3.
+00100                  03  H-AUS       PICTURE S9(13)V99 COMPUTATIONAL-3.
+00101                  03  H-DA        PICTURE X.
+00102          01  POSTEN.
+00103              02  PO OCCURS 50 TIMES.
+00104                  03  P-KONTO     PICTURE S9(4) COMPUTATIONAL.
+00105                  03  P-WERT      PICTURE S9(13)V99 COMPUTATIONAL-3.
+00106          01  KOPF.
+00107              02  FILLER          PICTURE X VALUE '1'.
+00108              02  FILLER          PICTURE X(48) VALUE
+00109                  'EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM '.
+00110              02  KO-TAG          PICTURE X(72).
+00111          01  KOPF2.   3
+
+
+00112              02  FILLER          PICTURE X(36) VALUE '0KONTO'.
+00113              02  FILLER          PICTURE X(20) VALUE
+00114                  '      ALTER STAND'.
+00115              02  FILLER          PICTURE X(20) VALUE
+00116                  '             SOLL'.
+00117              02  FILLER          PICTURE X(20) VALUE
+00118                  '            HABEN'.
+00119              02  FILLER          PICTURE X(25) VALUE
+00120                  '      NEUER STAND'.
+00121          01  Z1.
+00122              02  FILLER          PICTURE X VALUE SPACE.
+00123              02  Z-NR            PICTURE X(4).
+00124              02  Z-NAME          PICTURE X(31).
+00125              02  Z-ALT           PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00126              02  FILLER          PICTURE X(3) VALUE SPACES.
+00127              02  Z-SOLL          PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00128              02  FILLER          PICTURE X(3) VALUE SPACES.
+00129              02  Z-HABEN         PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00130              02  FILLER          PICTURE X(3) VALUE SPACES.
+00131              02  Z-NEU           PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00132              02  FILLER          PICTURE X(8) VALUE SPACES.
+00133          01  Z2.
+00134              02  FILLER          PICTURE X VALUE '0'.
+00135              02  Z2-TEXT         PICTURE X(36).
+00136              02  Z2-B            PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+00137              02  FILLER          PICTURE X(67) VALUE SPACES.
+00138          01  Z3.
+00139              02  FILLER          PICTURE X(14) VALUE ' NICHT GEBUCHT'.
+00140              02  FILLER          PICTURE X(8) VALUE ', BELEG '.
+00141              02  Z3-NR           PICTURE X(8).
+00142              02  Z3-WARUM        PICTURE X(91).
+00143          PROCEDURE DIVISION.
+00144          ANFANG.
+00145              OPEN INPUT TAGK ALT SUMMEN BELEGE OUTPUT NEU LISTE.
+00146              READ TAGK AT END GO TO FALSCH.
+00147          KONTEN-LADEN.
+00148              READ ALT INTO KONTO AT END GO TO KONTEN-DA.
+00149              IF K-TAG NOT LESS T-TAG
+00150                  DISPLAY '*** DAS HAUPTBUCH STEHT SCHON AUF ' K-TAG
+00151                  GO TO FALSCH.
+00152              ADD 1 TO N.
+00153              IF N GREATER 90 DISPLAY '*** ZU VIELE KONTEN'
+00154                  GO TO FALSCH.
+00155              MOVE K-NR TO H-NR (N). MOVE K-ART TO H-ART (N).
+00156              MOVE K-NAME TO H-NAME (N). MOVE K-STAND TO H-STAND (N).
+00157              MOVE ZERO TO H-SOLL (N) H-HABEN (N) H-AUS (N).
+00158              MOVE 'N' TO H-DA (N).
+00159              IF K-ART = 'V' MOVE N TO V.
+00160              GO TO KONTEN-LADEN.
+00161          KONTEN-DA.
+00162              IF V = ZERO DISPLAY '*** KEIN VERRECHNUNGSKONTO'
+00163                  GO TO FALSCH.
+00164          SUMMEN-LESEN.
+00165              READ SUMMEN AT END GO TO SUMMEN-DA.
+00166              IF S-TAG NOT = T-TAG
+00167                  DISPLAY '*** SUMMEN VOM ' S-TAG ', HEUTE IST ' T-TAG
+00168                  GO TO FALSCH.   4
+
+
+00169              MOVE S-KONTO TO SUCHE. PERFORM SUCHEN THRU GESUCHT.
+00170              IF I = ZERO OR H-ART (I) NOT = 'N'
+00171                  DISPLAY '*** KEIN NEBENBUCHKONTO ' S-KONTO
+00172                  GO TO FALSCH.
+00173              MOVE 'J' TO H-DA (I).
+00174         *    GUTHABEN DER KUNDEN SIND SCHULDEN DER BANK
+00175              IF S-KONTO LESS '320' SUBTRACT S-BETRAG FROM H-AUS (I)
+00176              ELSE ADD S-BETRAG TO H-AUS (I).
+00177              GO TO SUMMEN-LESEN.
+00178          SUMMEN-DA.
+00179              PERFORM NEBENBUCH THRU NEBENBUCH-ENDE
+00180                  VARYING I FROM 1 BY 1 UNTIL I GREATER N.
+00181              MOVE ZERO TO SUMME.
+00182          BELEG-LESEN.
+00183              READ BELEGE AT END MOVE HIGH-VALUES TO NR-NEU
+00184                  GO TO BELEG-WECHSEL.
+00185              MOVE B-NR TO NR-NEU.
+00186          BELEG-WECHSEL.
+00187              IF NR-NEU NOT = LETZTE-NR AND P GREATER ZERO
+00188                  PERFORM BELEG-FERTIG THRU BELEG-ENDE.
+00189              IF NR-NEU = HIGH-VALUES GO TO DRUCKEN.
+00190              IF B-NR LESS LETZTE-NR
+00191                  DISPLAY '*** BELEGE NICHT SORTIERT ' B-NR
+00192                  GO TO FALSCH.
+00193              IF B-NR NOT = LETZTE-NR MOVE SPACES TO WARUM.
+00194              MOVE B-NR TO LETZTE-NR.
+00195              MOVE B-KONTO TO SUCHE. PERFORM SUCHEN THRU GESUCHT.
+00196              ADD 1 TO P.
+00197              IF P GREATER 50 DISPLAY '*** BELEG ZU LANG ' B-NR
+00198                  GO TO FALSCH.
+00199              IF I = ZERO MOVE 'KONTO UNBEKANNT' TO WARUM
+00200                  GO TO BELEG-LESEN.
+00201              IF H-ART (I) = 'N'
+00202                  MOVE 'NUR AUS DEM NEBENBUCH' TO WARUM.
+00203              IF B-BETRAG NOT NUMERIC
+00204                  MOVE 'BETRAG KEINE ZAHL' TO WARUM
+00205                  GO TO BELEG-LESEN.
+00206              MOVE B-BETRAG TO WERT.
+00207              IF WERT GREATER GRENZE AND
+00208                  (B-ZWEITER = SPACES OR B-ZWEITER = B-ERSTER)
+00209                  MOVE 'ZWEITE UNTERSCHRIFT FEHLT' TO WARUM.
+00210              IF B-ERSTER = SPACES
+00211                  MOVE 'UNTERSCHRIFT FEHLT' TO WARUM.
+00212              IF B-SEITE = 'H' MULTIPLY -1 BY WERT
+00213              ELSE IF B-SEITE NOT = 'S'
+00214                  MOVE 'WEDER SOLL NOCH HABEN' TO WARUM.
+00215              MOVE I TO P-KONTO (P). MOVE WERT TO P-WERT (P).
+00216              ADD WERT TO SUMME.
+00217              GO TO BELEG-LESEN.
+00218          BELEG-FERTIG.
+00219              IF WARUM = SPACES AND SUMME NOT = ZERO
+00220                  MOVE 'SOLL UND HABEN UNGLEICH' TO WARUM.
+00221              IF WARUM = SPACES ADD 1 TO N-BELEG
+00222                  PERFORM POSTEN-BUCHEN VARYING J FROM 1 BY 1
+00223                      UNTIL J GREATER P
+00224              ELSE ADD 1 TO N-NICHT
+00225                  MOVE LETZTE-NR TO Z3-NR MOVE WARUM TO Z3-WARUM   5
+
+
+00226                  DISPLAY '*** BELEG ' LETZTE-NR ' ' WARUM
+00227                  WRITE ZEILE FROM Z3.
+00228              MOVE ZERO TO P SUMME.
+00229              MOVE SPACES TO WARUM.
+00230          BELEG-ENDE.
+00231              EXIT.
+00232          POSTEN-BUCHEN.
+00233              MOVE P-KONTO (J) TO I. MOVE P-WERT (J) TO WERT.
+00234              PERFORM BUCHEN.
+00235          BUCHEN.
+00236              IF WERT LESS ZERO SUBTRACT WERT FROM H-HABEN (I)
+00237              ELSE ADD WERT TO H-SOLL (I).
+00238          NEBENBUCH.
+00239              IF H-ART (I) NOT = 'N' GO TO NEBENBUCH-ENDE.
+00240              IF H-DA (I) = 'N'
+00241                  DISPLAY '*** ES FEHLT DAS NEBENBUCH ' H-NR (I)
+00242                  GO TO FALSCH.
+00243              SUBTRACT H-STAND (I) FROM H-AUS (I) GIVING WERT.
+00244              PERFORM BUCHEN.
+00245              IF WERT LESS ZERO SUBTRACT WERT FROM H-SOLL (V)
+00246              ELSE ADD WERT TO H-HABEN (V).
+00247          NEBENBUCH-ENDE.
+00248              EXIT.
+00249          SUCHEN.
+00250              MOVE 1 TO I.
+00251          SUCHEN-1.
+00252              IF I GREATER N MOVE ZERO TO I GO TO GESUCHT.
+00253              IF H-NR (I) = SUCHE GO TO GESUCHT.
+00254              ADD 1 TO I.
+00255              GO TO SUCHEN-1.
+00256          GESUCHT.
+00257              EXIT.
+00258          DRUCKEN.
+00259              MOVE T-TAG TO KO-TAG.
+00260              WRITE ZEILE FROM KOPF.
+00261              WRITE ZEILE FROM KOPF2.
+00262              PERFORM KONTO-AUS VARYING I FROM 1 BY 1 UNTIL I GREATER N.
+00263              IF ERGEBNIS LESS ZERO ADD ERGEBNIS TO PASSIVA
+00264              ELSE ADD ERGEBNIS TO AKTIVA.
+00265              MOVE 'ERGEBNIS DES JAHRES, GEWINN MINUS' TO Z2-TEXT.
+00266              MOVE ERGEBNIS TO Z2-B. WRITE ZEILE FROM Z2.
+00267              MOVE 'SUMME DER AKTIVA' TO Z2-TEXT. MOVE AKTIVA TO Z2-B.
+00268              WRITE ZEILE FROM Z2.
+00269              MOVE 'SUMME DER PASSIVA' TO Z2-TEXT. MOVE PASSIVA TO Z2-B.
+00270              WRITE ZEILE FROM Z2.
+00271              ADD AKTIVA PASSIVA GIVING WERT.
+00272              MOVE N-BELEG TO A-N.
+00273              DISPLAY 'BELEGE GEBUCHT        ' A-N.
+00274              MOVE N-NICHT TO A-N.
+00275              DISPLAY 'BELEGE NICHT GEBUCHT  ' A-N.
+00276              MOVE ERGEBNIS TO A-B. DISPLAY 'ERGEBNIS     ' A-B.
+00277              MOVE AKTIVA TO A-B. DISPLAY 'AKTIVA       ' A-B.
+00278              MOVE PASSIVA TO A-B. DISPLAY 'PASSIVA      ' A-B.
+00279              MOVE WERT TO A-B. DISPLAY 'UNTERSCHIED  ' A-B.
+00280              ADD H-STAND (V) H-SOLL (V) GIVING SUMME.
+00281              SUBTRACT H-HABEN (V) FROM SUMME.
+00282              MOVE SUMME TO A-B. DISPLAY 'VERRECHNUNG  ' A-B.   6
+
+
+00283              IF N-NICHT NOT = ZERO OR SUMME NOT = ZERO
+00284                  MOVE 4 TO RETURN-CODE.
+00285              IF WERT NOT = ZERO MOVE 16 TO RETURN-CODE.
+00286              CLOSE TAGK ALT SUMMEN BELEGE NEU LISTE.
+00287              STOP RUN.
+00288          KONTO-AUS.
+00289              MOVE H-NR (I) TO Z-NR K-NR. MOVE H-NAME (I) TO Z-NAME K-NAME.
+00290              MOVE H-ART (I) TO K-ART. MOVE H-STAND (I) TO Z-ALT.
+00291              MOVE H-SOLL (I) TO Z-SOLL. MOVE H-HABEN (I) TO Z-HABEN.
+00292              ADD H-STAND (I) H-SOLL (I) GIVING WERT.
+00293              SUBTRACT H-HABEN (I) FROM WERT.
+00294              MOVE WERT TO Z-NEU K-STAND. MOVE T-TAG TO K-TAG.
+00295              IF H-NR (I) NOT LESS '600' AND H-NR (I) LESS '900'
+00296                  ADD WERT TO ERGEBNIS
+00297              ELSE IF WERT LESS ZERO ADD WERT TO PASSIVA
+00298              ELSE ADD WERT TO AKTIVA.
+00299              WRITE ZEILE FROM Z1.
+00300              WRITE NEU-SATZ FROM KONTO.
+00301          FALSCH.
+00302              DISPLAY '*** DAS HAUPTBUCH WIRD NICHT GEBUCHT'.
+00303              MOVE 16 TO RETURN-CODE.
+00304              STOP RUN.   7
+
+
+
+*STATISTICS*     SOURCE RECORDS =   304     DATA DIVISION STATEMENTS =   100     PROCEDURE DIVISION STATEMENTS =   188
+*OPTIONS IN EFFECT*     SIZE =   81920  BUF =    2768  LINECNT = 57  SPACE1, FLAGW,   SEQ,   SOURCE
+*OPTIONS IN EFFECT*     NODMAP, NOPMAP, NOCLIST, NOSUPMAP,   XREF,   LOAD, NODECK, APOST, NOTRUNC, NOLIB, NOVERB
+*OPTIONS IN EFFECT*       ZWB   8
+
+
+                                              CROSS-REFERENCE DICTIONARY
+
+
+ DATA NAMES                       DEFN       REFERENCE
+
+ TAGK                             00017      00145  00145  00146  00286  00286
+ TSATZ                            00027
+ T-TAG                            00028      00149  00166  00167  00259  00294
+ FILLER                           00029
+ ALT                              00018      00145  00145  00148  00148  00286  00286
+ ALT-SATZ                         00032      00148
+ SUMMEN                           00019      00145  00145  00165  00286  00286
+ SSATZ                            00035
+ S-KONTO                          00036      00169  00171  00175
+ S-STELLE                         00037
+ S-TAG                            00038      00166  00167
+ S-ZAHL                           00039
+ S-BETRAG                         00040      00175  00176
+ FILLER                           00041
+ BELEGE                           00020      00145  00145  00183  00286  00286
+ BSATZ                            00045
+ B-NR                             00046      00185  00190  00191  00193  00194  00197
+ B-KONTO                          00047      00195
+ B-SEITE                          00048      00212  00213
+ B-BETRAG                         00049      00203  00206
+ B-TEXT                           00050
+ B-ERSTER                         00051      00207  00210  00210  00210
+ B-ZWEITER                        00052      00207  00207  00207  00207
+ FILLER                           00053
+ NEU                              00021      00145  00145  00286  00286  00300  00300
+ NEU-SATZ                         00056      00300  00300
+ LISTE                            00022      00145  00145  00227  00227  00260  00260  00261  00261  00266  00266  00268
+                                             00268  00270  00270  00286  00286  00299  00299
+ ZEILE                            00059      00227  00227  00260  00260  00261  00261  00266  00266  00268  00268  00270
+                                             00270  00299  00299
+ N                                00061      00152  00152  00153  00155  00155  00156  00156  00157  00157  00157  00158
+                                             00159  00179  00252  00262
+ I                                00062      00170  00170  00173  00175  00176  00179  00179  00179  00179  00199  00201
+                                             00215  00233  00236  00237  00239  00240  00241  00243  00243  00250  00252
+                                             00252  00253  00254  00254  00262  00262  00262  00262  00289  00289  00290
+                                             00290  00291  00291
+ P                                00063      00187  00196  00196  00197  00215  00215  00222  00228
+ J                                00064      00222  00222  00222  00222  00233  00233
+ V                                00065      00159  00162  00245  00246  00280  00280  00281
+ N-BELEG                          00066      00221  00272
+ N-NICHT                          00067      00224  00274  00283
+ SUMME                            00068      00181  00216  00219  00228  00280  00281  00282  00283
+ AKTIVA                           00069      00264  00267  00271  00277  00298
+ PASSIVA                          00071      00263  00269  00271  00278  00297
+ WERT                             00073      00206  00206  00206  00207  00212  00212  00215  00216  00233  00236  00236
+                                             00237  00243  00245  00245  00246  00271  00279  00285  00292  00293  00294
+                                             00294  00296  00297  00297  00298
+ WARUM                            00074      00193  00193  00193  00199  00199  00199  00199  00202  00202  00202  00202
+                                             00204  00204  00204  00204  00209  00209  00209  00209  00211  00211  00211
+                                             00211  00214  00214  00214  00214  00219  00219  00219  00220  00220  00220
+                                             00220  00221  00221  00221  00225  00226  00229  00229  00229
+ SUCHE                            00075      00169  00195  00253   9
+
+
+ LETZTE-NR                        00076      00187  00190  00193  00194  00225  00226
+ NR-NEU                           00077      00183  00183  00183  00185  00187  00189  00189  00189
+ ERGEBNIS                         00078      00263  00263  00264  00266  00276  00296
+ A-N                              00080      00272  00273  00274  00275
+ A-B                              00081      00276  00276  00277  00277  00278  00278  00279  00279  00282  00282
+ GRENZE                           00082      00207
+ KONTO                            00085      00148  00300  00300
+ K-NR                             00086      00155  00289
+ K-ART                            00087      00155  00159  00290
+ K-NAME                           00088      00156  00289
+ K-STAND                          00089      00156  00294
+ K-TAG                            00090      00149  00150  00294
+ FILLER                           00091
+ BUCH                             00092
+ HK                               00093
+ H-NR                             00094      00155  00155  00241  00241  00253  00253  00289  00289  00289  00295  00295
+ H-ART                            00095      00155  00155  00170  00170  00201  00201  00239  00239  00290  00290
+ H-NAME                           00096      00156  00156  00289  00289  00289
+ H-STAND                          00097      00156  00156  00243  00243  00280  00280  00290  00290  00292
+ H-SOLL                           00098      00157  00157  00237  00237  00237  00245  00245  00245  00280  00280  00291
+                                             00291  00292
+ H-HABEN                          00099      00157  00157  00236  00236  00236  00246  00246  00246  00281  00281  00291
+                                             00291  00293
+ H-AUS                            00100      00157  00157  00175  00175  00175  00176  00176  00176  00243  00243
+ H-DA                             00101      00158  00158  00173  00173  00240  00240
+ POSTEN                           00102
+ PO                               00103
+ P-KONTO                          00104      00215  00215  00233  00233
+ P-WERT                           00105      00215  00215  00233  00233
+ KOPF                             00106      00260  00260
+ FILLER                           00107
+ FILLER                           00108
+ KO-TAG                           00110      00259  00259  00259  00259
+ KOPF2                            00111      00261  00261
+ FILLER                           00112
+ FILLER                           00113
+ FILLER                           00115
+ FILLER                           00117
+ FILLER                           00119
+ Z1                               00121      00299  00299
+ FILLER                           00122
+ Z-NR                             00123      00289  00289
+ Z-NAME                           00124      00289  00289
+ Z-ALT                            00125      00290
+ FILLER                           00126
+ Z-SOLL                           00127      00291
+ FILLER                           00128
+ Z-HABEN                          00129      00291
+ FILLER                           00130
+ Z-NEU                            00131      00294
+ FILLER                           00132
+ Z2                               00133      00266  00266  00268  00268  00270  00270
+ FILLER                           00134
+ Z2-TEXT                          00135      00265  00265  00265  00265  00267  00267  00267  00267  00269  00269  00269
+                                             00269
+ Z2-B                             00136      00266  00267  00269
+ FILLER                           00137  10
+
+
+ Z3                               00138      00227  00227
+ FILLER                           00139
+ FILLER                           00140
+ Z3-NR                            00141      00225  00225  00225  00225
+ Z3-WARUM                         00142      00225  00225  00225  00225
+
+
+ PROCEDURE NAMES                  DEFN       REFERENCE
+
+ ANFANG                           00144
+ KONTEN-LADEN                     00147      00160
+ KONTEN-DA                        00161      00148
+ SUMMEN-LESEN                     00164      00177
+ SUMMEN-DA                        00178      00165
+ BELEG-LESEN                      00182      00200  00205  00217
+ BELEG-WECHSEL                    00186      00184
+ BELEG-FERTIG                     00218      00188
+ BELEG-ENDE                       00230      00188
+ POSTEN-BUCHEN                    00232      00222
+ BUCHEN                           00235      00234  00244
+ NEBENBUCH                        00238      00179
+ NEBENBUCH-ENDE                   00247      00179  00239
+ SUCHEN                           00249      00169  00195
+ SUCHEN-1                         00251      00255
+ GESUCHT                          00256      00169  00195  00252  00253
+ DRUCKEN                          00258      00189
+ KONTO-AUS                        00288      00262
+ FALSCH                           00301      00146  00151  00154  00163  00168  00172  00192  00198  00242  11
+
+
+ CARD   ERROR MESSAGE
+
+ 61     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 63     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 65     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 66     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 67     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 69     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 71     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 78     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 82     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 237    IKF4072I-W     EXIT FROM PERFORMED PROCEDURE ASSUMED BEFORE PROCEDURE-NAME .
+ 266    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 267    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 269    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 276    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 277    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 278    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 279    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 282    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 290    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 291    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 291    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 294    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+F128-LEVEL LINKAGE EDITOR OPTIONS SPECIFIED LIST,XREF,LET
+          DEFAULT OPTION(S) USED -  SIZE=(131072,18432)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  HBUCH         00    3F4A
+  ILBODSP0*   3F50     700
+  ILBOSTP0*   4650      35
+                                        ILBOSTP1    4666
+  ILBOWTB0*   4688     100
+
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+     2400            ILBOSTP0        ILBOSTP0                    2404            ILBODSP0        ILBODSP0
+     2408            ILBOWTB0        ILBOWTB0                    240C            ILBOSTP1        ILBOSTP0
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH      4788
+
+****HBUCH     DOES NOT EXIST BUT HAS BEEN ADDED TO DATA SET
+
+          XX        XX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XX        XX  XX            XX       XX
+          XXXXXXXXXXXX  XX        XX  XXXXXXXX      XXXXXXXXXX
+          XXXXXXXXXXXX  XX        XX  XXXXXXXX      XXXXXXXXXX
+          XX        XX  XX        XX  XX            XX       XX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XX        XX  XX            XX        XX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+
+
+
+                                                         XX                                                  XXXXXXXXXX
+                                                        XXX                                                 XXXXXXXXXXXX
+                                                       XXXX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.21.02 PM 29 SEP 36....ROOM     ....HUEB    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+
