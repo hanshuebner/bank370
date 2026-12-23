@@ -64,6 +64,10 @@ for w in sorted(eve.glob('w*')):
             v, a, s, h, pf, must = int(l[:8]), int(l[8:10]), l[10:18].strip(), l[18:26].strip(), int(l[26:37]), l[37]
             if held(s or h, a, s, h if s else '', must, l[38:46].strip()): kept += 1; continue
             part[s or h].append(('1' if not s else '3' if must == 'N' else '2', v, a, h if s else '', pf))
+        if 'journal' in e:      # a day at the counters (system/kasse/week.sh): its postings come from the journal, numbered 9 and the line of the journal
+            sys.path.insert(1, str(Path(__file__).resolve().parents[1] / 'kasse')); from evening_check import journal, unsigned
+            for x in journal(eve.parent / f'day-{e[2]}'):
+                if x[25] in '+-' and x[83] == 'G': part[x[26:34]].append(('1' if x[25] == '+' else '2', 90000000 + int(x[6:13]), 1 if x[25] == '+' else 13 if x[34:42].strip() else 7, '', unsigned(x[42:53])))
         for b, (s, h, pf) in enumerate(standing[d.day], 50000001):
             if held(s, 9, s, h, 'N', ''): kept += 1; continue
             part[s].append(('3', b, 9, h, pf))

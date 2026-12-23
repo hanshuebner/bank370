@@ -55,10 +55,11 @@ def play(d, day, *files):
     def counter(i):
         t = Terminal(NAME(i + 1)); who = tellers(P[i][2][:2]); on(t, who[i % len(who)])
         for k, sign, v, check, ok in todo[i]:
-            v = int(v); t.fill(5, k, 8); t.fill(7, '', 11); t.fill(9, '', 8); t.key('enter')
+            v = int(v); t.fill(5, k, 8); t.fill(7, '', 11); t.fill(9, '', 8); ask = t.key('enter')
             if 'SALDO' not in t.line(14): bad.append((k, 'no such account', t.line(22))); continue
-            t.fill(7, german(v), 11); check != '-' and t.fill(9, check, 8); t.key('pf5' if sign == '+' else 'pf6'); m = t.line(22).strip(); count[ok, sign] += 1
-            tell(place=i + 1, what='posting' if m == 'GEBUCHT' else 'refused', s=0, n=t.n, account=k, amount=v, message=m, number=int(t.line(19)[20:27]) if m == 'GEBUCHT' else None, balance=money(t.line(14)[20:40]))
+            t.fill(7, german(v), 11); check != '-' and t.fill(9, check, 8); sec = t.key('pf5' if sign == '+' else 'pf6'); m = t.line(22).strip(); count[ok, sign] += 1
+            tell(place=i + 1, what='posting' if m == 'GEBUCHT' else 'refused', s=round(sec or 99, 3), ask=round(ask or 99, 3), n=t.n, account=k, amount=v, message=m, number=int(t.line(19)[20:27]) if m == 'GEBUCHT' else None, balance=money(t.line(14)[20:40]))
+            i == 0 and m == 'GEBUCHT' and not (d / 'bild').exists() and (d / 'bild').write_text('\n'.join(t.line(j) for j in range(1, 25)))      # one screen for the demonstration, the name is taken out there
             m.startswith(SAYS[ok]) or bad.append((k, sign, v, check, ok, m))
         t.key('pf3')
     def safe(i):

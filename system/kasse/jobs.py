@@ -56,7 +56,7 @@ def leer():
 def laden(konten):
     return f"""//LADEN    EXEC PGM=KLADE,COND=(0,NE)
 {LIB}//INDEXD   DD {pack('WORK02', 3, fb(80, 6400), 'KASSE.INDEXD')}
-//KASSDAT  DD {pack('WORK02', 58, 'DSORG=DA', 'KASSE.KASSDAT', ',,CONTIG')}
+//KASSDAT  DD {pack('WORKA0', 58, 'DSORG=DA', 'KASSE.KASSDAT', ',,CONTIG')}
 //KONTEN   DD {konten}
 """
 def kdat(only=''):
@@ -111,12 +111,21 @@ def kmorg(last, today):
 /*
 """ + laden('DSN=KASSE.KONTEN,DISP=SHR'), last + today)
 def kkont(dsn='KASSE.KONTEN'):
-    """The accounts as the counters got them this morning, printed; or another file of cards."""
+    """A small file of cards printed (blocks). Not for the accounts: they are 1,626 pages, see kprob."""
     return mvt.job('KKONT', f"""//DRUCK    EXEC PGM=IEBGENER
 //SYSPRINT DD SYSOUT=A
 //SYSIN    DD DUMMY
 //SYSUT1   DD DSN={dsn},DISP=SHR
 //SYSUT2   DD SYSOUT=A,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
+""")
+def kprob():
+    """The accounts as the counters got them this morning, to an empty tape on drive 581, for the comparison with the books."""
+    return mvt.job('KPROB', f"""//BAND     EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=KASSE.KONTEN,DISP=SHR
+//SYSUT2   DD UNIT=581,VOL=SER=KASSEP,LABEL=(1,NL),DISP=(NEW,PASS),
+//             DCB=({fb(80, 8000)})
 """)
 def kabend(day, half, n):
     """The counters are closed: the journal of DAY (YYMMDD) for evening N of the week. HALF: until when a check stopped today is stopped. The savings go as cards to the user of VM whose the punch is (evening.sh)."""

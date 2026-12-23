@@ -77,6 +77,7 @@
 | 73 | Loans in charge of the machine (3 May 1976) | February, March and April side by side without a difference, Internal Audit agrees (assumed). The ledger cards of the loans are closed; the list of all loans is printed every month and kept |
 | 74 | 48 displays under OS/360 (April 1976) | Only the device tables were made again, on copies of two system packs (`system/mvt/README.md`). Change-over before the rehearsal, after a trial evening; the old packs stay as the way back until the end of 1976 |
 | 75 | First branch at the screen (21 May 1976) | Rehearsal on 15 May on copies: one fault (a released check freed the whole stopped range), corrected, repeated without a difference; VM stopped twice at full load, counters back after 4½ minutes ([paper](../papers/1976-05-21-rehearsal.md)). Management Board and Internal Audit release Handwerkerhof for 1 June, with conditions. The day of the counters: `system/kasse/README.md` |
+| 76 | Two more branches at the screen (28 June 1976) | Handwerkerhof: four days calculated a second time without a difference, no stop in opening hours, two mistakes on the first day put right the same day ([paper](../papers/1976-06-08-first-week.md)). Management Board and Internal Audit release Marktplatz and Bahnhofstraße for 5 July, with the conditions of decision 75; the first days there are calculated a second time as well |
 
 ## Assumptions made by the chief engineer
 

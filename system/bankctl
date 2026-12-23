@@ -284,12 +284,12 @@ def tape(a):
         for _ in range(int(a[1])):
             scratch(c)
         save_catalogue(c); print(len(c), 'tapes in the library')
-    elif a[:1] == ['free'] and len(a) == 2:         # a tape that may be written on this day; five new ones are bought when there is none
-        dt.date.fromisoformat(a[1]); pick = lambda: next((k for k in sorted(c) if c[k]['contents'] == 'scratch'), None) or next((k for k in sorted(c) if (' Friday copy' in c[k]['contents'] or ' daily copy' in c[k]['contents']) and c[k]['keep_until'] < a[1] and not c[k]['hold']), None)
+    elif a[:1] == ['free'] and len(a) == 2:         # a tape that may be written on this day; five new ones are bought when there is none. It is reserved at once, for an hour: on 25 June 1976 two runs got the same tape
+        dt.date.fromisoformat(a[1]); pick = lambda: next((k for k in sorted(c) if c[k]['contents'] == 'scratch' or c[k]['contents'][:9] == 'reserved ' and float(c[k]['contents'][9:]) < time.time() - 3600), None) or next((k for k in sorted(c) if (' Friday copy' in c[k]['contents'] or ' daily copy' in c[k]['contents']) and c[k]['keep_until'] < a[1] and not c[k]['hold']), None)
         if not pick():
             for _ in range(5): scratch(c)
             save_catalogue(c)
-        v = pick(); c[v].update(contents='scratch', keep_until='', location='Machine room', hold=''); save_catalogue(c); print(v)
+        v = pick(); c[v].update(contents=f'reserved {time.time():.0f}', keep_until='', location='Machine room', hold=''); save_catalogue(c); print(v)
     elif a[:1] == ['mount'] and (len(a) == 3 or len(a) == 4 and a[3] == 'ring'):
         n, v, ring = a[1].upper(), a[2].upper(), len(a) == 4
         addr = drive(n)

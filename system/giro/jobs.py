@@ -10,7 +10,7 @@ PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
 PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.NICHTB'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SPERR', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
 # BANK05 belongs to the waiting lines alone: three generations fill it after a quarter's end. On 6 January 1976 the archive of the week stood there too, and there was no room
-PACK.update(PERMA0=('GIRO.WARTEN2',), WORKA0=('GIRO.ARCH',))
+PACK.update(PERMA0=('GIRO.WARTEN2', 'GIRO.ABSAMS'), WORKA0=('GIRO.ARCH',))
 if os.environ.get('NACHLAUF'): PACK = {**{v: l for v, l in PACK.items() if v != 'BANK05'}, 'PERMA0': ('GIRO.SAMMEL', 'GIRO.WARTEN2')}      # a second set of files needs packs of its own
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"

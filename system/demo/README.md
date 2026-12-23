@@ -135,3 +135,7 @@ New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern b
 # Returned checks, blocks and the counters' new program, 1 May 1976 (`1976-05/`)
 
 `deck.py [LOADTEST]` makes two reports for CMSUSER: what was not paid in April (`SPERREN BERICHT`, from `sim/bank/unpaid.csv`) and the result of the load program (`KASSE BERICHT`, a text of at most 79 columns). Read them in with `readcard *`. Then the counter's screen as before.
+
+# The first week at the counters, 1 July 1976 (`1976-07/`)
+
+`deck.py WORK` makes two texts for CMSUSER: the first four days at Handwerkerhof (`WOCHE BERICHT`, from the work files of `system/kasse/week.sh`) and one screen of the counters' program with an unknown customer (`KASSE BILD`). Read them in with `readcard *`. Then the counter's screen as before: account `10019200` with the settlement of the second quarter.

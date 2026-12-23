@@ -79,7 +79,7 @@ for n, d in enumerate(days, 1):
     for k, v in per[d].items(): stand[k] = stand.get(k, 0) + v
     if str(d) in movements.LIVE: (w / 'soll').write_text(''.join(f'{num[k]}{signed(stand[k], 13)}\n' for k in sorted(stand, key=num.get)))
     was = total; total += net[d]
-    plan.append(f"evening {i} {d} {before} orders {len(orders[d])} standing {len(own[d])} {dm(sum(o[3] for o in own[d]))} unpaid {len(unpaid[d])} {dm(sum(unpaid[d]))} old {dm(was)} new {dm(total)} cards {len(cards[d])} refused 0 accounts {count} day-of-month {n} {'J' if d == days[-1] else 'N'}" + (' blocked {S} receiver {E} stopped {V} fees {fee} returned {return} late {late}'.format(**{k: movements.settle_blocks.counts[d][k] for k in ('S', 'E', 'V', 'fee', 'return', 'late')}) if rules else '')); before = d
+    plan.append(f"evening {i} {d} {before} orders {len(orders[d])} standing {len(own[d])} {dm(sum(o[3] for o in own[d]))} unpaid {len(unpaid[d])} {dm(sum(unpaid[d]))} old {dm(was)} new {dm(total)} cards {len(cards[d])} refused 0 accounts {count} day-of-month {n} {'J' if d == days[-1] else 'N'}" + (' blocked {S} receiver {E} stopped {V} fees {fee} returned {return} late {late}'.format(**{k: movements.settle_blocks.counts[d][k] for k in ('S', 'E', 'V', 'fee', 'return', 'late')}) if rules else '') + (' journal' if str(d) in movements.LIVE else '')); before = d
 if m % 3 == 0 and not test: weeks[-1][1].append(f"closing {days[-1]} credit {dm(sum(int(x['interest_paid_pf']) for x in fees.values()))} debit {dm(sum(int(x['interest_charged_pf']) for x in fees.values()))} fees {dm(sum(int(x['fees_pf']) for x in fees.values()))} new {dm(sum(int(x['new_balance_pf']) for x in fees.values()))}")
 assert total == sum(end.values())
 want = dict(end) if test else {k: closing[k] for k in end}

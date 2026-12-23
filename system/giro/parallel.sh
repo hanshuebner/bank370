@@ -28,6 +28,8 @@ while [ -d "$D/w$W" ]; do w=$D/w$W; files=$(python3 -c "import sys; sys.path.ins
     [ "$W" = "$DRUCK" ] && J="$J qdruck"; [ -f $w/soll ] && J="$J qpruf"; python3 system/giro/jobs.py qkat > $S/qkat.jcl; J="$J qkat"      # the packs after the week
     submit $J; first=$(python3 system/giro/week_check.py $w first); grep -q "IEF280E K 580,GIROEI,WLAD" $w/console && loaded=1
     [ "$first" = 0 ] && break
+    # the same abend after the same step a second time: a restart does not help (quarterly closing of 30 June 1976, no room on WORK02)
+    grep -a 'STEP: \|IEA700I\|ABEND S' $w/console | grep -a -B1 'IEA700I\|ABEND S' | grep -a 'STEP: ' | sed 's/.*STEP: *\([A-Z0-9]* *[A-Z0-9]*\).*/\1/' | sort | uniq -d | grep . && { echo 'stopped twice after this step: look for the cause'; exit 1; }
     [ $try = 3 ] || again $first; done
   python3 system/giro/week_check.py $w || exit 1
   python3 system/giro/room.py $w/list1 | grep FULL && { echo 'no room for the next evening'; exit 1; }
