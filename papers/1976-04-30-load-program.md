@@ -28,7 +28,8 @@ All on a copy: 98,511 accounts, 424,439,678.83 DM. Staff numbers and customers' 
 - **A terminal that is switched off stopped all others.** OS/360 asks the operator at the opening and waits. The start now answers by itself, and the terminal can join later.
 - **The program did not end** when many terminals were connected. Cured.
 - **OS/360 knew only 16 terminals.** A copy of the system now knows 48. The evenings still use the old one; the change comes before the rehearsal, after a trial evening.
-- A break in the line does not always sign the teller off. Whoever switches the terminal on again within five minutes finds the old sign-on. That is why nobody leaves the counter without PF3. *(Rule for the training.)*
+- **A break in the line did not always sign the teller off.** Whoever switched the terminal on again within five minutes found the old sign-on.
+  *Added on 3 May: cured in the program, on the director's word.* A terminal that was off or lost its picture asks for a new sign-on, whatever key is pressed first; the clear key signs off too. Tried 39 times on idle terminals (every key, three forms, also with an account number typed first) and 50 times in the middle of a posting: a new sign-on every time, 8,915 postings, no difference (`system/kasse/quiet.py`, `load.py`). While the terminal keeps its picture, the five minutes still apply, so PF3 before leaving the counter stays a rule.
 
 ## What is missing before 1 June
 

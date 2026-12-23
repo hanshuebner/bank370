@@ -167,8 +167,8 @@ def work(d, i, seconds, pace, seed, rows, stops, tell, first):
         if BREAK and i % 3 == 0 and r.random() < BREAK:          # the line breaks at the moment of the posting; after a new sign-on the screen shows the last posting of this place
             n = r.randrange(1000, 60000); t.fill(7, german(n), 11); t.fill(9, '', 8); sent = time.time(); t.press('pf5'); t.sock.close(); tell(i, what='cut', account=no, amount=n, sent=sent); time.sleep(r.choice((.1, 1, 4)))
             t = Terminal(NAME(i)); t.wait(2); end2 = time.monotonic() + 40
-            while 'EBERSBRUECKER' not in t.line(1) and time.monotonic() < end2: t.key('clear', 3)
-            t.key('clear', 3); 'ANMELDUNG' in t.line(1) or tell(i, what='still signed on')
+            while 'EBERSBRUECKER' not in t.line(1) and time.monotonic() < end2: t.key(r.choice(('clear', 'enter', 'pf5', 'pf6', 'pf9')), 3)          # whatever key comes first on the empty screen
+            'ANMELDUNG' in t.line(1) or tell(i, what='WRONG', screen='STILL SIGNED ON'.ljust(1920))          # nobody may go on under the sign-on of the one before
             if 'EBERSBRUECKER' not in t.line(1): tell(i, what='no form'); return
             if not signon(t, me): tell(i, what='no sign-on', screen=t.text()); return
             tell(i, what='on again', last=t.line(19), account=no, amount=n); continue
