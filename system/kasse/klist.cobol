@@ -1,0 +1,80 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. KLIST.
+       REMARKS. NACH KASSENSCHLUSS: DAS JOURNAL DES TAGES, JEDES KONTO,
+                DAS SICH BEWEGT HAT, UND DIE SUMME ALLER KONTEN.
+                GRUNDLAGE FUER DEN ABGLEICH DES LASTPROGRAMMS.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT KASSDAT ASSIGN TO DA-R-KASSDAT
+               ACCESS IS SEQUENTIAL.
+           SELECT JOURNAL ASSIGN TO DA-R-JOURNAL
+               ACCESS IS SEQUENTIAL.
+           SELECT LISTE   ASSIGN TO UT-S-LISTE.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  KASSDAT LABEL RECORDS ARE STANDARD
+           RECORDING MODE IS F  DATA RECORD IS BLOCK-SATZ.
+           COPY KASSDAT.
+       FD  JOURNAL LABEL RECORDS ARE STANDARD
+           RECORDING MODE IS F  DATA RECORD IS J-SATZ.
+           COPY JOURNAL.
+       FD  LISTE   LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS LZEILE.
+       01  LZEILE.
+           02  FILLER          PICTURE X.
+           02  L-MARKE         PICTURE X(4).
+           02  L-TEXT          PICTURE X(116).
+       WORKING-STORAGE SECTION.
+       77  I                   PICTURE S9(4) COMPUTATIONAL.
+       77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-J                 PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  SUMME               PICTURE S9(13)V99 COMPUTATIONAL-3
+                               VALUE 0.
+       77  A-SUMME             PICTURE Z(12)9.99-.
+       77  A-N                 PICTURE Z(7)9.
+       77  A-J                 PICTURE Z(7)9.
+       77  TAG                 PICTURE X(6) VALUE SPACES.
+       01  KONTOZEILE.
+           02  Q-NUMMER        PICTURE X(8).
+           02  Q-SPERRE        PICTURE X.
+           02  Q-SALDO         PICTURE S9(11)V99.
+           02  Q-JOURNAL       PICTURE 9(8).
+           02  FILLER          PICTURE X(60) VALUE SPACES.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT KASSDAT JOURNAL OUTPUT LISTE.
+       J-LESEN.
+           READ JOURNAL AT END GO TO K-LESEN.
+           IF J-TAG = SPACES GO TO K-LESEN.
+           IF N-J = 0 MOVE J-TAG TO TAG.
+           IF J-TAG NOT = TAG GO TO K-LESEN.
+           ADD 1 TO N-J.
+           MOVE SPACES TO LZEILE.
+           MOVE 'JRN*' TO L-MARKE. MOVE J-SATZ TO L-TEXT.
+           WRITE LZEILE.
+           GO TO J-LESEN.
+       K-LESEN.
+           READ KASSDAT AT END GO TO SCHLUSS.
+           PERFORM EIN-KONTO VARYING I FROM 1 BY 1 UNTIL I GREATER 20.
+           GO TO K-LESEN.
+       EIN-KONTO.
+           IF B-NUMMER (I) NOT = HIGH-VALUES
+               ADD 1 TO N  ADD B-SALDO (I) TO SUMME
+               IF B-JOURNAL (I) GREATER 0
+                   MOVE B-NUMMER (I) TO Q-NUMMER
+                   MOVE B-SPERRE (I) TO Q-SPERRE
+                   MOVE B-SALDO (I) TO Q-SALDO
+                   MOVE B-JOURNAL (I) TO Q-JOURNAL
+                   MOVE SPACES TO LZEILE
+                   MOVE 'KTO*' TO L-MARKE
+                   MOVE KONTOZEILE TO L-TEXT
+                   WRITE LZEILE.
+       SCHLUSS.
+           MOVE N TO A-N. MOVE N-J TO A-J. MOVE SUMME TO A-SUMME.
+           CLOSE KASSDAT JOURNAL LISTE.
+           DISPLAY 'KONTEN ' A-N ' SUMME ' A-SUMME ' JOURNAL ' A-J.
+           STOP RUN.

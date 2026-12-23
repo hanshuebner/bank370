@@ -1,0 +1,721 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. KASSE.
+       REMARKS. DIE KASSEN AM BILDSCHIRM UNTER OS/360. EIN PROGRAMM FUER
+                ALLE PLAETZE, EINER NACH DEM ANDEREN: SO KOENNEN ZWEI
+                NIE ZUGLEICH AN EINEM KONTO ARBEITEN.
+                JEDE BUCHUNG STEHT IM JOURNAL, BEVOR DAS KONTO
+                GEAENDERT WIRD. IM KONTO STEHT DIE NUMMER DER LETZTEN
+                BUCHUNG. NACH EINEM ABSTURZ HOLT DER NAECHSTE START
+                NACH, WAS IM JOURNAL STEHT UND IM KONTO FEHLT.
+                EINE AUSKUNFT BRAUCHT 2 PLATTENZUGRIFFE, EINE
+                BUCHUNG 3.
+                DEN BILDSCHIRM KENNT NUR TERMON.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT KARTEN  ASSIGN TO UT-S-KARTEN.
+           SELECT INDEXD  ASSIGN TO UT-S-INDEXD.
+           SELECT KASSDAT ASSIGN TO DA-R-KASSDAT
+               ACCESS IS RANDOM NOMINAL KEY IS BLOCKNR.
+           SELECT JOURNAL ASSIGN TO DA-R-JOURNAL
+               ACCESS IS RANDOM NOMINAL KEY IS JOURNR.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  KARTEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS KARTE.
+       01  KARTE.
+           02  C-ART           PICTURE X.
+           02  C-PERS          PICTURE X(4).
+           02  C-KODE          PICTURE X(6).
+           02  C-GRUPPE        PICTURE X.
+           02  FILLER          PICTURE X(68).
+       01  KARTE-S.
+           02  FILLER          PICTURE X.
+           02  C-KONTO         PICTURE X(8).
+           02  C-VON           PICTURE X(8).
+           02  C-BIS           PICTURE X(8).
+           02  FILLER          PICTURE X(55).
+       01  KARTE-T.
+           02  FILLER          PICTURE X.
+           02  C-TAG           PICTURE X(6).
+           02  C-PLAETZE       PICTURE 99.
+           02  FILLER          PICTURE X(71).
+       FD  INDEXD  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS IDX-EIN.
+       01  IDX-EIN.
+           02  X-NUMMER        PICTURE X(8).
+           02  FILLER          PICTURE X(72).
+       FD  KASSDAT LABEL RECORDS ARE STANDARD
+           RECORDING MODE IS F  DATA RECORD IS BLOCK-SATZ.
+           COPY KASSDAT.
+       FD  JOURNAL LABEL RECORDS ARE STANDARD
+           RECORDING MODE IS F  DATA RECORD IS J-SATZ.
+           COPY JOURNAL.
+       WORKING-STORAGE SECTION.
+       77  BLOCKNR             PICTURE S9(8) COMPUTATIONAL.
+       77  JOURNR              PICTURE S9(8) COMPUTATIONAL.
+       77  LETZTE-NR           PICTURE S9(8) COMPUTATIONAL VALUE 0.
+       77  N-BLOCK             PICTURE S9(4) COMPUTATIONAL VALUE 0.
+       77  N-PERS              PICTURE S9(4) COMPUTATIONAL VALUE 0.
+       77  N-STOP              PICTURE S9(4) COMPUTATIONAL VALUE 0.
+       77  UNTEN               PICTURE S9(4) COMPUTATIONAL.
+       77  OBEN                PICTURE S9(4) COMPUTATIONAL.
+       77  MITTE               PICTURE S9(4) COMPUTATIONAL.
+       77  I                   PICTURE S9(4) COMPUTATIONAL.
+       77  K                   PICTURE S9(4) COMPUTATIONAL.
+       77  P                   PICTURE S9(4) COMPUTATIONAL.
+       77  Q                   PICTURE S9(4) COMPUTATIONAL.
+       77  R                   PICTURE S9(4) COMPUTATIONAL.
+       77  N-PLATZ             PICTURE S9(4) COMPUTATIONAL.
+       77  MARKE               PICTURE S9(4) COMPUTATIONAL VALUE 0.
+       77  FUNKTION            PICTURE X(4).
+       77  TASTE               PICTURE X.
+       77  HEUTE               PICTURE X(6).
+       77  SUCHNR              PICTURE X(8).
+       77  GEFUNDEN            PICTURE X.
+       77  BETRAG              PICTURE S9(9)V99 COMPUTATIONAL-3.
+       77  BETRAG-GUT          PICTURE X.
+       77  STELLEN             PICTURE S9(3) COMPUTATIONAL-3.
+       77  NACHKOMMA           PICTURE S9(3) COMPUTATIONAL-3.
+       77  VERFUEGBAR          PICTURE S9(11)V99 COMPUTATIONAL-3.
+       77  NEUER-SALDO         PICTURE S9(11)V99 COMPUTATIONAL-3.
+       77  JETZT               PICTURE S9(7) COMPUTATIONAL-3.
+       77  VERGANGEN           PICTURE S9(7) COMPUTATIONAL-3.
+       77  PAUSE               PICTURE S9(5) COMPUTATIONAL-3 VALUE 300.
+       77  N-AUSKUNFT          PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-BUCHUNG           PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-ABGELEHNT         PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-SPERREN           PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-ZUGRIFF           PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  Z-AUSKUNFT          PICTURE S9(9) COMPUTATIONAL-3 VALUE 0.
+       77  Z-BUCHUNG           PICTURE S9(9) COMPUTATIONAL-3 VALUE 0.
+       77  Z-VORHER            PICTURE S9(9) COMPUTATIONAL-3 VALUE 0.
+       77  N-NACHGEHOLT        PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  G-ZEICHEN           PICTURE S9(9) COMPUTATIONAL-3 VALUE 0.
+       77  N-ZEICHEN           PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  M-ZEICHEN           PICTURE S9(5) COMPUTATIONAL-3 VALUE 0.
+       77  SCHLUSS-GEWUENSCHT  PICTURE X VALUE 'N'.
+       77  A-N                 PICTURE Z(7)9.
+       77  A-M                 PICTURE Z(7)9.
+       77  FEHLER-NR           PICTURE Z(7)9.
+       77  ZW-NUMMER           PICTURE X(8).
+       77  E-SALDO             PICTURE ZZ.ZZZ.ZZZ.ZZ9,99-.
+      *    DIE EINGABETASTE SCHICKT EIN HOCHKOMMA (X'7D' = 125)
+       01  ENTER-ZAHL          PICTURE S9(4) COMPUTATIONAL VALUE +125.
+       01  ENTER-TEIL REDEFINES ENTER-ZAHL.
+           02  FILLER          PICTURE X.
+           02  ENTER-TASTE     PICTURE X.
+       01  UHRZEIT.
+           02  U-STD           PICTURE 99.
+           02  U-MIN           PICTURE 99.
+           02  U-SEK           PICTURE 99.
+       01  UHRZAHL REDEFINES UHRZEIT PICTURE 9(6).
+       01  VERZEICHNIS.
+           02  VZ              PICTURE X(8) OCCURS 3900 TIMES.
+       01  VERZEICHNIS-2.
+           02  VZ2             PICTURE X(8) OCCURS 3900 TIMES.
+       01  PERSONAL.
+           02  PERSON OCCURS 400 TIMES.
+               03  M-PERS      PICTURE X(4).
+               03  M-KODE      PICTURE X(6).
+               03  M-GRUPPE    PICTURE X.
+       01  STOPLISTE.
+           02  STOPPUNG OCCURS 600 TIMES.
+               03  S-KONTO     PICTURE X(8).
+               03  S-VON       PICTURE X(8).
+               03  S-BIS       PICTURE X(8).
+       01  PLAETZE.
+           02  PLATZ OCCURS 50 TIMES.
+      *        A = ANMELDUNG, K = KASSE, S = SPERREN
+               03  P-FORM      PICTURE X.
+               03  P-PERS      PICTURE X(4).
+               03  P-GRUPPE    PICTURE X.
+               03  P-FEHLER    PICTURE S9(3) COMPUTATIONAL-3.
+               03  P-ZEIT      PICTURE S9(7) COMPUTATIONAL-3.
+               03  P-KONTO     PICTURE X(8).
+               03  P-L-NR      PICTURE S9(8) COMPUTATIONAL.
+               03  P-L-ART     PICTURE X.
+               03  P-L-KONTO   PICTURE X(8).
+               03  P-L-BETRAG  PICTURE S9(9)V99 COMPUTATIONAL-3.
+               03  P-L-ZEIT    PICTURE 9(6).
+               03  P-KASSE     PICTURE S9(9)V99 COMPUTATIONAL-3.
+       01  BETRAG-FELD.
+           02  BZ              PICTURE X OCCURS 11 TIMES.
+       01  ZIFFER-X            PICTURE X.
+       01  ZIFFER-9 REDEFINES ZIFFER-X PICTURE 9.
+       01  BILD.
+           02  ZEILE           PICTURE X(80) OCCURS 24 TIMES.
+       01  BILD-FELDER REDEFINES BILD.
+           02  F-KOPF.
+               03  FILLER      PICTURE X(40).
+               03  F-TITEL     PICTURE X(18).
+               03  FILLER      PICTURE X(6).
+               03  F-PLATZ     PICTURE 99.
+               03  FILLER      PICTURE X(8).
+               03  F-PERS      PICTURE X(4).
+               03  FILLER      PICTURE X(2).
+           02  FILLER          PICTURE X(240).
+      *    ZEILE 5, 7, 9, 11, 13: EINGABEN AB SPALTE 21
+           02  F-EINGABE OCCURS 5 TIMES.
+               03  F-ATTR0     PICTURE X.
+               03  F-WORT      PICTURE X(18).
+               03  F-ATTR1     PICTURE X.
+               03  F-FELD      PICTURE X(11).
+               03  F-ATTR2     PICTURE X.
+               03  FILLER      PICTURE X(128).
+           02  FILLER          PICTURE X(800).
+       01  EINGABEN.
+           02  E-FELD          PICTURE X(11) OCCURS 5 TIMES.
+       01  EIN-1 REDEFINES EINGABEN.
+           02  E1-KONTO        PICTURE X(8).
+           02  FILLER          PICTURE X(3).
+           02  E1-BETRAG       PICTURE X(11).
+           02  E1-BELEG        PICTURE X(8).
+           02  FILLER          PICTURE X(25).
+       01  EIN-2 REDEFINES EINGABEN.
+           02  E2-PERS         PICTURE X(4).
+           02  FILLER          PICTURE X(7).
+           02  E2-KODE         PICTURE X(6).
+           02  FILLER          PICTURE X(38).
+       01  EIN-3 REDEFINES EINGABEN.
+           02  FILLER          PICTURE X(11).
+           02  E3-ART          PICTURE X.
+           02  FILLER          PICTURE X(10).
+           02  FILLER          PICTURE X(11).
+           02  E3-PERS         PICTURE X(4).
+           02  FILLER          PICTURE X(7).
+           02  E3-KODE         PICTURE X(6).
+           02  FILLER          PICTURE X(5).
+       01  Z-BETRAG.
+           02  ZB-ATTR         PICTURE X VALUE '_'.
+           02  ZB-WORT         PICTURE X(18).
+           02  FILLER          PICTURE X VALUE '|'.
+           02  ZB-WERT         PICTURE ZZ.ZZZ.ZZZ.ZZ9,99-.
+           02  FILLER          PICTURE X VALUE '_'.
+           02  ZB-REST         PICTURE X(41) VALUE SPACES.
+       01  Z-TEXT.
+           02  FILLER          PICTURE X VALUE '_'.
+           02  ZT-WORT         PICTURE X(18).
+           02  FILLER          PICTURE X VALUE '|'.
+           02  ZT-TEXT         PICTURE X(59).
+           02  FILLER          PICTURE X VALUE '_'.
+       01  Z-LETZTE.
+           02  FILLER          PICTURE X VALUE '_'.
+           02  FILLER          PICTURE X(18) VALUE 'LETZTE BUCHUNG'.
+           02  FILLER          PICTURE X VALUE '|'.
+           02  ZL-NR           PICTURE Z(6)9.
+           02  FILLER          PICTURE XX VALUE SPACES.
+           02  ZL-ART          PICTURE X(11).
+           02  ZL-BETRAG       PICTURE ZZZ.ZZZ.ZZ9,99.
+           02  FILLER          PICTURE X(7) VALUE ' KONTO '.
+           02  ZL-KONTO        PICTURE X(8).
+           02  FILLER          PICTURE XX VALUE SPACES.
+           02  ZL-STD          PICTURE 99.
+           02  FILLER          PICTURE X VALUE '.'.
+           02  ZL-MIN          PICTURE 99.
+           02  FILLER          PICTURE X(3) VALUE SPACES.
+           02  FILLER          PICTURE X VALUE '_'.
+       01  L-ZEIT              PICTURE 9(6).
+       01  L-ZEIT-T REDEFINES L-ZEIT.
+           02  LZ-STD          PICTURE 99.
+           02  LZ-MIN          PICTURE 99.
+           02  LZ-SEK          PICTURE 99.
+       01  Z-MELDUNG.
+           02  FILLER          PICTURE X VALUE '|'.
+           02  MELDUNG         PICTURE X(78) VALUE SPACES.
+           02  FILLER          PICTURE X VALUE '_'.
+       01  TASTENZEILE.
+           02  FILLER          PICTURE X(36) VALUE
+               '_ENTER=AUSKUNFT  PF5=EINZAHLUNG  '.
+           02  FILLER          PICTURE X(44) VALUE
+               'PF6=AUSZAHLUNG  PF9=SPERREN  PF3=ENDE'.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT KARTEN INDEXD  I-O KASSDAT JOURNAL.
+           MOVE LOW-VALUES TO STOPLISTE.
+       KARTEN-LESEN.
+           READ KARTEN AT END GO TO INDEX-LESEN.
+           IF C-ART = 'T' MOVE C-TAG TO HEUTE
+               MOVE C-PLAETZE TO N-PLATZ.
+           IF C-ART = 'P' ADD 1 TO N-PERS
+               MOVE C-PERS TO M-PERS (N-PERS)
+               MOVE C-KODE TO M-KODE (N-PERS)
+               MOVE C-GRUPPE TO M-GRUPPE (N-PERS).
+           IF C-ART = 'S' ADD 1 TO N-STOP
+               MOVE C-KONTO TO S-KONTO (N-STOP)
+               MOVE C-VON TO S-VON (N-STOP)
+               MOVE C-BIS TO S-BIS (N-STOP).
+           GO TO KARTEN-LESEN.
+       INDEX-LESEN.
+           READ INDEXD AT END GO TO INDEX-FERTIG.
+           ADD 1 TO N-BLOCK.
+           IF N-BLOCK GREATER 7800
+               DISPLAY 'VERZEICHNIS ZU KLEIN' STOP RUN.
+           IF N-BLOCK GREATER 3900 COMPUTE I = N-BLOCK - 3900
+               MOVE X-NUMMER TO VZ2 (I)
+           ELSE MOVE X-NUMMER TO VZ (N-BLOCK).
+           GO TO INDEX-LESEN.
+       INDEX-FERTIG.
+           PERFORM PLATZ-LEER VARYING P FROM 1 BY 1 UNTIL P GREATER 50.
+           GO TO WIEDERANLAUF.
+       PLATZ-LEER.
+           MOVE 'A' TO P-FORM (P).
+           MOVE SPACES TO P-PERS (P) P-KONTO (P) P-L-KONTO (P)
+               P-L-ART (P) P-GRUPPE (P).
+           MOVE ZERO TO P-FEHLER (P) P-ZEIT (P) P-L-NR (P)
+               P-L-BETRAG (P) P-L-ZEIT (P) P-KASSE (P).
+      *    WAS STEHT HEUTE SCHON IM JOURNAL, UND STEHT ES IM KONTO
+       WIEDERANLAUF.
+           ADD 1 LETZTE-NR GIVING JOURNR.
+           READ JOURNAL INVALID KEY GO TO ANLAUF-ENDE.
+           IF J-TAG NOT = HEUTE GO TO ANLAUF-ENDE.
+           MOVE JOURNR TO LETZTE-NR.
+           IF J-ART = 'C' ADD 1 TO N-STOP
+               MOVE J-KONTO TO S-KONTO (N-STOP)
+               MOVE J-BELEG TO S-VON (N-STOP) S-BIS (N-STOP).
+           IF J-ART = 'A' OR J-ART = 'C' OR J-ART = 'M' OR J-ART = 'X'
+               GO TO WIEDERANLAUF.
+           MOVE J-PLATZ TO P.
+           IF J-ART = '+' OR J-ART = '-' PERFORM MERKEN.
+           MOVE J-KONTO TO SUCHNR.
+           PERFORM SUCHEN THRU SUCHEN-ENDE.
+           IF GEFUNDEN = 'N' DISPLAY 'KONTO AUS DEM JOURNAL FEHLT '
+               SUCHNR GO TO WIEDERANLAUF.
+           IF B-JOURNAL (K) NOT LESS LETZTE-NR GO TO WIEDERANLAUF.
+           PERFORM INS-KONTO.
+           ADD 1 TO N-NACHGEHOLT.
+           GO TO WIEDERANLAUF.
+       MERKEN.
+           MOVE J-NR TO P-L-NR (P).
+           MOVE J-ART TO P-L-ART (P).
+           MOVE J-KONTO TO P-L-KONTO (P).
+           MOVE J-BETRAG TO P-L-BETRAG (P).
+           MOVE J-ZEIT TO P-L-ZEIT (P).
+           IF J-ART = '+' ADD J-BETRAG TO P-KASSE (P)
+           ELSE SUBTRACT J-BETRAG FROM P-KASSE (P).
+      *    DAS KONTO BEKOMMT DEN STAND AUS DEM JOURNAL
+       INS-KONTO.
+           IF J-ART = '+' OR J-ART = '-'
+               MOVE J-NACH TO B-SALDO (K).
+           IF J-ART = '-' AND B-SPARTE (K) = 'S'
+               ADD J-BETRAG TO B-ABHEB (K).
+           IF J-ART = 'V' MOVE 'V' TO B-SPERRE (K).
+           IF J-ART = 'F' MOVE SPACE TO B-SPERRE (K).
+           MOVE J-NR TO B-JOURNAL (K).
+           REWRITE BLOCK-SATZ INVALID KEY GO TO UNMOEGLICH.
+           ADD 1 TO N-ZUGRIFF.
+       ANLAUF-ENDE.
+           MOVE LETZTE-NR TO A-N.
+           MOVE N-NACHGEHOLT TO A-M.
+           DISPLAY 'KASSE ' HEUTE ', IM JOURNAL ' A-N
+               ', NACHGEHOLT ' A-M.
+           MOVE 0 TO N-ZUGRIFF.
+           MOVE 'AUF' TO FUNKTION.
+           CALL 'TERMON' USING FUNKTION N-PLATZ TASTE MARKE BILD.
+           MOVE N-PLATZ TO A-N.
+           DISPLAY 'BILDSCHIRME ' A-N UPON CONSOLE.
+           PERFORM ANMELDEBILD VARYING P FROM 1 BY 1
+               UNTIL P GREATER N-PLATZ.
+           GO TO WARTEN.
+       ANMELDEBILD.
+           MOVE 'A' TO P-FORM (P).
+           MOVE SPACES TO P-PERS (P) P-KONTO (P).
+           PERFORM LEERES-BILD.
+           MOVE 'ANMELDUNG' TO F-TITEL.
+           MOVE 'PERSONALNUMMER' TO F-WORT (1).
+           MOVE '>' TO F-ATTR1 (1).
+           MOVE '    _' TO F-FELD (1).
+           MOVE '_' TO F-ATTR0 (2).
+           MOVE 'GEHEIMNUMMER' TO F-WORT (2).
+           MOVE '"' TO F-ATTR1 (2).
+           MOVE '      _' TO F-FELD (2).
+           MOVE Z-MELDUNG TO ZEILE (22).
+           MOVE '_ENTER = ANMELDEN' TO ZEILE (24).
+           PERFORM GANZ-NEU.
+       LEERES-BILD.
+           MOVE SPACES TO BILD.
+           MOVE '|EBERSBRUECKER BANK AG' TO ZEILE (1).
+           MOVE P TO F-PLATZ.
+           MOVE P-PERS (P) TO F-PERS.
+           MOVE '_' TO F-ATTR0 (1).
+       GANZ-NEU.
+           MOVE 'NEU' TO FUNKTION.
+           MOVE 0 TO MARKE.
+           CALL 'TERMON' USING FUNKTION P TASTE MARKE BILD.
+           PERFORM GEZAEHLT.
+       GEZAEHLT.
+           MOVE 'ZAHL' TO FUNKTION.
+           CALL 'TERMON' USING FUNKTION P TASTE MARKE BILD.
+      *    DIE GROSSE SCHLEIFE
+       WARTEN.
+           MOVE 'WART' TO FUNKTION.
+           CALL 'TERMON' USING FUNKTION P TASTE MARKE BILD.
+           MOVE TIME-OF-DAY TO UHRZAHL.
+           COMPUTE JETZT = U-STD * 3600 + U-MIN * 60 + U-SEK.
+           IF P = 0 GO TO PAUSEN.
+           MOVE JETZT TO P-ZEIT (P).
+           PERFORM EINGABE-HOLEN VARYING I FROM 1 BY 1
+               UNTIL I GREATER 5.
+           MOVE SPACES TO MELDUNG.
+           MOVE 0 TO MARKE.
+      *    LOESCHTASTE: DAS BILD NOCH EINMAL
+           IF TASTE = '_' OR TASTE = '%' GO TO NEU-ZEIGEN.
+           IF P-FORM (P) = 'A' GO TO ANMELDUNG.
+           IF TASTE = '3' OR TASTE = '@' GO TO ABMELDEN.
+           IF P-FORM (P) = 'S' GO TO SPERRFORMULAR.
+           GO TO KASSENFORMULAR.
+       EINGABE-HOLEN.
+           MOVE F-FELD (I) TO E-FELD (I).
+       NEU-ZEIGEN.
+           IF P-FORM (P) = 'A' PERFORM ANMELDEBILD
+           ELSE PERFORM KASSENBILD.
+           GO TO WARTEN.
+       PAUSEN.
+           IF SCHLUSS-GEWUENSCHT = 'J' GO TO SCHLUSS.
+           PERFORM PAUSE-PRUEFEN VARYING P FROM 1 BY 1
+               UNTIL P GREATER N-PLATZ.
+           GO TO WARTEN.
+       PAUSE-PRUEFEN.
+           COMPUTE VERGANGEN = JETZT - P-ZEIT (P).
+           IF P-FORM (P) NOT = 'A' AND VERGANGEN GREATER PAUSE
+               MOVE 'ABGEMELDET NACH 5 MINUTEN PAUSE' TO MELDUNG
+               MOVE 'X' TO J-ART PERFORM VERMERK
+               PERFORM ANMELDEBILD.
+      * ---- ANMELDUNG ----
+       ANMELDUNG.
+           PERFORM NICHTS VARYING Q FROM 1 BY 1 UNTIL Q GREATER N-PERS
+               OR (M-PERS (Q) = E2-PERS AND M-KODE (Q) = E2-KODE).
+           IF Q GREATER N-PERS
+               MOVE 'NUMMER ODER GEHEIMNUMMER FALSCH' TO MELDUNG
+               MOVE E2-PERS TO P-PERS (P)
+               MOVE 'X' TO J-ART PERFORM VERMERK
+               PERFORM ANMELDEBILD GO TO WARTEN.
+           MOVE E2-PERS TO P-PERS (P).
+           MOVE M-GRUPPE (Q) TO P-GRUPPE (P).
+           MOVE 'M' TO J-ART. PERFORM VERMERK.
+           PERFORM KASSENBILD.
+           GO TO WARTEN.
+       NICHTS.
+           EXIT.
+       ABMELDEN.
+           MOVE 'X' TO J-ART. PERFORM VERMERK.
+           IF P-GRUPPE (P) = 'E' AND E1-KONTO = 'SCHLUSS'
+               MOVE 'J' TO SCHLUSS-GEWUENSCHT.
+           MOVE 'ABGEMELDET' TO MELDUNG.
+           PERFORM ANMELDEBILD.
+           GO TO WARTEN.
+      *    ANMELDUNG, ABMELDUNG, AUSKUNFT: EINE ZEILE IM JOURNAL
+       VERMERK.
+           PERFORM JOURNAL-LEER.
+           PERFORM JOURNAL-SCHREIBEN.
+       JOURNAL-LEER.
+           MOVE J-ART TO GEFUNDEN.
+           MOVE SPACES TO J-SATZ.
+           MOVE GEFUNDEN TO J-ART.
+           MOVE ZERO TO J-BETRAG J-VOR J-NACH J-STELLE.
+       JOURNAL-SCHREIBEN.
+           ADD 1 LETZTE-NR GIVING JOURNR.
+           MOVE HEUTE TO J-TAG.
+           MOVE JOURNR TO J-NR.
+           MOVE UHRZAHL TO J-ZEIT.
+           MOVE P TO J-PLATZ.
+           MOVE P-PERS (P) TO J-PERSON.
+           REWRITE J-SATZ INVALID KEY GO TO UNMOEGLICH.
+           MOVE JOURNR TO LETZTE-NR.
+           ADD 1 TO N-ZUGRIFF.
+      * ---- KASSE ----
+       KASSENBILD.
+           MOVE 'K' TO P-FORM (P).
+           MOVE SPACES TO P-KONTO (P).
+           PERFORM LEERES-BILD.
+           MOVE 'KASSE' TO F-TITEL.
+           MOVE '_' TO F-ATTR0 (2) F-ATTR0 (3).
+           MOVE '<' TO F-ATTR1 (1) F-ATTR1 (2) F-ATTR1 (3).
+           MOVE 'KONTONUMMER' TO F-WORT (1).
+           MOVE 'BETRAG' TO F-WORT (2).
+           MOVE 'SCHECK/BELEG' TO F-WORT (3).
+           MOVE '        _' TO F-FELD (1) F-FELD (3).
+           MOVE '_' TO F-ATTR2 (2).
+           PERFORM LETZTE-ZEIGEN.
+           MOVE Z-MELDUNG TO ZEILE (22).
+           MOVE TASTENZEILE TO ZEILE (24).
+           PERFORM GANZ-NEU.
+       LETZTE-ZEIGEN.
+           IF P-L-NR (P) = 0 MOVE SPACES TO ZEILE (19)
+           ELSE MOVE P-L-NR (P) TO ZL-NR
+               MOVE P-L-BETRAG (P) TO ZL-BETRAG
+               MOVE P-L-KONTO (P) TO ZL-KONTO
+               MOVE P-L-ZEIT (P) TO L-ZEIT
+               MOVE LZ-STD TO ZL-STD MOVE LZ-MIN TO ZL-MIN
+               PERFORM ART-WORT
+               MOVE Z-LETZTE TO ZEILE (19).
+       ART-WORT.
+           IF P-L-ART (P) = '+' MOVE 'EINZAHLUNG' TO ZL-ART
+           ELSE MOVE 'AUSZAHLUNG' TO ZL-ART.
+       KASSENFORMULAR.
+           MOVE N-ZUGRIFF TO Z-VORHER.
+           IF TASTE = '9' PERFORM SPERRBILD GO TO WARTEN.
+           IF E1-KONTO = SPACES
+               MOVE 'KONTONUMMER FEHLT' TO MELDUNG GO TO ANTWORT.
+           MOVE E1-KONTO TO SUCHNR.
+           PERFORM SUCHEN THRU SUCHEN-ENDE.
+           IF GEFUNDEN = 'N' PERFORM KONTO-WEG
+               MOVE 'DIESES KONTO GIBT ES NICHT' TO MELDUNG
+               GO TO ANTWORT.
+           IF TASTE = '5' OR TASTE = '6' GO TO BUCHEN.
+           IF TASTE NOT = ENTER-TASTE
+               MOVE 'DIESE TASTE HAT KEINE BEDEUTUNG' TO MELDUNG
+               GO TO ANTWORT.
+      *    AUSKUNFT
+           MOVE 'A' TO J-ART.
+           PERFORM JOURNAL-LEER.
+           MOVE SUCHNR TO J-KONTO.
+           PERFORM JOURNAL-SCHREIBEN.
+           MOVE SUCHNR TO P-KONTO (P).
+           PERFORM KONTO-ZEIGEN.
+           ADD 1 TO N-AUSKUNFT.
+           MOVE 500 TO MARKE.
+           COMPUTE Z-AUSKUNFT = Z-AUSKUNFT + N-ZUGRIFF - Z-VORHER.
+           GO TO ANTWORT.
+       KONTO-WEG.
+           MOVE SPACES TO P-KONTO (P).
+           PERFORM ZEILE-WEG VARYING I FROM 11 BY 1 UNTIL I GREATER 17.
+       ZEILE-WEG.
+           MOVE SPACES TO ZEILE (I).
+       KONTO-ZEIGEN.
+           MOVE 'NAME' TO ZT-WORT.
+           MOVE B-NAME (K) TO ZT-TEXT.
+           MOVE Z-TEXT TO ZEILE (11).
+           MOVE 'KONTOART' TO ZT-WORT.
+           MOVE 'GIROKONTO' TO ZT-TEXT.
+           IF B-SPARTE (K) = 'S' MOVE 'SPARKONTO' TO ZT-TEXT.
+           MOVE Z-TEXT TO ZEILE (12).
+           MOVE 'SALDO' TO ZB-WORT.
+           MOVE B-SALDO (K) TO ZB-WERT.
+           MOVE Z-BETRAG TO ZEILE (14).
+           PERFORM VERFUEGBAR-RECHNEN.
+           MOVE 'AUSZAHLBAR' TO ZB-WORT.
+           MOVE VERFUEGBAR TO ZB-WERT.
+           MOVE Z-BETRAG TO ZEILE (15).
+           MOVE SPACES TO ZEILE (17).
+           IF B-SPERRE (K) NOT = SPACE
+               MOVE 'ACHTUNG' TO ZT-WORT
+               MOVE 'KONTO GESPERRT, KEINE AUSZAHLUNG' TO ZT-TEXT
+               MOVE Z-TEXT TO ZEILE (17).
+       VERFUEGBAR-RECHNEN.
+           COMPUTE VERFUEGBAR = B-SALDO (K) + B-LIMIT (K).
+           IF B-SPARTE (K) = 'S' AND
+                   B-ABHEB (K) + VERFUEGBAR GREATER 2000
+               COMPUTE VERFUEGBAR = 2000 - B-ABHEB (K).
+           IF VERFUEGBAR LESS 0 OR B-SPERRE (K) NOT = SPACE
+               MOVE 0 TO VERFUEGBAR.
+      *    EIN- UND AUSZAHLUNG. DAS KONTO MUSS VORHER GEZEIGT SEIN
+       BUCHEN.
+           IF P-KONTO (P) NOT = SUCHNR
+               MOVE 'ERST MIT ENTER DAS KONTO ZEIGEN' TO MELDUNG
+               GO TO ANTWORT.
+           PERFORM BETRAG-LESEN THRU BETRAG-ENDE.
+           IF BETRAG-GUT = 'N' OR BETRAG = 0
+               MOVE 'BETRAG FEHLT ODER FALSCH' TO MELDUNG
+               GO TO ANTWORT.
+           IF TASTE = '5' GO TO BUCHEN-JA.
+           PERFORM VERFUEGBAR-RECHNEN.
+           IF B-SPERRE (K) NOT = SPACE
+               MOVE 'NICHT GEBUCHT - KONTO IST GESPERRT' TO MELDUNG
+               GO TO ABGELEHNT.
+           IF E1-BELEG NOT = SPACES
+               PERFORM NICHTS VARYING Q FROM 1 BY 1
+                   UNTIL Q GREATER N-STOP OR (S-KONTO (Q) = SUCHNR
+                   AND E1-BELEG NOT LESS S-VON (Q)
+                   AND E1-BELEG NOT GREATER S-BIS (Q))
+               IF Q NOT GREATER N-STOP
+                   MOVE 'NICHT GEBUCHT - SCHECK IST GESPERRT'
+                       TO MELDUNG GO TO ABGELEHNT.
+           IF BETRAG GREATER VERFUEGBAR
+               MOVE 'NICHT GEBUCHT - BETRAG NICHT AUSZAHLBAR'
+                   TO MELDUNG GO TO ABGELEHNT.
+       BUCHEN-JA.
+           PERFORM JOURNAL-LEER.
+           MOVE B-SALDO (K) TO J-VOR.
+           IF TASTE = '5' MOVE '+' TO J-ART
+               ADD B-SALDO (K) BETRAG GIVING NEUER-SALDO
+           ELSE MOVE '-' TO J-ART
+               SUBTRACT BETRAG FROM B-SALDO (K) GIVING NEUER-SALDO.
+           MOVE NEUER-SALDO TO J-NACH.
+           MOVE BETRAG TO J-BETRAG.
+           MOVE SUCHNR TO J-KONTO.
+           MOVE E1-BELEG TO J-BELEG.
+           MOVE B-SPARTE (K) TO J-SPARTE.
+           MOVE B-STELLE (K) TO J-STELLE.
+           PERFORM JOURNAL-SCHREIBEN.
+           PERFORM INS-KONTO.
+           PERFORM MERKEN.
+           PERFORM KONTO-ZEIGEN.
+           PERFORM LETZTE-ZEIGEN.
+           MOVE SPACES TO F-FELD (2).
+           MOVE '        _' TO F-FELD (3).
+           MOVE 'GEBUCHT' TO MELDUNG.
+           ADD 1 TO N-BUCHUNG.
+           COMPUTE Z-BUCHUNG = Z-BUCHUNG + N-ZUGRIFF - Z-VORHER.
+           GO TO ANTWORT.
+       ABGELEHNT.
+           ADD 1 TO N-ABGELEHNT.
+           PERFORM KONTO-ZEIGEN.
+       ANTWORT.
+           MOVE Z-MELDUNG TO ZEILE (22).
+           MOVE 'ZEIG' TO FUNKTION.
+           CALL 'TERMON' USING FUNKTION P TASTE MARKE BILD.
+           PERFORM GEZAEHLT.
+           ADD MARKE TO G-ZEICHEN. ADD 1 TO N-ZEICHEN.
+           IF MARKE GREATER M-ZEICHEN MOVE MARKE TO M-ZEICHEN.
+           GO TO WARTEN.
+      *    BETRAG: 1234  1234,5  1.234,56
+       BETRAG-LESEN.
+           MOVE E1-BETRAG TO BETRAG-FELD.
+           MOVE 0 TO BETRAG STELLEN.
+           MOVE -1 TO NACHKOMMA.
+           MOVE 'J' TO BETRAG-GUT.
+           MOVE 0 TO I.
+       BETRAG-ZEICHEN.
+           ADD 1 TO I.
+           IF I GREATER 11 GO TO BETRAG-FERTIG.
+           IF BZ (I) = SPACE OR BZ (I) = '.' GO TO BETRAG-ZEICHEN.
+           IF BZ (I) = ',' AND NACHKOMMA = -1 MOVE 0 TO NACHKOMMA
+               GO TO BETRAG-ZEICHEN.
+           IF BZ (I) NOT NUMERIC GO TO BETRAG-FALSCH.
+           MOVE BZ (I) TO ZIFFER-X.
+           IF NACHKOMMA = 0 COMPUTE BETRAG = BETRAG + ZIFFER-9 / 10.
+           IF NACHKOMMA = 1 COMPUTE BETRAG = BETRAG + ZIFFER-9 / 100.
+           IF NACHKOMMA GREATER 1 GO TO BETRAG-FALSCH.
+           IF NACHKOMMA NOT = -1 ADD 1 TO NACHKOMMA
+               GO TO BETRAG-ZEICHEN.
+           ADD 1 TO STELLEN.
+           IF STELLEN GREATER 7 GO TO BETRAG-FALSCH.
+           COMPUTE BETRAG = BETRAG * 10 + ZIFFER-9.
+           GO TO BETRAG-ZEICHEN.
+       BETRAG-FALSCH.
+           MOVE 'N' TO BETRAG-GUT.
+       BETRAG-FERTIG.
+           EXIT.
+       BETRAG-ENDE.
+           EXIT.
+      *    KONTO SUCHNR: DER BLOCK UND DIE STELLE K DARIN
+       SUCHEN.
+           MOVE 'N' TO GEFUNDEN.
+           MOVE 1 TO UNTEN. MOVE N-BLOCK TO OBEN.
+       SUCHEN-HALB.
+           IF UNTEN GREATER OBEN GO TO SUCHEN-BLOCK.
+           COMPUTE MITTE = (UNTEN + OBEN) / 2.
+           IF MITTE GREATER 3900 COMPUTE I = MITTE - 3900
+               MOVE VZ2 (I) TO ZW-NUMMER
+           ELSE MOVE VZ (MITTE) TO ZW-NUMMER.
+           IF ZW-NUMMER GREATER SUCHNR COMPUTE OBEN = MITTE - 1
+           ELSE COMPUTE UNTEN = MITTE + 1.
+           GO TO SUCHEN-HALB.
+       SUCHEN-BLOCK.
+           IF OBEN = 0 GO TO SUCHEN-ENDE.
+           MOVE OBEN TO BLOCKNR.
+           READ KASSDAT INVALID KEY GO TO UNMOEGLICH.
+           ADD 1 TO N-ZUGRIFF.
+           PERFORM NICHTS VARYING K FROM 1 BY 1 UNTIL K GREATER 20
+               OR B-NUMMER (K) = SUCHNR.
+           IF K NOT GREATER 20 MOVE 'J' TO GEFUNDEN.
+       SUCHEN-ENDE.
+           EXIT.
+      * ---- SPERREN, MIT ZWEITER UNTERSCHRIFT ----
+       SPERRBILD.
+           MOVE 'S' TO P-FORM (P).
+           PERFORM LEERES-BILD.
+           MOVE 'SPERREN' TO F-TITEL.
+           PERFORM SPERR-ATTR VARYING I FROM 1 BY 1 UNTIL I GREATER 5.
+           MOVE 'KONTONUMMER' TO F-WORT (1).
+           MOVE '        _' TO F-FELD (1).
+           MOVE 'ART C, V, F' TO F-WORT (2).
+           MOVE ' _ C=SCHECK' TO F-FELD (2).
+           MOVE 'SCHECKNUMMER' TO F-WORT (3).
+           MOVE '        _' TO F-FELD (3).
+           MOVE 'ZWEITE PERSON' TO F-WORT (4).
+           MOVE '    _' TO F-FELD (4).
+           MOVE 'DEREN GEHEIMNR.' TO F-WORT (5).
+           MOVE '"' TO F-ATTR1 (5).
+           MOVE '      _' TO F-FELD (5).
+           MOVE '_V = KONTO SPERREN, F = KONTO FREIGEBEN' TO ZEILE (16).
+           MOVE Z-MELDUNG TO ZEILE (22).
+           MOVE '_ENTER = SPERREN   PF4 = ZURUECK   PF3 = ENDE'
+               TO ZEILE (24).
+           PERFORM GANZ-NEU.
+       SPERR-ATTR.
+           MOVE '_' TO F-ATTR0 (I).
+           MOVE '<' TO F-ATTR1 (I).
+       SPERRFORMULAR.
+           IF TASTE = '4' PERFORM KASSENBILD GO TO WARTEN.
+           MOVE 'NICHT EINGETRAGEN: ' TO MELDUNG.
+           PERFORM NICHTS VARYING Q FROM 1 BY 1 UNTIL Q GREATER N-PERS
+               OR (M-PERS (Q) = E3-PERS AND M-KODE (Q) = E3-KODE).
+           IF Q GREATER N-PERS OR E3-PERS = P-PERS (P)
+               MOVE 'NICHT EINGETRAGEN - ZWEITE UNTERSCHRIFT FEHLT'
+                   TO MELDUNG GO TO SPERR-ANTWORT.
+           IF M-GRUPPE (Q) NOT = 'L' AND NOT = 'V' AND NOT = 'O'
+               MOVE 'NICHT EINGETRAGEN - LEITER MUSS UNTERSCHREIBEN'
+                   TO MELDUNG GO TO SPERR-ANTWORT.
+           IF E3-ART NOT = 'C' AND NOT = 'V' AND NOT = 'F'
+               MOVE 'NICHT EINGETRAGEN - ART C, V ODER F' TO MELDUNG
+               GO TO SPERR-ANTWORT.
+           IF E3-ART = 'C' AND (E1-BELEG NOT NUMERIC
+                   OR N-STOP NOT LESS 600)
+               MOVE 'NICHT EINGETRAGEN - SCHECKNUMMER FALSCH'
+                   TO MELDUNG GO TO SPERR-ANTWORT.
+           MOVE E1-KONTO TO SUCHNR.
+           PERFORM SUCHEN THRU SUCHEN-ENDE.
+           IF GEFUNDEN = 'N'
+               MOVE 'NICHT EINGETRAGEN - KONTO GIBT ES NICHT'
+                   TO MELDUNG GO TO SPERR-ANTWORT.
+           PERFORM JOURNAL-LEER.
+           MOVE E3-ART TO J-ART.
+           MOVE SUCHNR TO J-KONTO.
+           IF E3-ART = 'C' MOVE E1-BELEG TO J-BELEG.
+           MOVE E3-PERS TO J-ZWEITER.
+           PERFORM JOURNAL-SCHREIBEN.
+           IF E3-ART = 'C' ADD 1 TO N-STOP
+               MOVE SUCHNR TO S-KONTO (N-STOP)
+               MOVE E1-BELEG TO S-VON (N-STOP) S-BIS (N-STOP)
+           ELSE PERFORM INS-KONTO.
+           ADD 1 TO N-SPERREN.
+           MOVE 'EINGETRAGEN, GILT AB SOFORT AN ALLEN KASSEN'
+               TO MELDUNG.
+           PERFORM KASSENBILD.
+           GO TO WARTEN.
+       SPERR-ANTWORT.
+           MOVE '      _' TO F-FELD (5).
+           GO TO ANTWORT.
+      * ---- ENDE ----
+       UNMOEGLICH.
+           MOVE JOURNR TO FEHLER-NR.
+           DISPLAY 'DATEI PASST NICHT, KONTO ' SUCHNR ' JOURNAL '
+               FEHLER-NR.
+           MOVE 16 TO RETURN-CODE.
+           GO TO ZUMACHEN.
+       SCHLUSS.
+           MOVE LETZTE-NR TO A-N.
+           DISPLAY 'KASSE GESCHLOSSEN, IM JOURNAL ' A-N.
+           MOVE N-AUSKUNFT TO A-N. MOVE Z-AUSKUNFT TO A-M.
+           DISPLAY 'AUSKUENFTE  ' A-N ' ZUGRIFFE ' A-M.
+           MOVE N-BUCHUNG TO A-N. MOVE Z-BUCHUNG TO A-M.
+           DISPLAY 'BUCHUNGEN   ' A-N ' ZUGRIFFE ' A-M.
+           MOVE N-ABGELEHNT TO A-N.
+           DISPLAY 'ABGELEHNT   ' A-N.
+           MOVE N-SPERREN TO A-N.
+           DISPLAY 'SPERREN     ' A-N.
+           IF N-ZEICHEN GREATER 0 DIVIDE N-ZEICHEN INTO G-ZEICHEN.
+           MOVE G-ZEICHEN TO A-N. MOVE M-ZEICHEN TO A-M.
+           DISPLAY 'ZEICHEN JE ANTWORT ' A-N ' HOECHSTENS ' A-M.
+       ZUMACHEN.
+           CLOSE KARTEN INDEXD KASSDAT JOURNAL.
+           MOVE 'ZU' TO FUNKTION.
+           CALL 'TERMON' USING FUNKTION P TASTE MARKE BILD.
+           STOP RUN.

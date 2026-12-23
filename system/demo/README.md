@@ -131,3 +131,7 @@ New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern b
 # The year in figures and the busiest hour, 1 January 1976 (`1976-01/`)
 
 `deck.py COUNT` makes two reports for CMSUSER from the books (`JAHR BERICHT`, `STUNDE BERICHT`; COUNT is the output of `tools/peak.py`); read them in with `readcard *`. The demonstration shows both, logs off and goes to the counter's screen: account `10019200`, PF8, the quarterly closing.
+
+# Returned checks, blocks and the counters' new program, 1 May 1976 (`1976-05/`)
+
+`deck.py [LOADTEST]` makes two reports for CMSUSER: what was not paid in April (`SPERREN BERICHT`, from `sim/bank/unpaid.csv`) and the result of the load program (`KASSE BERICHT`, a text of at most 79 columns). Read them in with `readcard *`. Then the counter's screen as before.

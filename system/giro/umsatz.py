@@ -55,10 +55,18 @@ for w in sorted(eve.glob('w*')):
             if l[8] == 'N': bal[n] = 0; art[n] = l[11]; lim[n] = int(l[42:53])
             elif l[8] == 'S': marked.add(n)
         part = collections.defaultdict(list); credit = collections.defaultdict(list)
+        f = w / f'sperre{i}'; deck = [(l[:8], l[8], l[9:17], l[17:25]) for l in open(f)] if f.exists() else []; whole = {x[0] for x in deck if x[1] == 'K'}; debit = {x[0] for x in deck if x[1] == 'D'}
+        def held(n, a, s, h, must, no):      # decision 64, the same rule as in zweit.py
+            if must == 'F' or a in (17, 20, 22): return False
+            return n in whole or h in whole or s in debit and not (a == 11 and must == 'J') or bool(no) and any(x[0] == s and x[1] == 'S' and x[2] <= no <= x[3] for x in deck)
+        kept = 0
         for l in open(w / f'auftrag{i}'):
             v, a, s, h, pf, must = int(l[:8]), int(l[8:10]), l[10:18].strip(), l[18:26].strip(), int(l[26:37]), l[37]
-            part[s or h].append(('1' if not s else '2' if must == 'J' else '3', v, a, h if s else '', pf))
-        for b, (s, h, pf) in enumerate(standing[d.day], 50000001): part[s].append(('3', b, 9, h, pf))
+            if held(s or h, a, s, h if s else '', must, l[38:46].strip()): kept += 1; continue
+            part[s or h].append(('1' if not s else '3' if must == 'N' else '2', v, a, h if s else '', pf))
+        for b, (s, h, pf) in enumerate(standing[d.day], 50000001):
+            if held(s, 9, s, h, 'N', ''): kept += 1; continue
+            part[s].append(('3', b, 9, h, pf))
         posts = collections.defaultdict(list); unpaid = 0
         for n, orders in part.items():
             now = bal[n]
@@ -66,7 +74,7 @@ for w in sorted(eve.glob('w*')):
                 if stufe == '3' and now - pf < -lim[n]: unpaid += 1; continue
                 x = pf if stufe == '1' else -pf; now += x; posts[n].append((stufe, v, a, x))
                 if h and stufe != '1': posts[h].append(('4', v, a, pf))
-        assert unpaid == int(e[10]), (day, unpaid, e[10])
+        if unpaid + kept != int(e[10]): sys.exit(f'{day}: unpaid {unpaid}, held {kept}, planned {e[10]}')
         for n, l in posts.items():
             bal[n] += sum(x[3] for x in l); count += len(l); hist[n] = (hist.get(n, []) + [(mmtt, a, v, x) for _, v, a, x in sorted(l)])[-MAX[art[n]]:]; last[n] = day
         for n in [n for n in marked if bal[n] == 0]: marked.discard(n); hist.pop(n, None); del bal[n]

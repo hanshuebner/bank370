@@ -6,6 +6,8 @@ State: 23 December 2026, 13:05 (31 March 1976 on the machine). Times are CET. **
 
 ## Main findings
 
+*Written after 31 March 1976; no. 12 was added later and is not in the numbers below.*
+
 1. **Eleven incidents in production** since the savings went live (1 October 1974). They cost **about 2 hours** of real time (E, ±15 min). About 1 h 45 min of that is delay of the current accounts' evening run.
 2. **VM itself failed twice:** 5 min 12 s on 31 July 1975 and 1 min 46 s today (M). Same fault both times (CP abend PRG001), at the same action: a pack varied offline after the OS/360 guest was forced off.
 3. **The July cure did not work, and today's probably will not either.** July put a 4-second wait after the forced logoff; today it is 12. But today VM failed 20 seconds after the logoff, at the tenth pack of twelve. The wait is not what decides. Not taking the packs off at all would avoid the trigger.
@@ -31,6 +33,7 @@ State: 23 December 2026, 13:05 (31 March 1976 on the machine). Times are CET. **
 | 9 | 2 Feb 1976, evening | 23 Dec, 11:54 | Run stood without input | Planning script failed on six accounts opened on 28/29 Feb; its error was not passed on. The guest was restarted for nothing | **The director's question,** 12:04:54 | ~14 min | None |
 | 10 | 1 Mar 1976, evening | 23 Dec, 12:42 | **Pack BANK03 full,** SB37 and S804, three attempts | Files of the December catch-up (`NACH.STAMM`, four generations, and `NACH.DAUER`) never deleted: 94 cylinders free, 121 needed | Abend message, then the end of the background job | **~21 min** with no. 11. Evenings 1-5 March valid by 13:04:46 | None |
 | 11 | 31 Mar 1976, 18:17 (clock) | 23 Dec, 12:57:28 | **VM failed, PRG001** | Tenth pack (155) varied offline, 20 s after the forced logoff | Script asked for the time and got no answer | **1 min 46 s** down (M), inside no. 10 | None: after hours |
+| 12 | 5 Apr 1976, evening | 23 Dec, 13:47:17 | **OS/360: the first job of the week was chosen but never ran,** like no. 7 | Not proved. At the same moment the chief engineer had cards read for a trial compile at another VM user, and the savings run beside it read its own. The guest waited, no command brought it back | Looked at it after 3 min; time limit of 5½ min | ~6 min | None |
 
 Notes:
 
@@ -43,10 +46,10 @@ Notes:
 |---|---:|---:|
 | VM failed | 2 | 7 min (M), of it 2 inside no. 10 |
 | Pack full | 3 | 43 min (E), with the 2 min above |
-| OS/360 stood still or did not start a job | 3 | 49 min (E) |
+| OS/360 stood still or did not start a job | 4 | 55 min (E) |
 | Input missing | 1 | 14 min (E) |
 | Counter load, savings procedure | 2 | 7 min (E) |
-| **All** | **11** | **about 2 hours, ±15 min** |
+| **All** | **12** | **about 2 hours, ±15 min** |
 
 - **No production boot failure of VM found.** The only one was on 2 May 1973, before we had our own machine.
 - **Guest restarts:** 16 because of failures between 1 December and today, each about 2½ minutes: roughly 40 minutes, a third of the total. In nos. 9 and 10 at least three could not help, because nothing had been changed.
@@ -92,7 +95,7 @@ The console shows "TAPE 48x BAD SENSE" 52 times since this morning, about once p
 |---|---|---|---|---|
 | 1 | Do not vary the packs offline when the guest goes down; leave them online, at least for restarts. Try it on a copy first | Removes the known trigger of both VM failures; shortens each restart | Small | **In place** since 23 December, 13:07: `mvsdown.sh` leaves them on. Not proved yet: one good shutdown says little |
 | 2 | Before every evening: free room on each pack against what the job needs, plus reserve; do not start if short | Would have prevented nos. 6, 8 and 10 | Small to medium | **In place:** `system/giro/room.py`, before the month, after every week and after every restart, for six packs |
-| 3 | Alarm after 60 to 90 s without progress, and at once if a script fails | Saves most of the ~35 min of waiting | Small | Partly: a missing plan now stops the run |
+| 3 | Alarm after 60 to 90 s without progress, and at once if a script fails | Saves most of the ~35 min of waiting | Small | **In place** since no. 12: after 90 s without a message OS/360 is started again (`sub.sh`); a missing plan stops the run |
 | 4 | Restart only for a standstill. For B37 or "no space": stop and report | Saves 2½ min per useless restart | Small | **Mostly in place:** after a restart the room is checked, and too little ends the run |
 | 5 | If VM does not answer, every script stops, and one tested command restarts VM, counters and guest | Restart in about 2 min, also by an operator | Small | **The stop is in place** for the current accounts; one command for everything is missing |
 | 6 | Accounts and waiting lines valid only together | Would have prevented no. 8's follow-up | - | **In place** since 6 January |
