@@ -1,0 +1,121 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DARLRATE.
+       REMARKS. DIE RATEN EINES MONATS. JEDES DARLEHEN, DAS DRAN IST,
+                WIRD UM SEINE RATE KLEINER; FUER DAS GIROKONTO ENTSTEHT
+                EIN AUFTRAG, DEN DER ABENDLAUF DER GIROKONTEN BUCHT.
+                EIN MONAT KANN NICHT ZWEIMAL GERECHNET WERDEN.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT MONATK  ASSIGN TO UT-S-MONATK.
+           SELECT AUFTRAG ASSIGN TO UT-S-AUFTRAG.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  MONATK  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS MKARTE.
+       01  MKARTE.
+           02  M-MONAT         PICTURE X(4).
+           02  FILLER          PICTURE X(76).
+       FD  AUFTRAG  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS AUFTRAG-AUS.
+       01  AUFTRAG-AUS         PICTURE X(80).
+       WORKING-STORAGE SECTION.
+       77  WAS                 PICTURE X(8).
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  BELEG               PICTURE 9(8) VALUE 60000000.
+       77  N-OFFEN             PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-RATEN             PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-BAR               PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-FERTIG            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  S-ALT               PICTURE S9(13)V99 COMPUTATIONAL-3
+                               VALUE 0.
+       77  S-RATEN             PICTURE S9(13)V99 COMPUTATIONAL-3
+                               VALUE 0.
+       77  S-NEU               PICTURE S9(13)V99 COMPUTATIONAL-3
+                               VALUE 0.
+       77  S-DIFF              PICTURE S9(13)V99 COMPUTATIONAL-3.
+       77  A-N                 PICTURE Z(6)9.
+       77  A-S                 PICTURE Z.ZZZ.ZZZ.ZZ9,99-.
+      *    SO LIEST GIROTEIL DIE AUFTRAEGE
+       01  ASATZ.
+           02  A-BELEG         PICTURE 9(8).
+           02  A-ART           PICTURE 99 VALUE 17.
+           02  A-VON           PICTURE X(8).
+           02  A-AN            PICTURE X(8) VALUE SPACES.
+           02  A-BETRAG        PICTURE 9(9)V99.
+           02  A-MUSS          PICTURE X VALUE 'J'.
+           02  FILLER          PICTURE X(42) VALUE SPACES.
+           COPY DARLKTO.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT MONATK OUTPUT AUFTRAG.
+           READ MONATK AT END MOVE SPACES TO MKARTE.
+           IF M-MONAT NOT NUMERIC
+               DISPLAY '*** MONATSKARTE FEHLT'
+               GO TO ABBRUCH.
+           MOVE 'AUF' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+       NAECHSTES.
+           MOVE 'LIES' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           IF ZUSTAND = 1 GO TO SCHLUSS.
+           IF D-LETZTE NOT LESS M-MONAT
+               DISPLAY '*** DER MONAT ' D-LETZTE ' IST GERECHNET'
+               GO TO ABBRUCH.
+           ADD D-REST TO S-ALT.
+           MOVE ZERO TO D-GEZAHLT.
+           IF D-STATUS NOT = 'O' OR D-ERSTE GREATER M-MONAT
+               GO TO SCHREIBEN.
+           MOVE D-RATE TO D-GEZAHLT.
+           IF D-GEZAHLT GREATER D-REST MOVE D-REST TO D-GEZAHLT.
+           SUBTRACT D-GEZAHLT FROM D-REST.
+           MOVE M-MONAT TO D-LETZTE.
+           ADD 1 TO D-RATEN N-RATEN.
+           ADD D-GEZAHLT TO S-RATEN.
+           IF D-REST = ZERO
+               MOVE 'G' TO D-STATUS
+               ADD 1 TO N-FERTIG.
+           IF D-GIRO = SPACES
+               ADD 1 TO N-BAR
+               GO TO SCHREIBEN.
+           ADD 1 TO BELEG.
+           MOVE BELEG TO A-BELEG.
+           MOVE D-GIRO TO A-VON.
+           MOVE D-GEZAHLT TO A-BETRAG.
+           WRITE AUFTRAG-AUS FROM ASATZ.
+       SCHREIBEN.
+           IF D-STATUS = 'O' ADD 1 TO N-OFFEN.
+           ADD D-REST TO S-NEU.
+           MOVE 'SCHREIB' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           GO TO NAECHSTES.
+       SCHLUSS.
+           MOVE 'ZU' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           CLOSE MONATK AUFTRAG.
+           MOVE S-ALT TO A-S.
+           DISPLAY 'ALTE RESTSCHULD    ' A-S.
+           MOVE N-RATEN TO A-N.
+           MOVE S-RATEN TO A-S.
+           DISPLAY 'RATEN      ' A-N ' ' A-S.
+           MOVE N-BAR TO A-N.
+           DISPLAY 'OHNE GIROKONTO     ' A-N.
+           MOVE N-FERTIG TO A-N.
+           DISPLAY 'GANZ ZURUECKGEZAHLT' A-N.
+           MOVE N-OFFEN TO A-N.
+           DISPLAY 'OFFENE DARLEHEN    ' A-N.
+           MOVE S-NEU TO A-S.
+           DISPLAY 'NEUE RESTSCHULD    ' A-S.
+           COMPUTE S-DIFF = S-ALT - S-RATEN - S-NEU.
+           MOVE S-DIFF TO A-S.
+           DISPLAY 'DIFFERENZ          ' A-S.
+           IF S-DIFF NOT = ZERO MOVE 16 TO RETURN-CODE.
+           STOP RUN.
+       ABBRUCH.
+           MOVE 16 TO RETURN-CODE.
+           STOP RUN.

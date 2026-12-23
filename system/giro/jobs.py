@@ -6,9 +6,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
-PACK = {'BANK03': ('GIRO.STAMM', 'GIRO.DAUER'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+PACK = {'BANK03': ('GIRO.STAMM', 'GIRO.DAUER', 'GIRO.WARTEN2'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
 def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text())
@@ -142,11 +142,30 @@ def keep(name, a, b):
 //SYSUT1   DD DSN={a},DISP=SHR
 //SYSUT2   DD {b}
 """
+def settle_lines(stamm, waiting, out):
+    """The settlements of the private customers become lines of their next statement; nobody's statement is due in this step (day 99)."""
+    return f"""//ABSAMMEL EXEC PGM=GIROABSA,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={stamm},DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//ABRECH   DD DSN=GIRO.ABRECH,DISP=SHR
+//SAMMEL   DD {new('GIRO.ABSAM', 60)}
+""" + sort('SORT5', 'GIRO.ABSAM', 'GIRO.ABSAMS', 60, '1,15,CH,A', 64) + f"""//WARTET   EXEC PGM=GIROAUSZ,COND=(0,NE)
+{LIB}//ZEILEN   DD DSN={waiting},DISP=SHR
+//NEUE     DD DSN=GIRO.ABSAMS,DISP=(OLD,DELETE)
+//WARTEN   DD {out}
+//AUSZUG   DD DUMMY,{FB(80, 6400)}
+//TAGKART  DD *
+99N
+/*
+"""
+def qkorr(d=None):
+    """Once, on 1 July 1975 before the first evening: the settlements of 30 June had not been put with the waiting lines."""
+    return mvt.job('QKORR', SORTFREI + mvt.weg('GIRO.ABSAM', 'GIRO.ABSAMS') + settle_lines(GEN(0), 'GIRO.SAMMEL(0)', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,')))
 def qtag(d, n, lines=200):
     """Evening n of quarter.py: changes, standing orders, the evening run, and after the last evening of the quarter the closing."""
     plan = [l.split() for l in open(Path(d) / 'plan')]; e = [l for l in plan if l[0] == 'evening'][int(n) - 1]; day, before = e[2], e[3]; close = any(l[:2] == ['closing', day] for l in plan)
     c = lambda x: x[8:] + x[5:7] + x[2:4]; date = '//DATUMK   DD *\n##0\n/*\n'
-    text = SORTFREI + mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.SAMHEUT', 'GIRO.DIVERSE', 'GIRO.SAMS', 'GIRO.PRIVAT', 'GIRO.WARTEN', 'GIRO.STAMA', 'GIRO.STAMB', 'GIRO.STAMC', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
+    text = SORTFREI + mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.SAMHEUT', 'GIRO.DIVERSE', 'GIRO.SAMS', 'GIRO.PRIVAT', 'GIRO.WARTEN', 'GIRO.ABSAM', 'GIRO.ABSAMS', 'GIRO.WARTEN2', 'GIRO.STAMA', 'GIRO.STAMB', 'GIRO.STAMC', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
 {LIB}//STAMALT  DD DSN={GEN(0)},DISP=SHR
 //STAMNEU  DD {new('GIRO.STAMA', 25, 120, 6000)}
 //KARTEN   DD DSN=GIRO.AEND{n},DISP=SHR
@@ -188,10 +207,10 @@ def qtag(d, n, lines=200):
 //SATZK    DD *
 ##1
 /*
-"""
+""" + settle_lines('GIRO.STAMC', 'GIRO.WARTEN', new('GIRO.WARTEN2', 120))
     # only now the new state gets its generation; after a stop before SICH1 the job runs again from the start, after it with RESTART=SICH2
-    text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
-    return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}')
+    text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
+    return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1000' if day >= '1975-10' else '1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}')
 def qdruck(lines=3000):
     """Print the statements of the last evening: private customers, then business customers; at most so many lines each (0: all)."""
     step = lambda n, ds: f"""//{n:8} EXEC PGM=GIRODRUC,COND=(0,NE)

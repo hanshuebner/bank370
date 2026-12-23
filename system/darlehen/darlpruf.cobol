@@ -1,0 +1,60 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DARLPRUF.
+       REMARKS. VERGLEICHT JEDES DARLEHEN MIT DEN BUECHERN: REST-
+                SCHULD, RATE DES MONATS UND DAS KONTO, VON DEM SIE KAM.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT SOLL    ASSIGN TO UT-S-SOLL.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  SOLL  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS SSATZ.
+       01  SSATZ.
+           02  S-NUMMER        PICTURE X(8).
+           02  S-REST          PICTURE 9(9)V99.
+           02  S-GEZAHLT       PICTURE 9(9)V99.
+           02  S-GIRO          PICTURE X(8).
+           02  FILLER          PICTURE X(42).
+       WORKING-STORAGE SECTION.
+       77  WAS                 PICTURE X(8).
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  ANDERS              PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  A-N                 PICTURE Z(6)9.
+       77  A-A                 PICTURE Z(6)9.
+           COPY DARLKTO.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT SOLL.
+           MOVE 'AUF' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           MOVE 'LIES' TO WAS.
+       LESEN.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           IF ZUSTAND = 1 GO TO SCHLUSS.
+           READ SOLL AT END ADD 1 TO ANDERS GO TO LESEN.
+           ADD 1 TO N.
+           IF S-NUMMER = D-NUMMER AND S-REST = D-REST
+               AND S-GEZAHLT = D-GEZAHLT AND S-GIRO = D-GIRO
+               GO TO LESEN.
+           ADD 1 TO ANDERS.
+           IF ANDERS LESS 6
+               DISPLAY 'ANDERS ' D-NUMMER ' ' D-REST ' ' D-GEZAHLT ' '
+                   D-GIRO ' SOLL ' SSATZ.
+           GO TO LESEN.
+       SCHLUSS.
+           READ SOLL AT END GO TO MELDEN.
+           ADD 1 TO ANDERS.
+           GO TO SCHLUSS.
+       MELDEN.
+           MOVE N TO A-N.
+           MOVE ANDERS TO A-A.
+           DISPLAY 'DARLEHEN VERGLICHEN ' A-N ' ANDERS ' A-A.
+           IF ANDERS NOT = ZERO MOVE 16 TO RETURN-CODE.
+           STOP RUN.

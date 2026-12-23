@@ -51,6 +51,11 @@ def habits(k, a, c, seed):
                 rentby=r.choice(('DAUERAUFTRAG', 'DAUERAUFTRAG', 'UEBERWEISUNG')), debit=r.random() < .35, card=work != 'youth' and r.random() < .42, cash=r.choice((2, 3, 3, 4, 5)),
                 keep=-.25 if r.random() < .13 and int(a['limit_pf']) else r.lognormvariate(.3, .6), phone=r.random() < .4, turn=r.randrange(3))
 
+def paying_accounts(ks, acc):
+    """The current account that pays a customer's loans: the oldest one. {(customer, product): account}"""
+    out = {}
+    for k in sorted(ks, key=lambda k: (acc[k]['opened'], k)): out.setdefault((acc[k]['customer'], acc[k]['product']), k)
+    return out
 def month_items(month, base, acc, cust, gone, loans, seed):
     """All movements of the month in the order they are planned; base holds the balances at its beginning, loans what each borrower must pay."""
     y, m = map(int, month.split('-')); r = random.Random(f'{seed}/{month}/movements')
@@ -60,6 +65,7 @@ def month_items(month, base, acc, cust, gone, loans, seed):
     some = lambda: days[int(r.random() * len(days))]
     live = [k for k in base if k in acc and k not in gone and acc[k]['product'] in ('GP', 'GB')]
     H = {k: habits(k, acc[k], cust[acc[k]['customer']], seed) for k in live}
+    payer = paying_accounts(live, acc); pays = lambda k: month < '1975-08' or payer[acc[k]['customer'], acc[k]['product']] == k      # until July 1975 every current account of a borrower was charged: a mistake, paid back in August (refunds.csv)
     used_to = {x['account']: int(x['closing_pf']) for x in read(BANK / 'months/1973-12.csv')} or base      # what each customer usually keeps
     raise_ = WAGES[y] / WAGES[1974]; prices = raise_
     firms = [k for k in live if acc[k]['product'] == 'GB']; people = [k for k in live if acc[k]['product'] == 'GP']
@@ -92,7 +98,7 @@ def month_items(month, base, acc, cust, gone, loans, seed):
         if h['phone']: v = round(r.uniform(22, 70) * 100); add(on(20), k, '', v, 'LASTSCHRIFT'); fixed += v
         if h['work'] in ('wage', 'pension') and m % 3 == h['turn']: v = round(h['wage'] * r.uniform(.03, .08) * 100); add(on(5), k, '', v, 'LASTSCHRIFT' if h['debit'] else 'UEBERWEISUNG'); fixed += v
         for loan, v in loans.get(acc[k]['customer'], {}).items():
-            if loan[2:4] != 'BL': add(on(1), k, '', v, 'RATE', True); fixed += v
+            if loan[2:4] != 'BL' and pays(k): add(on(1), k, '', v, 'RATE', True); fixed += v
         # the rest is spent; who has more than usual spends more, who has less saves
         aim = h['keep'] * h['wage'] * raise_ * DM; aim = .8 * used_to[k] + .2 * aim if k in used_to else aim; spend = max(0, (income - fixed) * MOOD[m - 1] * r.uniform(.9, 1.1) + .35 * (b - aim)); spend = min(spend, max(0, b + income - fixed + int(acc[k]['limit_pf']) * .6))
         checks = r.choice((0, 1, 2, 3, 5)) if h['card'] else 0; near = [on(1), on(2), upto(15), on(16), upto(31)]
@@ -132,7 +138,7 @@ def month_items(month, base, acc, cust, gone, loans, seed):
         for d, share, kind in ((10, .022 + t[2] * .10, 'FINANZAMT'), (15, t[2] * .22, 'KRANKENKASSE')): v = round(sales / season * share); add(on(d), k, '', v, kind); spent += v
         if h['rent']: v = round(h['sales'] * .035 / 10) * 1000; add(on(1), k, '', v, 'DAUERAUFTRAG'); spent += v
         for loan, v in loans.get(acc[k]['customer'], {}).items():
-            if loan[2:4] == 'BL': add(on(1), k, '', v, 'RATE', True); spent += v
+            if loan[2:4] == 'BL' and pays(k): add(on(1), k, '', v, 'RATE', True); spent += v
         v = round(h['sales'] * h['own'] / 50) * 5000; spent += v
         for d in (on(3), on(17)): add(d, k, '', v // 2, 'BARSCHECK')
         aim = used_to.get(k, h['aim']); goods = max(sales * t[3] * .4, sales - spent + .25 * (b - aim)); goods = min(goods, max(0, b + sales - spent + int(acc[k]['limit_pf']) * (.97 if month >= '1974-05' else .7)))     # .7 until April 1974 was a mistake: it pushed firms out of their overdrafts
@@ -143,6 +149,9 @@ def month_items(month, base, acc, cust, gone, loans, seed):
             v = round(goods * x / sum(w))
             if v < 100: continue
             q = r.random(); f = supplier(r.random()) if r.random() < AMONG else ''; add(some(), k, f if f != k else '', v, 'V-SCHECK' if q < .3 else 'LASTSCHRIFT' if q < .4 else 'UEBERWEISUNG')
+    if month >= '1975-08':
+        for x in read(BANK / 'refunds.csv'):
+            if x['month'] == month and x['account'] in H: add(on(18), '', x['account'], int(x['amount_pf']) + int(x['interest_pf']), 'GUTSCHRIFT')
     return out, H
 
 RANK = {'LOHN': 0, 'RENTE': 0, 'AUSLAND EINGANG': 1, 'GUTSCHRIFT': 1, 'EINZAHLUNG': 1, 'SCHECKEINREICHUNG': 1}

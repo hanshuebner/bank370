@@ -12,6 +12,7 @@ Plan: `papers/1974-10-21-current-accounts.md`. Guest: `system/mvt/README.md`.
 | `girobuch.cobol` | old master and postings give new master and statements; adds up the figures for the interest |
 | `girodruc.cobol` | prints the statements by branch |
 | `giroabsl.cobol` | end of a quarter: interest from the figures of `girobuch`, charges, a settlement for every account |
+| `giroabsa.cobol` | after it: the settlements of the private customers become lines of their next monthly statement (July 1975; before that they were missing there, and `giroausz` stopped) |
 | `girodaue.cobol` | standing orders due since the last evening |
 | `giroaend.cobol` | new and closed accounts, limits, names; refuses what does not fit |
 | `quarter.py` | several evenings with the end of a quarter in the middle, and what must come out |
@@ -63,5 +64,6 @@ After a cancelled job the initiator does not come back by itself: `mvsdown.sh`, 
 ## Still missing
 The keyed file for the screen, correction of the system's year.
 - `giroausz` checks every statement of a private customer (old balance and items give the new balance) and ends with RC 16 if one is wrong. The largest day of the waiting lines (`GIRO.WARTEN`) is the last evening of the month.
+- A test of a closing includes the evening after it: only then the statements show whether the settlement has arrived.
 - `parallel.sh` starts the guest again by itself when an evening was not made valid, at most twice a week, and goes on with that evening.
 - On the evening an account is closed, its last orders are marked as promised by the branch: the rest is paid out before ordinary orders.

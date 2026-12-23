@@ -1,0 +1,105 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. GIROABSA.
+       REMARKS. DIE QUARTALSABRECHNUNG DER PRIVATKUNDEN ALS ZEILEN FUER
+                IHREN NAECHSTEN MONATSAUSZUG. EINGABE: DIE ABRECHNUNGEN
+                VON GIROABSL UND DER STAMM, BEIDE NACH NUMMER.
+                GESCHAEFTSKUNDEN HABEN TAEGLICHE AUSZUEGE UND BRAUCHEN
+                DAS NICHT.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ABRECH  ASSIGN TO UT-S-ABRECH.
+           SELECT SAMMEL  ASSIGN TO UT-S-SAMMEL.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  ABRECH  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS ABRECH-EIN.
+       01  ABRECH-EIN          PICTURE X(80).
+       FD  SAMMEL  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS SAMMEL-AUS.
+       01  SAMMEL-AUS          PICTURE X(80).
+       WORKING-STORAGE SECTION.
+       77  WAS                 PICTURE X(8).
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  TT                  PICTURE 99.
+       77  MM                  PICTURE 99.
+       77  N-KONTEN            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-ZEILEN            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  A-N                 PICTURE Z(6)9.
+       01  ZSATZ.
+           02  Z-STELLE        PICTURE 99.
+           02  Z-KONTO         PICTURE X(8).
+           02  Z-ZEILE         PICTURE 9(5).
+           02  Z-VORSCHUB      PICTURE X.
+           02  Z-TEXT.
+               03  Z-DATUM.
+                   04  Z-TT    PICTURE 99.
+                   04  FILLER  PICTURE X.
+                   04  Z-MM    PICTURE 99.
+                   04  FILLER  PICTURE X(3).
+               03  Z-WORT      PICTURE X(28).
+               03  FILLER      PICTURE X(28).
+           02  Z-KOPF REDEFINES Z-TEXT.
+               03  FILLER      PICTURE X(46).
+               03  Z-TITELZEILE.
+                   04  FILLER  PICTURE X(7).
+                   04  Z-NR    PICTURE ZZZ9.
+                   04  FILLER  PICTURE X(7).
+       01  KOPF-ZEILE          PICTURE X(80).
+       01  ZWEITE-ZEILE        PICTURE X(80).
+           COPY GIROKTO.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT ABRECH OUTPUT SAMMEL.
+           MOVE 'AUF' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           MOVE 'LIES' TO WAS.
+           MOVE LOW-VALUES TO K-NUMMER.
+       LESEN.
+           READ ABRECH INTO ZSATZ AT END GO TO SCHLUSS.
+       SUCHEN.
+           IF K-NUMMER LESS Z-KONTO
+               CALL 'GIRODAT' USING WAS KONTO ZUSTAND
+               IF ZUSTAND = 0 GO TO SUCHEN
+               ELSE GO TO FEHLT.
+           IF K-NUMMER GREATER Z-KONTO GO TO FEHLT.
+           IF K-ART = 'B' GO TO LESEN.
+      *    DAS DATUM STEHT ERST IN DER ZWEITEN ZEILE
+           IF Z-ZEILE = 1
+               ADD 1 TO N-KONTEN
+               MOVE ZSATZ TO KOPF-ZEILE
+               GO TO LESEN.
+           IF Z-ZEILE NOT = 2 GO TO POSTEN.
+           MOVE Z-TT TO TT.
+           MOVE Z-MM TO MM.
+           MOVE SPACES TO Z-DATUM.
+           MOVE 'ALTER SALDO' TO Z-WORT.
+           MOVE ZSATZ TO ZWEITE-ZEILE.
+           MOVE KOPF-ZEILE TO ZSATZ.
+           MOVE ' AUSZUG' TO Z-TITELZEILE.
+           MOVE MM TO Z-NR.
+           PERFORM SCHREIBEN.
+           MOVE ZWEITE-ZEILE TO ZSATZ.
+       POSTEN.
+           IF Z-WORT = 'NEUER SALDO' MOVE 'S' TO Z-VORSCHUB.
+           PERFORM SCHREIBEN.
+           GO TO LESEN.
+       SCHREIBEN.
+           COMPUTE Z-ZEILE = TT * 1000 + Z-ZEILE.
+           ADD 1 TO N-ZEILEN.
+           WRITE SAMMEL-AUS FROM ZSATZ.
+       FEHLT.
+           DISPLAY '*** NICHT IM STAMM ' Z-KONTO.
+           MOVE 16 TO RETURN-CODE.
+       SCHLUSS.
+           MOVE 'ZU' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           CLOSE ABRECH SAMMEL.
+           MOVE N-KONTEN TO A-N.
+           DISPLAY 'ABGERECHNETE PRIVATKONTEN  ' A-N.
+           MOVE N-ZEILEN TO A-N.
+           DISPLAY 'ZEILEN FUER DEN AUSZUG     ' A-N.
+           STOP RUN.

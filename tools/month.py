@@ -24,6 +24,7 @@ LOANS = ('PL', 'BL', 'ML')
 # quarterly closing of current accounts; all rates are assumptions to be sourced
 DEBIT_RATE, CREDIT_RATE = (.11 if len(sys.argv) > 1 and sys.argv[1] >= '1973-10' else .10), .005            # yearly, on the average of the month-end balances
 if len(sys.argv) > 1 and sys.argv[1] >= '1975-04': DEBIT_RATE = .105            # decided on 28 February 1975
+if len(sys.argv) > 1 and sys.argv[1] >= '1975-10': DEBIT_RATE = .10             # decided on 29 August 1975
 BASE_FEE = {'GP': 3 * DM, 'GB': 12 * DM}       # DM per quarter
 ITEM_FEE = {'GP': 0, 'GB': 30}                 # pfennigs per posting
 
