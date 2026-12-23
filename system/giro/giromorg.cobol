@@ -41,7 +41,9 @@
            02  O-ART           PICTURE 99.
            02  O-GEGEN         PICTURE X(8).
            02  O-BETRAG        PICTURE 9(9)V99.
-           02  FILLER          PICTURE X(39).
+           02  O-FREI          PICTURE X.
+           02  O-SNR           PICTURE X(8).
+           02  FILLER          PICTURE X(30).
        FD  GESALT  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
            RECORDING MODE IS F  DATA RECORD IS GESALT-EIN.
        01  GESALT-EIN          PICTURE X(80).
@@ -96,7 +98,8 @@
            02  Z-WER           PICTURE X.
            02  Z-FRUEHER       PICTURE 9(3).
            02  Z-DATUM         PICTURE 9(6).
-           02  FILLER          PICTURE X(12).
+           02  Z-SNR           PICTURE X(8).
+           02  FILLER          PICTURE X(4).
            COPY GIROKTO.
        PROCEDURE DIVISION.
        ANFANG.
@@ -118,7 +121,7 @@
                ADD 1 TO N-BAR
                GO TO LESEN.
            IF O-KONTO NOT = VORIGES PERFORM NEUES-KONTO.
-           SUBTRACT O-BETRAG FROM STAND.
+           IF O-GRUND = 'D' SUBTRACT O-BETRAG FROM STAND.
            MOVE SPACES TO ZEILE.
            MOVE O-STELLE TO Z-STELLE.
            MOVE O-KONTO TO Z-KONTO.
@@ -127,7 +130,8 @@
            MOVE O-BETRAG TO Z-BETRAG.
            MOVE HEUTE-NR TO Z-DATUM.
            MOVE FRUEHER TO Z-FRUEHER.
-           IF O-GRUND NOT = 'D'
+           MOVE O-SNR TO Z-SNR.
+           IF O-GRUND = 'K'
                MOVE '*** KONTO UNBEKANNT ODER ZU' TO Z-NAME
                MOVE ZERO TO Z-SALDO Z-LIMIT Z-UEBER
                MOVE 'Z' TO Z-WER
@@ -135,6 +139,13 @@
            MOVE K-NAME TO Z-NAME.
            MOVE K-SALDO TO Z-SALDO.
            MOVE K-LIMIT TO Z-LIMIT.
+      *    GESPERRT: KEINE FRAGE DER DECKUNG. S KREDITABTEILUNG,
+      *    V SCHECK, ZAHLUNGSVERKEHR
+           IF O-GRUND NOT = 'D'
+               MOVE ZERO TO Z-UEBER
+               MOVE 'S' TO Z-WER
+               IF O-GRUND = 'V' MOVE 'V' TO Z-WER.
+           IF O-GRUND NOT = 'D' GO TO SCHREIBEN.
            COMPUTE UEBER = 0 - STAND - K-LIMIT.
            IF UEBER LESS 0 MOVE ZERO TO UEBER.
            MOVE UEBER TO Z-UEBER.
@@ -147,6 +158,7 @@
            IF UEBER GREATER 5000 MOVE 'L' TO Z-WER.
        SCHREIBEN.
            WRITE ZEILE-AUS FROM ZEILE.
+           IF O-GRUND NOT = 'D' AND O-GRUND NOT = 'K' GO TO LESEN.
            MOVE SPACES TO HEUTE-SATZ.
            MOVE O-KONTO TO H-KONTO.
            MOVE HEUTE-NR TO H-JJMMTT.

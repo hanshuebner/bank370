@@ -34,7 +34,8 @@
                03  Z-JJ        PICTURE 99.
                03  Z-MM        PICTURE 99.
                03  Z-TT        PICTURE 99.
-           02  FILLER          PICTURE X(12).
+           02  Z-SNR           PICTURE X(8).
+           02  FILLER          PICTURE X(4).
        FD  LISTE   LABEL RECORDS ARE OMITTED
            RECORDING MODE IS F  DATA RECORD IS LZEILE.
        01  LZEILE              PICTURE X(133).
@@ -67,8 +68,10 @@
            02  FILLER PICTURE X(13) VALUE 'AUSLAND ZAHL.'.
            02  FILLER PICTURE X(13) VALUE 'REISEZAHLUNG'.
            02  FILLER PICTURE X(13) VALUE 'RUECKSCHECK'.
+           02  FILLER PICTURE X(13) VALUE 'ABSCHLUSS'.
+           02  FILLER PICTURE X(13) VALUE 'SCHECKGEBUEHR'.
        01  ARTEN REDEFINES ART-NAMEN.
-           02  ART-NAME        PICTURE X(13) OCCURS 20 TIMES.
+           02  ART-NAME        PICTURE X(13) OCCURS 22 TIMES.
        01  KOPF1.
            02  FILLER          PICTURE X VALUE SPACE.
            02  FILLER          PICTURE X(48) VALUE
@@ -85,17 +88,17 @@
        01  KOPF2.
            02  FILLER          PICTURE X VALUE SPACE.
            02  FILLER          PICTURE X(33) VALUE
-               'BIS 10 UHR ENTSCHEIDEN UND UNTERS'.
+               'BIS 10 UHR UNTERSCHREIBEN. OHNE A'.
            02  FILLER          PICTURE X(33) VALUE
-               'CHREIBEN. OHNE ANTWORT: NEIN.    '.
+               'NTWORT: NEIN.  F FILIALE K KREDIT'.
            02  FILLER          PICTURE X(33) VALUE
-               'F FILIALE  K KREDITABT.  L LEITER'.
+               ' L LEITER Z ZAHLUNGSVERK. G GEDEC'.
            02  FILLER          PICTURE X(33) VALUE
-               ' Z ZAHLUNGSVERK. G JETZT GEDECKT '.
+               'KT S KONTO V SCHECK GESPERRT     '.
        01  KOPF3.
            02  FILLER          PICTURE X VALUE SPACE.
            02  FILLER          PICTURE X(33) VALUE
-               'KONTO    NAME                    '.
+               'KONTO    NAME              SCHECK'.
            02  FILLER          PICTURE X(33) VALUE
                '    ART           BELEG          '.
            02  FILLER          PICTURE X(33) VALUE
@@ -105,7 +108,8 @@
        01  DRUCKZEILE.
            02  FILLER          PICTURE X VALUE SPACE.
            02  L-KONTO         PICTURE X(9).
-           02  L-NAME          PICTURE X(27).
+           02  L-NAME          PICTURE X(18).
+           02  L-SNR           PICTURE X(9).
            02  FILLER          PICTURE X VALUE SPACE.
            02  L-ART           PICTURE X(14).
            02  L-BELEG         PICTURE 9(8).
@@ -138,8 +142,9 @@
            ADD Z-BETRAG TO SUMME.
            MOVE Z-KONTO TO L-KONTO.
            MOVE Z-NAME TO L-NAME.
+           MOVE Z-SNR TO L-SNR.
            MOVE SPACES TO L-ART.
-           IF Z-ART GREATER 0 AND Z-ART LESS 21
+           IF Z-ART GREATER 0 AND Z-ART LESS 23
                MOVE ART-NAME (Z-ART) TO L-ART.
            MOVE Z-BELEG TO L-BELEG.
            MOVE Z-BETRAG TO L-BETRAG.

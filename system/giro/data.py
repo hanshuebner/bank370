@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from books import *
 from movements import month_items, settle
-KINDS = 'EINZAHLUNG,GUTSCHRIFT,LOHN,RENTE,SCHECKEINREICHUNG,AUSLAND EINGANG,AUSZAHLUNG,UEBERWEISUNG,DAUERAUFTRAG,LASTSCHRIFT,EC-SCHECK,V-SCHECK,BARSCHECK,LOHN SAMMEL,FINANZAMT,KRANKENKASSE,RATE,AUSLAND ZAHLUNG,REISEZAHLUNG,RUECKSCHECK'.split(',')
+KINDS = 'EINZAHLUNG,GUTSCHRIFT,LOHN,RENTE,SCHECKEINREICHUNG,AUSLAND EINGANG,AUSZAHLUNG,UEBERWEISUNG,DAUERAUFTRAG,LASTSCHRIFT,EC-SCHECK,V-SCHECK,BARSCHECK,LOHN SAMMEL,FINANZAMT,KRANKENKASSE,RATE,AUSLAND ZAHLUNG,REISEZAHLUNG,RUECKSCHECK,ABSCHLUSS,GEBUEHR'.split(',')
 def signed(v, n):
     s = f'{abs(v):0{n}d}'; return s if v >= 0 else s[:-1] + '}JKLMNOPQR'[int(s[-1])]
 def ascii_(s): return s.upper().translate({ord('Ä'): 'AE', ord('Ö'): 'OE', ord('Ü'): 'UE', ord('ß'): 'SS', ord('ẞ'): 'SS'}).encode('ascii', 'replace').decode()

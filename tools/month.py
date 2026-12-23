@@ -5,9 +5,10 @@ Generates movements for every account, adds what happened at the counter, opens
 and closes accounts, draws random events and moves the clock to the next business day.
 A closed month cannot be run again.
 """
-import csv, datetime as dt, json, math, random, sys
+import collections, csv, datetime as dt, json, math, random, sys
 import genesis
 from books import *
+import movements
 from movements import current_accounts
 EVENTS = [('posting_machine_failure', .30), ('operations_resignation', .25), ('influenza', .40), ('month_end_difference', .35),
           ('customer_complaint_to_board', .30), ('article_in_local_paper', .15), ('business_customer_leaves', .10),
@@ -177,13 +178,16 @@ def main():
     for t in read(BANK / f'counter/{month}.csv'):
         d = desk.setdefault(t['account'], [0, 0, 0, 0]); c, b = int(t['credit_pf']), int(t['debit_pf'])
         d[0] += c > 0; d[1] += c; d[2] += b > 0; d[3] += b
-    rows, flow = [], {}
+    rows, flow, held = [], {}, set()
     if month >= '1974-01':       # single dated postings on current accounts, see movements.py
         now = {k: base[k] + desk.get(k, (0, 0, 0, 0))[1] - desk.get(k, (0, 0, 0, 0))[3] for k in acc if k not in gone}; loans = {}
         for k, a in acc.items():
             if a['product'] in LOANS and k not in gone: loans.setdefault(a['customer'], {})[k] = movement(r, a['product'], now[k], 0, int(a['original_pf']), days)[1]
-        posts, back, after, _ = current_accounts(month, now, acc, cust, gone, loans, seed)
+        posts, back, after, _ = current_accounts(month, now, acc, cust, gone, loans, seed, True)
         for _, k, c, b, _ in posts: f = flow.setdefault(k, [0, 0, 0, 0]); f[0] += c > 0; f[1] += c; f[2] += b > 0; f[3] += b
+        if month >= '1976-04':
+            c = sum(movements.settle_blocks.counts.values(), collections.Counter()); held = {x['account'] for x in movements.settle_blocks.rows if x['kind'] in 'DK' and x['until'] > str(last)}
+            append(BANK / 'unpaid.csv', ['month', 'no_cover', 'blocked', 'receiver_blocked', 'stopped_checks', 'paid_after_decision', 'returned_checks', 'fees', 'fees_pf'], [dict(month=month, no_cover=c['D'], blocked=c['S'], receiver_blocked=c['E'], stopped_checks=c['V'], paid_after_decision=c['late'], returned_checks=c['return'], fees=c['fee'], fees_pf=500 * c['fee'])]); print('checks and blocks:', dict(c), 'accounts blocked', len(held))
         print('current accounts:', len(posts), 'postings;', len(back), 'items not paid')
     for k, a in acc.items():
         if k in gone: continue
@@ -196,7 +200,7 @@ def main():
     if month >= '1973-02':   # January was closed without openings and closures
         o = random.Random(f'{seed}/{month}/openings')
         for prod, n in CLOSE.items():
-            pool = [x for x in rows if acc[x[0]]['product'] == prod and x[0] not in desk and 0 <= x[5] < (1000 * DM if prod != 'TD' else 10**12)]
+            pool = [x for x in rows if acc[x[0]]['product'] == prod and x[0] not in desk and x[0] not in held and 0 <= x[5] < (1000 * DM if prod != 'TD' else 10**12)]
             for x in o.sample(pool, n):
                 if x[5]: x[3] += 1; x[4] += x[5]; x[5] = 0
                 shut.append(x[0])

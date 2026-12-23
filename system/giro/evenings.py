@@ -20,7 +20,7 @@ old = {k: a for k, a in acc.items() if a['opened'][:7] < month}; loans = {}; par
 for k, a in old.items():
     if a['product'] in part and k not in gone: loans.setdefault(a['customer'], {})[k] = min(-base[k], round(int(a['original_pf']) * part[a['product']] / 100) * 100) if base.get(k, 0) < 0 else 0
 items, _ = movements.month_items(month, base, old, cust, gone, loans, seed); keep = {k: base[k] for k in start}
-posts, back, end = movements.settle_machine(items, keep, acc)
+rules = month >= '1976-04'; posts, back, end = movements.settle_blocks(month, items, keep, acc, cust, seed) if rules else movements.settle_machine(items, keep, acc)
 closing = {x['account']: int(x['closing_pf']) for x in read(BANK / f'months/{month}.csv')}
 first = dt.date(y, m, 1); days = [d for d in (first + dt.timedelta(i) for i in range(31)) if d.month == m and business_day(d)]
 assert {i.day for i in items if i.pf > 0} <= set(days)
@@ -39,11 +39,11 @@ for k, d in new.items():
     orders[d].append(('EINZAHLUNG', None, k, v, True)); net[d] += v; end[k] = v
 # An account closed tonight: its last orders were seen by the branch before the rest was paid out, so they must be paid like the rest itself
 last = {k for k, v in when.items() if v == month and giro(k)}; sent_back = {id(i) for i in back}
-seq = collections.Counter()
+seq = collections.Counter(); extra = {}
 for i in items:
     if i.pf <= 0 or not (i.debit or i.credit): continue
     if i.kind == 'DAUERAUFTRAG' and i.debit and not i.must: seq[i.debit] += 1; own[i.day].append((i.debit, seq[i.debit], i.credit, i.pf))
-    else: orders[i.day].append((i.kind, i.debit, i.credit, i.pf, i.must or (i.debit in last and i.day == days[-1] and id(i) not in sent_back)))
+    else: extra[i.day, len(orders[i.day])] = ('F' if i.free else '', i.no); orders[i.day].append((i.kind, i.debit, i.credit, i.pf, i.must or (i.debit in last and i.day == days[-1] and id(i) not in sent_back)))
 for k in [k for k, v in when.items() if v == month and giro(k)]:      # closed: what is left is paid out on the last evening
     cards[days[-1]].append((num[k], 'S', '', k, days[-1])); v = end[k]
     if v: orders[days[-1]].append(('AUSZAHLUNG', k, None, v, True)); net[days[-1]] -= v; end[k] = 0
@@ -61,9 +61,11 @@ for n, d in enumerate(days, 1):
     w, plan = out / f'w{len(weeks)}', weeks[-1][1]; i = len([l for l in plan if l.startswith('evening')]) + 1
     (w / f'aender{i}').write_text(''.join(f'{a}{b}{c}\n' for a, b, c in sorted(c[:3] for c in cards[d]))); count += sum(c[1] == 'N' for c in cards[d])
     with open(w / f'auftrag{i}', 'w') as f:
-        for v, (what, a, b, pf, must) in enumerate(orders[d], 1): f.write(f"{v:08d}{KINDS.index(what) + 1:02d}{num.get(a, '') if a else '':8}{num.get(b, '') if b else '':8}{pf:011d}{'J' if must else 'N'}\n")
+        for v, (what, a, b, pf, must) in enumerate(orders[d], 1): f.write(f"{v:08d}{KINDS.index(what) + 1:02d}{num.get(a, '') if a else '':8}{num.get(b, '') if b else '':8}{pf:011d}{extra.get((d, v - 1), ('', ''))[0] or ('J' if must else 'N')}{extra.get((d, v - 1), ('', ''))[1]}\n")
+    if rules:                                                   # the deck of all blocks that hold tonight: stopped checks, no debits, everything
+        (w / f'sperre{i}').write_text(''.join(sorted(f"{num[x['account']]}{x['kind']}{x['from_no']:8}{x['to_no']:8}{x['from'][2:].replace('-', '')}{x['until'][2:].replace('-', '')}".rstrip() + '\n' for x in movements.settle_blocks.rows if x['from'] <= str(d) < x['until'] and x['account'] in num)))
     was = total; total += net[d]
-    plan.append(f"evening {i} {d} {before} orders {len(orders[d])} standing {len(own[d])} {dm(sum(o[3] for o in own[d]))} unpaid {len(unpaid[d])} {dm(sum(unpaid[d]))} old {dm(was)} new {dm(total)} cards {len(cards[d])} refused 0 accounts {count} day-of-month {n} {'J' if d == days[-1] else 'N'}"); before = d
+    plan.append(f"evening {i} {d} {before} orders {len(orders[d])} standing {len(own[d])} {dm(sum(o[3] for o in own[d]))} unpaid {len(unpaid[d])} {dm(sum(unpaid[d]))} old {dm(was)} new {dm(total)} cards {len(cards[d])} refused 0 accounts {count} day-of-month {n} {'J' if d == days[-1] else 'N'}" + (' blocked {S} receiver {E} stopped {V} fees {fee} returned {return} late {late}'.format(**{k: movements.settle_blocks.counts[d][k] for k in ('S', 'E', 'V', 'fee', 'return', 'late')}) if rules else '')); before = d
 if m % 3 == 0 and not test: weeks[-1][1].append(f"closing {days[-1]} credit {dm(sum(int(x['interest_paid_pf']) for x in fees.values()))} debit {dm(sum(int(x['interest_charged_pf']) for x in fees.values()))} fees {dm(sum(int(x['fees_pf']) for x in fees.values()))} new {dm(sum(int(x['new_balance_pf']) for x in fees.values()))}")
 assert total == sum(end.values())
 want = dict(end) if test else {k: closing[k] for k in end}

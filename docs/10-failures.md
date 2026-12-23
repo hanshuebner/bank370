@@ -1,0 +1,116 @@
+# System failures 1973 to March 1976: downtime, customers, measures
+
+*Asked for by the director. This is also the failure book: every new failure gets a line in the table.*
+
+State: 23 December 2026, 13:05 (31 March 1976 on the machine). Times are CET. **M** measured from logs and time stamps, **E** estimated, **?** unknown.
+
+## Main findings
+
+1. **Eleven incidents in production** since the savings went live (1 October 1974). They cost **about 2 hours** of real time (E, ±15 min). About 1 h 45 min of that is delay of the current accounts' evening run.
+2. **VM itself failed twice:** 5 min 12 s on 31 July 1975 and 1 min 46 s today (M). Same fault both times (CP abend PRG001), at the same action: a pack varied offline after the OS/360 guest was forced off.
+3. **The July cure did not work, and today's probably will not either.** July put a 4-second wait after the forced logoff; today it is 12. But today VM failed 20 seconds after the logoff, at the tenth pack of twelve. The wait is not what decides. Not taking the packs off at all would avoid the trigger.
+4. **The weak spot is the current accounts' evening run since December 1975.** October and November: 42 evenings, no failure found. From 1 December to 1 March: 7 of 63 evenings disturbed. Three times a pack was full, three times OS/360 stood still, once the input was missing.
+5. **No customer was found harmed by a system failure.** No wrong statement was printed, no posting lost or doubled, no wrong balance shown. The evenings came right in the same session.
+6. **Customers were harmed by program and data mistakes, not by the machine.** The worst: loan instalments charged twice since January 1974, about 400 customers, 696,206.35 DM.
+7. **About three quarters of the lost time was avoidable:** waiting until somebody or a time limit noticed, and restarts that could not help.
+
+## Production incidents
+
+"Lost" is the time until the same work was done, less its normal duration.
+
+| # | Date in the story | Real time | What failed | Cause | Noticed by | Lost | Customers |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 Oct 1974, evening | 22 Dec, about 22:05 | First live savings evening held up | The new guard against double posting listed every card on the screen (program) | Looking at the run | ~2 min (E) | None |
+| 2 | 31 July 1975, 18:30 | 23 Dec, 05:28:43 | **VM failed, PRG001** | Second pack varied offline, 3 s after the forced logoff | Counter test failed (20 right, 74 wrong); looked into 4 min later | **5 min 12 s** down (M); 11 min until month-end was repeated and the clock right | None: after hours. The 74 were test inquiries |
+| 3 | 3 Nov 1975, 07:46 | 23 Dec, 07:15 | Counter program not up after month-end | Movements file 15 MB, a CMS file holds about 12.8 | Load script stopped | ~5 min (E) | None known: before opening, head office screens only |
+| 4 | 1 Dec 1975, evening | 23 Dec, 08:18 | **OS/360 stood still** | Lost disk interrupt while cards were read beside a running job | Time limit of 7 min | ~10 min | None |
+| 5 | 8 Dec 1975, evening | 23 Dec, 08:29 | **OS/360 stood still again,** then S804 at every restart | The same. Then half-written files in no catalogue; our first clean-up made it worse | The control script had been ended by its own 30-min limit | **~31 min** (10 standing still, 21 cleaning up) | None |
+| 6 | 31 Dec 1975, evening | 23 Dec, 09:06 | **Pack BANK03 full,** S804 twice | Waiting lines and counter movements on one pack at the quarter's end | Abend message | ~9 min | None |
+| 7 | 2 Jan 1976, evening | 23 Dec, 10:52 | **OS/360: posting job never started** | ? Not looked into, in no paper | Time limit of 5½ min | ~8 min | None |
+| 8 | 6 Jan 1976, evening | 23 Dec, 11:02 | **Pack BANK05 full** (IEF257I), then the initiator died | New statement archive on the same pack. Accounts saved, waiting lines not; our check called the evening good | Statement check on 7 January: 69 did not add up | ~13 min | None: the 69 were stopped before printing. Evening of the 6th repeated |
+| 9 | 2 Feb 1976, evening | 23 Dec, 11:54 | Run stood without input | Planning script failed on six accounts opened on 28/29 Feb; its error was not passed on. The guest was restarted for nothing | **The director's question,** 12:04:54 | ~14 min | None |
+| 10 | 1 Mar 1976, evening | 23 Dec, 12:42 | **Pack BANK03 full,** SB37 and S804, three attempts | Files of the December catch-up (`NACH.STAMM`, four generations, and `NACH.DAUER`) never deleted: 94 cylinders free, 121 needed | Abend message, then the end of the background job | **~21 min** with no. 11. Evenings 1-5 March valid by 13:04:46 | None |
+| 11 | 31 Mar 1976, 18:17 (clock) | 23 Dec, 12:57:28 | **VM failed, PRG001** | Tenth pack (155) varied offline, 20 s after the forced logoff | Script asked for the time and got no answer | **1 min 46 s** down (M), inside no. 10 | None: after hours |
+
+Notes:
+
+- The December and January evenings ran in one go after the month's savings, so the machine's clock showed the month's end. The table gives the evening being posted.
+- After today's failure VM had no warm start data and used its checkpoint. No lost print or card file was found; not every file was checked.
+
+## Sums (production)
+
+| Kind | Incidents | Lost, real time |
+|---|---:|---:|
+| VM failed | 2 | 7 min (M), of it 2 inside no. 10 |
+| Pack full | 3 | 43 min (E), with the 2 min above |
+| OS/360 stood still or did not start a job | 3 | 49 min (E) |
+| Input missing | 1 | 14 min (E) |
+| Counter load, savings procedure | 2 | 7 min (E) |
+| **All** | **11** | **about 2 hours, ±15 min** |
+
+- **No production boot failure of VM found.** The only one was on 2 May 1973, before we had our own machine.
+- **Guest restarts:** 16 because of failures between 1 December and today, each about 2½ minutes: roughly 40 minutes, a third of the total. In nos. 9 and 10 at least three could not help, because nothing had been changed.
+- **Waiting unnoticed** in nos. 4, 5, 7, 8, 9: about 35 minutes.
+
+## What it would mean for the bank
+
+- **On the machine's clock** the same minutes: an evening ends 10 to 30 minutes later, far from the midnight limit.
+- **With real operators in 1976 it would be longer (E):** one to three hours for no. 4 or 7, and most of a night for nos. 5, 8 and 10, because someone must find the cause and an evening on a real 145 takes hours. The branches might then get lists and statements late, perhaps a day. The limit "a repeat finished by 5:00" could be missed at a quarter's end.
+- **From June 1976 the risk changes.** Tellers will post at the screen. A failure like no. 2 in opening hours would stop every counter. The limit is 15 minutes; the restart itself fits, a late alarm does not.
+
+## Trials and side-by-side runs (not in the sums)
+
+| Date in the story | What | Effect |
+|---|---|---|
+| 2 May 1973 | VM did not start; second attempt worked. Cause unknown | ~2 min, before our own machine |
+| 1 Oct 1973 | Spool space full of daily measurement files, a card deck lost, counter screen down | A quarter of an hour (monthly report). Now purged every month |
+| Aug 1974 | OS/360 trial: console and timer standstills, S804, S522. Two crashes were on purpose | Trial only |
+| Nov 1974 | First tests of the current accounts' evening: S0C7, S804 | Test only |
+| Feb 1975 | Rehearsal: too little disk room, console full, guest hung after a compile error | Test; four empty packs taken into use |
+| Apr 1975 | Side by side: waiting lines file full on 30 April (SB37); leftover sort files then blocked every start (S804); work pack formatted again | About 65 min real time (E). Month run again; paper was in charge |
+| June 1975 | Run cut off by hand before the 04:15 backup, then refused evenings; test disk full in a restore test | Minutes |
+
+The console shows "TAPE 48x BAD SENSE" 52 times since this morning, about once per tape taken off. No failed tape was found with it: noise, but it can hide a real fault.
+
+## Program and data mistakes that touched customers (for comparison)
+
+- **Loan instalments charged twice,** January 1974 to July 1975: 696,206.35 DM paid back on 18 August 1975 with 40,647.34 DM interest. The report says 404 customers in one place and 406 accounts in another.
+- **Caught before customers saw them:** statements without the 30 June settlement (36,610 customers, 1 July 1975); statements showing only the new balance (April 1975).
+
+## Patterns
+
+1. **Disk room is never checked before the run.** The figures were there: BANK03 went from 209 used cylinders in December to 296 in January and 310 in February, of 404 (`sim/machine/measurements.csv`). Nobody compared them with what an evening needs.
+2. **Each new file caused the next full pack:** counter movements, statement archive, catch-up files.
+3. **Retries without a diagnosis.** `parallel.sh` restarts the guest whatever the cause.
+4. **Cures without proof of the cause** (PRG001).
+5. **Silence is not an alarm.** Standstills end by a time limit of 5 to 10 minutes or by chance.
+6. **Not everything is reported.** I found the standstills of 1 and 8 December only in technical notes, and 2 January nowhere.
+
+## Measures, by benefit
+
+| # | Measure | Effect | Effort | State |
+|---|---|---|---|---|
+| 1 | Do not vary the packs offline when the guest goes down; leave them online, at least for restarts. Try it on a copy first | Removes the known trigger of both VM failures; shortens each restart | Small | **In place** since 23 December, 13:07: `mvsdown.sh` leaves them on. Not proved yet: one good shutdown says little |
+| 2 | Before every evening: free room on each pack against what the job needs, plus reserve; do not start if short | Would have prevented nos. 6, 8 and 10 | Small to medium | **In place:** `system/giro/room.py`, before the month, after every week and after every restart, for six packs |
+| 3 | Alarm after 60 to 90 s without progress, and at once if a script fails | Saves most of the ~35 min of waiting | Small | Partly: a missing plan now stops the run |
+| 4 | Restart only for a standstill. For B37 or "no space": stop and report | Saves 2½ min per useless restart | Small | **Mostly in place:** after a restart the room is checked, and too little ends the run |
+| 5 | If VM does not answer, every script stops, and one tested command restarts VM, counters and guest | Restart in about 2 min, also by an operator | Small | **The stop is in place** for the current accounts; one command for everything is missing |
+| 6 | Accounts and waiting lines valid only together | Would have prevented no. 8's follow-up | - | **In place** since 6 January |
+| 7 | All cards read before the first job starts | No standstill of that kind found since 8 December; no. 7 was different | - | **In place** |
+| 8 | Half-written files removed after a restart; sort disk cleared first | Would have shortened no. 5 by up to 20 min | - | **In place** |
+| 9 | Temporary files get an expiry date and are deleted at month-end | Would have prevented no. 10 | Small | **Missing.** The old files were deleted by hand today |
+| 10 | Read the VM dump of the next PRG001 before restarting | The real cause | Medium | **Missing** |
+| 11 | Failure book: every stop with time, cause, duration, for the monthly report | Shows repeats early | Small | **In place:** this file |
+| 12 | Before 1 June: a VM failure during opening hours in the rehearsal of 15 May, with the way back to paper lists | Proves the 15-minute limit | Medium | A machine stop is planned; this fault should be the one used |
+
+**Next: 3 (alarm), 12 (rehearsal), 9.**
+
+## What I could not find out
+
+- **Why CP fails.** No dump was read. In the current log one of about 260 vary-offline commands failed, so a few good runs prove nothing.
+- **Why the job of 2 January did not start,** and the cause of the failed start in May 1973.
+- **Anything only in older machine logs.** The logs kept begin on 23 December, 05:38. Before that I had the session record, the papers and git. Short stops may be missing. The service journal was not readable.
+- **Whether head office staff missed the screens** in nos. 2, 3 and 11. The story says nothing.
+- **Exact lost minutes in nos. 1 and 3 to 10:** worked out from card, list and logon times, ±1 to 3 minutes each.
+
+The server's `/tmp` was 88% full; old working copies were deleted, now 64%.

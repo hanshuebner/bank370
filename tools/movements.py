@@ -33,8 +33,10 @@ MOOD = [.94, .93, .98, 1.0, 1.0, 1.02, 1.12, 1.04, .97, .99, 1.03, 1.18]
 
 class Item:
     """One movement of money. An empty side is another bank, the post office or cash."""
-    __slots__ = ('day', 'debit', 'credit', 'pf', 'kind', 'must')
-    def __init__(self, day, debit, credit, pf, kind, must=False): self.day, self.debit, self.credit, self.pf, self.kind, self.must = day, debit, credit, int(pf), kind, must
+    __slots__ = ('day', 'debit', 'credit', 'pf', 'kind', 'must', 'no', 'free', 'late')
+    def __init__(self, day, debit, credit, pf, kind, must=False, no='', free=False, late=False):
+        self.day, self.debit, self.credit, self.pf, self.kind, self.must = day, debit, credit, int(pf), kind, must
+        self.no, self.free, self.late = no, free, late      # number of the check; released in spite of a block; comes from a decision of the morning
 
 def trade(name): return next((t for t in TRADE if t in name), 'Elektro')
 
@@ -173,6 +175,91 @@ def settle_machine(items, base, acc):
                 if i.credit: late.append(i)
         for i in late: give(i)
     return posts, back, bal
+BLOCKS, CARRY = BANK / 'blocks.csv', BANK / 'carried.csv'
+BHEAD = ['account', 'kind', 'from_no', 'to_no', 'from', 'until', 'reason', 'entered', 'released']; CHEAD = ['month', 'account', 'credit', 'pf', 'kind', 'no', 'free']
+CHECKS = 'EC-SCHECK', 'V-SCHECK', 'BARSCHECK'
+OWN_CLAIM = 'RATE', 'RUECKSCHECK', 'GEBUEHR'             # what the bank itself is owed goes through a block (assumed)
+def check_numbers(month, items, seed):
+    """Every account uses its forms one after the other; a new book of forms each month (assumed)."""
+    n = collections.Counter(); at = (int(month[:4]) - 1976) * 12 + int(month[5:]) - 1; first = {}
+    for i in sorted((i for i in items if i.kind in CHECKS and i.debit and i.pf > 0), key=lambda i: i.day):
+        if i.debit not in first: first[i.debit] = random.Random(f'{seed}/{i.debit}/check').randrange(10000, 90000) * 1000
+        i.no = f'{(first[i.debit] + at * 1000 + n[i.debit]) % 10**8:08d}'; n[i.debit] += 1
+    return first, at
+def new_blocks(month, items, keep, acc, cust, seed, first, at):
+    """Stopped checks (S), accounts without debits (D) and accounts blocked altogether (K) entered in this month. All numbers are assumptions."""
+    r = random.Random(f'{seed}/{month}/blocks'); y, m = map(int, month.split('-')); days = sorted({i.day for i in items}); out = []; start = month == '1976-04'
+    never = {t['account'] for f in (BANK / 'counter').glob('*.csv') for t in read(f)}; ks = sorted(k for k in keep if k not in never); people = [k for k in ks if acc[k]['product'] == 'GP']; firms = [k for k in ks if acc[k]['product'] == 'GB' and -int(acc[k]['limit_pf']) <= keep[k] < 20000 * DM]
+    pay, lend = (103, 233), (116, 117)
+    def add(k, kind, lo, hi, d, until, why): e, f = pay if kind == 'S' else lend; out.append(dict(zip(BHEAD, (k, kind, lo, hi, d, until, why, e, f))))
+    half = lambda d: d + dt.timedelta(183)
+    checks = sorted((i for i in items if i.no and i.debit not in never), key=lambda i: (i.day, i.no)); by = lambda kind: [i for i in checks if i.kind == kind]
+    for i in r.sample(by('V-SCHECK'), 7): add(i.debit, 'S', i.no, i.no, max(days[0], i.day - dt.timedelta(r.choice((0, 0, 1, 2)))), half(i.day), 'Auftrag des Kunden')
+    for i in r.sample(by('EC-SCHECK'), 4): add(i.debit, 'S', i.no, f'{int(i.no) + 9:08d}', i.day, half(i.day), r.choice(('Verlust', 'Diebstahl')))
+    for _ in range(80 if start else 18):                 # stopped, but nobody presents them
+        k = r.choice(ks); no = f"{(first.get(k, r.randrange(10000, 90000) * 1000) + at * 1000 + 900 + r.randrange(90)) % 10**8:08d}"; d = r.choice(days); add(k, 'S', no, no, days[0] if start else d, half(d), 'Auftrag des Kunden')
+    old = [k for k in people if '1880' < (cust[acc[k]['customer']]['born'] or '1950')[:4] < '1916']
+    for pool, n, why, lo, hi in ((people + firms * 4, (30, 9), 'Pfändung', 25, 100), (old, (35, 14), 'Todesfall', 30, 75), (people, (3, 2), 'Verlust der Karte', 5, 14)):
+        for k in r.sample(pool, n[0] if start else n[1]): d = days[0] if start and r.random() < .7 else r.choice(days); add(k, 'D', '', '', d, d + dt.timedelta(r.randint(lo, hi)), why)
+    for k in r.sample(firms, 5 if start else 1): add(k, 'K', '', '', days[0] if start else r.choice(days), '1978-12-31', 'Konkurs')
+    seen = {(x['account']) for x in read(BLOCKS) if x['kind'] in 'DK'}; good = []
+    for x in out:
+        if x['kind'] in 'DK':
+            if x['account'] in seen: continue
+            seen.add(x['account'])
+        good.append({k: str(v) for k, v in x.items()})
+    return good
+def settle_blocks(month, items, base, acc, cust, seed, store=False):
+    """From April 1976 (decisions 64 and 70), the rule of settle_machine and: stopped checks, blocked accounts, what the branches decide in the morning on the unpaid items, returned checks and their
+    fee. Adds the new movements to items. store: month.py keeps the new blocks and what the last evening leaves for the first one of the next month."""
+    r = random.Random(f'{seed}/{month}/decisions'); first, at = check_numbers(month, items, seed); old = read(BLOCKS); at_day = sorted({i.day for i in items if i.pf > 0}); after = dict(zip(at_day, at_day[1:]))
+    if not any(x['from'][:7] == month for x in old):
+        fresh = new_blocks(month, items, base, acc, cust, seed, first, at); old += fresh
+        if store: append(BLOCKS, BHEAD, fresh)
+    for i in items: i.free = i.kind in OWN_CLAIM
+    items += [Item(at_day[0], x['account'], x['credit'] if x['credit'] in base else '', int(x['pf']), x['kind'], True, x['no'], x['free'] == 'J', True) for x in read(CARRY) if x['month'] == month and x['account'] in base]
+    bal, posts, back = dict(base), [], []; limit = {k: int(acc[k]['limit_pf']) for k in base if k in acc}; days = collections.defaultdict(list); left = []; counts = {}
+    for i in items:
+        if i.pf > 0 and (i.debit or i.credit): days[i.day].append(i)
+    def later(d, i):
+        i.day = d; items.append(i)
+        days[d].append(i) if d else left.append(i)
+    for i in [i for i in items if i.kind == 'SCHECKEINREICHUNG' and not i.debit and i.pf > 0]:              # a check on another bank comes back after two business days
+        if r.random() < .012: d = after.get(after.get(i.day)) if i.day in after else None; later(d, Item(None, i.credit, '', min(i.pf, round(r.lognormvariate(math.log(260), .8) * DM)), 'RUECKSCHECK', True, '', True, True))
+    for day in at_day:
+        late = []; today = days[day]; on = [x for x in old if x['from'] <= str(day) < x['until']]; stop = collections.defaultdict(list); refused = []; count = counts[day] = collections.Counter()
+        for x in on: x['kind'] == 'S' and stop[x['account']].append((x['from_no'], x['to_no']))
+        full = {x['account'] for x in on if x['kind'] == 'K'}; out_ = {x['account'] for x in on if x['kind'] == 'D'}
+        def why(i):
+            if i.free: return ''
+            if (i.debit or i.credit) in full or (i.debit in out_ and not (i.kind == 'EC-SCHECK' and i.must)): return 'S'
+            if i.debit and i.credit in full: return 'E'
+            return 'V' if i.no and any(a <= i.no <= b for a, b in stop.get(i.debit, ())) else ''
+        def give(i): bal[i.credit] += i.pf; posts.append((day, i.credit, i.pf, 0, CREDIT_KIND.get(i.kind, i.kind)))
+        def no(i, w): back.append(i); refused.append((i, w)); count[w] += 1
+        for i in today:
+            if not i.debit: no(i, 'S') if why(i) else give(i)
+        for part in ([i for i in today if i.debit and i.must], [i for i in today if i.debit and not i.must and i.kind != 'DAUERAUFTRAG'], [i for i in today if i.debit and not i.must and i.kind == 'DAUERAUFTRAG']):
+            for i in part:
+                w = why(i) or ('D' if not i.must and bal[i.debit] - i.pf < -limit[i.debit] else '')
+                if w: no(i, w); continue
+                bal[i.debit] -= i.pf; posts.append((day, i.debit, 0, i.pf, i.kind)); count['fee'] += i.kind == 'GEBUEHR'; count['return'] += i.kind == 'RUECKSCHECK'; count['late'] += i.late and i.kind not in OWN_CLAIM
+                if i.credit: late.append(i)
+        for i in late: give(i)
+        # the morning list: the branch, Lending or its head decides (shares assumed); silence means no
+        stand = {}; tomorrow = after.get(day)
+        for i, w in refused:
+            if i.late or not i.debit or i.kind in ('AUSZAHLUNG', 'BARSCHECK'): continue
+            k = i.debit; again = lambda free: later(tomorrow, Item(None, k, i.credit, i.pf, i.kind, True, i.no, free, True))
+            if w == 'D':
+                stand[k] = stand.get(k, bal[k]) - i.pf; over = -stand[k] - limit[k]; q = r.random()
+                if over <= 0 or q < (.3 if over <= 500 * DM else .12 if over <= 5000 * DM else .06): again(False); count['paid'] += 1
+                elif i.kind == 'V-SCHECK': later(tomorrow, Item(None, k, '', 500, 'GEBUEHR', True, '', True, True))
+            elif w == 'V' and i.kind == 'EC-SCHECK' and r.random() < .6 or w == 'S' and k in out_ and r.random() < .1: again(True); count['paid'] += 1
+    for i in left: items.remove(i)
+    if store: append(CARRY, CHEAD, [dict(zip(CHEAD, (str(next_business_day(at_day[-1]))[:7], i.debit, i.credit, i.pf, i.kind, i.no, 'J' if i.free else 'N'))) for i in left])
+    settle_blocks.counts, settle_blocks.rows = counts, old
+    return posts, back, bal
 CREDIT_KIND = {'EC-SCHECK': 'SCHECKEINREICHUNG', 'V-SCHECK': 'SCHECKEINREICHUNG', 'UEBERWEISUNG': 'GUTSCHRIFT', 'LASTSCHRIFT': 'GUTSCHRIFT'}
 def settle(items, base, acc):
     """Post day by day. What an account cannot pay goes back to where it came from; guaranteed checks and wages are paid all the same.
@@ -191,9 +278,10 @@ def settle(items, base, acc):
         if c: bal[c] += i.pf; posts.append((i.day, c, i.pf, 0, {'EC-SCHECK': 'SCHECKEINREICHUNG', 'V-SCHECK': 'SCHECKEINREICHUNG', 'UEBERWEISUNG': 'GUTSCHRIFT', 'LASTSCHRIFT': 'GUTSCHRIFT'}.get(i.kind, i.kind)))
     return posts, back, bal
 
-def current_accounts(month, base, acc, cust, gone, loans, seed):
+def current_accounts(month, base, acc, cust, gone, loans, seed, store=False):
     items, H = month_items(month, base, acc, cust, gone, loans, seed)
     keep = {k: v for k, v in base.items() if k in acc and acc[k]['product'] in ('GP', 'GB') and k not in gone}
+    if month >= '1976-04': return (*settle_blocks(month, items, keep, acc, cust, seed, store), H)
     return (*(settle_machine if month >= '1975-04' else settle)(items, keep, acc), H)
 
 if __name__ == '__main__':

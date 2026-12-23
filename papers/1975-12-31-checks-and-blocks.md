@@ -94,3 +94,14 @@ All checks of October to December 1975 were counted (`tools/check_checks.py`).
 - "Before" counts items of twelve months. The history begins with 30 January 1976.
 - The check number is still missing on the list; it comes with the stops, 31 March.
 - Legal points and fees: confirmed on 16 January without a change *(invented)*.
+
+## Added on 31 March 1976: ready for the evening of 1 April
+
+- **How it works:** Payments and Lending keep a deck of cards with everything that is blocked tonight, sorted by account: stopped checks (number from, to), accounts without debits, whole accounts. The evening run reads it before it pays anything (`girodisp`). What it holds back stands on the morning
+  list, with the check number: S goes to Lending, V to Payments.
+- **The decision of the morning comes back as a voucher** the same evening: "pay" (must be paid), "released" (goes in spite of a block), or the fee of 5 DM. This also holds for items marked G, about six a day. *(We had planned a program for these. A voucher does the same and leaves a signature.)*
+- **A check of our customer drawn on us never needs to be taken back:** the money is credited only when the check is paid. RUECKSCHECK is only needed for checks on other banks that come back to us.
+- **What the bank itself is owed goes through a block:** loan instalment, returned check, fee *(assumed; our general terms give us a lien on the account)*.
+- Interest and charges of the quarter are still booked on a blocked account.
+- **An account that is blocked is not closed.**
+- Still to come by 30 April: the deck is replaced by the screen, with two signatures and the record for Internal Audit. Until then two people sign the list of the cards.

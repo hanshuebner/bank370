@@ -8,7 +8,7 @@ import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
 PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa', 'giroums', 'giroarch', 'girozwei', 'giromorg', 'giromdru'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
-PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.NICHTB'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.NICHTB'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SPERR', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
 # BANK05 belongs to the waiting lines alone: three generations fill it after a quarter's end. On 6 January 1976 the archive of the week stood there too, and there was no room
 PACK.update(PERMA0=('GIRO.WARTEN2',), WORKA0=('GIRO.ARCH',))
 if os.environ.get('NACHLAUF'): PACK = {**{v: l for v, l in PACK.items() if v != 'BANK05'}, 'PERMA0': ('GIRO.SAMMEL', 'GIRO.WARTEN2')}      # a second set of files needs packs of its own
@@ -129,12 +129,12 @@ def qlad(d):
 """ + gen('DAUER', 'GIRO.DAUER', 6, 2) + gen('SOLL', 'GIRO.SOLL', 20, 3) + ''.join(gen(f'A{i}', f'GIRO.AUFTR{i}', 20, 2 + 2 * i) + gen(f'C{i}', f'GIRO.AEND{i}', 1, 3 + 2 * i) for i in range(1, n + 1)))
 def week_files(d):
     """What a week's directory of evenings.py holds, in the order of the tape."""
-    d = Path(d); n = sum(l.startswith('evening') for l in open(d / 'plan')); return n, [f for f in ('stamm', 'dauer') if (d / f).exists()] + [f'{x}{i}' for i in range(1, n + 1) for x in ('auftrag', 'aender')] + [f for f in ('soll',) if (d / f).exists()]
+    d = Path(d); n = sum(l.startswith('evening') for l in open(d / 'plan')); return n, [f for f in ('stamm', 'dauer') if (d / f).exists()] + [f'{x}{i}' for i in range(1, n + 1) for x in ('auftrag', 'aender', 'sperre') if (d / f'{x}{i}').exists()] + [f for f in ('soll',) if (d / f).exists()]
 def wlad(d):
     """A week of evenings.py from the tape to disk; the first week of all also builds the master file and the empty collection of the private customers' lines."""
     n, files = week_files(d); at = {f: i for i, f in enumerate(files, 1)}; ds = {'dauer': ('GIRO.DAUER', 6), 'soll': ('GIRO.SOLL', 20)}
-    for i in range(1, n + 1): ds[f'auftrag{i}'] = f'GIRO.AUFTR{i}', 25; ds[f'aender{i}'] = f'GIRO.AEND{i}', 1
-    return redo(mvt.job('WLAD', mvt.weg(*(f'GIRO.{x}{i}' for i in range(1, 6) for x in ('AUFTR', 'AEND')), *(ds[f][0] for f in ('dauer', 'soll') if f in at)) + (f"""//LADEN    EXEC PGM=GIROLADE
+    for i in range(1, n + 1): ds[f'sperre{i}'] = f'GIRO.SPERR{i}', 1; ds[f'auftrag{i}'] = f'GIRO.AUFTR{i}', 25; ds[f'aender{i}'] = f'GIRO.AEND{i}', 1
+    return redo(mvt.job('WLAD', mvt.weg(*(f'GIRO.{x}{i}' for i in range(1, 6) for x in ('AUFTR', 'AEND', 'SPERR')), *(ds[f][0] for f in ('dauer', 'soll') if f in at)) + (f"""//LADEN    EXEC PGM=GIROLADE
 {LIB}//STAMNEU  DD {master(1)}
 //KARTEN   DD {tape(at['stamm'])}
 //LEER     EXEC PGM=IEBGENER
@@ -264,6 +264,7 @@ def qtag(d, n, lines=200):
 {LIB}//STAMALT  DD DSN=GIRO.STAMA,DISP=SHR
 //STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
 //TEIL     DD DSN=GIRO.TEILS,DISP=SHR
+//SPERRE   DD {f'DSN=GIRO.SPERR{n},DISP=SHR' if (Path(d) / f'sperre{n}').exists() else 'DUMMY,' + FB(80, 6400)}
 //BUCHUNG  DD {new('GIRO.BUCH', 25)}
 //OFFEN    DD {new('GIRO.OFFEN', 1)}
 """ + sort('SORT2', 'GIRO.BUCH', 'GIRO.BUCHS', 25, '1,17,CH,A') + f"""//BUCHEN   EXEC PGM=GIROBUCH,COND=(0,NE)
@@ -274,7 +275,7 @@ def qtag(d, n, lines=200):
 //SAMMEL   DD {new('GIRO.SAMHEUT', 40)}
 //DIVERSE  DD {new('GIRO.DIVERSE', 1)}
 {date}"""
-    nth, last = e[-2], e[-1]
+    nth, last = e[23], e[24]
     text += sort('SORT4', 'GIRO.SAMHEUT', 'GIRO.SAMS', 40, '1,15,CH,A', 64) + f"""//PRIVAT   EXEC PGM=GIROAUSZ,COND=(0,NE)
 {LIB}//ZEILEN   DD DSN=GIRO.SAMMEL(0),DISP=SHR
 //NEUE     DD DSN=GIRO.SAMS,DISP=(OLD,DELETE)
@@ -455,13 +456,15 @@ def qplatz(d=None):
     return mvt.job('QPLATZ', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(vols, 1)) + '//SYSIN    DD *\n' + ''.join(f' LISTVTOC VOL=3330={v}\n' for v in vols) + '/*\n')
 def qkat(d=None):
     """Catalogue and packs, to find what an evening that was cut off has left behind (qrest)."""
-    return mvt.job('QKAT', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0', 'ASPRES'), 1)) + """//SYSIN    DD *
+    return mvt.job('QKAT', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0', 'ASPRES', 'BANK04', 'WORK02'), 1)) + """//SYSIN    DD *
  LISTCTLG VOL=3330=ASPRES,NODE=GIRO
  LISTCTLG VOL=3330=ASPRES,NODE=NACH
  LISTVTOC VOL=3330=BANK03
  LISTVTOC VOL=3330=BANK05
  LISTVTOC VOL=3330=PERMA0
  LISTVTOC VOL=3330=WORKA0
+ LISTVTOC VOL=3330=BANK04
+ LISTVTOC VOL=3330=WORK02
 /*
 """)
 def generations(listing):

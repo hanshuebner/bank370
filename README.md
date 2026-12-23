@@ -16,6 +16,7 @@ mainframe (Hercules).
 | [docs/07-technical-notes.md](docs/07-technical-notes.md) | What we learned about the machine |
 | [docs/08-machine-readable-forms.md](docs/08-machine-readable-forms.md) | Checks and transfer forms a machine can read |
 | [docs/09-money-model.md](docs/09-money-model.md) | How money moves on current accounts: wages, rent, shops, checks, foreign payments |
+| [docs/10-failures.md](docs/10-failures.md) | Every failure of the machine: how long, why, who noticed, what was changed |
 
 **Simulated date: 1 March 1976.** Start with the
 [report for December](papers/1975-12-31-monthly-report.md).
