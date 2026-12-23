@@ -25,8 +25,8 @@ deck(){ $B console '/purge sparen rdr all' > /dev/null; local n; n=$(wc -c < sys
   for i in $(seq 60); do tail -c +$n system/work/machine.log | grep -q 'INPUT FOR SPAREN' && return; sleep .5; done; echo "The deck did not arrive."; exit 1; }
 newrate(){ local f r; while IFS=, read -r f r _ <&4; do                # a new rate from the first of this month (sim/bank/savings-rates.csv): before its first evening
     [ "${f:0:7}" = "$M" ] && [ "$1" = "$(sed -n 2p "$P/plan.csv" | cut -d, -f1)" ] || continue; local t=${f:8:2}${f:5:2}
-    { echo ':READ NEUSATZ EXEC A1'; cat system/savings/neusatz.exec; echo ':READ TAGLAUF EXEC A1'; cat system/savings/taglauf.exec; echo ':READ AENDER DATEN A1'; printf '%s%04d\n' "$t" "$r"; } > "$P/rate.deck"
-    deck "$P/rate.deck"; cms 'readcard *' "neusatz $t${f:2:2}" > "$P/rate.out"; grep -q 'ZINSSATZ EINGETRAGEN\|SCHON EINGETRAGEN' "$P/rate.out" || { cat "$P/rate.out"; exit 1; }; echo "New rate $r from $f"; done 4< sim/bank/savings-rates.csv; }
+    { echo ':READ NEUSATZ EXEC A1'; cat system/savings/neusatz.exec; echo ':READ TAGLAUF EXEC A1'; cat system/savings/taglauf.exec; echo ':READ SATZNEU COBOL A1'; cat system/savings/satzneu.cobol; echo ':READ AENDER DATEN A1'; printf '%s%04d\n' "$t" "$r"; } > "$P/rate.deck"
+    deck "$P/rate.deck"; cms 'readcard *' 'cobol satzneu' "neusatz $t${f:2:2}" > "$P/rate.out"; grep -q 'ZINSSATZ EINGETRAGEN\|SCHON EINGETRAGEN' "$P/rate.out" || { cat "$P/rate.out"; exit 1; }; echo "New rate $r from $f"; done 4< sim/bank/savings-rates.csv; }
 OPEN=; LAST=$(tail -1 "$P/plan.csv" | cut -d, -f1)
 while IFS=, read -r d cards refused paper want <&3; do
   [ "$d" = date ] && continue; [[ "$d" < "$FROM" || "$d" > "$TO" ]] && continue
