@@ -19,6 +19,7 @@
        INPUT-OUTPUT SECTION.
        FILE-CONTROL.
            SELECT KARTEN  ASSIGN TO UT-S-KARTEN.
+           SELECT STOPS   ASSIGN TO UT-S-STOPS.
            SELECT INDEXD  ASSIGN TO UT-S-INDEXD.
            SELECT KASSDAT ASSIGN TO DA-R-KASSDAT
                ACCESS IS RANDOM NOMINAL KEY IS BLOCKNR.
@@ -45,6 +46,10 @@
            02  C-TAG           PICTURE X(6).
            02  C-PLAETZE       PICTURE 99.
            02  FILLER          PICTURE X(71).
+      *    DIE GESPERRTEN SCHECKS VOM MORGEN (KMORG), WIE KARTE-S
+       FD  STOPS   LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS STOPSATZ.
+       01  STOPSATZ            PICTURE X(80).
        FD  INDEXD  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
            RECORDING MODE IS F  DATA RECORD IS IDX-EIN.
        01  IDX-EIN.
@@ -61,7 +66,7 @@
        77  JOURNR              PICTURE S9(8) COMPUTATIONAL.
       *    DIE SAETZE EINER SOLCHEN DATEI ZAEHLEN AB 0
        77  J-STELLE-NR         PICTURE S9(8) COMPUTATIONAL VALUE 0.
-       77  J-GRENZE            PICTURE S9(8) COMPUTATIONAL VALUE 29900.
+       77  J-GRENZE            PICTURE S9(8) COMPUTATIONAL VALUE 89900.
        77  LETZTE-NR           PICTURE S9(8) COMPUTATIONAL VALUE 0.
        77  N-BLOCK             PICTURE S9(4) COMPUTATIONAL VALUE 0.
        77  N-PERS              PICTURE S9(4) COMPUTATIONAL VALUE 0.
@@ -104,6 +109,8 @@
        77  N-ZEICHEN           PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  M-ZEICHEN           PICTURE S9(5) COMPUTATIONAL-3 VALUE 0.
        77  SCHLUSS-GEWUENSCHT  PICTURE X VALUE 'N'.
+       77  ANZAHL              PICTURE 99.
+       77  SCHECK              PICTURE 9(8).
        77  A-N                 PICTURE Z(7)9.
        77  A-M                 PICTURE Z(7)9.
        77  FEHLER-NR           PICTURE Z(7)9.
@@ -114,6 +121,12 @@
        01  ENTER-TEIL REDEFINES ENTER-ZAHL.
            02  FILLER          PICTURE X.
            02  ENTER-TASTE     PICTURE X.
+       01  K-STOP.
+           02  FILLER          PICTURE X.
+           02  KS-KONTO        PICTURE X(8).
+           02  KS-VON          PICTURE X(8).
+           02  KS-BIS          PICTURE X(8).
+           02  FILLER          PICTURE X(55).
        01  UHRZEIT.
            02  U-STD           PICTURE 99.
            02  U-MIN           PICTURE 99.
@@ -189,7 +202,11 @@
        01  EIN-3 REDEFINES EINGABEN.
            02  FILLER          PICTURE X(11).
            02  E3-ART          PICTURE X.
-           02  FILLER          PICTURE X(10).
+           02  E3-ANZ          PICTURE XX.
+           02  E3-ANZ-2 REDEFINES E3-ANZ.
+               03  E3-Z1       PICTURE X.
+               03  E3-Z2       PICTURE X.
+           02  FILLER          PICTURE X(8).
            02  FILLER          PICTURE X(11).
            02  E3-PERS         PICTURE X(4).
            02  FILLER          PICTURE X(7).
@@ -240,10 +257,10 @@
                'PF6=AUSZAHLUNG  PF9=SPERREN  PF3=ENDE'.
        PROCEDURE DIVISION.
        ANFANG.
-           OPEN INPUT KARTEN INDEXD  I-O KASSDAT JOURNAL.
+           OPEN INPUT KARTEN STOPS INDEXD  I-O KASSDAT JOURNAL.
            MOVE LOW-VALUES TO STOPLISTE.
        KARTEN-LESEN.
-           READ KARTEN AT END GO TO INDEX-LESEN.
+           READ KARTEN AT END GO TO STOPS-LESEN.
            IF C-ART = 'T' MOVE C-TAG TO HEUTE
                MOVE C-PLAETZE TO N-PLATZ.
            IF C-ART = 'P' ADD 1 TO N-PERS
@@ -255,6 +272,13 @@
                MOVE C-VON TO S-VON (N-STOP)
                MOVE C-BIS TO S-BIS (N-STOP).
            GO TO KARTEN-LESEN.
+       STOPS-LESEN.
+           READ STOPS INTO K-STOP AT END GO TO INDEX-LESEN.
+           ADD 1 TO N-STOP.
+           MOVE KS-KONTO TO S-KONTO (N-STOP).
+           MOVE KS-VON TO S-VON (N-STOP).
+           MOVE KS-BIS TO S-BIS (N-STOP).
+           GO TO STOPS-LESEN.
        INDEX-LESEN.
            READ INDEXD AT END GO TO INDEX-FERTIG.
            ADD 1 TO N-BLOCK.
@@ -280,10 +304,9 @@
            READ JOURNAL INVALID KEY GO TO ANLAUF-ENDE.
            IF J-TAG NOT = HEUTE GO TO ANLAUF-ENDE.
            MOVE JOURNR TO LETZTE-NR.
-           IF J-ART = 'C' ADD 1 TO N-STOP
-               MOVE J-KONTO TO S-KONTO (N-STOP)
-               MOVE J-BELEG TO S-VON (N-STOP) S-BIS (N-STOP).
+           IF J-ART = 'C' OR J-ART = 'G' PERFORM STOP-LISTE.
            IF J-ART = 'A' OR J-ART = 'C' OR J-ART = 'M' OR J-ART = 'X'
+               OR J-ART = 'G'
                GO TO WIEDERANLAUF.
            MOVE J-PLATZ TO P.
            IF J-ART = '+' OR J-ART = '-' PERFORM MERKEN.
@@ -295,6 +318,19 @@
            PERFORM INS-KONTO.
            ADD 1 TO N-NACHGEHOLT.
            GO TO WIEDERANLAUF.
+      *    SCHECKS SPERREN: AB J-BELEG SO VIELE, WIE IN J-BETRAG STEHT
+       STOP-LISTE.
+           IF J-ART = 'C' ADD 1 TO N-STOP
+               MOVE J-KONTO TO S-KONTO (N-STOP)
+               MOVE J-BELEG TO S-VON (N-STOP) SCHECK
+               COMPUTE SCHECK = SCHECK + J-BETRAG - 1
+               MOVE SCHECK TO S-BIS (N-STOP)
+           ELSE PERFORM STOP-WEG VARYING Q FROM 1 BY 1
+               UNTIL Q GREATER N-STOP.
+       STOP-WEG.
+           IF S-KONTO (Q) = J-KONTO AND J-BELEG NOT LESS S-VON (Q)
+               AND J-BELEG NOT GREATER S-BIS (Q)
+               MOVE LOW-VALUES TO S-KONTO (Q).
        MERKEN.
            MOVE J-NR TO P-L-NR (P).
            MOVE J-ART TO P-L-ART (P).
@@ -309,7 +345,9 @@
                MOVE J-NACH TO B-SALDO (K).
            IF J-ART = '-' AND B-SPARTE (K) = 'S'
                ADD J-BETRAG TO B-ABHEB (K).
-           IF J-ART = 'V' MOVE 'V' TO B-SPERRE (K).
+           IF J-ART = 'V' AND B-SPERRE (K) NOT = 'K'
+               MOVE 'V' TO B-SPERRE (K).
+           IF J-ART = 'K' MOVE 'K' TO B-SPERRE (K).
            IF J-ART = 'F' MOVE SPACE TO B-SPERRE (K).
            MOVE J-NR TO B-JOURNAL (K).
            REWRITE BLOCK-SATZ INVALID KEY GO TO UNMOEGLICH.
@@ -437,7 +475,7 @@
       *    ANMELDUNG, ABMELDUNG, AUSKUNFT: EINE ZEILE IM JOURNAL
        VERMERK.
            PERFORM JOURNAL-LEER.
-           IF LETZTE-NR LESS 29999 PERFORM JOURNAL-SCHREIBEN.
+           IF LETZTE-NR LESS 89999 PERFORM JOURNAL-SCHREIBEN.
        JOURNAL-LEER.
            MOVE J-ART TO GEFUNDEN.
            MOVE SPACES TO J-SATZ.
@@ -537,6 +575,10 @@
            IF B-SPERRE (K) NOT = SPACE
                MOVE 'ACHTUNG' TO ZT-WORT
                MOVE 'KONTO GESPERRT, KEINE AUSZAHLUNG' TO ZT-TEXT
+               IF B-SPERRE (K) = 'K'
+                   MOVE 'KONTO GESPERRT, KEINE EIN- UND AUSZAHLUNG'
+                       TO ZT-TEXT.
+           IF B-SPERRE (K) NOT = SPACE
                MOVE Z-TEXT TO ZEILE (17).
        VERFUEGBAR-RECHNEN.
            COMPUTE VERFUEGBAR = B-SALDO (K) + B-LIMIT (K).
@@ -554,6 +596,9 @@
            IF BETRAG-GUT = 'N' OR BETRAG = 0
                MOVE 'BETRAG FEHLT ODER FALSCH' TO MELDUNG
                GO TO ANTWORT.
+           IF TASTE = '5' AND B-SPERRE (K) = 'K'
+               MOVE 'NICHT GEBUCHT - KONTO IST GESPERRT' TO MELDUNG
+               GO TO ABGELEHNT.
            IF TASTE = '5' GO TO BUCHEN-JA.
            PERFORM VERFUEGBAR-RECHNEN.
            IF B-SPERRE (K) NOT = SPACE
@@ -667,8 +712,8 @@
            PERFORM SPERR-ATTR VARYING I FROM 1 BY 1 UNTIL I GREATER 5.
            MOVE 'KONTONUMMER' TO F-WORT (1).
            MOVE '        _' TO F-FELD (1).
-           MOVE 'ART C, V, F' TO F-WORT (2).
-           MOVE ' _ C=SCHECK' TO F-FELD (2).
+           MOVE 'ART' TO F-WORT (2).
+           MOVE '   _' TO F-FELD (2).
            MOVE 'SCHECKNUMMER' TO F-WORT (3).
            MOVE '        _' TO F-FELD (3).
            MOVE 'ZWEITE PERSON' TO F-WORT (4).
@@ -676,7 +721,10 @@
            MOVE 'DEREN GEHEIMNR.' TO F-WORT (5).
            MOVE '"' TO F-ATTR1 (5).
            MOVE '      _' TO F-FELD (5).
-           MOVE '_V = KONTO SPERREN, F = KONTO FREIGEBEN' TO ZEILE (16).
+           MOVE '_C = SCHECK SPERREN, C10 = ZEHN SCHECKS AB DER NUMMER,
+      -        ' G = SCHECK FREIGEBEN' TO ZEILE (15).
+           MOVE '_V = KEINE AUSZAHLUNG, K = GANZES KONTO SPERREN, F = KO
+      -        'NTO FREIGEBEN' TO ZEILE (16).
            MOVE Z-MELDUNG TO ZEILE (22).
            MOVE '_ENTER = SPERREN   PF4 = ZURUECK   PF3 = ENDE'
                TO ZEILE (24).
@@ -698,9 +746,15 @@
                MOVE 'NICHT EINGETRAGEN - LEITER MUSS UNTERSCHREIBEN'
                    TO MELDUNG GO TO SPERR-ANTWORT.
            IF E3-ART NOT = 'C' AND NOT = 'V' AND NOT = 'F'
-               MOVE 'NICHT EINGETRAGEN - ART C, V ODER F' TO MELDUNG
-               GO TO SPERR-ANTWORT.
-           IF E3-ART = 'C' AND (E1-BELEG NOT NUMERIC
+                   AND NOT = 'K' AND NOT = 'G'
+               MOVE 'NICHT EINGETRAGEN - ART C, G, V, K ODER F'
+                   TO MELDUNG GO TO SPERR-ANTWORT.
+           MOVE 1 TO ANZAHL.
+           IF E3-ANZ NUMERIC MOVE E3-ANZ TO ANZAHL
+           ELSE IF E3-Z1 NUMERIC
+               MOVE E3-Z1 TO ZIFFER-X MOVE ZIFFER-9 TO ANZAHL.
+           IF ANZAHL = 0 MOVE 1 TO ANZAHL.
+           IF (E3-ART = 'C' OR E3-ART = 'G') AND (E1-BELEG NOT NUMERIC
                    OR N-STOP NOT LESS 600)
                MOVE 'NICHT EINGETRAGEN - SCHECKNUMMER FALSCH'
                    TO MELDUNG GO TO SPERR-ANTWORT.
@@ -712,12 +766,11 @@
            PERFORM JOURNAL-LEER.
            MOVE E3-ART TO J-ART.
            MOVE SUCHNR TO J-KONTO.
-           IF E3-ART = 'C' MOVE E1-BELEG TO J-BELEG.
+           IF E3-ART = 'C' OR E3-ART = 'G' MOVE E1-BELEG TO J-BELEG
+               MOVE ANZAHL TO J-BETRAG.
            MOVE E3-PERS TO J-ZWEITER.
            PERFORM JOURNAL-SCHREIBEN.
-           IF E3-ART = 'C' ADD 1 TO N-STOP
-               MOVE SUCHNR TO S-KONTO (N-STOP)
-               MOVE E1-BELEG TO S-VON (N-STOP) S-BIS (N-STOP)
+           IF E3-ART = 'C' OR E3-ART = 'G' PERFORM STOP-LISTE
            ELSE PERFORM INS-KONTO.
            ADD 1 TO N-SPERREN.
            MOVE 'EINGETRAGEN, GILT AB SOFORT AN ALLEN KASSEN'
@@ -749,7 +802,7 @@
            MOVE G-ZEICHEN TO A-N. MOVE M-ZEICHEN TO A-M.
            DISPLAY 'ZEICHEN JE ANTWORT ' A-N ' HOECHSTENS ' A-M.
        ZUMACHEN.
-           CLOSE KARTEN INDEXD KASSDAT JOURNAL.
+           CLOSE KARTEN STOPS INDEXD KASSDAT JOURNAL.
            MOVE 'ZU' TO FUNKTION.
            CALL 'TERMON' USING FUNKTION P TASTE MARKE BILD.
            STOP RUN.

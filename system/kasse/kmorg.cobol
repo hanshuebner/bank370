@@ -1,0 +1,235 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. KMORG.
+       REMARKS. VOR DEM ERSTEN KUNDEN: AUS DEM NEUEN GIROSTAMM, DEM
+                BAND MIT DEN SPARKONTEN UND DEN SPERREN WERDEN DIE
+                KONTEN FUER DIE KASSE (EINGABE VON KLADE) UND DIE
+                KARTEN MIT DEN GESPERRTEN SCHECKS. DIE NAMEN DER
+                SPARER KOMMEN AUS DER KUNDENDATEI DES SCHALTERS.
+                BEIDE STAEMME MUESSEN AUF DEM ABEND VON GESTERN
+                STEHEN, SONST OEFFNET KEINE KASSE.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT TAGK    ASSIGN TO UT-S-TAGK.
+           SELECT SPAREIN ASSIGN TO UT-S-SPAREIN.
+           SELECT NAMEN   ASSIGN TO UT-S-NAMEN.
+           SELECT SPERRE  ASSIGN TO UT-S-SPERRE.
+           SELECT KONTEN  ASSIGN TO UT-S-KONTEN.
+           SELECT STOPS   ASSIGN TO UT-S-STOPS.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  TAGK    LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS TSATZ.
+      *    LETZTER ABEND JJMMTT, HEUTE JJMMTT
+       01  TSATZ.
+           02  T-GESTERN       PICTURE X(6).
+           02  T-HEUTE         PICTURE X(6).
+           02  T-ZAHLEN REDEFINES T-HEUTE.
+               03  T-JJ        PICTURE 99.
+               03  T-MM        PICTURE 99.
+               03  T-TT        PICTURE 99.
+           02  FILLER          PICTURE X(68).
+       FD  SPAREIN LABEL RECORDS ARE OMITTED BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS SSATZ.
+       01  SSATZ.
+           02  S-NUMMER        PICTURE X(8).
+           02  S-STELLE        PICTURE 99.
+           02  S-KUNDE         PICTURE X(6).
+           02  S-SALDO         PICTURE S9(9)V99.
+           02  S-ABGEHOBEN     PICTURE S9(7)V99.
+           02  S-DATUM.
+               03  S-TT        PICTURE XX.
+               03  S-MM        PICTURE XX.
+               03  S-JJ        PICTURE XX.
+           02  S-ABTAG         PICTURE S9(3).
+           02  FILLER          PICTURE X(27).
+           02  S-STATUS        PICTURE X.
+           02  FILLER          PICTURE X(7).
+       FD  NAMEN   LABEL RECORDS ARE OMITTED BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS NSATZ.
+       01  NSATZ.
+           02  N-NUMMER        PICTURE X(8).
+           02  N-NAME          PICTURE X(23).
+           02  FILLER          PICTURE X(49).
+       FD  SPERRE  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS PSATZ.
+       01  PSATZ.
+           02  P-KONTO         PICTURE X(8).
+           02  P-ART           PICTURE X.
+           02  P-VON           PICTURE X(8).
+           02  P-BIS           PICTURE X(8).
+           02  P-AB            PICTURE X(6).
+           02  P-ENDE          PICTURE X(6).
+           02  FILLER          PICTURE X(43).
+       FD  KONTEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS AUSSATZ.
+       01  AUSSATZ             PICTURE X(80).
+       FD  STOPS   LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS STOPSATZ.
+       01  STOPSATZ            PICTURE X(80).
+       WORKING-STORAGE SECTION.
+       77  WAS                 PICTURE X(8).
+       77  ZUSTAND             PICTURE 9 VALUE 0.
+       77  HEUTE-TAG           PICTURE S9(5) COMPUTATIONAL-3.
+       77  ABSTAND             PICTURE S9(5) COMPUTATIONAL-3.
+       77  N-G                 PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-S                 PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-SPERR             PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-STOP              PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-OHNE              PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  NEUESTER            PICTURE X(6) VALUE '000000'.
+       77  SPAR-NEU            PICTURE X(6) VALUE '000000'.
+       77  GEFUNDEN            PICTURE X.
+       77  A-N                 PICTURE Z(6)9.
+       01  GEDREHT.
+           02  G-JJ            PICTURE XX.
+           02  G-MM            PICTURE XX.
+           02  G-TT            PICTURE XX.
+       01  AUS.
+           02  E-NUMMER        PICTURE X(8).
+           02  E-SPARTE        PICTURE X.
+           02  E-STATUS        PICTURE X VALUE SPACE.
+           02  E-SPERRE        PICTURE X.
+           02  E-STELLE        PICTURE 99.
+           02  E-SALDO         PICTURE S9(11)V99.
+           02  E-LIMIT         PICTURE 9(9)V99.
+           02  E-ABHEB         PICTURE 9(9)V99.
+           02  E-NAME          PICTURE X(30).
+           02  FILLER          PICTURE X(2) VALUE SPACES.
+       01  STOPKARTE.
+           02  FILLER          PICTURE X VALUE 'S'.
+           02  C-KONTO         PICTURE X(8).
+           02  C-VON           PICTURE X(8).
+           02  C-BIS           PICTURE X(8).
+           02  FILLER          PICTURE X(55) VALUE SPACES.
+       01  NEUNAME.
+           02  FILLER          PICTURE X(18) VALUE
+               'NEUES KONTO, KUNDE'.
+           02  FILLER          PICTURE X VALUE SPACE.
+           02  NN-KUNDE        PICTURE X(6).
+           02  FILLER          PICTURE X(5) VALUE SPACES.
+           COPY GIROKTO.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT TAGK SPAREIN NAMEN SPERRE OUTPUT KONTEN STOPS.
+           READ TAGK AT END GO TO FALSCH.
+           COMPUTE HEUTE-TAG = (T-MM - 1) * 30 + T-TT.
+           IF T-TT = 31 SUBTRACT 1 FROM HEUTE-TAG.
+           MOVE 'AUF' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           PERFORM GIRO-LESEN THRU GIRO-GELESEN.
+           PERFORM SPAR-LESEN THRU SPAR-GELESEN.
+           PERFORM NAME-LESEN.
+           PERFORM SPERRE-LESEN.
+       MISCHEN.
+           IF K-NUMMER = HIGH-VALUES AND S-NUMMER = HIGH-VALUES
+               GO TO SCHLUSS.
+           IF K-NUMMER = S-NUMMER
+               DISPLAY '*** KONTO DOPPELT ' K-NUMMER GO TO FALSCH.
+           IF K-NUMMER GREATER S-NUMMER GO TO SPARKONTO.
+           MOVE K-NUMMER TO E-NUMMER.
+           MOVE 'G' TO E-SPARTE.
+           MOVE K-STELLE TO E-STELLE.
+           MOVE K-SALDO TO E-SALDO.
+           MOVE K-LIMIT TO E-LIMIT.
+           MOVE 0 TO E-ABHEB.
+           MOVE K-NAME TO E-NAME.
+           ADD 1 TO N-G.
+           PERFORM AUSGEBEN THRU AUSGEGEBEN.
+           PERFORM GIRO-LESEN THRU GIRO-GELESEN.
+           GO TO MISCHEN.
+       SPARKONTO.
+           MOVE S-NUMMER TO E-NUMMER.
+           MOVE 'S' TO E-SPARTE.
+           MOVE S-STELLE TO E-STELLE.
+           MOVE S-SALDO TO E-SALDO.
+           MOVE 0 TO E-LIMIT.
+      *    2.000 DM IN 30 ZINSTAGEN, WIE SPARBUCH AM ABEND
+           COMPUTE ABSTAND = HEUTE-TAG - S-ABTAG.
+           IF ABSTAND NOT LESS 30 MOVE 0 TO E-ABHEB
+           ELSE MOVE S-ABGEHOBEN TO E-ABHEB.
+           PERFORM NAME-LESEN UNTIL N-NUMMER NOT LESS S-NUMMER.
+           IF N-NUMMER = S-NUMMER MOVE N-NAME TO E-NAME
+           ELSE ADD 1 TO N-OHNE
+               MOVE S-KUNDE TO NN-KUNDE
+               MOVE NEUNAME TO E-NAME.
+           ADD 1 TO N-S.
+           PERFORM AUSGEBEN THRU AUSGEGEBEN.
+           PERFORM SPAR-LESEN THRU SPAR-GELESEN.
+           GO TO MISCHEN.
+       AUSGEBEN.
+           MOVE SPACE TO E-SPERRE.
+       SPERRE-SUCHEN.
+           IF P-KONTO GREATER E-NUMMER GO TO SPERRE-DA.
+           IF P-KONTO LESS E-NUMMER
+               DISPLAY '*** SPERRE OHNE KONTO ' P-KONTO
+               PERFORM SPERRE-LESEN GO TO SPERRE-SUCHEN.
+           IF P-ENDE NOT GREATER T-HEUTE PERFORM SPERRE-LESEN
+               GO TO SPERRE-SUCHEN.
+           IF P-ART = 'S'
+               MOVE P-KONTO TO C-KONTO
+               MOVE P-VON TO C-VON MOVE P-BIS TO C-BIS
+               WRITE STOPSATZ FROM STOPKARTE
+               ADD 1 TO N-STOP.
+           IF P-ART = 'D' AND E-SPERRE = SPACE MOVE 'V' TO E-SPERRE.
+           IF P-ART = 'K' MOVE 'K' TO E-SPERRE.
+           PERFORM SPERRE-LESEN.
+           GO TO SPERRE-SUCHEN.
+       SPERRE-DA.
+           IF E-SPERRE NOT = SPACE ADD 1 TO N-SPERR.
+           WRITE AUSSATZ FROM AUS.
+       AUSGEGEBEN.
+           EXIT.
+       GIRO-LESEN.
+           MOVE 'LIES' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           IF ZUSTAND NOT = 0 MOVE HIGH-VALUES TO K-NUMMER
+               GO TO GIRO-GELESEN.
+           IF K-BUCHTAG GREATER NEUESTER MOVE K-BUCHTAG TO NEUESTER.
+           IF K-STATUS = 'G' GO TO GIRO-LESEN.
+       GIRO-GELESEN.
+           EXIT.
+       SPAR-LESEN.
+           READ SPAREIN AT END MOVE HIGH-VALUES TO S-NUMMER
+               GO TO SPAR-GELESEN.
+           MOVE S-JJ TO G-JJ. MOVE S-MM TO G-MM. MOVE S-TT TO G-TT.
+           IF GEDREHT GREATER SPAR-NEU AND GEDREHT NUMERIC
+               MOVE GEDREHT TO SPAR-NEU.
+           IF S-STATUS = 'G' GO TO SPAR-LESEN.
+       SPAR-GELESEN.
+           EXIT.
+       NAME-LESEN.
+           READ NAMEN AT END MOVE HIGH-VALUES TO N-NUMMER.
+       SPERRE-LESEN.
+           READ SPERRE AT END MOVE HIGH-VALUES TO P-KONTO.
+       SCHLUSS.
+           IF NEUESTER NOT = T-GESTERN
+               DISPLAY '*** GIROSTAMM VOM ' NEUESTER ', ERWARTET '
+                   T-GESTERN GO TO FALSCH.
+           IF SPAR-NEU NOT = T-GESTERN
+               DISPLAY '*** SPARKONTEN VOM ' SPAR-NEU ', ERWARTET '
+                   T-GESTERN GO TO FALSCH.
+           PERFORM ZUMACHEN.
+           MOVE N-G TO A-N.
+           DISPLAY 'GIROKONTEN  ' A-N.
+           MOVE N-S TO A-N.
+           DISPLAY 'SPARKONTEN  ' A-N.
+           MOVE N-SPERR TO A-N.
+           DISPLAY 'GESPERRT    ' A-N.
+           MOVE N-STOP TO A-N.
+           DISPLAY 'SCHECKSPERR ' A-N.
+           MOVE N-OHNE TO A-N.
+           DISPLAY 'OHNE NAMEN  ' A-N.
+           STOP RUN.
+       ZUMACHEN.
+           MOVE 'ZU' TO WAS.
+           CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+           CLOSE TAGK SPAREIN NAMEN SPERRE KONTEN STOPS.
+       FALSCH.
+           PERFORM ZUMACHEN.
+           DISPLAY '*** DIE KASSE BEKOMMT KEINE KONTEN'.
+           MOVE 16 TO RETURN-CODE.
+           STOP RUN.

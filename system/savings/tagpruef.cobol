@@ -35,6 +35,14 @@
            02  B-EIN           PICTURE 9(9)V99.
            02  B-AUS           PICTURE 9(9)V99.
            02  FILLER          PICTURE X(45).
+      *    AUS DEM JOURNAL DER KASSEN (KABEND), EINE FUER ALLES
+       01  KASSENKOPF.
+           02  FILLER          PICTURE X(3).
+           02  J-DATUM         PICTURE X(6).
+           02  J-ANZAHL        PICTURE 9(5).
+           02  J-EIN           PICTURE 9(9)V99.
+           02  J-AUS           PICTURE 9(9)V99.
+           02  FILLER          PICTURE X(44).
        FD  STELLDAT LABEL RECORDS ARE OMITTED
            RECORDING MODE IS F  DATA RECORD IS STSATZ.
        01  STSATZ.
@@ -79,6 +87,9 @@
        77  A-SUMME1        PICTURE Z.ZZZ.ZZZ.ZZ9,99.
        77  A-SUMME2        PICTURE Z.ZZZ.ZZZ.ZZ9,99.
        77  SCHON           PICTURE X VALUE 'N'.
+       77  N-KASSE         PICTURE S9(3) COMPUTATIONAL-3 VALUE ZERO.
+       77  TAG-B           PICTURE X(6) VALUE SPACES.
+       77  TAG-K           PICTURE X(6) VALUE SPACES.
        01  DATUM.
            02  D-TT            PICTURE XX.
            02  D-MM            PICTURE XX.
@@ -90,7 +101,7 @@
        01  ZULETZT             PICTURE X(6) VALUE LOW-VALUES.
        01  KOPF.
            02  H-STELLE        PICTURE 99 VALUE ZERO.
-           02  H-ANZAHL        PICTURE 9(4) VALUE ZERO.
+           02  H-ANZAHL        PICTURE 9(5) VALUE ZERO.
            02  H-EIN           PICTURE 9(9)V99 VALUE ZERO.
            02  H-AUS           PICTURE 9(9)V99 VALUE ZERO.
        01  STELLEN.
@@ -114,6 +125,7 @@
        LESEN.
            READ KARTEN AT END GO TO ENDE.
            IF B-KENN = 'B' GO TO NEUE-STELLE.
+           IF B-KENN = 'K' GO TO KASSENJOURNAL.
            IF OFFEN = 'N'
                DISPLAY 'KARTE OHNE KOPFKARTE ' K-NUMMER ' ' K-BELEG
                MOVE 'J' TO STELLE-FALSCH OFFEN.
@@ -140,7 +152,7 @@
                DISPLAY 'KOPFKARTE NICHT LESBAR'
                MOVE 'J' TO STELLE-FALSCH
                GO TO LESEN.
-           MOVE B-DATUM TO DATUM.
+           MOVE B-DATUM TO DATUM TAG-B.
            PERFORM DREHEN.
            IF GEDREHT NOT GREATER ZULETZT MOVE 'J' TO SCHON.
            MOVE B-STELLE TO H-STELLE.
@@ -149,6 +161,16 @@
            MOVE B-AUS TO H-AUS.
            MOVE 'J' TO OFFEN.
            ADD 1 TO N-STELLEN.
+           GO TO LESEN.
+       KASSENJOURNAL.
+           PERFORM ABSCHLUSS THRU ABSCHLUSS-ENDE.
+           ADD 1 TO N-KASSE.
+           MOVE J-DATUM TO TAG-K.
+           MOVE ZERO TO H-STELLE.
+           MOVE J-ANZAHL TO H-ANZAHL.
+           MOVE J-EIN TO H-EIN.
+           MOVE J-AUS TO H-AUS.
+           MOVE 'J' TO OFFEN.
            GO TO LESEN.
        DREHEN.
            MOVE D-TT TO G-TT.
@@ -201,6 +223,9 @@
        ABSCHLUSS-FERTIG.
            IF STELLE-FALSCH = 'J'
                ADD 1 TO N-FALSCH
+               IF H-STELLE = ZERO
+                   DISPLAY '*** DAS KASSENJOURNAL STIMMT NICHT'.
+           IF STELLE-FALSCH = 'J'
                IF H-STELLE GREATER ZERO AND H-STELLE NOT GREATER 15
                    DISPLAY '*** ZURUECK AN ' H-STELLE ' '
                        S-NAME (H-STELLE).
@@ -212,6 +237,12 @@
        ENDE.
            PERFORM ABSCHLUSS THRU ABSCHLUSS-ENDE.
            CLOSE KARTEN STELLDAT GUTDAT.
+           IF N-KASSE GREATER ZERO
+               DISPLAY 'MIT JOURNAL DER KASSEN VOM ' TAG-K.
+           IF N-KASSE GREATER 1 OR
+                   (N-KASSE = 1 AND TAG-K NOT = TAG-B)
+               DISPLAY '*** JOURNAL DOPPELT ODER VON EINEM ANDEREN TAG'
+               ADD 1 TO N-FALSCH.
            MOVE N-ALLE TO A-ALLE.
            MOVE EIN-ALLE TO A-SUMME1.
            MOVE AUS-ALLE TO A-SUMME2.

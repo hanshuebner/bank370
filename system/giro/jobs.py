@@ -276,6 +276,8 @@ def qtag(d, n, lines=200):
 //DIVERSE  DD {new('GIRO.DIVERSE', 1)}
 {date}"""
     nth, last = e[23], e[24]
+    if 'journal' in e:      # the counters posted at the screen: their movements (kasse/kabend) come with the orders, the blocks from their file and not from a deck
+        text = text.replace('//         DD DSN=GIRO.DAUF,DISP=SHR\n', f'//         DD DSN=GIRO.DAUF,DISP=SHR\n//         DD DSN=KASSE.AUFTR{n},DISP=SHR\n'); text = re.sub(r'//SPERRE   DD .*(\n//             DCB.*)?', '//SPERRE   DD DSN=KASSE.SPERRE(0),DISP=SHR', text)
     text += sort('SORT4', 'GIRO.SAMHEUT', 'GIRO.SAMS', 40, '1,15,CH,A', 64) + f"""//PRIVAT   EXEC PGM=GIROAUSZ,COND=(0,NE)
 {LIB}//ZEILEN   DD DSN=GIRO.SAMMEL(0),DISP=SHR
 //NEUE     DD DSN=GIRO.SAMS,DISP=(OLD,DELETE)

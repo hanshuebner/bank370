@@ -117,10 +117,10 @@ def unsigned(t):
 def accounts(d):
     sys.path.insert(0, str(ROOT / 'tools')); import books as b
     acc, gone, num, cust = b.accounts(), b.closed(), {x['account']: x['new_number'] for x in b.read(b.BANK / 'new-numbers.csv')}, b.customers()
-    bal = {x['account']: int(x['closing_pf']) for x in b.read(b.months()[-1])}; blocked, stops = set(), []
+    bal = {x['account']: int(x['closing_pf']) for x in b.read(b.months()[-1])}; blocked, stops = {}, []; off = [o['office'] for o in b.read(b.BANK / 'offices.csv')]
     for x in b.read(b.BANK / 'blocks.csv'):
         if x['kind'] == 'S': stops.append(f"S{num[x['account']]}{x['from_no']:>8}{x['to_no']:>8}")
-        elif x['until'] > b.clock()['date']: blocked.add(x['account'])      # attachment (D) or bankruptcy (K)
+        elif x['until'] > b.clock()['date']: blocked[x['account']] = 'K' if 'K' in (x['kind'], blocked.get(x['account'])) else 'V'      # attachment (D) or bankruptcy (K)
     rows = []
     for k, v in bal.items():
         if k not in num or k in gone: continue
@@ -129,8 +129,7 @@ def accounts(d):
         c = cust[a['customer']]; name = (c.get('name') or '').upper()
         for x, y in (('Ä', 'AE'), ('Ö', 'OE'), ('Ü', 'UE'), ('ß', 'SS'), ('É', 'E')): name = name.replace(x, y)
         name = ''.join(ch if ch.isalnum() and ch.isascii() or ch in ' .,&-/' else ' ' for ch in name)
-        office = ''.join(filter(str.isdigit, a.get('office', '')))[-2:] or '0'
-        rows.append(f"{num[k]}{'S' if p[0] == 'S' else 'G'} {'V' if k in blocked else ' '}{int(office):02d}{signed(v, 13)}{int(a['limit_pf'] or 0):011d}{0:011d}{name[:30]:30}  ")
+        rows.append(f"{num[k]}{'S' if p[0] == 'S' else 'G'} {blocked.get(k, ' ')}{off.index(a['office']) + 1:02d}{signed(v, 13)}{int(a['limit_pf'] or 0):011d}{0:011d}{name[:30]:30}  ")
     rows.sort(); (d / 'konten').write_text('\n'.join(rows) + '\n')
     (d / 'karten').write_text(''.join(f"P{n}{c}{'E' if n == '9050' else 'L' if n >= '9040' else 'K'}\n" for n, c in TEST.items()) + '\n'.join(sorted(set(stops))) + '\n')
     print(len(rows), 'accounts', sum(r[8] == 'S' for r in rows), 'savings', len(set(stops)), 'stopped checks', len(blocked), 'blocked', 'total', sum(unsigned(r[13:26]) for r in rows))
@@ -153,11 +152,13 @@ def work(d, i, seconds, pace, seed, rows, stops, tell, first):
         k = r.random(); row = r.choice(hot if k < .35 else rows); check = ''
         if k > .985 and stops: s = r.choice(stops); row = [x for x in rows if x[:8] == s[1:9]]; row = row[0] if row else r.choice(rows); check = s[9:17]
         if BLOCKS and i % 4 == 0 and r.random() < BLOCKS:          # a block, with the second signature, on one of the busy accounts
-            t.key('pf9'); art, no = r.choice('CCVF'), r.choice(hot)[:8]; ck = f'{r.randrange(10 ** 8):08d}'; t.fill(5, no, 8); t.fill(7, art, 1); t.fill(9, ck, 8); t.fill(11, '9041', 4); t.fill(13, TEST['9041'], 6); s = t.key('enter')
+            t.key('pf9'); art, no = r.choice('CCCGVVKFF'), r.choice(hot)[:8]; ck = f'{r.randrange(10 ** 8 - 100):08d}'; many = r.choice((1, 1, 5, 10)) if art == 'C' else 1; t.fill(5, no, 8); t.fill(7, art + (f'{many}' if many > 1 else ''), 3);
+            if art == 'G' and stops: s = r.choice(stops); no, ck = s[1:9], s[9:17]; t.fill(5, no, 8)
+            t.fill(9, ck, 8); t.fill(11, '9041', 4); t.fill(13, TEST['9041'], 6); s = t.key('enter')
             if s is None: tell(i, what='silence', account=no, block=art); return
             tell(i, what='block', s=round(s, 3), n=t.n, account=no, art=art, check=ck, message=t.line(22).strip())
             if 'EINGETRAGEN,' not in t.line(22): tell(i, what='WRONG', screen=t.text()); return
-            art == 'C' and stops.append(f'S{no}{ck}{ck}'); continue
+            art == 'C' and stops.append(f'S{no}{ck}{int(ck) + many - 1:08d}'); continue
         no = row[:8]; t.fill(5, no, 8); t.fill(7, '', 11); t.fill(9, '', 8); s = t.key('enter')
         if s is None: tell(i, what='silence', account=no); return
         tell(i, what='inquiry', s=round(s, 3), n=t.n, account=no, name=t.line(11)[20:].strip(), balance=money(t.line(14)[20:40]) if 'SALDO' in t.line(14) else None)
@@ -199,8 +200,8 @@ def stop(d, n):
     t = Terminal(NAME(n)); t.wait(3); 'EBERSBRUECKER' in t.line(1) or t.key('clear', 5); signon(t, '9050'); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
 def check(d, listing):
     """Start plus journal, against the accounts on the disk and against what the tellers were told."""
-    start = {r[:8]: r for r in (d / 'konten').read_text().splitlines()}; now = {k: unsigned(r[13:26]) for k, r in start.items()}; blocked = {k for k, r in start.items() if r[10] != ' '}
-    stops = [(x[1:9], x[9:17], x[17:25]) for x in (d / 'karten').read_text().splitlines() if x[0] == 'S']; bad = []; journal, end, total = {}, {}, None; drawn = {}
+    start = {r[:8]: r for r in (d / 'konten').read_text().splitlines()}; now = {k: unsigned(r[13:26]) for k, r in start.items()}; blocked = {k for k, r in start.items() if r[10] != ' '}; closed = {k for k, r in start.items() if r[10] == 'K'}
+    stops = [(x[1:9], x[9:17], x[17:25]) for x in (d / 'karten').read_text().splitlines() if x[0] == 'S']; bad = []; journal, end, total = {}, {}, None; drawn = {k: int(r[37:48]) for k, r in start.items()}
     for l in open(listing, encoding='latin-1'):
         if 'JRN*' in l:
             j = l[l.index('JRN*') + 4:].rstrip('\n').ljust(100); nr = int(j[6:13]); journal[nr] = j
@@ -210,9 +211,12 @@ def check(d, listing):
     last, n = {}, 0
     for nr in sorted(journal):
         j = journal[nr]; art, k, bel = j[25], j[26:34], j[34:42]
-        if art == 'V': blocked.add(k); last[k] = nr
-        if art == 'F': blocked.discard(k); last[k] = nr
-        if art == 'C': stops.append((k, bel, bel))
+        if art in 'VK': blocked.add(k); last[k] = nr
+        if art == 'K': closed.add(k)
+        if art == 'F': blocked.discard(k); closed.discard(k); last[k] = nr
+        if art == 'C': stops.append((k, bel, f'{int(bel) + unsigned(j[42:53]) // 100 - 1:08d}'))
+        if art == 'G': stops = [s for s in stops if s[0] != k or not s[1] <= bel <= s[2]]
+        if art == '+' and k in closed: bad.append(f'{nr}: paid in on the closed account {k}')
         if art not in '+-': continue
         v, vor, nach = unsigned(j[42:53]), unsigned(j[53:66]), unsigned(j[66:79]); n += 1
         if vor != now[k]: bad.append(f'{nr}: {k} stood at {now[k]}, journal says {vor}')
