@@ -7,7 +7,7 @@ evening_check.py blocks DIR LISTING                 the blocks of the evening (j
 evening_check.py savings DIR PUNCH                  every savings account after the evening (punched SPARALT)"""
 import collections, datetime as dt, re, sys
 from pathlib import Path
-from load import signed, unsigned
+from load import cut, signed, unsigned
 def journal(d):
     j = {}
     for l in open(d / 'list', encoding='latin-1'):
@@ -34,7 +34,7 @@ def plan(d, day, last, orders, soll, blocks, count, cards):
         if art == 'C': rows.append((k, 'S', no, f'{int(no) + n // 100 - 1:08d}', day6, half))
         if art in 'VK': rows.append((k, 'D' if art == 'V' else 'K', ' ' * 8, ' ' * 8, day6, '991231'))
         if art == 'F': rows = [r for r in rows if r[0] != k or r[1] == 'S']
-        if art == 'G': rows = [r for r in rows if r[0] != k or r[1] != 'S' or not r[2] <= no <= r[3]]
+        if art == 'G': rows = cut(rows, k, no, n // 100, 2)
     rows = sorted(dict.fromkeys(rows), key=lambda r: r[0]); (d / 'blocks.want').write_text(''.join(''.join(r) + '\n' for r in rows))
     bal = {l[:8]: unsigned(l[8:21]) for l in open(soll)}; start = {r[:8]: r for r in (d / 'konten').read_text().splitlines()}; live = {k for k, r in start.items() if r[8] == 'G'}; limit = {k: int(start[k][26:37]) for k in live}
     full = {r[0] for r in rows if r[1] == 'K'}; nodebit = {r[0] for r in rows if r[1] == 'D'}; stop = collections.defaultdict(list); [stop[r[0]].append((r[2], r[3])) for r in rows if r[1] == 'S']

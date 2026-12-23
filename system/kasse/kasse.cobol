@@ -71,6 +71,10 @@
        77  N-BLOCK             PICTURE S9(4) COMPUTATIONAL VALUE 0.
        77  N-PERS              PICTURE S9(4) COMPUTATIONAL VALUE 0.
        77  N-STOP              PICTURE S9(4) COMPUTATIONAL VALUE 0.
+       77  F-VON               PICTURE 9(8).
+       77  F-BIS               PICTURE 9(8).
+       77  R-VON               PICTURE 9(8).
+       77  R-BIS               PICTURE 9(8).
        77  UNTEN               PICTURE S9(4) COMPUTATIONAL.
        77  OBEN                PICTURE S9(4) COMPUTATIONAL.
        77  MITTE               PICTURE S9(4) COMPUTATIONAL.
@@ -325,12 +329,38 @@
                MOVE J-BELEG TO S-VON (N-STOP) SCHECK
                COMPUTE SCHECK = SCHECK + J-BETRAG - 1
                MOVE SCHECK TO S-BIS (N-STOP)
-           ELSE PERFORM STOP-WEG VARYING Q FROM 1 BY 1
-               UNTIL Q GREATER N-STOP.
+           ELSE MOVE J-BELEG TO F-VON
+               COMPUTE F-BIS = F-VON + J-BETRAG - 1
+               PERFORM STOP-WEG THRU STOP-WEG-ENDE
+               VARYING Q FROM 1 BY 1 UNTIL Q GREATER N-STOP.
+      *    NUR DIE GENANNTEN SCHECKS WERDEN FREI, DER REST DER REIHE
+      *    BLEIBT GESPERRT (PROBE VOM 15. MAI 1976)
        STOP-WEG.
-           IF S-KONTO (Q) = J-KONTO AND J-BELEG NOT LESS S-VON (Q)
-               AND J-BELEG NOT GREATER S-BIS (Q)
-               MOVE LOW-VALUES TO S-KONTO (Q).
+           IF S-KONTO (Q) NOT = J-KONTO GO TO STOP-WEG-ENDE.
+           MOVE S-VON (Q) TO R-VON.
+           MOVE S-BIS (Q) TO R-BIS.
+           IF R-BIS LESS F-VON OR R-VON GREATER F-BIS
+               GO TO STOP-WEG-ENDE.
+           IF R-VON NOT LESS F-VON AND R-BIS NOT GREATER F-BIS
+               MOVE LOW-VALUES TO S-KONTO (Q)
+               GO TO STOP-WEG-ENDE.
+           IF R-VON NOT LESS F-VON
+               ADD 1 TO F-BIS
+               MOVE F-BIS TO S-VON (Q)
+               SUBTRACT 1 FROM F-BIS
+               GO TO STOP-WEG-ENDE.
+           SUBTRACT 1 FROM F-VON.
+           MOVE F-VON TO S-BIS (Q).
+           ADD 1 TO F-VON.
+           IF R-BIS NOT GREATER F-BIS GO TO STOP-WEG-ENDE.
+           ADD 1 TO N-STOP.
+           ADD 1 TO F-BIS.
+           MOVE J-KONTO TO S-KONTO (N-STOP).
+           MOVE F-BIS TO S-VON (N-STOP).
+           MOVE R-BIS TO S-BIS (N-STOP).
+           SUBTRACT 1 FROM F-BIS.
+       STOP-WEG-ENDE.
+           EXIT.
        MERKEN.
            MOVE J-NR TO P-L-NR (P).
            MOVE J-ART TO P-L-ART (P).

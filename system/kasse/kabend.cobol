@@ -69,6 +69,11 @@
        77  I                   PICTURE S9(4) COMPUTATIONAL.
        77  P                   PICTURE S9(4) COMPUTATIONAL.
        77  HOCH                PICTURE S9(4) COMPUTATIONAL.
+       77  MERK-I              PICTURE S9(4) COMPUTATIONAL.
+       77  F-VON               PICTURE 9(8).
+       77  F-BIS               PICTURE 9(8).
+       77  R-VON               PICTURE 9(8).
+       77  R-BIS               PICTURE 9(8).
        77  G-EIN               PICTURE S9(11)V99 COMPUTATIONAL-3
                                VALUE 0.
        77  G-AUS               PICTURE S9(11)V99 COMPUTATIONAL-3
@@ -275,18 +280,55 @@
                MOVE '991231' TO P-ENDE
                PERFORM EINREIHEN THRU EINGEREIHT
                GO TO GESPERRT.
-           PERFORM AUFHEBEN VARYING I FROM 1 BY 1 UNTIL I GREATER N-S.
+           IF J-ART = 'G'
+               MOVE J-BELEG TO F-VON
+               COMPUTE F-BIS = F-VON + J-BETRAG - 1.
+           PERFORM AUFHEBEN THRU AUFGEHOBEN
+               VARYING I FROM 1 BY 1 UNTIL I GREATER N-S.
            PERFORM ZUSAMMEN.
        GESPERRT.
            EXIT.
        AUFHEBEN.
-           IF S-KONTO (I) = J-KONTO
-               IF J-ART = 'F' AND S-ART (I) NOT = 'S'
-                   MOVE 'X' TO S-ART (I)
-               ELSE IF J-ART = 'G' AND S-ART (I) = 'S'
-                   AND J-BELEG NOT LESS S-VON (I)
-                   AND J-BELEG NOT GREATER S-BIS (I)
-                   MOVE 'X' TO S-ART (I).
+           IF S-KONTO (I) NOT = J-KONTO GO TO AUFGEHOBEN.
+           IF J-ART = 'F'
+               IF S-ART (I) NOT = 'S' MOVE 'X' TO S-ART (I)
+                   GO TO AUFGEHOBEN
+               ELSE GO TO AUFGEHOBEN.
+           IF S-ART (I) NOT = 'S' GO TO AUFGEHOBEN.
+      *    NUR DIE GENANNTEN SCHECKS WERDEN FREI, DER REST DER REIHE
+      *    BLEIBT GESPERRT
+           MOVE S-VON (I) TO R-VON.
+           MOVE S-BIS (I) TO R-BIS.
+           IF R-BIS LESS F-VON OR R-VON GREATER F-BIS
+               GO TO AUFGEHOBEN.
+           IF R-VON NOT LESS F-VON AND R-BIS NOT GREATER F-BIS
+               MOVE 'X' TO S-ART (I)
+               GO TO AUFGEHOBEN.
+           IF R-VON NOT LESS F-VON
+               ADD 1 F-BIS GIVING SCHECK
+               MOVE SCHECK TO S-VON (I)
+               GO TO AUFGEHOBEN.
+           SUBTRACT 1 FROM F-VON GIVING SCHECK.
+           MOVE SCHECK TO S-BIS (I).
+           IF R-BIS NOT GREATER F-BIS GO TO AUFGEHOBEN.
+           MOVE I TO MERK-I.
+           MOVE S-AB (I) TO P-AB.
+           MOVE S-ENDE (I) TO P-ENDE.
+           MOVE 'S' TO P-ART.
+           ADD 1 F-BIS GIVING SCHECK.
+           MOVE SCHECK TO P-VON.
+           MOVE R-BIS TO P-BIS.
+           PERFORM EINREIHEN THRU EINGEREIHT.
+           MOVE MERK-I TO I.
+       AUFGEHOBEN.
+           EXIT.
+      *    LAEUFT DER ABEND NOCH EINMAL, SIND STUECKE DOPPELT DA
+       DOPPELT.
+           ADD 1 I GIVING P.
+           PERFORM DOPPELT-2 VARYING P FROM P BY 1
+               UNTIL P GREATER N-S OR S-KONTO (P) NOT = S-KONTO (I).
+       DOPPELT-2.
+           IF SP (P) = SP (I) MOVE 'X' TO S-ART (P).
        ZUSAMMEN.
            MOVE 0 TO HOCH.
            PERFORM RUECKEN VARYING I FROM 1 BY 1 UNTIL I GREATER N-S.
@@ -326,6 +368,8 @@
            EXIT.
        FERTIG.
            WRITE KSATZ FROM RESTKARTE.
+           PERFORM DOPPELT VARYING I FROM 1 BY 1 UNTIL I GREATER N-S.
+           PERFORM ZUSAMMEN.
            CLOSE JOURNAL GIROAUF SPARKAR ARCHIV.
            OPEN OUTPUT SPERNEU LISTE.
            PERFORM SPERRE-SCHREIBEN VARYING I FROM 1 BY 1

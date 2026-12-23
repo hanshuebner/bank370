@@ -198,6 +198,14 @@ def summary(d, since=0):
         if y['what'] in ('WRONG', 'no sign-on'): print(y['place'], y['what'], '\n'.join(y['screen'][i:i + 80].rstrip() for i in range(0, 1920, 80) if y['screen'][i:i + 80].strip()))
 def stop(d, n):
     t = Terminal(NAME(n)); t.wait(3); 'EBERSBRUECKER' in t.line(1) or t.key('clear', 5); signon(t, '9050'); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
+def cut(stops, k, first, n, a=1):
+    """n checks from first on are released, the rest of a stopped range stays; a: where the range stands in a row of stops."""
+    lo, hi = int(first), int(first) + n - 1; out = []
+    for s in stops:
+        v, b = (int(s[a] or 0), int(s[a + 1] or 0)) if s[a].strip() else (1, 0)
+        if s[0] != k or v > b or b < lo or v > hi: out.append(s); continue
+        out += [(*s[:a], f'{x:08d}', f'{y:08d}', *s[a + 2:]) for x, y in ((v, lo - 1), (hi + 1, b)) if x <= y]
+    return out
 def check(d, listing):
     """Start plus journal, against the accounts on the disk and against what the tellers were told."""
     start = {r[:8]: r for r in (d / 'konten').read_text().splitlines()}; now = {k: unsigned(r[13:26]) for k, r in start.items()}; blocked = {k for k, r in start.items() if r[10] != ' '}; closed = {k for k, r in start.items() if r[10] == 'K'}
@@ -215,7 +223,7 @@ def check(d, listing):
         if art == 'K': closed.add(k)
         if art == 'F': blocked.discard(k); closed.discard(k); last[k] = nr
         if art == 'C': stops.append((k, bel, f'{int(bel) + unsigned(j[42:53]) // 100 - 1:08d}'))
-        if art == 'G': stops = [s for s in stops if s[0] != k or not s[1] <= bel <= s[2]]
+        if art == 'G': stops = cut(stops, k, bel, unsigned(j[42:53]) // 100)
         if art == '+' and k in closed: bad.append(f'{nr}: paid in on the closed account {k}')
         if art not in '+-': continue
         v, vor, nach = unsigned(j[42:53]), unsigned(j[53:66]), unsigned(j[66:79]); n += 1
