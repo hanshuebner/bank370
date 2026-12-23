@@ -139,3 +139,7 @@ New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern b
 # The first week at the counters, 1 July 1976 (`1976-07/`)
 
 `deck.py WORK` makes two texts for CMSUSER: the first four days at Handwerkerhof (`WOCHE BERICHT`, from the work files of `system/kasse/week.sh`) and one screen of the counters' program with an unknown customer (`KASSE BILD`). Read them in with `readcard *`. Then the counter's screen as before: account `10019200` with the settlement of the second quarter.
+
+# The beginning of the general ledger, 1 September 1976 (`1976-09/`)
+
+`deck.py LISTING` makes two reports for CMSUSER from the listing of job `hsum` (`system/hauptbuch/`): the totals of the three ledgers (`HAUPTBU BERICHT`) and by branch (`STELLEN BERICHT`). Read them in with `readcard *`, then the counter's screen as before.

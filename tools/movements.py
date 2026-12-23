@@ -40,10 +40,11 @@ class Item:
         self.desk = ''      # decided at a screen before the evening: J, or why it was refused
 
 # The branches whose counters post at the screen, and since when (decision 61, released by both boards stage by stage)
-COUNTERS = {'G1': '1976-06-01', 'E1': '1976-07-05', 'E2': '1976-07-05'}
+COUNTERS = {'G1': '1976-06-01', 'E1': '1976-07-05', 'E2': '1976-07-05', 'G2': '1976-09-06', 'G3': '1976-09-06', 'G4': '1976-09-06', 'E3': '1976-09-06', 'G5': '1976-09-13', 'G6': '1976-09-20',
+    'R1': '1976-10-11', 'R2': '1976-10-18', 'R3': '1976-10-25', 'R4': '1976-11-08', 'R5': '1976-11-15', 'R6': '1976-11-22'}
 AT_THE_DESK = 'EINZAHLUNG', 'AUSZAHLUNG', 'BARSCHECK'
 # Days whose counter business is really played at the terminals, morning to evening (system/kasse/week.sh). On all other days the evening run gets the same postings as orders already paid (F).
-LIVE = {'1976-06-01', '1976-06-02', '1976-06-03', '1976-06-04', '1976-07-05', '1976-07-06', '1976-07-07', '1976-07-08'}
+LIVE = {'1976-06-01', '1976-06-02', '1976-06-03', '1976-06-04', '1976-07-05', '1976-07-06', '1976-07-07', '1976-07-08', '1976-09-06', '1976-09-07', '1976-11-22', '1976-11-23'}
 def trade(name): return next((t for t in TRADE if t in name), 'Elektro')
 
 def habits(k, a, c, seed):
