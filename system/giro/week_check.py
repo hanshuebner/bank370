@@ -30,6 +30,7 @@ for l in open(d / 'plan'):
         got = dict(standing=get(job, 'HEUTE FAELLIG', 0, -2), unpaid=get(job, 'NICHT BEZAHLT', 0, -2), unpaid_pf=get(job, 'NICHT BEZAHLT'), old=get(job, 'ALTER BESTAND'), new=total(job), refused=get(job, 'ABGELEHNT  '), accounts=get(job, 'KONTEN IM STAMM'), saved=saved(job), statements_wrong=get(job, 'AUSZUEGE FALSCH'))
         if x[2] >= '1975-11' and not os.environ.get('NACHLAUF'): want['movements_wrong'] = 0; got['movements_wrong'] = get(job, 'UMSAETZE FALSCH')
         if x[2] >= '1976' or os.environ.get('NACHLAUF'): want['archive'] = get(job, 'ZEILEN  '), True; got['archive'] = get(job, 'ARCHIV PRIVATKUNDEN'), bool(get(job, 'ARCHIV GESCH.KUNDEN'))      # every line printed is in the archive
+        if x[2] >= '1976-02' and not os.environ.get('NACHLAUF'): want['morning'] = int(x[10]), num(x[11]), int(x[10]); got['morning'] = get(job, 'MORGENLISTE  ', 0, 1), get(job, 'MORGENLISTE  '), (get(job, 'MORGENLISTE GEDRUCKT') or 0) + (get(job, 'AM SCHALTER ABGELEHNT') or 0)      # every unpaid item is on the list of a branch, or was refused at the counter already
         wrong = {k: (want[k], got[k]) for k in want if want[k] != got[k]}; bad += bool(wrong)
         print(x[2], 'orders', x[5], 'new total', x[15], '-', 'as expected' if not wrong else f'WRONG (expected, machine) {wrong}', '- statements', get(job, 'AUSZUEGE PRIVATKUNDEN'), 'private')
     elif x[0] == 'conversion':

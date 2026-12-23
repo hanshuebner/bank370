@@ -6,12 +6,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa', 'giroums', 'giroarch', 'girozwei'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa', 'giroums', 'giroarch', 'girozwei', 'giromorg', 'giromdru'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
-PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER'), 'BANK05': ('GIRO.SAMMEL', 'GIRO.ARCH'), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
-# the waiting lines of a quarter's end stand on BANK05: beside the movements for the counter there was no room on BANK03 on 31 December 1975
-PACK['BANK05'] += ('GIRO.WARTEN2',)
-if os.environ.get('NACHLAUF'): PACK = {'PERMA0': ('GIRO.SAMMEL', 'GIRO.WARTEN2'), 'WORKA0': ('GIRO.ARCH',), **{v: l for v, l in PACK.items() if v != 'BANK05'}}      # a second set of files needs packs of its own
+PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.NICHTB'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+# BANK05 belongs to the waiting lines alone: three generations fill it after a quarter's end. On 6 January 1976 the archive of the week stood there too, and there was no room
+PACK.update(PERMA0=('GIRO.WARTEN2',), WORKA0=('GIRO.ARCH',))
+if os.environ.get('NACHLAUF'): PACK = {**{v: l for v, l in PACK.items() if v != 'BANK05'}, 'PERMA0': ('GIRO.SAMMEL', 'GIRO.WARTEN2')}      # a second set of files needs packs of its own
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
 def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text()).replace('           COPY UMSATZ.\n', (HERE / 'umsatz.copy').read_text())
@@ -113,6 +113,7 @@ def gidx(d=None):
  BLDG INDEX=GIRO.SAMMEL,ENTRIES=1,DELETE
 /*
 """)
+SAMMEL1 = new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,')      # the waiting lines of the evening, a new generation
 def master(n): return new(GEN(n), 25, 120, 6000).replace('DCB=(', 'DCB=(GIRO.MODELL,')
 def qlad(d):
     """The test of quarter.py: everything from the tape to disk. Files: stamm, dauer, soll, then auftrag and aender of each evening."""
@@ -184,6 +185,39 @@ def movements(stamm, date):
 {date}
 /*
 """
+def morning(stamm, date):
+    """The list of what was not paid, for the branches at seven in the morning (decision 64), with its history of twelve months."""
+    return mvt.weg('GIRO.MZEIL', 'GIRO.MZEILS').replace('//WEG  ', '//WEGM ') + f"""//MORGEN   EXEC PGM=GIROMORG,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={stamm},DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//OFFEN    DD DSN=GIRO.OFFEN,DISP=SHR
+//GESALT   DD DSN=GIRO.NICHTB(0),DISP=SHR
+//GESNEU   DD {new('GIRO.NICHTB(+1)', 6).replace('DCB=(', 'DCB=(GIRO.MODELL,')}
+//ZEILEN   DD {new('GIRO.MZEIL', 2, 120, 6000)}
+//DATUMK   DD *
+{date}
+/*
+""" + sort('SORTM', 'GIRO.MZEIL', 'GIRO.MZEILS', 2, '1,18,CH,A').replace(FB(80, 6400), FB(120, 6000)) + f"""//MORGDRU  EXEC PGM=GIROMDRU,COND=(0,NE)
+{LIB}//ZEILEN   DD DSN=GIRO.MZEILS,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+"""
+def midx(d=None):
+    """Once: the index for the history of unpaid items, and an empty first generation."""
+    return mvt.job('MIDX', f"""//INDEX    EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//SYSIN    DD *
+ BLDG INDEX=GIRO.NICHTB,ENTRIES=3,DELETE
+/*
+//LEER     EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DUMMY,{FB(80, 6400)}
+//SYSUT2   DD {new('GIRO.NICHTB(+1)', 1).replace('DCB=(', 'DCB=(GIRO.MODELL,')}
+""")
+def qmorg(day):
+    """The morning list of the last evening by itself, for tests: day TTMMJJ."""
+    return mvt.job('QMORG', SORTFREI + morning(GEN(0), day))
 def uidx(d=None):
     """Once: the index for the generations of the movements."""
     return mvt.job('UIDX', """//INDEX    EXEC PGM=IEHPROGM
@@ -272,8 +306,12 @@ def qtag(d, n, lines=200):
 //ABRECH   DD {'DSN=GIRO.ABRECH,DISP=SHR' if close else 'DUMMY,' + FB(80, 6400)}
 //ARCHIV   DD {new(f'GIRO.ARCH{n}', 45, *ARCH)}
 {date}"""
-    # only now the new state gets its generation; after a stop before SICH1 the job runs again from the start, after it with RESTART=SICH2
-    text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
+    # only now the new state gets its generation. The room for the waiting lines is taken in the same step (PLATZ): no room, no new state, and the next evening refuses to run.
+    # After a stop before SICH1 the job runs again from the start; between SICH1 and SICH2 the waiting lines are copied by qsammel.
+    text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + '//PLATZ    DD ' + SAMMEL1.replace('(NEW,CATLG,DELETE)', '(NEW,PASS,DELETE)') + '\n'
+    text += keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', SAMMEL1.replace('(NEW,CATLG,DELETE)', '(OLD,CATLG,DELETE)').replace(f"UNIT=3330,VOL=SER={pack('GIRO.SAMMEL')},", ''))
+    # after the copies: a list that fails does not undo an evening
+    if day >= '1976-02' and not REDO: text += morning('GIRO.STAMC' if close else 'GIRO.STAMB', c(day))
     return redo(mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1000' if day >= '1975-10' else '1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}', '0000000'))
 def qdruck(lines=3000):
     """Print the statements of the last evening: private customers, then business customers; at most so many lines each (0: all)."""
@@ -383,6 +421,22 @@ def qsich(volume):
 /*
 """
     return mvt.job('QSICH', text)
+def qdarl(volume):
+    """The loans to tape 581, read back and compared (save.sh loans)."""
+    t = cards(volume, 1, 120, 6000)
+    return mvt.job('QDARL', f"""//AUF      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=DARL.STAMM,DISP=SHR
+//SYSUT2   DD DISP=(NEW,PASS),{t}
+//VERGL    EXEC PGM=IEBCOMPR,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD DSN=DARL.STAMM,DISP=SHR
+//SYSUT2   DD DISP=(OLD,PASS),{t}
+//SYSIN    DD *
+ COMPARE TYPORG=PS
+/*
+""")
 def qhol(volume):
     """Restore test: the accounts from the tape into a data set of their own, compared with the balances expected (GIRO.SOLL)."""
     return mvt.job('QHOL', mvt.weg('GIRO.STAMPROB') + f"""//HOLEN    EXEC PGM=IEBGENER,COND=(0,NE)
@@ -410,10 +464,24 @@ def qkat(d=None):
  LISTVTOC VOL=3330=WORKA0
 /*
 """)
+def generations(listing):
+    """The newest generation of the master file and of the waiting lines in the catalogue (listing of qkat)."""
+    text = open(listing, encoding='latin-1').read(); return [max((int(x) for x in re.findall(rf'^\s*GIRO\.{n}\.G(\d{{4}})V00\s+\w{{5}}\d\s+\d{{6}}\s', text, re.M)), default=0) for n in ('STAMM', 'SAMMEL')]
+def qsammel(listing):
+    """After a stop between SICH1 and SICH2: the evening's waiting lines get their generation. Both files are counted on together, so their numbers keep the distance in
+    system/work/giro.distance. Before any other job: the next evening run deletes GIRO.WARTEN."""
+    a, b = generations(listing); f = HERE.parent / 'work/giro.distance'
+    if not a or not b or not f.exists() or a - b == int(f.read_text()): return ''
+    if a - b != int(f.read_text()) + 1: sys.exit(f'generations of STAMM {a} and SAMMEL {b} do not belong together')
+    close = re.search(r'^\s*GIRO\.WARTEN2\s+\w{5}\d\s', open(listing, encoding='latin-1').read(), re.M)
+    return mvt.job('QSAMMEL', keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', SAMMEL1))
 def qrest(listing):
     """Scratch the generations that are on a pack but in no catalogue: half written, and the next run could not make them again (S804). Nothing to do: no job."""
     text = open(listing, encoding='latin-1').read(); gen = r'^\s*((?:GIRO|NACH)\.\w+\.G\d{4}V00)\s+'
     known = set(re.findall(gen + r'\w{5}\d\s+\d{6}\s', text, re.M)); there = set(re.findall(gen + r'\d{5}\s.*?(BANK\d\d|PERMA0|WORKA0)', text, re.M)); left = sorted(x for x in there if x[0] not in known)
     if not left or not any('.STAMM.' in k for k in known): return ''
     return mvt.job('QREST', '//RAEUMEN  EXEC PGM=IEHPROGM\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0'), 1)) + '//SYSIN    DD *\n' + ''.join(f' SCRATCH DSNAME={n},VOL=3330={v},PURGE\n' for n, v in left) + '/*\n')
+def qweg(*names):
+    """Take generations out of the catalogue and off their pack (NAME=VOLUME), by hand after a disturbance."""
+    return mvt.job('QWEG', '//WEG      EXEC PGM=IEHPROGM\n//SYSPRINT DD SYSOUT=A\n//DD0      DD UNIT=3330,VOL=SER=ASPRES,DISP=OLD\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(dict.fromkeys(n.split('=')[1] for n in names), 1)) + '//SYSIN    DD *\n' + ''.join(' UNCATLG DSNAME={0}\n SCRATCH DSNAME={0},VOL=3330={1},PURGE\n'.format(*n.split('=')) for n in names) + '/*\n')
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

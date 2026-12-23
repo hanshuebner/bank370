@@ -1,0 +1,2353 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 01/30/76 *** 18:54:22 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         01/30/76 18:54:20                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1331                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          2027                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 01/30/76 *** 18:54:22 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         01/30/76 18:54:20                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1331                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          2027                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XXXXXXXXXXXX   XXXXXXXXXX   XX        XX   XXXXXXXXXX
+          XXXXXXXXXXXX   XXXXXXXXXX   XXX       XX  XXXXXXXXXXXX
+          XX                 XX       XXXX      XX  XX        XX
+          XX                 XX       XX XX     XX  XX
+          XX                 XX       XX  XX    XX  XXX
+          XXXXXXXX           XX       XX   XX   XX   XXXXXXXXX
+          XXXXXXXX           XX       XX    XX  XX    XXXXXXXXX
+          XX                 XX       XX     XX XX           XXX
+          XX                 XX       XX      XXXX            XX
+          XX                 XX       XX       XXX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX         X   XXXXXXXXXX
+
+
+
+                                            XXX     XXXXXXXXXXXX                                             XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                          XX XX     XX      XX                                              XX        XX
+                                         XX  XX            XX                                               XX        XX
+                                        XX   XX           XX                                                XX        XX
+                                       XXXXXXXXXXX       XX                                                 XXXXXXXXXXXX
+                                      XXXXXXXXXXXX       XX                                                 XXXXXXXXXXXX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.50.51 JOB   47 -- EINS     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.50.51 JOB   47 IEF281I 581   NOW OFFLINE
+ 21.50.51 JOB   47 IEC130I SYSLIB   DD STATEMENT MISSING
+ 21.50.51 JOB   47 STEP: EINS     COB0              ET=00.00.00 RC=0004
+ 21.50.52 JOB   47 STEP: EINS     LKED0             ET=00.00.00 RC=0000
+ 21.50.52 JOB   47 IEC130I SYSLIB   DD STATEMENT MISSING
+ 21.50.52 JOB   47 STEP: EINS     COB1              ET=00.00.00 RC=0004
+ 21.50.52 JOB   47 STEP: EINS     LKED1             ET=00.00.00 RC=0000
+$21.50.52 JOB   47 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      425 CARDS READ
+
+
+
+      890 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.01 MINUTES EXECUTION TIME
+//EINS     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   47
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//COB0     EXEC PGM=IKFCBL00,PARM='APOST,LOAD,SXREF'
+//SYSPRINT DD SYSOUT=A
+//SYSPUNCH DD DUMMY
+//SYSUT1   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT2   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT3   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT4   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSLIN   DD DSN=&&OBJ0,DISP=(MOD,PASS),UNIT=SYSDA,
+//             SPACE=(TRK,(10,5))
+//SYSIN    DD *
+IEF236I ALLOC. FOR EINS     COB0
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 158   ALLOCATED TO SYSUT2
+IEF237I 159   ALLOCATED TO SYSUT3
+IEF237I 157   ALLOCATED TO SYSUT4
+IEF237I 158   ALLOCATED TO SYSLIN
+IEF237I 701   ALLOCATED TO SYSIN
+IEC130I SYSLIB   DD STATEMENT MISSING
+IEF142I - STEP WAS EXECUTED - COND CODE 0004
+IEF285I   SYS36029.T213337.RV000.EINS.R0001174         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001175         DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001176         DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001177         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36029.T213337.RV000.EINS.OBJ0             PASSED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /COB0    / START 36029.2150
+IEF374I STEP /COB0    / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  84K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:50:51.69   ALLOC START    21:50:51.69   MAIN REGION ----- 512K                          *
+*   STEP NAME COB0       STEP END TIME  21:50:51.96   PGM START TIME 21:50:51.73   MAIN STORAGE ----- 84K    CONDITION CODE 0004   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.27   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IKFCBL00   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ---------- 334       0157 ----------- 57       0158 ----------- 36       0159 ----------- 41       0157 ----------- 17    *
+*   0158 ---------- 130       0701 ---------- 209                                                                                  *
+************************************************************************************************************************************
+
+//LKED0    EXEC PGM=IEWL,PARM='LIST,XREF,LET',COND=(5,LT)
+//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR
+//         DD DSN=GIRO.LOAD,DISP=SHR
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD UNIT=SYSDA,SPACE=(1024,(50,20))
+//SYSLMOD  DD DSN=GIRO.LOAD(GIROMORG),DISP=OLD
+//SYSLIN   DD DSN=&&OBJ0,DISP=(OLD,DELETE)
+IEF236I ALLOC. FOR EINS     LKED0
+IEF237I 150   ALLOCATED TO SYSLIB
+IEF237I 159   ALLOCATED TO
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 159   ALLOCATED TO SYSLMODIEF237I 158   ALLOCATED TO SYSLIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.COBLIB                                  KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001180         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36029.T213337.RV000.EINS.OBJ0             DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /LKED0   / START 36029.2150
+IEF374I STEP /LKED0   / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN 130K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:50:51.96   ALLOC START    21:50:51.97   MAIN REGION ----- 512K                          *
+*   STEP NAME LKED0      STEP END TIME  21:50:52.06   PGM START TIME 21:50:52.00   MAIN STORAGE ---- 130K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.10   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEWL       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0150 ------------ 9       0159 ------------ 6       0721 ----------- 24       0157 ------------ 0       0159 ------------ 9    *
+*   0158 ---------- 131                                                                                                            *
+************************************************************************************************************************************
+
+//COB1     EXEC PGM=IKFCBL00,PARM='APOST,LOAD,SXREF'
+//SYSPRINT DD SYSOUT=A
+//SYSPUNCH DD DUMMY
+//SYSUT1   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT2   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT3   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSUT4   DD UNIT=SYSDA,SPACE=(460,(700,100))
+//SYSLIN   DD DSN=&&OBJ1,DISP=(MOD,PASS),UNIT=SYSDA,
+//             SPACE=(TRK,(10,5))
+//SYSIN    DD *
+IEF236I ALLOC. FOR EINS     COB1
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 158   ALLOCATED TO SYSUT2
+IEF237I 159   ALLOCATED TO SYSUT3
+IEF237I 157   ALLOCATED TO SYSUT4
+IEF237I 158   ALLOCATED TO SYSLIN
+IEF237I 701   ALLOCATED TO SYSIN
+IEC130I SYSLIB   DD STATEMENT MISSING
+IEF142I - STEP WAS EXECUTED - COND CODE 0004
+IEF285I   SYS36029.T213337.RV000.EINS.R0001182         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001183         DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001184         DELETED
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001185         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   SYS36029.T213337.RV000.EINS.OBJ1             PASSED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /COB1    / START 36029.2150
+IEF374I STEP /COB1    / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  84K LCS   0K
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 21:50:52.07   ALLOC START    21:50:52.07   MAIN REGION ----- 512K                          *
+*   STEP NAME COB1       STEP END TIME  21:50:52.32   PGM START TIME 21:50:52.11   MAIN STORAGE ----- 84K    CONDITION CODE 0004   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.25   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IKFCBL00   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ---------- 323       0157 ----------- 39       0158 ----------- 24       0159 ----------- 35       0157 ----------- 19    *
+*   0158 ----------- 98       0701 ---------- 179                                                                                  *
+************************************************************************************************************************************
+
+//LKED1    EXEC PGM=IEWL,PARM='LIST,XREF,LET',COND=(5,LT)
+//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR
+//         DD DSN=GIRO.LOAD,DISP=SHR
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD UNIT=SYSDA,SPACE=(1024,(50,20))
+//SYSLMOD  DD DSN=GIRO.LOAD(GIROMDRU),DISP=OLD
+//SYSLIN   DD DSN=&&OBJ1,DISP=(OLD,DELETE)
+//
+IEF236I ALLOC. FOR EINS     LKED1
+IEF237I 150   ALLOCATED TO SYSLIB
+IEF237I 159   ALLOCATED TO
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 157   ALLOCATED TO SYSUT1
+IEF237I 159   ALLOCATED TO SYSLMOD
+IEF237I 158   ALLOCATED TO SYSLIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.COBLIB                                  KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36029.T213337.RV000.EINS.R0001188         DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS36029.T213337.RV000.EINS.OBJ1             DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /LKED1   / START 36029.2150
+IEF374I STEP /LKED1   / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN 130K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 21:50:52.32   ALLOC START    21:50:52.32   MAIN REGION ----- 512K                          *
+*   STEP NAME LKED1      STEP END TIME  21:50:52.40   PGM START TIME 21:50:52.35   MAIN STORAGE ---- 130K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.08   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEWL       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0150 ----------- 15       0159 ------------ 0       0721 ----------- 22       0157 ------------ 0       0159 ------------ 7    *
+*   0158 ----------- 99                                                                                                            *
+************************************************************************************************************************************
+
+IEF375I  JOB /EINS    / START 36029.2150
+IEF376I  JOB /EINS    / STOP  36029.2150 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  EINS       JOB READ TIME 21:50:41.59   JOB READ DATE 2036.029 2036/01/29 TUESDAY     JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:50:51.69   JOB INIT DATE 1936.029 1936/01/29 WEDNESDAY   JOB ELAPSED TIME  00:00:00.72   *
+*   JOB ID    JOB00047   JOB END TIME  21:50:52.41   JOB END DATE  2036.029 2036/01/29 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+  CB545 V2 LVL78 01MAY72                 IBM OS AMERICAN NATIONAL STANDARD COBOL                       DATE JAN 29,1936
+
+
+   1
+
+
+00001          IDENTIFICATION DIVISION.
+00002          PROGRAM-ID. GIROMORG.
+00003          REMARKS. MORGENLISTE, TEIL 1: WAS AM ABEND NICHT BEZAHLT WURDE,
+00004                   MIT SALDO UND LIMIT NACH DER BUCHUNG, WIE WEIT ES UEBER
+00005                   DAS LIMIT GINGE, WER ENTSCHEIDET UND WIE OFT ES IN
+00006                   ZWOELF MONATEN VORKAM. MEHRERE POSTEN EINES KONTOS
+00007                   ZAEHLEN ZUSAMMEN. DIE GESCHICHTE STEHT IN EINER EIGENEN
+00008                   DATEI, EIN SATZ JE POSTEN. NACH EINEM ABBRUCH DARF DER
+00009                   ABEND NOCH EINMAL LAUFEN: SAETZE VON HEUTE FALLEN WEG.
+00010          ENVIRONMENT DIVISION.
+00011          CONFIGURATION SECTION.
+00012          SOURCE-COMPUTER. IBM-370.
+00013          OBJECT-COMPUTER. IBM-370.
+00014          INPUT-OUTPUT SECTION.
+00015          FILE-CONTROL.
+00016              SELECT DATUMK  ASSIGN TO UT-S-DATUMK.
+00017              SELECT OFFEN   ASSIGN TO UT-S-OFFEN.
+00018              SELECT GESALT  ASSIGN TO UT-S-GESALT.
+00019              SELECT GESNEU  ASSIGN TO UT-S-GESNEU.
+00020              SELECT ZEILEN  ASSIGN TO UT-S-ZEILEN.
+00021          DATA DIVISION.
+00022          FILE SECTION.
+00023          FD  DATUMK  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00024              RECORDING MODE IS F  DATA RECORD IS DKARTE.
+00025          01  DKARTE.
+00026              02  D-TT            PICTURE 99.
+00027              02  D-MM            PICTURE 99.
+00028              02  D-JJ            PICTURE 99.
+00029              02  FILLER          PICTURE X(74).
+00030          FD  OFFEN   LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00031              RECORDING MODE IS F  DATA RECORD IS OSATZ.
+00032         *    WIE GIRODISP SIE SCHREIBT, NACH KONTO SORTIERT
+00033          01  OSATZ.
+00034              02  O-STELLE        PICTURE 99.
+00035              02  O-GRUND         PICTURE X.
+00036              02  O-KONTO         PICTURE X(8).
+00037              02  O-STUFE         PICTURE X.
+00038              02  O-BELEG         PICTURE 9(8).
+00039              02  O-ART           PICTURE 99.
+00040              02  O-GEGEN         PICTURE X(8).
+00041              02  O-BETRAG        PICTURE 9(9)V99.
+00042              02  FILLER          PICTURE X(39).
+00043          FD  GESALT  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00044              RECORDING MODE IS F  DATA RECORD IS GESALT-EIN.
+00045          01  GESALT-EIN          PICTURE X(80).
+00046          FD  GESNEU  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00047              RECORDING MODE IS F  DATA RECORD IS GESNEU-AUS.
+00048          01  GESNEU-AUS          PICTURE X(80).
+00049          FD  ZEILEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00050              RECORDING MODE IS F  DATA RECORD IS ZEILE-AUS.
+00051          01  ZEILE-AUS           PICTURE X(120).
+00052          WORKING-STORAGE SECTION.
+00053          77  WAS                 PICTURE X(8).
+00054          77  ZUSTAND             PICTURE 9 VALUE 0.   2
+
+
+00055          77  VORIGES             PICTURE X(8) VALUE LOW-VALUES.
+00056          77  HEUTE-NR            PICTURE 9(6).
+00057          77  GRENZE-NR           PICTURE 9(6).
+00058          77  FRUEHER             PICTURE S9(5) COMPUTATIONAL-3 VALUE 0.
+00059          77  STAND               PICTURE S9(11)V99 COMPUTATIONAL-3.
+00060          77  UEBER               PICTURE S9(11)V99 COMPUTATIONAL-3.
+00061          77  SUMME               PICTURE S9(13)V99 COMPUTATIONAL-3
+00062                                  VALUE 0.
+00063          77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+00064          77  N-WEG               PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+00065          77  N-GES               PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+00066          77  A-N                 PICTURE Z(6)9.
+00067          77  A-S                 PICTURE 9(13)V99.
+00068          01  GESCHICHTE.
+00069              02  G-KONTO         PICTURE X(8).
+00070              02  G-JJMMTT        PICTURE 9(6).
+00071              02  G-BELEG         PICTURE 9(8).
+00072              02  G-ART           PICTURE 99.
+00073              02  G-BETRAG        PICTURE 9(9)V99.
+00074              02  FILLER          PICTURE X(45).
+00075          01  HEUTE-SATZ.
+00076              02  H-KONTO         PICTURE X(8).
+00077              02  H-JJMMTT        PICTURE 9(6).
+00078              02  H-BELEG         PICTURE 9(8).
+00079              02  H-ART           PICTURE 99.
+00080              02  H-BETRAG        PICTURE 9(9)V99.
+00081              02  FILLER          PICTURE X(45).
+00082         *    FUER GIROMDRU
+00083          01  ZEILE.
+00084              02  Z-STELLE        PICTURE 99.
+00085              02  Z-KONTO         PICTURE X(8).
+00086              02  Z-BELEG         PICTURE 9(8).
+00087              02  Z-ART           PICTURE 99.
+00088              02  Z-NAME          PICTURE X(30).
+00089              02  Z-BETRAG        PICTURE S9(9)V99.
+00090              02  Z-SALDO         PICTURE S9(11)V99.
+00091              02  Z-LIMIT         PICTURE S9(9)V99.
+00092              02  Z-UEBER         PICTURE S9(11)V99.
+00093              02  Z-WER           PICTURE X.
+00094              02  Z-FRUEHER       PICTURE 9(3).
+00095              02  Z-DATUM         PICTURE 9(6).
+00096              02  FILLER          PICTURE X(12).
+00097          01  KONTO.
+00098              02  K-NUMMER        PICTURE X(8).
+00099              02  K-STELLE        PICTURE 99.
+00100              02  K-ART           PICTURE X.
+00101              02  K-STATUS        PICTURE X.
+00102              02  K-NAME          PICTURE X(30).
+00103              02  K-SALDO         PICTURE S9(11)V99 COMPUTATIONAL-3.
+00104              02  K-LIMIT         PICTURE S9(9)V99  COMPUTATIONAL-3.
+00105              02  K-HABENZAHL     PICTURE S9(15)    COMPUTATIONAL-3.
+00106              02  K-SOLLZAHL      PICTURE S9(15)    COMPUTATIONAL-3.
+00107              02  K-TAG           PICTURE 9(5).
+00108              02  K-AUSZUG        PICTURE 9(3).
+00109              02  K-POSTEN        PICTURE S9(5)     COMPUTATIONAL-3.
+00110              02  K-BUCHTAG       PICTURE X(6).
+00111              02  FILLER          PICTURE X(32).   3
+
+
+00112          PROCEDURE DIVISION.
+00113          ANFANG.
+00114              OPEN INPUT DATUMK OFFEN GESALT OUTPUT GESNEU ZEILEN.
+00115              READ DATUMK AT END DISPLAY '*** DATUM FEHLT'
+00116                  MOVE 16 TO RETURN-CODE
+00117                  STOP RUN.
+00118              COMPUTE HEUTE-NR = D-JJ * 10000 + D-MM * 100 + D-TT.
+00119              COMPUTE GRENZE-NR = HEUTE-NR - 10000.
+00120              MOVE 'AUF' TO WAS.
+00121              CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+00122              MOVE LOW-VALUES TO K-NUMMER.
+00123              PERFORM GESCHICHTE-LESEN THRU GESCHICHTE-GELESEN.
+00124          LESEN.
+00125              READ OFFEN AT END GO TO SCHLUSS.
+00126              IF O-KONTO NOT = VORIGES PERFORM NEUES-KONTO.
+00127              ADD 1 TO N.
+00128              ADD O-BETRAG TO SUMME.
+00129              SUBTRACT O-BETRAG FROM STAND.
+00130              MOVE SPACES TO ZEILE.
+00131              MOVE O-STELLE TO Z-STELLE.
+00132              MOVE O-KONTO TO Z-KONTO.
+00133              MOVE O-BELEG TO Z-BELEG.
+00134              MOVE O-ART TO Z-ART.
+00135              MOVE O-BETRAG TO Z-BETRAG.
+00136              MOVE HEUTE-NR TO Z-DATUM.
+00137              MOVE FRUEHER TO Z-FRUEHER.
+00138              IF O-GRUND NOT = 'D'
+00139                  MOVE '*** KONTO UNBEKANNT ODER ZU' TO Z-NAME
+00140                  MOVE ZERO TO Z-SALDO Z-LIMIT Z-UEBER
+00141                  MOVE 'Z' TO Z-WER
+00142                  GO TO SCHREIBEN.
+00143              MOVE K-NAME TO Z-NAME.
+00144              MOVE K-SALDO TO Z-SALDO.
+00145              MOVE K-LIMIT TO Z-LIMIT.
+00146              COMPUTE UEBER = 0 - STAND - K-LIMIT.
+00147              IF UEBER LESS 0 MOVE ZERO TO UEBER.
+00148              MOVE UEBER TO Z-UEBER.
+00149         *    BIS 500 DM DIE FILIALE, BIS 5000 DIE KREDITABTEILUNG,
+00150         *    DARUEBER IHR LEITER (ENTSCHEIDUNG 64)
+00151              MOVE 'F' TO Z-WER.
+00152              IF UEBER GREATER 500 MOVE 'K' TO Z-WER.
+00153              IF UEBER GREATER 5000 MOVE 'L' TO Z-WER.
+00154          SCHREIBEN.
+00155              WRITE ZEILE-AUS FROM ZEILE.
+00156              MOVE SPACES TO HEUTE-SATZ.
+00157              MOVE O-KONTO TO H-KONTO.
+00158              MOVE HEUTE-NR TO H-JJMMTT.
+00159              MOVE O-BELEG TO H-BELEG.
+00160              MOVE O-ART TO H-ART.
+00161              MOVE O-BETRAG TO H-BETRAG.
+00162              WRITE GESNEU-AUS FROM HEUTE-SATZ.
+00163              ADD 1 TO N-GES.
+00164              GO TO LESEN.
+00165          NEUES-KONTO.
+00166              MOVE O-KONTO TO VORIGES.
+00167              MOVE ZERO TO FRUEHER.
+00168              PERFORM ALTE-GESCHICHTE UNTIL G-KONTO GREATER O-KONTO.   4
+
+
+00169              PERFORM STAMM-LESEN UNTIL K-NUMMER NOT LESS O-KONTO.
+00170              MOVE ZERO TO STAND.
+00171              IF K-NUMMER = O-KONTO MOVE K-SALDO TO STAND.
+00172          STAMM-LESEN.
+00173              MOVE 'LIES' TO WAS.
+00174              CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+00175              IF ZUSTAND = 1 MOVE HIGH-VALUES TO K-NUMMER.
+00176          ALTE-GESCHICHTE.
+00177              IF G-KONTO = O-KONTO ADD 1 TO FRUEHER.
+00178              PERFORM GESCHICHTE-SCHREIBEN.
+00179              PERFORM GESCHICHTE-LESEN THRU GESCHICHTE-GELESEN.
+00180          GESCHICHTE-SCHREIBEN.
+00181              ADD 1 TO N-GES.
+00182              WRITE GESNEU-AUS FROM GESCHICHTE.
+00183         *    AELTER ALS ZWOELF MONATE ODER VON HEUTE: FAELLT WEG
+00184          GESCHICHTE-LESEN.
+00185              READ GESALT INTO GESCHICHTE
+00186                  AT END MOVE HIGH-VALUES TO G-KONTO
+00187                  GO TO GESCHICHTE-GELESEN.
+00188              IF G-JJMMTT NOT LESS HEUTE-NR OR G-JJMMTT LESS GRENZE-NR
+00189                  ADD 1 TO N-WEG
+00190                  GO TO GESCHICHTE-LESEN.
+00191          GESCHICHTE-GELESEN.
+00192              EXIT.
+00193          REST-GESCHICHTE.
+00194              PERFORM GESCHICHTE-SCHREIBEN.
+00195              PERFORM GESCHICHTE-LESEN THRU GESCHICHTE-GELESEN.
+00196          SCHLUSS.
+00197              PERFORM REST-GESCHICHTE UNTIL G-KONTO = HIGH-VALUES.
+00198              MOVE 'ZU' TO WAS.
+00199              CALL 'GIRODAT' USING WAS KONTO ZUSTAND.
+00200              CLOSE DATUMK OFFEN GESALT GESNEU ZEILEN.
+00201              MOVE N TO A-N.
+00202              MOVE SUMME TO A-S.
+00203              DISPLAY 'MORGENLISTE ' A-N ' ' A-S.
+00204              MOVE N-GES TO A-N.
+00205              DISPLAY 'GESCHICHTE  ' A-N.
+00206              MOVE N-WEG TO A-N.
+00207              DISPLAY 'WEGGEFALLEN ' A-N.
+00208              STOP RUN.   5
+
+
+
+*STATISTICS*     SOURCE RECORDS =   208     DATA DIVISION STATEMENTS =    80     PROCEDURE DIVISION STATEMENTS =    91
+*OPTIONS IN EFFECT*     SIZE =   81920  BUF =    2768  LINECNT = 57  SPACE1, FLAGW,   SEQ,   SOURCE
+*OPTIONS IN EFFECT*     NODMAP, NOPMAP, NOCLIST, NOSUPMAP,   XREF,   LOAD, NODECK, APOST, NOTRUNC, NOLIB, NOVERB
+*OPTIONS IN EFFECT*       ZWB   6
+
+
+                                              CROSS-REFERENCE DICTIONARY
+
+
+ DATA NAMES                       DEFN       REFERENCE
+
+ DATUMK                           00016      00114  00114  00115  00200  00200
+ DKARTE                           00025
+ D-TT                             00026      00118
+ D-MM                             00027      00118
+ D-JJ                             00028      00118
+ FILLER                           00029
+ OFFEN                            00017      00114  00114  00125  00200  00200
+ OSATZ                            00033
+ O-STELLE                         00034      00131
+ O-GRUND                          00035      00138
+ O-KONTO                          00036      00126  00132  00157  00166  00168  00169  00171  00177
+ O-STUFE                          00037
+ O-BELEG                          00038      00133  00159
+ O-ART                            00039      00134  00160
+ O-GEGEN                          00040
+ O-BETRAG                         00041      00128  00129  00135  00161
+ FILLER                           00042
+ GESALT                           00018      00114  00114  00185  00185  00200  00200
+ GESALT-EIN                       00045      00185
+ GESNEU                           00019      00114  00114  00162  00162  00182  00182  00200  00200
+ GESNEU-AUS                       00048      00162  00162  00182  00182
+ ZEILEN                           00020      00114  00114  00155  00155  00200  00200
+ ZEILE-AUS                        00051      00155  00155
+ WAS                              00053      00120  00120  00120  00120  00121  00173  00173  00173  00173  00174  00198
+                                             00198  00198  00198  00199
+ ZUSTAND                          00054      00121  00174  00175  00199
+ VORIGES                          00055      00126  00166
+ HEUTE-NR                         00056      00118  00118  00119  00136  00158  00188
+ GRENZE-NR                        00057      00119  00119  00188
+ FRUEHER                          00058      00137  00167  00177
+ STAND                            00059      00129  00146  00170  00171
+ UEBER                            00060      00146  00147  00147  00148  00152  00153
+ SUMME                            00061      00128  00202
+ N                                00063      00127  00201
+ N-WEG                            00064      00189  00206
+ N-GES                            00065      00163  00181  00204
+ A-N                              00066      00201  00203  00204  00205  00206  00207
+ A-S                              00067      00202  00202  00203
+ GESCHICHTE                       00068      00182  00182  00185
+ G-KONTO                          00069      00168  00177  00186  00186  00186  00197  00197  00197
+ G-JJMMTT                         00070      00188  00188
+ G-BELEG                          00071
+ G-ART                            00072
+ G-BETRAG                         00073
+ FILLER                           00074
+ HEUTE-SATZ                       00075      00156  00156  00156  00162  00162
+ H-KONTO                          00076      00157
+ H-JJMMTT                         00077      00158  00158
+ H-BELEG                          00078      00159  00159
+ H-ART                            00079      00160  00160
+ H-BETRAG                         00080      00161  00161
+ FILLER                           00081   7
+
+
+ ZEILE                            00083      00130  00130  00130  00155  00155
+ Z-STELLE                         00084      00131  00131
+ Z-KONTO                          00085      00132
+ Z-BELEG                          00086      00133  00133
+ Z-ART                            00087      00134  00134
+ Z-NAME                           00088      00139  00139  00139  00139  00143
+ Z-BETRAG                         00089      00135  00135  00135
+ Z-SALDO                          00090      00140  00144
+ Z-LIMIT                          00091      00140  00145
+ Z-UEBER                          00092      00140  00148
+ Z-WER                            00093      00141  00151  00152  00153
+ Z-FRUEHER                        00094      00137  00137
+ Z-DATUM                          00095      00136  00136
+ FILLER                           00096
+ KONTO                            00097      00121  00174  00199
+ K-NUMMER                         00098      00122  00122  00122  00169  00171  00175  00175  00175
+ K-STELLE                         00099
+ K-ART                            00100
+ K-STATUS                         00101
+ K-NAME                           00102      00143
+ K-SALDO                          00103      00144  00171
+ K-LIMIT                          00104      00145  00146
+ K-HABENZAHL                      00105
+ K-SOLLZAHL                       00106
+ K-TAG                            00107
+ K-AUSZUG                         00108
+ K-POSTEN                         00109
+ K-BUCHTAG                        00110
+ FILLER                           00111
+
+
+ PROCEDURE NAMES                  DEFN       REFERENCE
+
+ ANFANG                           00113
+ LESEN                            00124      00164
+ SCHREIBEN                        00154      00142
+ NEUES-KONTO                      00165      00126
+ STAMM-LESEN                      00172      00169
+ ALTE-GESCHICHTE                  00176      00168
+ GESCHICHTE-SCHREIBEN             00180      00178  00194
+ GESCHICHTE-LESEN                 00184      00123  00179  00190  00195
+ GESCHICHTE-GELESEN               00191      00123  00179  00187  00195
+ REST-GESCHICHTE                  00193      00197
+ SCHLUSS                          00196      00125   8
+
+
+ CARD   ERROR MESSAGE
+
+ 58     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 61     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 63     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 64     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 65     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 171    IKF4072I-W     EXIT FROM PERFORMED PROCEDURE ASSUMED BEFORE PROCEDURE-NAME .
+ 175    IKF4072I-W     EXIT FROM PERFORMED PROCEDURE ASSUMED BEFORE PROCEDURE-NAME .
+F128-LEVEL LINKAGE EDITOR OPTIONS SPECIFIED LIST,XREF,LET
+          DEFAULT OPTION(S) USED -  SIZE=(131072,18432)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  GIROMORG      00    13A0
+  GIRODAT *   13A0     7BE
+  ILBOSTP0*   1B60      35
+                                        ILBOSTP1    1B76
+  ILBODSP0*   1B98     700
+
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+      838            ILBOSTP0        ILBOSTP0                     83C            ILBODSP0        ILBODSP0
+      840            ILBOSTP1        ILBOSTP0                     844            GIRODAT         GIRODAT
+     1798            ILBOSTP0        ILBOSTP0                    179C            ILBOSTP1        ILBOSTP0
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH      2298
+
+****GIROMORG  DOES NOT EXIST BUT HAS BEEN ADDED TO DATA SET
+
+  CB545 V2 LVL78 01MAY72                 IBM OS AMERICAN NATIONAL STANDARD COBOL                       DATE JAN 29,1936
+
+
+   1
+
+
+00001          IDENTIFICATION DIVISION.
+00002          PROGRAM-ID. GIROMDRU.
+00003          REMARKS. MORGENLISTE, TEIL 2: DRUCKT DIE ZEILEN VON GIROMORG,
+00004                   FUER JEDE FILIALE EIGENE BLAETTER. UNBEKANNTE KONTEN
+00005                   (STELLE 00) BEKOMMT DER ZAHLUNGSVERKEHR.
+00006          ENVIRONMENT DIVISION.
+00007          CONFIGURATION SECTION.
+00008          SOURCE-COMPUTER. IBM-370.
+00009          OBJECT-COMPUTER. IBM-370.
+00010          SPECIAL-NAMES.
+00011              C01 IS NEUE-SEITE
+00012              DECIMAL-POINT IS COMMA.
+00013          INPUT-OUTPUT SECTION.
+00014          FILE-CONTROL.
+00015              SELECT ZEILEN  ASSIGN TO UT-S-ZEILEN.
+00016              SELECT LISTE   ASSIGN TO UT-S-LISTE.
+00017          DATA DIVISION.
+00018          FILE SECTION.
+00019          FD  ZEILEN  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+00020              RECORDING MODE IS F  DATA RECORD IS ZEILE.
+00021          01  ZEILE.
+00022              02  Z-STELLE        PICTURE 99.
+00023              02  Z-KONTO         PICTURE X(8).
+00024              02  Z-BELEG         PICTURE 9(8).
+00025              02  Z-ART           PICTURE 99.
+00026              02  Z-NAME          PICTURE X(30).
+00027              02  Z-BETRAG        PICTURE S9(9)V99.
+00028              02  Z-SALDO         PICTURE S9(11)V99.
+00029              02  Z-LIMIT         PICTURE S9(9)V99.
+00030              02  Z-UEBER         PICTURE S9(11)V99.
+00031              02  Z-WER           PICTURE X.
+00032              02  Z-FRUEHER       PICTURE 9(3).
+00033              02  Z-DATUM.
+00034                  03  Z-JJ        PICTURE 99.
+00035                  03  Z-MM        PICTURE 99.
+00036                  03  Z-TT        PICTURE 99.
+00037              02  FILLER          PICTURE X(12).
+00038          FD  LISTE   LABEL RECORDS ARE OMITTED
+00039              RECORDING MODE IS F  DATA RECORD IS LZEILE.
+00040          01  LZEILE              PICTURE X(133).
+00041          WORKING-STORAGE SECTION.
+00042          77  STELLE              PICTURE 99 VALUE 99.
+00043          77  AUF-SEITE           PICTURE S9(5) COMPUTATIONAL-3 VALUE 0.
+00044          77  N                   PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+00045          77  N-ALLE              PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+00046          77  SUMME               PICTURE S9(11)V99 COMPUTATIONAL-3
+00047                                  VALUE 0.
+00048          77  A-N                 PICTURE Z(6)9.
+00049          01  ART-NAMEN.
+00050              02  FILLER PICTURE X(13) VALUE 'EINZAHLUNG'.
+00051              02  FILLER PICTURE X(13) VALUE 'GUTSCHRIFT'.
+00052              02  FILLER PICTURE X(13) VALUE 'LOHN'.
+00053              02  FILLER PICTURE X(13) VALUE 'RENTE'.
+00054              02  FILLER PICTURE X(13) VALUE 'SCHECKEINR.'.   2
+
+
+00055              02  FILLER PICTURE X(13) VALUE 'AUSLAND EING.'.
+00056              02  FILLER PICTURE X(13) VALUE 'AUSZAHLUNG'.
+00057              02  FILLER PICTURE X(13) VALUE 'UEBERWEISUNG'.
+00058              02  FILLER PICTURE X(13) VALUE 'DAUERAUFTRAG'.
+00059              02  FILLER PICTURE X(13) VALUE 'LASTSCHRIFT'.
+00060              02  FILLER PICTURE X(13) VALUE 'EC-SCHECK'.
+00061              02  FILLER PICTURE X(13) VALUE 'V-SCHECK'.
+00062              02  FILLER PICTURE X(13) VALUE 'BARSCHECK'.
+00063              02  FILLER PICTURE X(13) VALUE 'LOHN SAMMEL'.
+00064              02  FILLER PICTURE X(13) VALUE 'FINANZAMT'.
+00065              02  FILLER PICTURE X(13) VALUE 'KRANKENKASSE'.
+00066              02  FILLER PICTURE X(13) VALUE 'RATE'.
+00067              02  FILLER PICTURE X(13) VALUE 'AUSLAND ZAHL.'.
+00068              02  FILLER PICTURE X(13) VALUE 'REISEZAHLUNG'.
+00069              02  FILLER PICTURE X(13) VALUE 'RUECKSCHECK'.
+00070          01  ARTEN REDEFINES ART-NAMEN.
+00071              02  ART-NAME        PICTURE X(13) OCCURS 20 TIMES.
+00072          01  KOPF1.
+00073              02  FILLER          PICTURE X VALUE SPACE.
+00074              02  FILLER          PICTURE X(48) VALUE
+00075                  'EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND'.
+00076              02  H-TT            PICTURE 99.
+00077              02  FILLER          PICTURE X VALUE '.'.
+00078              02  H-MM            PICTURE 99.
+00079              02  FILLER          PICTURE X VALUE '.'.
+00080              02  H-JJ            PICTURE 99.
+00081              02  FILLER          PICTURE X(5) VALUE SPACES.
+00082              02  H-WO            PICTURE X(20).
+00083              02  H-STELLE        PICTURE Z9 BLANK WHEN ZERO.
+00084              02  FILLER          PICTURE X(49) VALUE SPACES.
+00085          01  KOPF2.
+00086              02  FILLER          PICTURE X VALUE SPACE.
+00087              02  FILLER          PICTURE X(33) VALUE
+00088                  'BIS 10 UHR ENTSCHEIDEN UND UNTERS'.
+00089              02  FILLER          PICTURE X(33) VALUE
+00090                  'CHREIBEN. OHNE ANTWORT: NEIN.    '.
+00091              02  FILLER          PICTURE X(33) VALUE
+00092                  'F FILIALE  K KREDITABTEILUNG  L L'.
+00093              02  FILLER          PICTURE X(33) VALUE
+00094                  'EITER KREDIT  Z ZAHLUNGSVERKEHR  '.
+00095          01  KOPF3.
+00096              02  FILLER          PICTURE X VALUE SPACE.
+00097              02  FILLER          PICTURE X(33) VALUE
+00098                  'KONTO    NAME                    '.
+00099              02  FILLER          PICTURE X(33) VALUE
+00100                  '    ART           BELEG          '.
+00101              02  FILLER          PICTURE X(33) VALUE
+00102                  'BETRAG         SALDO       LIMIT '.
+00103              02  FILLER          PICTURE X(33) VALUE
+00104                  ' UEBER LIMIT  W OFT  JA  NEIN    '.
+00105          01  DRUCKZEILE.
+00106              02  FILLER          PICTURE X VALUE SPACE.
+00107              02  L-KONTO         PICTURE X(9).
+00108              02  L-NAME          PICTURE X(27).
+00109              02  FILLER          PICTURE X VALUE SPACE.
+00110              02  L-ART           PICTURE X(14).
+00111              02  L-BELEG         PICTURE 9(8).   3
+
+
+00112              02  L-BETRAG        PICTURE ZZ.ZZZ.ZZ9,99.
+00113              02  L-SALDO         PICTURE ZZ.ZZZ.ZZ9,99-.
+00114              02  L-LIMIT         PICTURE Z.ZZZ.ZZ9,99.
+00115              02  L-UEBER         PICTURE ZZ.ZZZ.ZZ9,99.
+00116              02  FILLER          PICTURE XX VALUE SPACES.
+00117              02  L-WER           PICTURE X.
+00118              02  L-FRUEHER       PICTURE ZZZ9.
+00119              02  FILLER          PICTURE X(14) VALUE '  (  )  (  )'.
+00120          01  SUMMEN-ZEILE.
+00121              02  FILLER          PICTURE X VALUE SPACE.
+00122              02  E-N             PICTURE ZZZ.ZZ9.
+00123              02  FILLER          PICTURE X(49) VALUE ' POSTEN'.
+00124              02  E-SUMME         PICTURE ZZZ.ZZZ.ZZ9,99.
+00125              02  FILLER          PICTURE X(62) VALUE
+00126                  '     UNTERSCHRIFT ........................'.
+00127          PROCEDURE DIVISION.
+00128          ANFANG.
+00129              OPEN INPUT ZEILEN OUTPUT LISTE.
+00130          LESEN.
+00131              READ ZEILEN AT END GO TO SCHLUSS.
+00132              IF Z-STELLE NOT = STELLE
+00133                  PERFORM ABSCHLUSS
+00134                  MOVE Z-STELLE TO STELLE
+00135                  PERFORM SEITE.
+00136              IF AUF-SEITE GREATER 58 PERFORM SEITE.
+00137              ADD 1 TO N N-ALLE.
+00138              ADD Z-BETRAG TO SUMME.
+00139              MOVE Z-KONTO TO L-KONTO.
+00140              MOVE Z-NAME TO L-NAME.
+00141              MOVE SPACES TO L-ART.
+00142              IF Z-ART GREATER 0 AND Z-ART LESS 21
+00143                  MOVE ART-NAME (Z-ART) TO L-ART.
+00144              MOVE Z-BELEG TO L-BELEG.
+00145              MOVE Z-BETRAG TO L-BETRAG.
+00146              MOVE Z-SALDO TO L-SALDO.
+00147              MOVE Z-LIMIT TO L-LIMIT.
+00148              MOVE Z-UEBER TO L-UEBER.
+00149              MOVE Z-WER TO L-WER.
+00150              MOVE Z-FRUEHER TO L-FRUEHER.
+00151              WRITE LZEILE FROM DRUCKZEILE AFTER ADVANCING 1 LINES.
+00152              ADD 1 TO AUF-SEITE.
+00153              GO TO LESEN.
+00154          SEITE.
+00155              MOVE Z-TT TO H-TT.
+00156              MOVE Z-MM TO H-MM.
+00157              MOVE Z-JJ TO H-JJ.
+00158              MOVE STELLE TO H-STELLE.
+00159              IF STELLE = 0 MOVE 'ZAHLUNGSVERKEHR' TO H-WO
+00160              ELSE MOVE 'GESCHAEFTSSTELLE' TO H-WO.
+00161              WRITE LZEILE FROM KOPF1 AFTER ADVANCING NEUE-SEITE.
+00162              WRITE LZEILE FROM KOPF2 AFTER ADVANCING 1 LINES.
+00163              WRITE LZEILE FROM KOPF3 AFTER ADVANCING 2 LINES.
+00164              MOVE SPACES TO LZEILE.
+00165              WRITE LZEILE AFTER ADVANCING 1 LINES.
+00166              MOVE 5 TO AUF-SEITE.
+00167          ABSCHLUSS.
+00168              IF N NOT = ZERO   4
+
+
+00169                  MOVE N TO E-N
+00170                  MOVE SUMME TO E-SUMME
+00171                  WRITE LZEILE FROM SUMMEN-ZEILE AFTER ADVANCING 2 LINES.
+00172              MOVE ZERO TO N SUMME.
+00173          SCHLUSS.
+00174              PERFORM ABSCHLUSS.
+00175              CLOSE ZEILEN LISTE.
+00176              MOVE N-ALLE TO A-N.
+00177              DISPLAY 'MORGENLISTE GEDRUCKT ' A-N.
+00178              STOP RUN.   5
+
+
+
+*STATISTICS*     SOURCE RECORDS =   178     DATA DIVISION STATEMENTS =    94     PROCEDURE DIVISION STATEMENTS =    50
+*OPTIONS IN EFFECT*     SIZE =   81920  BUF =    2768  LINECNT = 57  SPACE1, FLAGW,   SEQ,   SOURCE
+*OPTIONS IN EFFECT*     NODMAP, NOPMAP, NOCLIST, NOSUPMAP,   XREF,   LOAD, NODECK, APOST, NOTRUNC, NOLIB, NOVERB
+*OPTIONS IN EFFECT*       ZWB   6
+
+
+                                              CROSS-REFERENCE DICTIONARY
+
+
+ DATA NAMES                       DEFN       REFERENCE
+
+ ZEILEN                           00015      00129  00129  00131  00175  00175
+ ZEILE                            00021
+ Z-STELLE                         00022      00132  00134
+ Z-KONTO                          00023      00139
+ Z-BELEG                          00024      00144
+ Z-ART                            00025      00142  00142  00143
+ Z-NAME                           00026      00140
+ Z-BETRAG                         00027      00138  00145
+ Z-SALDO                          00028      00146
+ Z-LIMIT                          00029      00147
+ Z-UEBER                          00030      00148
+ Z-WER                            00031      00149
+ Z-FRUEHER                        00032      00150
+ Z-DATUM                          00033
+ Z-JJ                             00034      00157
+ Z-MM                             00035      00156
+ Z-TT                             00036      00155
+ FILLER                           00037
+ LISTE                            00016      00129  00129  00151  00151  00161  00161  00162  00162  00163  00163  00165
+                                             00171  00171  00175  00175
+ LZEILE                           00040      00151  00151  00151  00151  00151  00161  00161  00162  00162  00162  00162
+                                             00162  00163  00163  00163  00163  00163  00164  00164  00164  00165  00165
+                                             00165  00165  00171  00171  00171  00171  00171
+ STELLE                           00042      00132  00134  00134  00158  00159
+ AUF-SEITE                        00043      00136  00152  00166
+ N                                00044      00137  00168  00169  00172
+ N-ALLE                           00045      00137  00176
+ SUMME                            00046      00138  00170  00172
+ A-N                              00048      00176  00177
+ ART-NAMEN                        00049
+ FILLER                           00050
+ FILLER                           00051
+ FILLER                           00052
+ FILLER                           00053
+ FILLER                           00054
+ FILLER                           00055
+ FILLER                           00056
+ FILLER                           00057
+ FILLER                           00058
+ FILLER                           00059
+ FILLER                           00060
+ FILLER                           00061
+ FILLER                           00062
+ FILLER                           00063
+ FILLER                           00064
+ FILLER                           00065
+ FILLER                           00066
+ FILLER                           00067
+ FILLER                           00068
+ FILLER                           00069
+ ARTEN                            00070
+ ART-NAME                         00071      00143  00143   7
+
+
+ KOPF1                            00072      00161  00161
+ FILLER                           00073
+ FILLER                           00074
+ H-TT                             00076      00155  00155
+ FILLER                           00077
+ H-MM                             00078      00156  00156
+ FILLER                           00079
+ H-JJ                             00080      00157  00157
+ FILLER                           00081
+ H-WO                             00082      00159  00159  00159  00159  00160  00160  00160  00160
+ H-STELLE                         00083      00158
+ FILLER                           00084
+ KOPF2                            00085      00162  00162
+ FILLER                           00086
+ FILLER                           00087
+ FILLER                           00089
+ FILLER                           00091
+ FILLER                           00093
+ KOPF3                            00095      00163  00163
+ FILLER                           00096
+ FILLER                           00097
+ FILLER                           00099
+ FILLER                           00101
+ FILLER                           00103
+ DRUCKZEILE                       00105      00151  00151
+ FILLER                           00106
+ L-KONTO                          00107      00139  00139
+ L-NAME                           00108      00140
+ FILLER                           00109
+ L-ART                            00110      00141  00141  00141  00143  00143
+ L-BELEG                          00111      00144  00144
+ L-BETRAG                         00112      00145
+ L-SALDO                          00113      00146
+ L-LIMIT                          00114      00147
+ L-UEBER                          00115      00148
+ FILLER                           00116
+ L-WER                            00117      00149
+ L-FRUEHER                        00118      00150
+ FILLER                           00119
+ SUMMEN-ZEILE                     00120      00171  00171
+ FILLER                           00121
+ E-N                              00122      00169
+ FILLER                           00123
+ E-SUMME                          00124      00170
+ FILLER                           00125
+
+
+ PROCEDURE NAMES                  DEFN       REFERENCE
+
+ ANFANG                           00128
+ LESEN                            00130      00153
+ SEITE                            00154      00135  00136
+ ABSCHLUSS                        00167      00133  00174
+ SCHLUSS                          00173      00131   8
+
+
+ CARD   ERROR MESSAGE
+
+ 43     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 44     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 45     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 46     IKF2190I-W     PICTURE CLAUSE IS SIGNED, VALUE CLAUSE UNSIGNED. ASSUMED POSITIVE.
+ 145    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 146    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 147    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 148    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 169    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+ 170    IKF5011I-W     AN INTERMEDIATE RESULT OR A SENDING FIELD MIGHT HAVE ITS HIGH ORDER DIGIT POSITION
+                       TRUNCATED.
+F128-LEVEL LINKAGE EDITOR OPTIONS SPECIFIED LIST,XREF,LET
+          DEFAULT OPTION(S) USED -  SIZE=(131072,18432)
+
+
+                                                CROSS REFERENCE TABLE
+
+
+  CONTROL SECTION                       ENTRY
+
+    NAME    ORIGIN  LENGTH                NAME   LOCATION     NAME   LOCATION     NAME   LOCATION     NAME   LOCATION
+
+  GIROMDRU      00     F3E
+  ILBODSP0*    F40     700
+  ILBOSPA0*   1640     2D8
+  ILBOSTP0*   1918      35
+                                        ILBOSTP1    192E
+
+
+  LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION             LOCATION  REFERS TO SYMBOL  IN CONTROL SECTION
+
+      878            ILBOSTP0        ILBOSTP0                     87C            ILBOSPA0        ILBOSPA0
+      880            ILBODSP0        ILBODSP0                     884            ILBOSTP1        ILBOSTP0
+
+ ENTRY ADDRESS       00
+ TOTAL LENGTH      1950
+
+****GIROMDRU  DOES NOT EXIST BUT HAS BEEN ADDED TO DATA SET
+
+          XXXXXXXXXXXX   XXXXXXXXXX   XX        XX   XXXXXXXXXX
+          XXXXXXXXXXXX   XXXXXXXXXX   XXX       XX  XXXXXXXXXXXX
+          XX                 XX       XXXX      XX  XX        XX
+          XX                 XX       XX XX     XX  XX
+          XX                 XX       XX  XX    XX  XXX
+          XXXXXXXX           XX       XX   XX   XX   XXXXXXXXX
+          XXXXXXXX           XX       XX    XX  XX    XXXXXXXXX
+          XX                 XX       XX     XX XX           XXX
+          XX                 XX       XX      XXXX            XX
+          XX                 XX       XX       XXX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XXXXXXXXXXXX   XXXXXXXXXX   XX         X   XXXXXXXXXX
+
+
+
+                                            XXX     XXXXXXXXXXXX                                             XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                          XX XX     XX      XX                                              XX        XX
+                                         XX  XX            XX                                               XX        XX
+                                        XX   XX           XX                                                XX        XX
+                                       XXXXXXXXXXX       XX                                                 XXXXXXXXXXXX
+                                      XXXXXXXXXXXX       XX                                                 XXXXXXXXXXXX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+                                             XX          XX                                                 XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   47.....9.50.52 PM 29 JAN 36....ROOM     ....EINS    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+          XX        XX   XXXXXXXXXX   XXXXXXXXX     XX        XX
+          XXX      XXX   XXXXXXXXXX   XXXXXXXXXX    XX        XX
+          XXXX    XXXX       XX       XX       XX    XX      XX
+          XX XX  XX XX       XX       XX        XX    XX    XX
+          XX  XXXX  XX       XX       XX        XX     XX  XX
+          XX   XX   XX       XX       XX        XX      XXXX
+          XX        XX       XX       XX        XX      XXXX
+          XX        XX       XX       XX        XX     XX  XX
+          XX        XX       XX       XX        XX    XX    XX
+          XX        XX       XX       XX       XX    XX      XX
+          XX        XX   XXXXXXXXXX   XXXXXXXXXX    XX        XX
+          XX        XX   XXXXXXXXXX   XXXXXXXXX     XX        XX
+
+
+
+                                            XXX      XXXXXXXXXX                                              XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                          XX XX     XX        XX                                            XX        XX
+                                         XX  XX     XX        XX                                            XX        XX
+                                        XX   XX      XX      XX                                             XX        XX
+                                       XXXXXXXXXXX    XXXXXXXX                                              XXXXXXXXXXXX
+                                      XXXXXXXXXXXX    XXXXXXXX                                              XXXXXXXXXXXX
+                                             XX      XX      XX                                             XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XXXXXXXXXXXX                                            XX        XX
+                                             XX      XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.50.52 JOB   48 -- MIDX     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.50.52 JOB   48 STEP: MIDX     INDEX             ET=00.00.00 RC=0000
+ 21.50.52 JOB   48 STEP: MIDX     LEER              ET=00.00.00 RC=0000
+$21.50.52 JOB   48 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       16 CARDS READ
+
+
+
+       81 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//MIDX     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   48
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//INDEX    EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//SYSIN    DD *
+IEF236I ALLOC. FOR MIDX     INDEX
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 159   ALLOCATED TO DD1
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS36029.T213337.RV000.MIDX.R0001190         KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF373I STEP /INDEX   / START 36029.2150
+IEF374I STEP /INDEX   / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:50:52.47   ALLOC START    21:50:52.47   MAIN REGION ----- 512K                          *
+*   STEP NAME INDEX      STEP END TIME  21:50:52.50   PGM START TIME 21:50:52.48   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEHPROGM   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 6       0159 ------------ 0       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//LEER     EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DUMMY,DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT2   DD DSN=GIRO.NICHTB(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK03,SPACE=(CYL,(1,5),RLSE),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=80,BLKSIZE=6400)
+//
+IEF236I ALLOC. FOR MIDX     LEER
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 153   ALLOCATED TO SYSUT2
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.NICHTB.G0001V00                         CATALOGED
+IEF285I   VOL SER NOS= BANK03.
+IEF373I STEP /LEER    / START 36029.2150
+IEF374I STEP /LEER    / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:50:52.50   ALLOC START    21:50:52.52   MAIN REGION ----- 512K                          *
+*   STEP NAME LEER       STEP END TIME  21:50:52.56   PGM START TIME 21:50:52.54   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.06   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                                                  *
+*   0721 ------------ 3       0153 ------------ 0                                                                                  *
+************************************************************************************************************************************
+
+IEF375I  JOB /MIDX    / START 36029.2150
+IEF376I  JOB /MIDX    / STOP  36029.2150 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 ***********************************************                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  MIDX       JOB READ TIME 21:50:44.71   JOB READ DATE 2036.029 2036/01/29 TUESDAY     JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:50:52.47   JOB INIT DATE 1936.029 1936/01/29 WEDNESDAY   JOB ELAPSED TIME  00:00:00.09   *
+*   JOB ID    JOB00048   JOB END TIME  21:50:52.56   JOB END DATE  2036.029 2036/01/29 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+SYSTEM SUPPORT UTILITIES ---- IEHPROGM                                                                   PAGE 0001
+
+
+
+ BLDG INDEX=GIRO.NICHTB,ENTRIES=3,DELETE
+NORMAL END OF TASK RETURNED FROM BLDG
+
+
+
+UTILITY ENDDATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX   XXXXXXXXXX   XXXXXXXXX     XX        XX
+          XXX      XXX   XXXXXXXXXX   XXXXXXXXXX    XX        XX
+          XXXX    XXXX       XX       XX       XX    XX      XX
+          XX XX  XX XX       XX       XX        XX    XX    XX
+          XX  XXXX  XX       XX       XX        XX     XX  XX
+          XX   XX   XX       XX       XX        XX      XXXX
+          XX        XX       XX       XX        XX      XXXX
+          XX        XX       XX       XX        XX     XX  XX
+          XX        XX       XX       XX        XX    XX    XX
+          XX        XX       XX       XX       XX    XX      XX
+          XX        XX   XXXXXXXXXX   XXXXXXXXXX    XX        XX
+          XX        XX   XXXXXXXXXX   XXXXXXXXX     XX        XX
+
+
+
+                                            XXX      XXXXXXXXXX                                              XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                          XX XX     XX        XX                                            XX        XX
+                                         XX  XX     XX        XX                                            XX        XX
+                                        XX   XX      XX      XX                                             XX        XX
+                                       XXXXXXXXXXX    XXXXXXXX                                              XXXXXXXXXXXX
+                                      XXXXXXXXXXXX    XXXXXXXX                                              XXXXXXXXXXXX
+                                             XX      XX      XX                                             XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XXXXXXXXXXXX                                            XX        XX
+                                             XX      XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   48.....9.50.52 PM 29 JAN 36....ROOM     ....MIDX    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+           XXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XXXXXXXXXXX    XXXXXXXXXX
+          XXXXXXXXXXXX  XXX      XXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XXXX    XXXX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX XX  XX XX  XX        XX  XX        XX  XX
+          XX        XX  XX  XXXX  XX  XX        XX  XX        XX  XX
+          XX        XX  XX   XX   XX  XX        XX  XXXXXXXXXXXX  XX
+          XX        XX  XX        XX  XX        XX  XXXXXXXXXXX   XX     XXXXX
+          XX    XX  XX  XX        XX  XX        XX  XX    XX      XX     XXXXX
+          XX     XX XX  XX        XX  XX        XX  XX     XX     XX        XX
+          XX      XXXX  XX        XX  XX        XX  XX      XX    XX        XX
+          XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XX       XX   XXXXXXXXXXXX
+           XXXXXXXX XX  XX        XX  XXXXXXXXXXXX  XX        XX   XXXXXXXXXX
+
+
+
+                                            XXX      XXXXXXXXXX                                              XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                          XX XX     XX        XX                                            XX        XX
+                                         XX  XX     XX        XX                                            XX        XX
+                                        XX   XX     XX        XX                                            XX        XX
+                                       XXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX               XX                                            XX        XX
+                                             XX               XX                                            XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XXXXXXXXXXXX                                            XX        XX
+                                             XX      XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.50.52 JOB   49 -- QMORG    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.50.52 JOB   49 STEP: QMORG    SORTFREI          ET=00.00.00 RC=0000
+ 21.50.52 JOB   49 STEP: QMORG    WEGM              ET=00.00.00 RC=0000
+ 21.50.53 JOB   49 STEP: QMORG    MORGEN            ET=00.00.00 RC=0000
+ 21.50.53 JOB   49 STEP: QMORG    SORTM             ET=00.00.00 RC=0000
+ 21.50.53 JOB   49 STEP: QMORG    MORGDRU           ET=00.00.00 RC=0000
+$21.50.53 JOB   49 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       51 CARDS READ
+
+
+
+      705 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.01 MINUTES EXECUTION TIME
+//QMORG    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   49
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//SORTFREI EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=2314,VOL=SER=SORTA0,DISP=OLD
+//SYSIN    DD *
+IEF236I ALLOC. FOR QMORG    SORTFREI
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 130   ALLOCATED TO DD1
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS36029.T213337.RV000.QMORG.R0001194        KEPT
+IEF285I   VOL SER NOS= SORTA0.
+IEF373I STEP /SORTFREI/ START 36029.2150
+IEF374I STEP /SORTFREI/ STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:50:52.62   ALLOC START    21:50:52.62   MAIN REGION ----- 512K                          *
+*   STEP NAME SORTFREI   STEP END TIME  21:50:52.70   PGM START TIME 21:50:52.63   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.08   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEHPROGM   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 8       0130 ---------- 251       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//WEGM     EXEC PGM=IEFBR14
+//D0       DD DSN=GIRO.MZEIL,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+//D1       DD DSN=GIRO.MZEILS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR QMORG    WEGM
+IEF237I 157   ALLOCATED TO D0
+IEF237I 158   ALLOCATED TO D1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.MZEIL                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.MZEILS                                  DELETED
+IEF285I   VOL SER NOS= PERMA0.
+IEF373I STEP /WEGM    / START 36029.2150
+IEF374I STEP /WEGM    / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:50:52.70   ALLOC START    21:50:52.71   MAIN REGION ----- 512K                          *
+*   STEP NAME WEGM       STEP END TIME  21:50:52.75   PGM START TIME 21:50:52.74   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                                                  *
+*   0157 ------------ 0       0158 ------------ 0                                                                                  *
+************************************************************************************************************************************
+
+//MORGEN   EXEC PGM=GIROMORG,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//STAMALT  DD DSN=GIRO.STAMM(0),DISP=SHR//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//OFFEN    DD DSN=GIRO.OFFEN,DISP=SHR
+//GESALT   DD DSN=GIRO.NICHTB(0),DISP=SHR
+//GESNEU   DD DSN=GIRO.NICHTB(+1),DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK03,SPACE=(CYL,(6,5),RLSE),
+//             DCB=(GIRO.MODELL,RECFM=FB,LRECL=80,BLKSIZE=6400)
+//ZEILEN   DD DSN=GIRO.MZEIL,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(2,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//DATUMK   DD *
+IEF236I ALLOC. FOR QMORG    MORGEN
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 153   ALLOCATED TO STAMALT
+IEF237I 157   ALLOCATED TO OFFEN
+IEF237I 153   ALLOCATED TO GESALT
+IEF237I 153   ALLOCATED TO GESNEU
+IEF237I 157   ALLOCATED TO ZEILEN
+IEF237I 701   ALLOCATED TO DATUMK
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.STAMM.G0347V00                          KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.OFFEN                                   KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.NICHTB.G0001V00                         KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.NICHTB.G0002V00                         CATALOGED
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   GIRO.MZEIL                                   CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /MORGEN  / START 36029.2150
+IEF374I STEP /MORGEN  / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  82K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 21:50:52.75   ALLOC START    21:50:52.76   MAIN REGION ----- 512K                          *
+*   STEP NAME MORGEN     STEP END TIME  21:50:53.07   PGM START TIME 21:50:52.79   MAIN STORAGE ----- 82K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.32   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROMORG   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 4       0722 ------------ 0       0153 ---------- 863       0157 ------------ 7    *
+*   0153 ------------ 2       0153 ------------ 5       0157 ------------ 8       0701 ------------ 2                              *
+************************************************************************************************************************************
+
+//SORTM    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(40),,CONTIG)
+//SORTIN   DD DSN=GIRO.MZEIL,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.MZEILS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=WORK02,SPACE=(CYL,(2,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=6000)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QMORG    SORTMIEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 157   ALLOCATED TO SORTIN
+IEF237I 157   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS36029.T213337.RV000.QMORG.R0001200        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS36029.T213337.RV000.QMORG.R0001201        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS36029.T213337.RV000.QMORG.R0001202        DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.MZEIL                                   UNCATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.MZEIL                                   DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF285I   GIRO.MZEILS                                  CATALOGED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /SORTM   / START 36029.2150
+IEF374I STEP /SORTM   / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  72K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 21:50:53.07   ALLOC START    21:50:53.08   MAIN REGION ----- 512K                          *
+*   STEP NAME SORTM      STEP END TIME  21:50:53.20   PGM START TIME 21:50:53.10   MAIN STORAGE ----- 72K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.13   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 ----------- 16       0130 ------------ 0       0130 ------------ 0    *
+*   0157 ----------- 10       0157 ------------ 8       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//MORGDRU  EXEC PGM=GIROMDRU,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//ZEILEN   DD DSN=GIRO.MZEILS,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//
+IEF236I ALLOC. FOR QMORG    MORGDRU
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 157   ALLOCATED TO ZEILEN
+IEF237I 723   ALLOCATED TO LISTE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.MZEILS                                  KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /MORGDRU / START 36029.2150
+IEF374I STEP /MORGDRU / STOP  36029.2150 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 ***********************************************                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  005        STEP INIT TIME 21:50:53.21   ALLOC START    21:50:53.22   MAIN REGION ----- 512K                          *
+*   STEP NAME MORGDRU    STEP END TIME  21:50:53.27   PGM START TIME 21:50:53.23   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.06   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIROMDRU   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0157 ----------- 10       0723 ---------- 472    *
+************************************************************************************************************************************
+
+IEF375I  JOB /QMORG   / START 36029.2150
+IEF376I  JOB /QMORG   / STOP  36029.2150 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QMORG      JOB READ TIME 21:50:47.82   JOB READ DATE 2036.029 2036/01/29 TUESDAY     JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:50:52.62   JOB INIT DATE 1936.029 1936/01/29 WEDNESDAY   JOB ELAPSED TIME  00:00:00.65   *
+*   JOB ID    JOB00049   JOB END TIME  21:50:53.27   JOB END DATE  2036.029 2036/01/29 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+SYSTEM SUPPORT UTILITIES ---- IEHPROGM                                                                   PAGE 0001
+
+
+
+ SCRATCH VTOC,VOL=2314=SORTA0,PURGE,SYS
+ IEH209I  STATUS OF USERS REQUEST TO SCRATCH THE VOLUME TABLE OF CONTENTS
+                 DATA SET NAME                ACTION TAKEN     REASON FOR TAKING THIS ACTION                    ERROR
+END OF SCRATCH VTOC
+
+
+
+UTILITY END
+MORGENLISTE     397 000000013627562
+GESCHICHTE      397
+WEGGEFALLEN       0
+IER036I - B =   60
+IER037I - G =   208
+IER038I - NMAX =   95640
+IER045I - END SORT PH
+IER049I - SKIP MERGE PH
+IER054I - RCD IN     397,OUT     397
+IER052I - EOJ
+
+MORGENLISTE GEDRUCKT     397
+EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     1
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10471340 BRANDT, MANFRED             AUSZAHLUNG    00008312       650,00     1.954,28       500,00         0,00  F   0  (  )  (  )
+10504230 FISCHER, WILLI              AUSZAHLUNG    00000395       250,00     1.166,59       500,00         0,00  F   0  (  )  (  )
+10527605 KUEHN, FRIEDRICH            AUSZAHLUNG    00001604       140,00     1.270,64         0,00         0,00  F   0  (  )  (  )
+10528245 HEINRICH, SABINE            AUSZAHLUNG    00006302       300,00       262,24     1.000,00         0,00  F   0  (  )  (  )
+10583947 WOLF, KURT                  UEBERWEISUNG  00007186       196,70     1.657,21         0,00         0,00  F   0  (  )  (  )
+10584579 THOMAS, HANNELORE           AUSZAHLUNG    00005417        90,00     1.174,15         0,00         0,00  F   0  (  )  (  )
+10594159 LUDWIG, HEINRICH            AUSZAHLUNG    00004724       530,00     1.477,96     1.000,00         0,00  F   0  (  )  (  )
+10601392 SCHNEIDER, URSULA           AUSZAHLUNG    00009533       310,00     1.016,96       500,00         0,00  F   0  (  )  (  )
+10628959 SCHAEFER, HORST             AUSZAHLUNG    00004141       100,00       772,35         0,00         0,00  F   0  (  )  (  )
+10652949 SAUER, PETRA                AUSZAHLUNG    00007808       230,00     1.061,51       500,00         0,00  F   0  (  )  (  )
+10661441 KEPPER, WALTRAUD            UEBERWEISUNG  00005440        26,46       168,84     1.000,00         0,00  F   0  (  )  (  )
+10665404 ZIEGLER, OTTO               AUSZAHLUNG    00001754       300,00     1.439,81         0,00         0,00  F   0  (  )  (  )
+10677992 HERRMANN, GEORG             AUSZAHLUNG    00001202       220,00     1.417,43         0,00         0,00  F   0  (  )  (  )
+10681949 MOELLER, WERNER             AUSZAHLUNG    00001822       310,00     1.143,82       500,00         0,00  F   0  (  )  (  )
+10724753 SCHOLZ, MANFRED             AUSZAHLUNG    00001580       740,00     1.682,51     1.000,00         0,00  F   0  (  )  (  )
+10730168 SIEBERT, ERICH              AUSZAHLUNG    00005626       240,00     2.125,96         0,00         0,00  F   0  (  )  (  )
+10731571 SCHROEDER, WERNER           AUSZAHLUNG    00007830       190,00       802,92       500,00         0,00  F   0  (  )  (  )
+10770127 ARNOLD, ROLF                AUSZAHLUNG    00006371       220,00       698,49       500,00         0,00  F   0  (  )  (  )
+10850007 SCHMIDT, JOSEF              AUSZAHLUNG    00007089       190,00     1.367,03         0,00         0,00  F   0  (  )  (  )
+10872205 SOMMER, THOMAS              AUSZAHLUNG    00008494       510,00     2.336,86         0,00         0,00  F   0  (  )  (  )
+10943072 ALBRECHT, EMMA              AUSZAHLUNG    00009079     1.080,00     3.120,30       500,00         0,00  F   0  (  )  (  )
+10978178 SCHUBERT, FRIEDA            AUSZAHLUNG    00002064       400,00       363,20     1.000,00         0,00  F   0  (  )  (  )
+11051000 ZINN, IRMGARD               AUSZAHLUNG    00003089       290,00     1.121,22       500,00         0,00  F   0  (  )  (  )
+11098791 WERNER, RUTH                AUSZAHLUNG    00009178       970,00     1.568,88     1.000,00         0,00  F   0  (  )  (  )
+11100591 ENGEL, ERIKA                AUSZAHLUNG    00001173       470,00     2.057,60         0,00         0,00  F   0  (  )  (  )
+11106581 DIETRICH, OTTO              AUSZAHLUNG    00002624       650,00     1.079,23       500,00         0,00  F   0  (  )  (  )
+11109815 KOEHLER, CHRISTA            AUSZAHLUNG    00008392       180,00       826,19         0,00         0,00  F   0  (  )  (  )
+11209984 HORN, KURT                  AUSZAHLUNG    00036805       290,00     1.222,45       500,00         0,00  F   0  (  )  (  )
+11242310 BRANDT, MARIA               AUSZAHLUNG    00037447       600,00     2.245,53         0,00         0,00  F   0  (  )  (  )
+11334924 KOEHLER, OTTO               AUSZAHLUNG    00039011       210,00       313,34     1.000,00         0,00  F   0  (  )  (  )
+11451572 MUELLER, WALTER             AUSZAHLUNG    00040873       240,00     1.816,16         0,00         0,00  F   0  (  )  (  )
+11508582 HUPFELD, GUDRUN             AUSZAHLUNG    00041866       490,00     1.172,06       500,00         0,00  F   0  (  )  (  )
+
+     32 POSTEN                                               11.613,16     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     2
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10128034 MASCHINENBAU HORN           V-SCHECK      00042387     1.039,64    16.967,53-   17.000,00     1.007,17  K   0  (  )  (  )
+10128034 MASCHINENBAU HORN           UEBERWEISUNG  00042388       315,19    16.967,53-   17.000,00     1.322,36  K   0  (  )  (  )
+10128034 MASCHINENBAU HORN           LASTSCHRIFT   00042389       321,46    16.967,53-   17.000,00     1.643,82  K   0  (  )  (  )
+10479430 LEHMANN, HANNELORE          AUSZAHLUNG    00005113       190,00     1.560,37       500,00         0,00  F   0  (  )  (  )
+10531246 UMBACH, PETER               AUSZAHLUNG    00001966       160,00     1.178,57       500,00         0,00  F   0  (  )  (  )
+10532129 VOGT, HILDEGARD             AUSZAHLUNG    00006810     1.470,00     2.990,11     1.000,00         0,00  F   0  (  )  (  )
+10558306 LUDWIG, CHRISTA             AUSZAHLUNG    00004831       260,00     2.516,73       500,00         0,00  F   0  (  )  (  )
+10574638 WALTER, GISELA              AUSZAHLUNG    00002796       280,00       942,91         0,00         0,00  F   0  (  )  (  )
+10589333 THOMAS, REINHARD            AUSZAHLUNG    00002509       180,00       858,49       500,00         0,00  F   0  (  )  (  )
+10608532 WOLF, THOMAS                AUSZAHLUNG    00003098       530,00     1.217,21     1.000,00         0,00  F   0  (  )  (  )
+10614958 MAYER, KAETHE               AUSZAHLUNG    00009368       250,00     1.447,78         0,00         0,00  F   0  (  )  (  )
+10637672 KRAUS, HEINRICH             AUSZAHLUNG    00006663       250,00     1.240,17         0,00         0,00  F   0  (  )  (  )
+10638288 POHL, ELFRIEDE              AUSZAHLUNG    00004435       350,00     2.632,53         0,00         0,00  F   0  (  )  (  )
+10676481 MAYER, KAETHE               AUSZAHLUNG    00003793       780,00     2.045,06         0,00         0,00  F   0  (  )  (  )
+10705252 ARNOLD, EMMA                UEBERWEISUNG  00003164        44,24       572,31     1.000,00         0,00  F   0  (  )  (  )
+10711716 BAUMANN, MARIA              AUSZAHLUNG    00004263       620,00     1.674,20       500,00         0,00  F   0  (  )  (  )
+10735038 HARTMANN, BRIGITTE          AUSZAHLUNG    00005409       630,00     2.122,63       500,00         0,00  F   0  (  )  (  )
+10756620 DIETRICH, SABINE            UEBERWEISUNG  00004051       288,14     1.318,70       500,00         0,00  F   0  (  )  (  )
+10788298 KOENIG, ERIKA               AUSZAHLUNG    00005406       320,00       532,59     2.000,00         0,00  F   0  (  )  (  )
+10790845 SCHOLZ, GERDA               AUSZAHLUNG    00003892       120,00        11,98-    1.000,00         0,00  F   0  (  )  (  )
+10898158 SCHULTE, PETER              AUSZAHLUNG    00009221        20,00       849,62         0,00         0,00  F   0  (  )  (  )
+10929282 BERGMANN, ANNA              AUSZAHLUNG    00003336       150,00     1.212,42       500,00         0,00  F   0  (  )  (  )
+10976515 LANG, WALTER                AUSZAHLUNG    00008297       280,00     1.807,62         0,00         0,00  F   0  (  )  (  )
+11071702 REHBEIN, MARTHA             AUSZAHLUNG    00000731       250,00     1.149,16       500,00         0,00  F   0  (  )  (  )
+11126191 MOELLER, WALTER             AUSZAHLUNG    00004966        30,00       923,34         0,00         0,00  F   0  (  )  (  )
+11134283 DINGEL, EDITH               AUSZAHLUNG    00007047       260,00       854,74       500,00         0,00  F   0  (  )  (  )
+11247991 MUELLER, ANNA               AUSZAHLUNG    00037526       450,00     1.698,32         0,00         0,00  F   0  (  )  (  )
+11265604 BAUER, WILLI                AUSZAHLUNG    00037803        20,00       718,13         0,00         0,00  F   0  (  )  (  )
+11268336 HOFMANN, WALTER             AUSZAHLUNG    00037917       290,00     1.260,50     1.000,00         0,00  F   0  (  )  (  )
+11282290 SIMON, LIESELOTTE           AUSZAHLUNG    00038190       240,00     1.191,85         0,00         0,00  F   0  (  )  (  )
+11322845 KUHN, WILLI                 AUSZAHLUNG    00038751       100,00     1.312,22         0,00         0,00  F   0  (  )  (  )
+11370874 KOENIG, EDITH               AUSZAHLUNG    00039566       610,00     1.767,50         0,00         0,00  F   0  (  )  (  )
+11450932 JAEGER, ALFRED              AUSZAHLUNG    00040771       320,00     1.112,24         0,00         0,00  F   0  (  )  (  )
+
+     33 POSTEN                                               11.418,67     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     3
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10464247 ROTH, GEORG                 AUSZAHLUNG    00002369       690,00     1.574,70       500,00         0,00  F   0  (  )  (  )
+10464964 WINKLER, MARGARETE          AUSZAHLUNG    00008253       160,00        51,47-    1.000,00         0,00  F   0  (  )  (  )
+10476172 FRANK, ALFRED               AUSZAHLUNG    00008045       690,00     2.011,13       500,00         0,00  F   0  (  )  (  )
+10499679 ZINN, HANS                  AUSZAHLUNG    00003782       450,00       570,38     1.000,00         0,00  F   0  (  )  (  )
+10503625 WINTER, JOSEF               AUSZAHLUNG    00000979       490,00     1.472,36       500,00         0,00  F   0  (  )  (  )
+10520570 SCHMITT, KURT               AUSZAHLUNG    00009338       270,00     1.130,39       500,00         0,00  F   0  (  )  (  )
+10533362 MUELLER, IRMGARD            AUSZAHLUNG    00009613       250,00     1.796,51         0,00         0,00  F   0  (  )  (  )
+10549242 HOFFMANN, HORST             AUSZAHLUNG    00002332       360,00     1.529,63         0,00         0,00  F   0  (  )  (  )
+10560467 NEUMANN, WILHELM            AUSZAHLUNG    00002732       790,00       457,40     2.000,00         0,00  F   0  (  )  (  )
+10560475 LANG, MARTHA                AUSZAHLUNG    00006950       340,00     1.229,81         0,00         0,00  F   0  (  )  (  )
+10567674 HOFMANN, FRIEDA             AUSZAHLUNG    00006088       100,00       983,35         0,00         0,00  F   0  (  )  (  )
+10599703 THOMAS, CHRISTA             AUSZAHLUNG    00001888       120,00       293,56     1.000,00         0,00  F   0  (  )  (  )
+10601740 PFEIFFER, ILSE              AUSZAHLUNG    00008925       980,00     3.153,94       500,00         0,00  F   0  (  )  (  )
+10641629 PETERS, CHRISTA             AUSZAHLUNG    00004765       120,00     1.275,50       500,00         0,00  F   0  (  )  (  )
+10675795 WERNER, HERMANN             AUSZAHLUNG    00008371       190,00       666,88         0,00         0,00  F   0  (  )  (  )
+10712259 TROTT, BRIGITTE             AUSZAHLUNG    00004729       360,00     1.293,31         0,00         0,00  F   0  (  )  (  )
+10752390 HOFMANN, HEINRICH           UEBERWEISUNG  00003974       163,23       544,63       500,00         0,00  F   0  (  )  (  )
+10753389 BECKER, HELMUT              AUSZAHLUNG    00005186       340,00     1.237,12         0,00         0,00  F   0  (  )  (  )
+10753710 BUSCH, WOLFGANG             AUSZAHLUNG    00007732       290,00     1.064,39       500,00         0,00  F   0  (  )  (  )
+10775358 MARTIN, OTTO                AUSZAHLUNG    00006323       500,00     1.149,32       500,00         0,00  F   0  (  )  (  )
+10781358 SCHULZ, HORST               AUSZAHLUNG    00006668        90,00       566,06       500,00         0,00  F   0  (  )  (  )
+10797300 WALTER, WOLFGANG            AUSZAHLUNG    00001098       540,00     1.852,50       500,00         0,00  F   0  (  )  (  )
+10808876 WAGNER, JOSEF               AUSZAHLUNG    00006724       210,00     1.063,77         0,00         0,00  F   0  (  )  (  )
+10842799 WALTER, HELMUT              AUSZAHLUNG    00008089        10,00       481,02       500,00         0,00  F   0  (  )  (  )
+10859411 KRAEMER, LIESELOTTE         AUSZAHLUNG    00009626        80,00         2,38     1.000,00         0,00  F   0  (  )  (  )
+10897801 SIMON, MARGARETE            AUSZAHLUNG    00000530        80,00       673,80       500,00         0,00  F   0  (  )  (  )
+10911030 KRAEMER, FRIEDA             AUSZAHLUNG    00001200       430,00     1.461,93       500,00         0,00  F   0  (  )  (  )
+10937706 LORENZ, HELGA               AUSZAHLUNG    00005611       420,00     2.094,70         0,00         0,00  F   0  (  )  (  )
+10946667 ARNOLD, MARIA               UEBERWEISUNG  00002871        74,19       917,48         0,00         0,00  F   0  (  )  (  )
+10946667 ARNOLD, MARIA               AUSZAHLUNG    00002872       110,00       917,48         0,00         0,00  F   0  (  )  (  )
+10948287 KNOCHE, HEINZ               AUSZAHLUNG    00007688       280,00       732,49       500,00         0,00  F   0  (  )  (  )
+10962301 LUDWIG, EDITH               V-SCHECK      00008837       207,59     1.891,13         0,00         0,00  F   0  (  )  (  )
+10968652 SIMON, GEORG                AUSZAHLUNG    00001699       110,00     1.590,35         0,00         0,00  F   0  (  )  (  )
+10975195 DIETRICH, ALFRED            AUSZAHLUNG    00003254       530,00     1.700,62       500,00         0,00  F   0  (  )  (  )
+10988726 GUENTHER, FRIEDA            AUSZAHLUNG    00004717       290,00     1.591,72         0,00         0,00  F   0  (  )  (  )
+10989331 WERNER, UWE                 AUSZAHLUNG    00001691       500,00     2.165,00         0,00         0,00  F   0  (  )  (  )
+11038683 WINTER, CHRISTA             AUSZAHLUNG    00002468       570,00     1.001,75     1.000,00         0,00  F   0  (  )  (  )
+11048891 PETERS, HILDEGARD           AUSZAHLUNG    00004823       320,00     1.389,35       500,00         0,00  F   0  (  )  (  )
+11064587 KUHN, MARGARETE             AUSZAHLUNG    00004451        50,00        23,38-    1.000,00         0,00  F   0  (  )  (  )
+11105534 MEYER, ILSE                 AUSZAHLUNG    00009158       630,00     2.335,05       500,00         0,00  F   0  (  )  (  )
+11144475 PFEIFFER, GISELA            AUSZAHLUNG    00008049       210,00     1.368,39         0,00         0,00  F   0  (  )  (  )
+11177233 EMDE, GISELA                AUSZAHLUNG    00004200        50,00       220,25       500,00         0,00  F   0  (  )  (  )
+11272082 JAEGER, KARIN               AUSZAHLUNG    00037879       260,00     1.354,18       500,00         0,00  F   0  (  )  (  )
+11311231 OTTO, LIESELOTTE            AUSZAHLUNG    00038613       270,00       548,54     1.000,00         0,00  F   0  (  )  (  )
+11383739 HAAS, WOLFGANG              AUSZAHLUNG    00039743       170,00       605,90       500,00         0,00  F   0  (  )  (  )
+11465107 BAUMANN, WOLFGANG           AUSZAHLUNG    00041202       570,00     1.796,82       500,00         0,00  F   0  (  )  (  )
+11491116 DINGEL, EDITH               AUSZAHLUNG    00041520       970,00     1.615,66     1.000,00         0,00  F   0  (  )  (  )
+11498080 HARTMANN, IRMGARD           AUSZAHLUNG    00041622        20,00       204,89       500,00         0,00  F   0  (  )  (  )
+
+     48 POSTEN                                               15.705,01     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     4
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10530274 SEIDEL, PETER               AUSZAHLUNG    00015666        60,00        53,15-    1.000,00         0,00  F   0  (  )  (  )
+10549617 KUHN, BRIGITTE              AUSZAHLUNG    00011187       880,00     2.843,15         0,00         0,00  F   0  (  )  (  )
+10552219 HUPFELD, WILHELM            AUSZAHLUNG    00021192       310,00     1.380,09       500,00         0,00  F   0  (  )  (  )
+10566058 HEINEMANN, OTTO             AUSZAHLUNG    00011616       180,00       264,65     1.000,00         0,00  F   0  (  )  (  )
+10630457 HAAS, MARGARETE             AUSZAHLUNG    00020658       610,00     1.130,86     1.000,00         0,00  F   0  (  )  (  )
+10633995 JAEGER, LIESELOTTE          AUSZAHLUNG    00014025       490,00     1.706,54         0,00         0,00  F   0  (  )  (  )
+10656790 SCHOMBERG, PAUL             AUSZAHLUNG    00015276       540,00     1.489,49       500,00         0,00  F   0  (  )  (  )
+10669345 LANG, KARIN                 AUSZAHLUNG    00013245       240,00     1.086,34       500,00         0,00  F   0  (  )  (  )
+10698949 ROTH, EMMA                  AUSZAHLUNG    00009900       330,00     1.484,53         0,00         0,00  F   0  (  )  (  )
+10737936 SAUER, MONIKA               AUSZAHLUNG    00019142       300,00     1.529,14         0,00         0,00  F   0  (  )  (  )
+10751556 WEISS, WALTER               AUSZAHLUNG    00020534       360,00     1.196,66       500,00         0,00  F   0  (  )  (  )
+10802282 SEIDEL, CHRISTA             AUSZAHLUNG    00015123       290,00     1.135,98       500,00         0,00  F   0  (  )  (  )
+10806342 SCHUBERT, KAETHE            AUSZAHLUNG    00017535     1.120,00     2.232,29     1.000,00         0,00  F   0  (  )  (  )
+10811281 WOLF, ROLF                  AUSZAHLUNG    00017277       150,00       552,13       500,00         0,00  F   0  (  )  (  )
+10829539 ALBRECHT, URSULA            UEBERWEISUNG  00013697        44,64     1.389,43         0,00         0,00  F   0  (  )  (  )
+10829539 ALBRECHT, URSULA            AUSZAHLUNG    00013698       120,00     1.389,43         0,00         0,00  F   0  (  )  (  )
+10862072 KOCH, BERND                 AUSZAHLUNG    00022727       310,00       221,44-    1.500,00         0,00  F   0  (  )  (  )
+10884505 FRANK, WALTRAUD             AUSZAHLUNG    00021150       960,00     2.100,23         0,00         0,00  F   0  (  )  (  )
+10903771 MEYER, FRANZ                AUSZAHLUNG    00011485       130,00       544,45     1.000,00         0,00  F   0  (  )  (  )
+10905979 BECK, PETRA                 AUSZAHLUNG    00012396       240,00     1.669,31         0,00         0,00  F   0  (  )  (  )
+10944818 HERRMANN, KARL              AUSZAHLUNG    00017660       360,00       338,98     1.000,00         0,00  F   0  (  )  (  )
+10976914 HEINRICH, PAUL              UEBERWEISUNG  00011151       108,60     1.491,06         0,00         0,00  F   0  (  )  (  )
+11002999 KEPPER, HANS                AUSZAHLUNG    00014303        80,00     1.206,48         0,00         0,00  F   0  (  )  (  )
+11045337 BERGER, MICHAEL             AUSZAHLUNG    00018909       140,00       526,19       500,00         0,00  F   0  (  )  (  )
+11170808 SCHMITT, ROLF               AUSZAHLUNG    00011920       730,00     2.118,66       500,00         0,00  F   0  (  )  (  )
+11203986 GRAF, HEINZ                 AUSZAHLUNG    00036750        40,00       777,65         0,00         0,00  F   0  (  )  (  )
+11237740 SEIDEL, LIESELOTTE          AUSZAHLUNG    00037288     1.220,00     2.807,63         0,00         0,00  F   0  (  )  (  )
+11376155 SCHOMBERG, EMMA             AUSZAHLUNG    00039795       120,00     1.042,52       500,00         0,00  F   0  (  )  (  )
+11449314 KOENIG, HILDEGARD           AUSZAHLUNG    00040797       690,00     1.833,22       500,00         0,00  F   0  (  )  (  )
+
+     29 POSTEN                                               11.153,24     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     5
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10478876 BRANDT, ANNA                AUSZAHLUNG    00018994       380,00       548,57     1.000,00         0,00  F   0  (  )  (  )
+10483659 JAEGER, GISELA              AUSZAHLUNG    00009829       260,00     1.867,91         0,00         0,00  F   0  (  )  (  )
+10508422 HERRMANN, MARIANNE          UEBERWEISUNG  00009852        67,34       194,45     1.000,00         0,00  F   0  (  )  (  )
+10508481 SOMMER, HORST               AUSZAHLUNG    00020845       220,00       280,66     1.000,00         0,00  F   0  (  )  (  )
+10565426 LANG, WERNER                AUSZAHLUNG    00015060       130,00       313,31     1.000,00         0,00  F   0  (  )  (  )
+10611789 WICKE, JUERGEN              AUSZAHLUNG    00020814       170,00     1.809,91         0,00         0,00  F   0  (  )  (  )
+10619313 SCHWARZ, MARGARETE          AUSZAHLUNG    00021338        70,00       438,31-    2.000,00         0,00  F   0  (  )  (  )
+10637753 WINKLER, HILDEGARD          AUSZAHLUNG    00011876        40,00       867,13       500,00         0,00  F   0  (  )  (  )
+10642609 KOCH, HILDEGARD             AUSZAHLUNG    00021963       400,00     1.564,19         0,00         0,00  F   0  (  )  (  )
+10692703 HORN, ROLF                  AUSZAHLUNG    00018271       260,00     1.546,05       500,00         0,00  F   0  (  )  (  )
+10808515 SCHMIDT, PETER              AUSZAHLUNG    00015150       170,00       957,36         0,00         0,00  F   0  (  )  (  )
+10816240 SCHROEDER, IRMGARD          AUSZAHLUNG    00019549       420,00     1.612,91       500,00         0,00  F   0  (  )  (  )
+10826424 STEIN, MICHAEL              UEBERWEISUNG  00015456        69,79       103,22-    1.500,00         0,00  F   0  (  )  (  )
+10853162 ENGEL, OTTO                 AUSZAHLUNG    00011162       390,00     2.483,97         0,00         0,00  F   0  (  )  (  )
+10917810 THOMAS, FRANZ               AUSZAHLUNG    00020031       390,00       555,12     1.000,00         0,00  F   0  (  )  (  )
+10919988 KUHN, URSULA                AUSZAHLUNG    00022819       190,00     1.646,84         0,00         0,00  F   0  (  )  (  )
+10942645 DINGEL, ERIKA               AUSZAHLUNG    00021305       330,00     1.507,18       500,00         0,00  F   0  (  )  (  )
+10954090 BRAUN, ALFRED               AUSZAHLUNG    00021776       270,00       424,85     1.000,00         0,00  F   0  (  )  (  )
+10955496 SIMON, ANNA                 AUSZAHLUNG    00011157       490,00     1.479,10     1.000,00         0,00  F   0  (  )  (  )
+10959807 KOENIG, INGRID              V-SCHECK      00016235       124,53       412,72       500,00         0,00  F   0  (  )  (  )
+11023325 SCHMIDT, OTTO               AUSZAHLUNG    00017627       500,00     2.795,30         0,00         0,00  F   0  (  )  (  )
+11041609 FRIEDRICH, HANS             AUSZAHLUNG    00012298       130,00       544,33       500,00         0,00  F   0  (  )  (  )
+11066520 SAUER, PETRA                AUSZAHLUNG    00019793       410,00     2.681,81         0,00         0,00  F   0  (  )  (  )
+11070617 PFEIFFER, GEORG             AUSZAHLUNG    00018007       310,00     1.940,59         0,00         0,00  F   0  (  )  (  )
+11136154 KRAUS, BERND                AUSZAHLUNG    00017840       110,00     1.307,80         0,00         0,00  F   0  (  )  (  )
+11268743 BERGMANN, BRIGITTE          AUSZAHLUNG    00037883       260,00     1.489,14         0,00         0,00  F   0  (  )  (  )
+11366613 BECK, EMMA                  AUSZAHLUNG    00039636       440,00     1.456,77       500,00         0,00  F   0  (  )  (  )
+
+     27 POSTEN                                                7.001,66     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     6
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10283951 GROSS MASCHINENBAU GMBH     UEBERWEISUNG  00050059     1.154,97    15.081,44-   16.500,00         0,00  F   0  (  )  (  )
+10477241 SIEBERT, KAETHE             AUSZAHLUNG    00011000       520,00     1.576,38       500,00         0,00  F   0  (  )  (  )
+10480536 PFEIFFER, MONIKA            AUSZAHLUNG    00011963       230,00     1.331,87       500,00         0,00  F   0  (  )  (  )
+10486291 MAIER, UWE                  AUSZAHLUNG    00019062       360,00     2.275,73         0,00         0,00  F   0  (  )  (  )
+10587926 HERRMANN, BRIGITTE          AUSZAHLUNG    00020848       170,00       968,88         0,00         0,00  F   0  (  )  (  )
+10616675 LEDDERHOSE, GISELA          AUSZAHLUNG    00012119     1.040,00     1.962,24     1.000,00         0,00  F   0  (  )  (  )
+10636382 SCHUSTER, PETER             AUSZAHLUNG    00022234       540,00     2.250,64         0,00         0,00  F   0  (  )  (  )
+10695540 REHBEIN, UWE                AUSZAHLUNG    00023822       420,00     1.825,14       500,00         0,00  F   0  (  )  (  )
+10704477 MAYER, ELFRIEDE             AUSZAHLUNG    00014545       180,00     1.375,93         0,00         0,00  F   0  (  )  (  )
+10790160 LANG, MICHAEL               AUSZAHLUNG    00019206        60,00       939,89       500,00         0,00  F   0  (  )  (  )
+10884491 WINTER, FRIEDA              AUSZAHLUNG    00019385       870,00     1.805,86       500,00         0,00  F   0  (  )  (  )
+10909966 SAUER, JOSEF                AUSZAHLUNG    00024145       350,00     1.059,74       500,00         0,00  F   0  (  )  (  )
+10957790 MARTIN, EDITH               AUSZAHLUNG    00014028       250,00     1.695,91         0,00         0,00  F   0  (  )  (  )
+10962425 FISCHER, HEINRICH           AUSZAHLUNG    00016724       400,00     1.407,77         0,00         0,00  F   0  (  )  (  )
+10975977 PETERS, KARIN               AUSZAHLUNG    00019040       100,00       953,04         0,00         0,00  F   0  (  )  (  )
+11002352 HAAS, KAETHE                AUSZAHLUNG    00020645       810,00     2.622,84         0,00         0,00  F   0  (  )  (  )
+11024348 KRAUS, KARIN                AUSZAHLUNG    00010707       580,00     1.439,69         0,00         0,00  F   0  (  )  (  )
+11075643 WEBER, ANNA                 AUSZAHLUNG    00015190       220,00     1.329,32         0,00         0,00  F   0  (  )  (  )
+11093463 FISCHER, LIESELOTTE         AUSZAHLUNG    00013702       820,00     2.206,39     1.000,00         0,00  F   0  (  )  (  )
+11099550 JUNG, HEINRICH              AUSZAHLUNG    00013367       730,00     1.649,82       500,00         0,00  F   0  (  )  (  )
+11113332 GOEBEL, KAETHE              AUSZAHLUNG    00010971       480,00     1.593,82       500,00         0,00  F   0  (  )  (  )
+11433655 KOCH, PETRA                 AUSZAHLUNG    00040540       210,00       360,96     1.000,00         0,00  F   0  (  )  (  )
+11449322 SCHULTE, EDITH              AUSZAHLUNG    00040855        90,00       888,48       500,00         0,00  F   0  (  )  (  )
+11476028 SCHULZ, ROLF                AUSZAHLUNG    00041395       160,00     1.461,04         0,00         0,00  F   0  (  )  (  )
+11512253 POHL, HORST                 AUSZAHLUNG    00041746        10,00       890,50         0,00         0,00  F   0  (  )  (  )
+
+     25 POSTEN                                               10.754,97     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     7
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10479597 OTTO, RUTH                  AUSZAHLUNG    00018094       370,00     1.360,54         0,00         0,00  F   0  (  )  (  )
+10554084 WERNER, JUERGEN             AUSZAHLUNG    00022414       280,00       695,78     1.000,00         0,00  F   0  (  )  (  )
+10582851 MARTIN, MARIANNE            AUSZAHLUNG    00010132       230,00       540,94     1.000,00         0,00  F   0  (  )  (  )
+10597301 EMDE, ELFRIEDE              AUSZAHLUNG    00011939       290,00     1.413,92       500,00         0,00  F   0  (  )  (  )
+10632522 VOGT, HORST                 AUSZAHLUNG    00023376       320,00     1.068,48       500,00         0,00  F   0  (  )  (  )
+10683410 SCHUMACHER, PETER           AUSZAHLUNG    00018799        30,00       625,49         0,00         0,00  F   0  (  )  (  )
+10717188 TROTT, MARGARETE            AUSZAHLUNG    00017756       440,00     1.729,92         0,00         0,00  F   0  (  )  (  )
+10721282 NEUMANN, WILLI              AUSZAHLUNG    00022062       130,00       159,12     1.000,00         0,00  F   0  (  )  (  )
+10757988 KRAUSE, REINHARD            AUSZAHLUNG    00014684       150,00       973,00         0,00         0,00  F   0  (  )  (  )
+10782893 KELLER, GERHARD             AUSZAHLUNG    00019499       510,00     1.696,53         0,00         0,00  F   0  (  )  (  )
+10829911 BUSCH, HORST                AUSZAHLUNG    00018585       340,00     1.509,56         0,00         0,00  F   0  (  )  (  )
+10860452 ALBRECHT, PETER             AUSZAHLUNG    00014313       120,00       697,09       500,00         0,00  F   0  (  )  (  )
+10882391 HERRMANN, GUENTER           AUSZAHLUNG    00011320       210,00     1.512,64         0,00         0,00  F   0  (  )  (  )
+10909877 MEIER, KLAUS                AUSZAHLUNG    00010951       250,00     1.454,10       500,00         0,00  F   0  (  )  (  )
+10911898 FRANKE, WALTRAUD            AUSZAHLUNG    00014289       410,00     1.676,09         0,00         0,00  F   0  (  )  (  )
+10978968 HARTMANN, UWE               AUSZAHLUNG    00018131       180,00       786,38       500,00         0,00  F   0  (  )  (  )
+10981691 HOFFMANN, OTTO              AUSZAHLUNG    00014410        40,00       265,41       500,00         0,00  F   0  (  )  (  )
+11001453 LEDDERHOSE, HANNELORE       AUSZAHLUNG    00010387       330,00       757,98     1.000,00         0,00  F   0  (  )  (  )
+11075279 WALTER, ROLF                AUSZAHLUNG    00010414       560,00     2.330,30         0,00         0,00  F   0  (  )  (  )
+11086343 KRAUS, FRANZ                AUSZAHLUNG    00011806       310,00     1.801,34         0,00         0,00  F   0  (  )  (  )
+11096497 KLEIN, HERMANN              AUSZAHLUNG    00014004       340,00     2.031,43         0,00         0,00  F   0  (  )  (  )
+11118954 KRAUS, HANNELORE            AUSZAHLUNG    00020175       350,00     1.414,77       500,00         0,00  F   0  (  )  (  )
+11136669 DINGEL, KAETHE              AUSZAHLUNG    00019787       330,00       783,56       500,00         0,00  F   0  (  )  (  )
+11141247 FRANK, UWE                  V-SCHECK      00011345       352,04     2.206,39       500,00         0,00  F   0  (  )  (  )
+11270489 SCHULTE, GEORG              AUSZAHLUNG    00037835       280,00     1.009,95         0,00         0,00  F   0  (  )  (  )
+11358629 LEDDERHOSE, MARGARETE       AUSZAHLUNG    00039447     1.550,00     3.425,32         0,00         0,00  F   0  (  )  (  )
+11452625 SCHULTE, ALFRED             AUSZAHLUNG    00040888       410,00     1.504,22       500,00         0,00  F   0  (  )  (  )
+11474017 BERGMANN, HORST             AUSZAHLUNG    00041253       180,00     1.008,19       500,00         0,00  F   0  (  )  (  )
+
+     28 POSTEN                                                9.292,04     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     8
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10528032 MAYER, ELFRIEDE             AUSZAHLUNG    00022028       230,00     1.571,75         0,00         0,00  F   0  (  )  (  )
+10555579 KUHN, HORST                 AUSZAHLUNG    00018513       300,00     1.572,82         0,00         0,00  F   0  (  )  (  )
+10558098 WAGNER, REINHARD            AUSZAHLUNG    00024004     1.160,00     2.787,98         0,00         0,00  F   0  (  )  (  )
+10582622 HAAS, HEINRICH              UEBERWEISUNG  00022462       182,82     1.536,52         0,00         0,00  F   0  (  )  (  )
+10598855 SCHULZ, REINHARD            AUSZAHLUNG    00017558       190,00       430,17     1.000,00         0,00  F   0  (  )  (  )
+10685766 DINGEL, GEORG               AUSZAHLUNG    00024320       270,00       823,79       500,00         0,00  F   0  (  )  (  )
+10690182 KLEIN, GISELA               AUSZAHLUNG    00019331       150,00     1.292,08         0,00         0,00  F   0  (  )  (  )
+10720154 PETERS, KARIN               AUSZAHLUNG    00022422       170,00     1.242,38         0,00         0,00  F   0  (  )  (  )
+10764011 LORENZ, ALFRED              AUSZAHLUNG    00022070       630,00     1.277,35       500,00         0,00  F   0  (  )  (  )
+10766375 PETERS, UWE                 AUSZAHLUNG    00013588       580,00     1.650,89         0,00         0,00  F   0  (  )  (  )
+10775978 BAUMANN, GERDA              AUSZAHLUNG    00013498     1.000,00     3.557,76         0,00         0,00  F   0  (  )  (  )
+10787348 PFEIFFER, ROLF              AUSZAHLUNG    00022227       440,00     2.467,03         0,00         0,00  F   0  (  )  (  )
+10805788 BAUER, UWE                  AUSZAHLUNG    00021520       200,00       784,44-    2.000,00         0,00  F   0  (  )  (  )
+10864229 HAHN, MANFRED               AUSZAHLUNG    00021052       220,00       459,09     1.000,00         0,00  F   0  (  )  (  )
+10865543 OTTO, ILSE                  AUSZAHLUNG    00014530       520,00     1.047,74       500,00         0,00  F   0  (  )  (  )
+10866205 EMDE, UWE                   AUSZAHLUNG    00018956       620,00     1.866,68       500,00         0,00  F   0  (  )  (  )
+10876960 SCHULTE, MARGARETE          AUSZAHLUNG    00020754       270,00     1.107,06       500,00         0,00  F   0  (  )  (  )
+10902546 POHL, MARIANNE              AUSZAHLUNG    00023002       490,00     1.998,58       500,00         0,00  F   0  (  )  (  )
+10978631 KOENIG, GUDRUN              AUSZAHLUNG    00019799        20,00       918,56         0,00         0,00  F   0  (  )  (  )
+11008458 STEIN, KLAUS                AUSZAHLUNG    00013647       210,00     1.345,34         0,00         0,00  F   0  (  )  (  )
+11021071 MASCHINENBAU WILLI ZIMMERMA V-SCHECK      00052796        37,95    33.079,39-   33.000,00       117,34  F   0  (  )  (  )
+11035110 HEINEMANN, MARIANNE         AUSZAHLUNG    00013164       650,00     1.616,11       500,00         0,00  F   0  (  )  (  )
+11077247 ZIMMERMANN, IRMGARD         AUSZAHLUNG    00018149       620,00     1.899,93         0,00         0,00  F   0  (  )  (  )
+11108347 KELLER, MARIA               AUSZAHLUNG    00013688       120,00     1.054,74         0,00         0,00  F   0  (  )  (  )
+11115246 KOEHLER, HELGA              AUSZAHLUNG    00011296       730,00     2.713,22         0,00         0,00  F   0  (  )  (  )
+11147946 GOEBEL, INGRID              AUSZAHLUNG    00010597       440,00     1.819,06     1.000,00         0,00  F   0  (  )  (  )
+11198575 BECK, ALFRED                AUSZAHLUNG    00036633       700,00     1.909,35         0,00         0,00  F   0  (  )  (  )
+11277750 HUBER, MONIKA               AUSZAHLUNG    00037951       450,00     1.598,96         0,00         0,00  F   0  (  )  (  )
+11337982 SCHMITT, HEINZ              AUSZAHLUNG    00039176       310,00     1.477,45         0,00         0,00  F   0  (  )  (  )
+11371706 PETERS, KARL                AUSZAHLUNG    00039619        40,00       564,79         0,00         0,00  F   0  (  )  (  )
+11397896 NEUMANN, WALTRAUD           UEBERWEISUNG  00040050        89,69     1.594,22         0,00         0,00  F   0  (  )  (  )
+11453621 MAYER, PETRA                AUSZAHLUNG    00040791        90,00     1.279,61         0,00         0,00  F   0  (  )  (  )
+11460415 VOGT, HANNELORE             AUSZAHLUNG    00040932       940,00     1.248,52       500,00         0,00  F   0  (  )  (  )
+11502827 SIMON, GISELA               AUSZAHLUNG    00041713       590,00     2.482,81         0,00         0,00  F   0  (  )  (  )
+
+     34 POSTEN                                               13.660,46     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE     9
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10476571 BRANDT, MONIKA              AUSZAHLUNG    00014861       840,00     2.566,07         0,00         0,00  F   0  (  )  (  )
+10639306 HAAS, WILLI                 AUSZAHLUNG    00013912       120,00       502,42       500,00         0,00  F   0  (  )  (  )
+10718966 HOFFMANN, ERIKA             AUSZAHLUNG    00019421       250,00     1.203,33       500,00         0,00  F   0  (  )  (  )
+10722432 NEUMANN, ANNA               AUSZAHLUNG    00013472       220,00     1.321,12         0,00         0,00  F   0  (  )  (  )
+10736034 BAUER, MONIKA               AUSZAHLUNG    00021223       510,00     2.194,56         0,00         0,00  F   0  (  )  (  )
+10744711 NEUMANN, WILLI              V-SCHECK      00010477       224,74     1.434,96       500,00         0,00  F   0  (  )  (  )
+10795154 KELLER, RENATE              AUSZAHLUNG    00023471       340,00       180,49     1.000,00         0,00  F   0  (  )  (  )
+10821910 PFEIFFER, DIETER            AUSZAHLUNG    00016844       380,00     1.642,67         0,00         0,00  F   0  (  )  (  )
+10866795 MOELLER, HEINRICH           AUSZAHLUNG    00018897       780,00     2.806,25         0,00         0,00  F   0  (  )  (  )
+10880909 STEIN, GERHARD              AUSZAHLUNG    00018461       350,00     1.235,35         0,00         0,00  F   0  (  )  (  )
+10894713 JAEGER, RENATE              AUSZAHLUNG    00024429        50,00       821,52       500,00         0,00  F   0  (  )  (  )
+10916466 SCHUMACHER, MARGARETE       AUSZAHLUNG    00023182     1.070,00     1.942,69     1.000,00         0,00  F   0  (  )  (  )
+10917500 BERGER, HORST               AUSZAHLUNG    00011639       190,00       319,21-    2.000,00         0,00  F   0  (  )  (  )
+11029897 KOCH, PAUL                  AUSZAHLUNG    00013712       350,00       242,48-    2.000,00         0,00  F   0  (  )  (  )
+11031301 ZIEGLER, RUDOLF             AUSZAHLUNG    00012405       330,00     1.678,84         0,00         0,00  F   0  (  )  (  )
+11113790 MUELLER, MICHAEL            AUSZAHLUNG    00021230       270,00     1.985,90       500,00         0,00  F   0  (  )  (  )
+11143371 FRANKE, PETER               AUSZAHLUNG    00017272       390,00     1.544,03         0,00         0,00  F   0  (  )  (  )
+11145900 HUPFELD, IRMGARD            AUSZAHLUNG    00015314       480,00     1.885,46     1.000,00         0,00  F   0  (  )  (  )
+11169869 ENGEL, KARL                 AUSZAHLUNG    00020766       410,00     1.440,63         0,00         0,00  F   0  (  )  (  )
+11241829 NEUMANN, ALFRED             AUSZAHLUNG    00037449        80,00       700,03       500,00         0,00  F   0  (  )  (  )
+11408235 GROSS, RENATE               AUSZAHLUNG    00040157       900,00     2.560,35       500,00         0,00  F   0  (  )  (  )
+11468386 SCHROEDER, GUENTER          AUSZAHLUNG    00041164       370,00     1.488,58         0,00         0,00  F   0  (  )  (  )
+11474335 ZIMMERMANN, DIETER          AUSZAHLUNG    00041282       360,00     1.724,50         0,00         0,00  F   0  (  )  (  )
+
+     23 POSTEN                                                9.264,74     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE    10
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10465936 KAISER, GERHARD             AUSZAHLUNG    00027319       110,00        37,58       500,00         0,00  F   0  (  )  (  )
+10479635 REHBEIN, WILHELM            UEBERWEISUNG  00025499       174,11       261,94     1.500,00         0,00  F   0  (  )  (  )
+10479635 REHBEIN, WILHELM            AUSZAHLUNG    00025501       100,00       261,94     1.500,00         0,00  F   0  (  )  (  )
+10492356 KRAUS, MARIA                AUSZAHLUNG    00030719     1.020,00     2.087,63       500,00         0,00  F   0  (  )  (  )
+10618252 BACHMANN, CHRISTA           AUSZAHLUNG    00028122       130,00     1.553,91         0,00         0,00  F   0  (  )  (  )
+10619461 HERRMANN, HELGA             AUSZAHLUNG    00027406       120,00       612,06       500,00         0,00  F   0  (  )  (  )
+10709746 SCHREIBER, MARTHA           AUSZAHLUNG    00032852       220,00     1.642,18         0,00         0,00  F   0  (  )  (  )
+10712828 FRANK, ERICH                AUSZAHLUNG    00025440       430,00     1.625,45       500,00         0,00  F   0  (  )  (  )
+10733868 HOFFMANN, MARGARETE         AUSZAHLUNG    00031398     1.020,00     2.492,40         0,00         0,00  F   0  (  )  (  )
+10837450 JUNG, THOMAS                AUSZAHLUNG    00034234       160,00     1.424,67         0,00         0,00  F   0  (  )  (  )
+10900314 LANG, EMMA                  AUSZAHLUNG    00028186       210,00       889,74     1.000,00         0,00  F   0  (  )  (  )
+10912002 KEPPER, ERNST               AUSZAHLUNG    00026609        60,00       624,70       500,00         0,00  F   0  (  )  (  )
+10956433 HOFMANN, HELMUT             AUSZAHLUNG    00027424       250,00       921,93         0,00         0,00  F   0  (  )  (  )
+10980636 WAGNER, PETRA               AUSZAHLUNG    00031984       590,00     1.652,94         0,00         0,00  F   0  (  )  (  )
+10998853 ARNOLD, PETER               AUSZAHLUNG    00029422       200,00       713,71       500,00         0,00  F   0  (  )  (  )
+11029382 WOLF, HANS                  AUSZAHLUNG    00030404       800,00     2.051,04         0,00         0,00  F   0  (  )  (  )
+11054948 BAUER, HEINZ                AUSZAHLUNG    00025632       300,00       554,87       500,00         0,00  F   0  (  )  (  )
+11110899 KLEIN, HEINRICH             AUSZAHLUNG    00027212       640,00     2.243,53         0,00         0,00  F   0  (  )  (  )
+11111488 KOENIG, MONIKA              UEBERWEISUNG  00029856       218,78     1.710,74         0,00         0,00  F   0  (  )  (  )
+11142235 KUEHN, JOSEF                AUSZAHLUNG    00028847        70,00       941,68         0,00         0,00  F   0  (  )  (  )
+11142618 SCHUBERT, FRANZ             AUSZAHLUNG    00033609       100,00       654,55         0,00         0,00  F   0  (  )  (  )
+11145358 MAIER, GEORG                AUSZAHLUNG    00035126       450,00     1.910,71         0,00         0,00  F   0  (  )  (  )
+11148969 SAUER, KURT                 AUSZAHLUNG    00033595       360,00     1.444,77         0,00         0,00  F   0  (  )  (  )
+11262028 SOMMER, WILLI               UEBERWEISUNG  00037768       333,41       774,18       500,00         0,00  F   0  (  )  (  )
+
+     24 POSTEN                                                8.066,30     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE    11
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10480374 WERNER, GUENTER             AUSZAHLUNG    00027674       730,00     2.106,22         0,00         0,00  F   0  (  )  (  )
+10494693 ZINN, KURT                  AUSZAHLUNG    00032276       250,00     1.770,44       500,00         0,00  F   0  (  )  (  )
+10566600 FRANKE, HANS                AUSZAHLUNG    00031089       580,00     1.755,67         0,00         0,00  F   0  (  )  (  )
+10585923 DINGEL, IRMGARD             AUSZAHLUNG    00026353       690,00     2.533,71         0,00         0,00  F   0  (  )  (  )
+10595422 WEBER, HELGA                AUSZAHLUNG    00026288       160,00       387,25     1.000,00         0,00  F   0  (  )  (  )
+10671684 KRAUS, GEORG                AUSZAHLUNG    00026073       230,00     1.037,45       500,00         0,00  F   0  (  )  (  )
+10706402 GROSS, KURT                 AUSZAHLUNG    00032548       670,00     1.415,73     1.000,00         0,00  F   0  (  )  (  )
+10744851 SEIDEL, GERHARD             AUSZAHLUNG    00028116       200,00     1.507,11       500,00         0,00  F   0  (  )  (  )
+10781234 TROTT, UWE                  AUSZAHLUNG    00030253       290,00     1.717,30         0,00         0,00  F   0  (  )  (  )
+10918450 BAUMANN, PETER              AUSZAHLUNG    00034598       300,00        22,94-    2.000,00         0,00  F   0  (  )  (  )
+10925201 KNOCHE, PAUL                AUSZAHLUNG    00025877        50,00       861,64         0,00         0,00  F   0  (  )  (  )
+11010223 HEINRICH, KLAUS             AUSZAHLUNG    00026476       240,00     1.019,14       500,00         0,00  F   0  (  )  (  )
+11113944 KELLER, PETRA               AUSZAHLUNG    00034799       410,00       300,41-    1.500,00         0,00  F   0  (  )  (  )
+11167114 GRAF, THOMAS                AUSZAHLUNG    00031525       310,00     1.615,88       500,00         0,00  F   0  (  )  (  )
+11274174 POHL, PAUL                  AUSZAHLUNG    00037946       310,00     1.939,31       500,00         0,00  F   0  (  )  (  )
+11290846 HERRMANN, ILSE              AUSZAHLUNG    00038319       470,00       701,17       500,00         0,00  F   0  (  )  (  )
+11487003 KOCH, HANNELORE             AUSZAHLUNG    00041527       170,00     1.410,97         0,00         0,00  F   0  (  )  (  )
+
+     17 POSTEN                                                6.060,00     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE    12
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10465979 BERGER, KARIN               AUSZAHLUNG    00032067       290,00         0,00         0,00       290,00  F   0  (  )  (  )
+10511113 MOELLER, KLAUS              AUSZAHLUNG    00033834       550,00     1.927,71     1.000,00         0,00  F   0  (  )  (  )
+10657886 FRANKE, GISELA              AUSZAHLUNG    00025324       190,00       357,20       500,00         0,00  F   0  (  )  (  )
+10672850 WEISS, JOSEF                AUSZAHLUNG    00030669       430,00     1.204,06         0,00         0,00  F   0  (  )  (  )
+10695621 GRAF, MANFRED               AUSZAHLUNG    00031902       110,00       468,25     1.000,00         0,00  F   0  (  )  (  )
+10710426 ENGEL, WALTER               V-SCHECK      00036021       268,09     1.987,59         0,00         0,00  F   0  (  )  (  )
+10742603 ZINN, WALTER                AUSZAHLUNG    00034158       950,00     2.278,35       500,00         0,00  F   0  (  )  (  )
+10804951 KOCH, ALFRED                AUSZAHLUNG    00027363       200,00       243,87     1.000,00         0,00  F   0  (  )  (  )
+10811702 MOELLER, PETRA              AUSZAHLUNG    00036249       230,00        25,02-    2.000,00         0,00  F   0  (  )  (  )
+10863095 SCHREIBER, MANFRED          AUSZAHLUNG    00025978       270,00     1.109,12       500,00         0,00  F   0  (  )  (  )
+10869336 KAISER, KARIN               AUSZAHLUNG    00027902       550,00     1.031,13       500,00         0,00  F   0  (  )  (  )
+10893245 FRIEDRICH, WALTER           UEBERWEISUNG  00025975        78,38     1.096,91         0,00         0,00  F   0  (  )  (  )
+10907483 FRANKE, MARGARETE           AUSZAHLUNG    00031942       270,00     1.582,87         0,00         0,00  F   0  (  )  (  )
+10973664 FRIEDRICH, MANFRED          AUSZAHLUNG    00029916       240,00       522,15     1.000,00         0,00  F   0  (  )  (  )
+10987681 ALBRECHT, ERICH             AUSZAHLUNG    00035162       260,00     1.741,32         0,00         0,00  F   0  (  )  (  )
+11034718 KNOCHE, HANS                AUSZAHLUNG    00035606       180,00       536,04     1.000,00         0,00  F   0  (  )  (  )
+11062061 EMDE, FRIEDA                UEBERWEISUNG  00035250        38,23       829,84         0,00         0,00  F   0  (  )  (  )
+11062061 EMDE, FRIEDA                AUSZAHLUNG    00035251        30,00       829,84         0,00         0,00  F   0  (  )  (  )
+11071664 FISCHER, HELMUT             AUSZAHLUNG    00030081       280,00     1.825,15         0,00         0,00  F   0  (  )  (  )
+11107065 DIETRICH, KLAUS             UEBERWEISUNG  00026428        25,27        43,89-    1.000,00         0,00  F   0  (  )  (  )
+11418168 THOMAS, ELFRIEDE            AUSZAHLUNG    00040375       190,00       673,37       500,00         0,00  F   0  (  )  (  )
+
+     21 POSTEN                                                5.629,97     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE    13
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10487468 SCHUSTER, FRIEDRICH         AUSZAHLUNG    00035942       460,00       650,23     1.000,00         0,00  F   0  (  )  (  )
+10510559 WINTER, HORST               AUSZAHLUNG    00032723       310,00       964,28         0,00         0,00  F   0  (  )  (  )
+10518363 REHBEIN, HELMUT             AUSZAHLUNG    00031530        70,00       443,14       500,00         0,00  F   0  (  )  (  )
+10530819 JAEGER, MONIKA              AUSZAHLUNG    00026747       100,00       611,51-    1.500,00         0,00  F   0  (  )  (  )
+10569200 MEIER, ERNST                AUSZAHLUNG    00025375       190,00     1.440,99         0,00         0,00  F   0  (  )  (  )
+10622357 BUSCH, HERMANN              AUSZAHLUNG    00025697       190,00     1.008,77       500,00         0,00  F   0  (  )  (  )
+10792015 NEUMANN, ANNA               AUSZAHLUNG    00033261       550,00     1.715,43       500,00         0,00  F   0  (  )  (  )
+10868674 UMBACH, GERHARD             AUSZAHLUNG    00027516       190,00        45,74     1.000,00         0,00  F   0  (  )  (  )
+10884963 FRANK, HANS                 AUSZAHLUNG    00036170       130,00     1.259,39         0,00         0,00  F   0  (  )  (  )
+11005386 JAEGER, MARIANNE            AUSZAHLUNG    00034537       200,00       212,91     1.000,00         0,00  F   0  (  )  (  )
+11121270 KRAUSE, HELMUT              AUSZAHLUNG    00029424       280,00       332,87-    2.000,00         0,00  F   0  (  )  (  )
+11157690 KRUEGER, HELMUT             AUSZAHLUNG    00034950       130,00       780,26         0,00         0,00  F   0  (  )  (  )
+
+     12 POSTEN                                                2.800,00     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE    14
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10462902 LANGE, ERNST                AUSZAHLUNG    00025168       250,00     1.342,47       500,00         0,00  F   0  (  )  (  )
+10525149 WEBER, MARGARETE            AUSZAHLUNG    00034434       200,00       964,95       500,00         0,00  F   0  (  )  (  )
+10531149 BRANDT, OTTO                AUSZAHLUNG    00024848       280,00     1.754,77         0,00         0,00  F   0  (  )  (  )
+10542116 BRANDT, DIETER              AUSZAHLUNG    00027060       380,00     2.108,84       500,00         0,00  F   0  (  )  (  )
+10554645 KRAEMER, HORST              UEBERWEISUNG  00026159       139,77       533,79       500,00         0,00  F   0  (  )  (  )
+10650636 DIETRICH, KARIN             UEBERWEISUNG  00033772        34,13     1.754,66         0,00         0,00  F   0  (  )  (  )
+10650636 DIETRICH, KARIN             AUSZAHLUNG    00033773       200,00     1.754,66         0,00         0,00  F   0  (  )  (  )
+10670637 BRANDT, GEORG               AUSZAHLUNG    00025694       270,00     1.040,70         0,00         0,00  F   0  (  )  (  )
+10694226 HARTMANN, EMMA              AUSZAHLUNG    00027291       450,00     1.319,95         0,00         0,00  F   0  (  )  (  )
+10732918 KUEHN, HANS                 AUSZAHLUNG    00027659       240,00       496,72     1.000,00         0,00  F   0  (  )  (  )
+10739114 STEIN, FRIEDA               AUSZAHLUNG    00030436       110,00     1.155,86         0,00         0,00  F   0  (  )  (  )
+10750363 BERGMANN, GUDRUN            AUSZAHLUNG    00025659       190,00       280,04     1.000,00         0,00  F   0  (  )  (  )
+10776494 BOEHM, GISELA               AUSZAHLUNG    00034384       120,00       922,37         0,00         0,00  F   0  (  )  (  )
+10806164 SCHMID, EDITH               AUSZAHLUNG    00026546       380,00     2.338,62         0,00         0,00  F   0  (  )  (  )
+10821333 LUDWIG, GUDRUN              AUSZAHLUNG    00025265       360,00       943,52     1.500,00         0,00  F   0  (  )  (  )
+10916032 FRIEDRICH, RUDOLF           AUSZAHLUNG    00028507       780,00     2.241,13       500,00         0,00  F   0  (  )  (  )
+11009942 SCHWARZ, EMMA               UEBERWEISUNG  00034231       125,28     1.767,79         0,00         0,00  F   0  (  )  (  )
+11075120 BOEHM, DIETER               AUSZAHLUNG    00027747       530,00     1.150,62         0,00         0,00  F   0  (  )  (  )
+11077921 WERNER, MARIA               AUSZAHLUNG    00025514       200,00       514,29     1.000,00         0,00  F   0  (  )  (  )
+11108177 LORENZ, LIESELOTTE          AUSZAHLUNG    00036042       390,00     1.158,27     1.000,00         0,00  F   0  (  )  (  )
+11117125 KRAUSE, THOMAS              AUSZAHLUNG    00028172       650,00     1.569,40         0,00         0,00  F   0  (  )  (  )
+11249137 SCHOLZ, JUERGEN             AUSZAHLUNG    00037598       890,00     2.260,38     1.000,00         0,00  F   0  (  )  (  )
+11281855 SCHMITT, PAUL               AUSZAHLUNG    00037934       170,00     1.071,52       500,00         0,00  F   0  (  )  (  )
+
+     23 POSTEN                                                7.339,18     UNTERSCHRIFT ........................EBERSBRUECKER BANK AG   NICHT BEZAHLT AM ABEND  30.01.76     GESCHAEFTSSTELLE    15
+BIS 10 UHR ENTSCHEIDEN UND UNTERSCHREIBEN. OHNE ANTWORT: NEIN.    F FILIALE  K KREDITABTEILUNG  L LEITER KREDIT  Z ZAHLUNGSVERKEHR
+
+KONTO    NAME                        ART           BELEG          BETRAG         SALDO       LIMIT  UEBER LIMIT  W OFT  JA  NEIN
+
+10177787 LEDDERHOSE & SOHN, DRUCKERE UEBERWEISUNG  00057613       125,70    10.193,52-   10.000,00       319,22  F   0  (  )  (  )
+10508937 DIETRICH, GERHARD           UEBERWEISUNG  00024869        97,23       259,93       500,00         0,00  F   0  (  )  (  )
+10509992 SCHULTE, ILSE               AUSZAHLUNG    00025484       840,00     1.866,12       500,00         0,00  F   0  (  )  (  )
+10528504 WINTER, GUDRUN              AUSZAHLUNG    00032932       190,00       504,95     1.000,00         0,00  F   0  (  )  (  )
+10589929 KELLER, MONIKA              AUSZAHLUNG    00030901        70,00       121,32-    1.000,00         0,00  F   0  (  )  (  )
+10748229 FRIEDRICH, MARGARETE        AUSZAHLUNG    00026010       290,00     1.213,16       500,00         0,00  F   0  (  )  (  )
+10749357 SCHOMBERG, WOLFGANG         UEBERWEISUNG  00034614        93,29       420,76     1.000,00         0,00  F   0  (  )  (  )
+10755934 WAGNER, MONIKA              AUSZAHLUNG    00029768       800,00     2.374,44         0,00         0,00  F   0  (  )  (  )
+10768211 FUCHS, ANNA                 AUSZAHLUNG    00025461        50,00     1.292,40         0,00         0,00  F   0  (  )  (  )
+10841741 MAYER, REINHARD             AUSZAHLUNG    00025010       420,00       599,92       500,00         0,00  F   0  (  )  (  )
+10861912 UMBACH, KLAUS               AUSZAHLUNG    00034693       320,00     1.314,09         0,00         0,00  F   0  (  )  (  )
+10925848 WINKLER, THOMAS             AUSZAHLUNG    00035069       210,00     1.164,01         0,00         0,00  F   0  (  )  (  )
+10935045 HAAS, WALTRAUD              AUSZAHLUNG    00033921       220,00     1.182,05         0,00         0,00  F   0  (  )  (  )
+10938796 KOENIG, EDITH               AUSZAHLUNG    00031858       280,00     2.215,78       500,00         0,00  F   0  (  )  (  )
+10987061 HOFMANN, HANS               AUSZAHLUNG    00033638       510,00     1.339,90       500,00         0,00  F   0  (  )  (  )
+11042613 THOMAS, HANNELORE           AUSZAHLUNG    00027802       340,00     1.067,16     1.000,00         0,00  F   0  (  )  (  )
+11047585 KRAEMER, MARTHA             AUSZAHLUNG    00032644       300,00     1.861,96         0,00         0,00  F   0  (  )  (  )
+11119594 HEINRICH, MARIANNE          AUSZAHLUNG    00032761       150,00       531,03       500,00         0,00  F   0  (  )  (  )
+11150823 PFEIFFER, KARL              AUSZAHLUNG    00035676       560,00     1.494,06         0,00         0,00  F   0  (  )  (  )
+11329238 VOIGT, GERDA                AUSZAHLUNG    00038869       490,00     2.017,24       500,00         0,00  F   0  (  )  (  )
+11351217 WERNER, PETRA               AUSZAHLUNG    00039296       160,00       159,82     1.000,00         0,00  F   0  (  )  (  )
+
+     21 POSTEN                                                6.516,22     UNTERSCHRIFT ........................           XXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XXXXXXXXXXX    XXXXXXXXXX
+          XXXXXXXXXXXX  XXX      XXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XXXX    XXXX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX XX  XX XX  XX        XX  XX        XX  XX
+          XX        XX  XX  XXXX  XX  XX        XX  XX        XX  XX
+          XX        XX  XX   XX   XX  XX        XX  XXXXXXXXXXXX  XX
+          XX        XX  XX        XX  XX        XX  XXXXXXXXXXX   XX     XXXXX
+          XX    XX  XX  XX        XX  XX        XX  XX    XX      XX     XXXXX
+          XX     XX XX  XX        XX  XX        XX  XX     XX     XX        XX
+          XX      XXXX  XX        XX  XX        XX  XX      XX    XX        XX
+          XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XX       XX   XXXXXXXXXXXX
+           XXXXXXXX XX  XX        XX  XXXXXXXXXXXX  XX        XX   XXXXXXXXXX
+
+
+
+                                            XXX      XXXXXXXXXX                                              XXXXXXXXXX
+                                           XXXX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                          XX XX     XX        XX                                            XX        XX
+                                         XX  XX     XX        XX                                            XX        XX
+                                        XX   XX     XX        XX                                            XX        XX
+                                       XXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX               XX                                            XX        XX
+                                             XX               XX                                            XX        XX
+                                             XX     XX        XX                                            XX        XX
+                                             XX     XXXXXXXXXXXX                                            XX        XX
+                                             XX      XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   49.....9.50.53 PM 29 JAN 36....ROOM     ....QMORG   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

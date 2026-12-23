@@ -55,7 +55,7 @@ What the rehearsal showed, and what was changed:
 - **An evening is valid only with its last two steps.** All programs write to work files; `SICH1` makes the new generation of the master file, `SICH2` the one of the waiting lines. Until then a failed job simply runs again from the start; between the two it goes on with `RESTART=SICH2`. Before, a job that failed late would have posted the evening twice.
 - **No evening twice, none left out.** Every account carries the day of its last posting (`K-BUCHTAG`). `giroaend` stops when the newest one in the file is not the evening before.
 - A program that finds an error now ends with code 16; the following steps do not run.
-- The disks BANK03 to BANK05 and WORK02 are in use: master file and waiting lines on BANK03, orders and statements on BANK04, sorting on WORK02. WORKA0 alone was too small.
+- The disks: master file, movements and standing orders on BANK03, orders and statements on BANK04, waiting lines alone on BANK05, sorting on WORK02; the archive of the week on WORKA0, the waiting lines of a closing on PERMA0.
 - SORT cannot merge two files here (abend 0C1); `giroausz` does it itself.
 - `week_check.py` compares the listing with the plan.
 
@@ -80,3 +80,17 @@ The keyed file for the screen, correction of the system's year.
 - **Check.** `zweit.py ACCOUNT LISTING DIR YYYY-MM ...` works out every line from the orders and the books alone.
 - **October to December 1975** were made again: `save.sh start B00018`, then `NACHLAUF=1 parallel.sh DIRECTORY` for every month and `save.sh compare VOLUME` against its month-end tape. Everything stands in data sets `NACH.*`; the accounts of the bank are only read. The orders come from
   `system/work/orders` (checksums in `SHA256SUMS`; in the nightly backup, not in git).
+
+## Accounts and waiting lines belong together (January 1976)
+
+- On 6 January `SICH2` found no room on BANK05, the master file already had its generation, and the next evening ran without the lines of that day. `giroausz` noticed it (RC 16).
+- `SICH1` now takes the room for the waiting lines too (`PLATZ`): without it no new state, and the next evening refuses to run.
+- After a stop between the two steps `parallel.sh` runs `qsammel` before anything else. It sees from the generation numbers that the lines are missing: STAMM minus SAMMEL is `system/work/giro.distance`. After a restore of only one of them write the new distance there.
+- By hand: `jobs.py qweg NAME=VOLUME ...` takes generations out of the catalogue and off the pack.
+
+## Morning list (decision 64)
+
+Last steps of every evening from February 1976, after the copies: `giromorg` (what was not paid, with balance, limit, who decides, how often in twelve months), a sort by branch, `giromdru`. History `GIRO.NICHTB`, one record per item; items of the same day are dropped first, so an evening may run again.
+A payment refused at the counter is only counted. `week_check.py` compares number and sum with the plan. By itself for tests: `jobs.py qmorg TTMMJJ`. Once: `midx`.
+
+Loans to a tape at the month's end: `save.sh loans YYYY-MM-DD`.
