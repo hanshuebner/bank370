@@ -81,6 +81,7 @@
 | 77 | General ledger (9 July 1976) | The evening runs hand over their totals, Accounting enters its own vouchers on cards, one page with the balance sheet every evening. A clearing account between the ledgers must be zero. Side by side in November and December, in charge from 3 January 1977 ([paper](../papers/1976-07-09-general-ledger.md)). The counters go first |
 | 78 | The other twelve branches at the screen (27 August 1976) | Released by Management Board and Internal Audit, branch by branch from 6 September to 22 November; the first days with seven and with fifteen branches calculated a second time; balance lists until 23 December ([paper](../papers/1976-08-27-stage-3.md)). Response times on a real 145 are still only estimated |
 | 79 | Next machine: need and offers (24 September 1976) | No new computer is ordered. The printer runs short first, then the nights at a quarter's end. Offers for a second printer, disks and a Model 148 by the end of the year; proposal to both boards in February 1977, after the counters are measured with all branches ([paper](../papers/1976-09-24-next-machine.md)) |
+| 80 | All branches at the screen (26 November 1976) | Stage 3 is complete: two days with 30 counters calculated a second time, 14,245 postings, none different. Balance lists until 23 December; answer times on a real 145 stay an estimate ([paper](../papers/1976-11-26-all-branches.md)) |
 
 ## Assumptions made by the chief engineer
 

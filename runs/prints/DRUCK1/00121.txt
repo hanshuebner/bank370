@@ -1,0 +1,690 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS A *** DEV 00E ******************************* 11/30/76 *** 18:19:40 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         11/30/76 18:11:19                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1440                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0501                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS A *** DEV 00E ******************************* 11/30/76 *** 18:19:40 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         11/30/76 18:11:19                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1440                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0501                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+000000 8000  IEE140I SYSTEM CONSOLES
+001    CONSOLE/ALT  COND AUTH     ID AREA  ROUTCD
+001      30E/010     H   CMDS     06       ALL
+001      010/02F     M   ALL      01 Z     ALL
+001      02F/010     N   ALL      02       ALL
+001      011/010     N   ALL      03 Z     ALL
+001      009/01F     A   ALL      04       ALL
+001      01F/009     N   ALL      05       ALL
+001      30E/010     A   NONE     06       NONE
+ IEE140I     30E/010     H   CMDS     06       ALL
+ IEE140I     30E/010     A   NONE     06       NONE
+ 000000 8000 IEE101A READY
+ 000000 0000 IEA218I MOD=158 ASSUMED S370
+ 000000 0000 IEA101A  SPECIFY SYSTEM PARAMETERS FOR RELEASE 21.8F MVT
+ 000000 0000
+ 000000 8000*00 IEE116A TOD CLOCK INVALID- REPLY WITH SET PARAMETERS
+ 000000 0000 R 0,DATE=76.335,CLOCK=08.10.00,AUTO=N
+ 000000 8000 IEE600I REPLY TO 00 IS; DATE=76.335,CLOCK=08.10.00,AUTO=N
+ 000000 0000 SET DATE=76.335,CLOCK=08.10.00,AUTO=N
+ 210752 0000 IEE118I SET PARAMETER(S) ACCEPTED
+ 210752 4000 IEF450I HASP    .HASP    .         ABEND S2F3       TIME=21.07.52
+ 210752 4000 IEF421I INIT=HASP.HASP (2) NO RESTART
+ 210752 0000 MONITOR JOBNAMES,T     **** FROM COMMND01 AT IPL
+ 210752 0000 MONITOR DSNAME         **** FROM COMMND01 AT IPL
+ 210752 0000 START HASP             **** FROM COMMND01 AT IPL
+ 210752 4000 IEF450I HOSRDR  .700     .         ABEND S2F3       TIME=21.07.52
+ 210752 4000 IEF421I INIT=HOSRDR.700 (2) NO RESTART
+ 210752 4000 IEF450I INIT    .HOSINITB.         ABEND S2F3       TIME=21.07.52
+ 210752 4000 IEF421I INIT=INIT.HOSINITB (2) NO RESTART
+ 210752 4000 IEF450I HOSBRDR .HOSBRDR .         ABEND S2F3       TIME=21.07.52
+ 210752 4000 IEF421I INIT=HOSBRDR.HOSBRDR (2) NO RESTART
+ 210752 4000 IEF450I INIT    .HOSINITC.         ABEND S2F3       TIME=21.07.52
+ 210752 4000 IEF421I INIT=INIT.HOSINITC (2) NO RESTART
+ 210752 4000 IEF450I INIT    .HOSINITA.         ABEND S2F3       TIME=21.07.52
+ 210752 4000 IEF421I INIT=INIT.HOSINITA (2) NO RESTART
+ 210758 0000 D R
+ 210758 0000 IEE110I  REPLY IDS:  01
+ 210752 4000 IEE252I MEMBER COMMND01 FOUND IN SYS1.PARMLIB
+ 210752 4000 IEE351I SMF SYS1.MAN RECORDING NOT BEING USED
+ 210752 0000 IEF403I HASP     STARTED    TIME=21.07.52
+ 210752 0000*01 $ SPECIFY HASP OPTIONS -- HASP-II VERSION 4.009762
+ 210801 0000 R 01,WARM,NOREQ
+ 210801 0000  21.08.01 S HOSRDR,700
+ 210801 0000  21.08.01 S HOSBRDR.HOSBRDR
+ 210801 0000  21.08.01 S INIT.HOSINITA,,,A
+ 210801 0000  21.08.01 S INIT.HOSINITB,,,B
+ 210801 0000  21.08.01 S INIT.HOSINITC,,,C
+ 210801 0000 IEE600I REPLY TO 01 IS; WARM,NOREQ
+ 210801 0000  21.08.01 MAXIMUM OF 2  PRINTER(S) EXCEEDED
+ 210801 0000  21.08.01 IEF403I HOSRDR   STARTED    TIME=21.08.01
+ 210801 0000  21.08.01 IEF403I HOSBRDR  STARTED    TIME=21.08.01
+ 210801 0000  21.08.01 IEF403I INIT     STARTED    TIME=21.08.01
+ 210801 0000  21.08.01 IEF403I INIT     STARTED    TIME=21.08.01
+ 210801 0000  21.08.01 IEF403I INIT     STARTED    TIME=21.08.01
+ 210801 0200 $21.08.01 PRINTER1 IDLE - CLASS=AJ
+ 210801 0200 $21.08.01 PRINTER2 IDLE - CLASS=AJ
+ 210801 0200 $21.08.01 PUNCH1   IDLE - CLASS=BK
+ 210801 C000 $21.08.01 INIT 1  IDLE-CLASS=RA9
+ 210801 C000 $21.08.01 INIT 2  IDLE-CLASS=RA9
+ 210801 C000 $21.08.01 INIT 3  IDLE-CLASS=RA9
+ 210801 FF4C $21.08.01 ALL AVAILABLE FUNCTIONS COMPLETE
+ 210811 0000  21.08.11 V 009,MSTCONS
+ 210811 4000 IEE143I OLD=010          NEW=009         VALDCMD= ALL
+ 210811 4000 IEE143I ROUTCDE=ALL                                           T=M H=N
+ 210813 0000  21.08.13 D R
+ 210813 0000  21.08.13 IEE111I NO OUTSTANDING REQUESTS
+ 210820 0000  21.08.20 IEE303I 010     OFFLINE
+ 210820 0000  21.08.20 V 010,OFFLINE
+ 210820 0000  21.08.20 $PI2
+ 210820 0000 $21.08.20 OK
+ 210821 0000  21.08.21 $PI3
+ 210821 0000 $21.08.21 OK
+ 210822 0000  21.08.22 D U,DASD,ONLINE
+210822 0000  IEE450I 21.08.22 UNIT STATUS 068
+068  UNIT TYPE STATUS  VOLSER VOLSTATE   UNIT TYPE STATUS  VOLSER VOLSTATE
+068  130  2314 O       SORTA0  PUB/RSERV 150  3330 S       ASPRES PRIV/RSDNT
+068  151  3330 A       ASPSUP PRIV/RSDNT 152  3330 A       SPOOL1 PRIV/RSDNT
+068  153  3330 O       BANK03 PRIV/RSERV 154  3330 O       ASPQVS PRIV/RSERV
+068  155  3330 O       BANK04 PRIV/RSERV 156  3330 O       BANK05 PRIV/RSERV
+068  157  3330 O       WORK02  PUB/RSERV 158  3330 O       PERMA0 STRG/RSERV
+068  159  3330 O       WORKA0  PUB/RSERV 250  3330 O       ASPDLB PRIV/RSERV
+ 210826 0200 $21.08.26 JOB    1 ON READER1  -- QKAT      EBERSBR. BANK
+ 210826 C000 $21.08.26 JOB    1 -- QKAT     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 210827 4000  21.08.27 JOB    1 STEP: QKAT     LISTE             ET=00.00.00 RC=0000
+ 210827 C000 $21.08.27 INIT 1  IDLE-CLASS=RA9
+ 210827 C000 $21.08.27 JOB    1 END EXECUTION.
+ 210827 0200 $21.08.27 JOB    1 PRINTING ON PRINTER1
+ 210827 0200 $21.08.27 PRINTER1 IDLE - CLASS=AJ
+ 210827 0200 $21.08.27 JOB    1 IS PURGED
+ 210827 FF4C $21.08.27 ALL AVAILABLE FUNCTIONS COMPLETE
+ 210839 0000  21.08.39 V 580,ONLINE
+ 210839 0000  21.08.39 IEE302I 580     ONLINE
+ 210844 0000  21.08.44 $PI1
+ 210844 0000 $21.08.44 OK
+ 210845 0200 $21.08.45 JOB    2 ON READER1  -- WLAD      EBERSBR. BANK
+ 210845 0200 $21.08.45 JOB    3 ON READER1  -- QTAG1     EBERSBR. BANK
+ 210845 0200 $21.08.45 JOB    4 ON READER1  -- QTAG2     EBERSBR. BANK
+ 210845 0200 $21.08.45 JOB    5 ON READER1  -- QTAG3     EBERSBR. BANK
+ 210845 0200 $21.08.45 JOB    6 ON READER1  -- QKAT      EBERSBR. BANK
+ 210845 FF4C $21.08.45 ALL AVAILABLE FUNCTIONS COMPLETE
+ 210849 0000  21.08.49 $SI1
+ 210849 0000 $21.08.49 OK
+ 210849 C000 $21.08.49 JOB    2 -- WLAD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 210849 4000  21.08.49 JOB    2 STEP: WLAD     WEG               ET=00.00.00 RC=0000
+ 210849 2000  21.08.49 JOB    2 IEF234E R 580,,WLAD
+ 210849 2800* 21.08.49 JOB    2 IEF233A M 580,GIROEI,,WLAD,L1
+ 210851 4000  21.08.51 JOB    2 STEP: WLAD     L1                ET=00.00.01 RC=0000
+ 210851 4000  21.08.51 JOB    2 STEP: WLAD     L2                ET=00.00.00 RC=0000
+ 210851 4000  21.08.51 JOB    2 STEP: WLAD     L3                ET=00.00.00 RC=0000
+ 210851 4000  21.08.51 JOB    2 STEP: WLAD     L4                ET=00.00.00 RC=0000
+ 210851 4000  21.08.51 JOB    2 STEP: WLAD     L5                ET=00.00.00 RC=0000
+ 210851 4000  21.08.51 JOB    2 STEP: WLAD     L6                ET=00.00.00 RC=0000
+ 210852 4000  21.08.52 JOB    2 STEP: WLAD     L7                ET=00.00.00 RC=0000
+ 210852 4000  21.08.52 JOB    2 STEP: WLAD     L8                ET=00.00.00 RC=0000
+ 210852 4000  21.08.52 JOB    2 STEP: WLAD     L9                ET=00.00.00 RC=0000
+ 210852 2000  21.08.52 JOB    2 IEF280E K 580,GIROEI,WLAD,L9,SYS36334.T210801.RV000.WLAD.R0000011
+ 210852 C000 $21.08.52 JOB    3 -- QTAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 210852 C000 $21.08.52 JOB    2 END EXECUTION.
+ 210852 0200 $21.08.52 JOB    2 PRINTING ON PRINTER1
+ 210852 0200 $21.08.52 PRINTER1 IDLE - CLASS=AJ
+ 210852 0200 $21.08.52 JOB    2 IS PURGED
+ 210852 4000  21.08.52 JOB    3 STEP: QTAG1    SORTFREI          ET=00.00.00 RC=0000
+ 210852 4000  21.08.52 JOB    3 STEP: QTAG1    WEG               ET=00.00.00 RC=0000
+ 210853 4000  21.08.53 JOB    3 STEP: QTAG1    AENDERN           ET=00.00.00 RC=0000
+ 210853 4000  21.08.53 JOB    3 STEP: QTAG1    DAUER             ET=00.00.00 RC=0000
+ 210853 4000  21.08.53 JOB    3 STEP: QTAG1    TEILEN            ET=00.00.00 RC=0000
+ 210854 4000  21.08.54 JOB    3 STEP: QTAG1    SORT1             ET=00.00.00 RC=0000
+ 210855 4000  21.08.55 JOB    3 STEP: QTAG1    DISPO             ET=00.00.00 RC=0000
+ 210856 4000  21.08.56 JOB    3 STEP: QTAG1    SORT2             ET=00.00.00 RC=0000
+ 210900 4000  21.09.00 JOB    3 STEP: QTAG1    BUCHEN            ET=00.00.03 RC=0000
+ 210901 4000  21.09.01 JOB    3 STEP: QTAG1    SORT4             ET=00.00.00 RC=0000
+ 210903 4000  21.09.03 JOB    3 STEP: QTAG1    PRIVAT            ET=00.00.02 RC=0000
+ 210908 4000  21.09.08 JOB    3 STEP: QTAG1    UMSATZ            ET=00.00.05 RC=0000
+ 210908 4000  21.09.08 JOB    3 STEP: QTAG1    WEGA              ET=00.00.00 RC=0000
+ 210909 4000  21.09.09 JOB    3 STEP: QTAG1    ARCHIV            ET=00.00.00 RC=0000
+ 210909 4000  21.09.09 JOB    3 STEP: QTAG1    SICH1             ET=00.00.00 RC=0000
+ 210911 4000  21.09.11 JOB    3 STEP: QTAG1    SICH2             ET=00.00.01 RC=0000
+ 210911 4000  21.09.11 JOB    3 STEP: QTAG1    WEGM              ET=00.00.00 RC=0000
+ 210911 4000  21.09.11 JOB    3 STEP: QTAG1    MORGEN            ET=00.00.00 RC=0000
+ 210912 4000  21.09.12 JOB    3 STEP: QTAG1    SORTM             ET=00.00.00 RC=0000
+ 210912 4000  21.09.12 JOB    3 STEP: QTAG1    MORGDRU           ET=00.00.00 RC=0000
+ 210912 4000  21.09.12 JOB    3 STEP: QTAG1    WEGH              ET=00.00.00 RC=0000
+ 210912 4000  21.09.12 JOB    3 STEP: QTAG1    HAUPT             ET=00.00.00 RC=0000
+ 210912 C000 $21.09.12 JOB    4 -- QTAG2    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 210913 C000 $21.09.13 JOB    3 END EXECUTION.
+ 210913 0200 $21.09.13 JOB    3 PRINTING ON PRINTER1
+ 210913 0200 $21.09.13 PRINTER1 IDLE - CLASS=AJ
+ 210913 0200 $21.09.13 JOB    3 IS PURGED
+ 210913 4000  21.09.13 JOB    4 STEP: QTAG2    SORTFREI          ET=00.00.00 RC=0000
+ 210913 4000  21.09.13 JOB    4 STEP: QTAG2    WEG               ET=00.00.00 RC=0000
+ 210914 4000  21.09.14 JOB    4 STEP: QTAG2    AENDERN           ET=00.00.00 RC=0000
+ 210914 4000  21.09.14 JOB    4 STEP: QTAG2    DAUER             ET=00.00.00 RC=0000
+ 210914 4000  21.09.14 JOB    4 STEP: QTAG2    TEILEN            ET=00.00.00 RC=0000
+ 210915 4000  21.09.15 JOB    4 STEP: QTAG2    SORT1             ET=00.00.00 RC=0000
+ 210916 4000  21.09.16 JOB    4 STEP: QTAG2    DISPO             ET=00.00.00 RC=0000
+ 210916 4000  21.09.16 JOB    4 STEP: QTAG2    SORT2             ET=00.00.00 RC=0000
+ 210918 4000  21.09.18 JOB    4 STEP: QTAG2    BUCHEN            ET=00.00.01 RC=0000
+ 210920 4000  21.09.20 JOB    4 STEP: QTAG2    SORT4             ET=00.00.02 RC=0000
+ 210924 4000  21.09.24 JOB    4 STEP: QTAG2    PRIVAT            ET=00.00.04 RC=0000
+ 210928 4000  21.09.28 JOB    4 STEP: QTAG2    UMSATZ            ET=00.00.04 RC=0000
+ 210929 4000  21.09.29 JOB    4 STEP: QTAG2    WEGA              ET=00.00.00 RC=0000
+ 210930 4000  21.09.30 JOB    4 STEP: QTAG2    ARCHIV            ET=00.00.01 RC=0000
+ 210931 4000  21.09.31 JOB    4 STEP: QTAG2    SICH1             ET=00.00.00 RC=0000
+ 210932 4000  21.09.32 JOB    4 STEP: QTAG2    SICH2             ET=00.00.01 RC=0000
+ 210932 4000  21.09.32 JOB    4 STEP: QTAG2    WEGM              ET=00.00.00 RC=0000
+ 210933 4000  21.09.33 JOB    4 STEP: QTAG2    MORGEN            ET=00.00.00 RC=0000
+ 210933 4000  21.09.33 JOB    4 STEP: QTAG2    SORTM             ET=00.00.00 RC=0000
+ 210933 4000  21.09.33 JOB    4 STEP: QTAG2    MORGDRU           ET=00.00.00 RC=0000
+ 210933 4000  21.09.33 JOB    4 STEP: QTAG2    WEGH              ET=00.00.00 RC=0000
+ 210934 4000  21.09.34 JOB    4 STEP: QTAG2    HAUPT             ET=00.00.00 RC=0000
+ 210934 C000 $21.09.34 JOB    5 -- QTAG3    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 210934 C000 $21.09.34 JOB    4 END EXECUTION.
+ 210934 0200 $21.09.34 JOB    4 PRINTING ON PRINTER1
+ 210934 0200 $21.09.34 PRINTER1 IDLE - CLASS=AJ
+ 210934 0200 $21.09.34 JOB    4 IS PURGED
+ 210934 4000  21.09.34 JOB    5 STEP: QTAG3    SORTFREI          ET=00.00.00 RC=0000
+ 210934 4000  21.09.34 JOB    5 STEP: QTAG3    WEG               ET=00.00.00 RC=0000
+ 210935 4000  21.09.35 JOB    5 STEP: QTAG3    AENDERN           ET=00.00.00 RC=0000
+ 210935 4000  21.09.35 JOB    5 STEP: QTAG3    DAUER             ET=00.00.00 RC=0000
+ 210935 4000  21.09.35 JOB    5 STEP: QTAG3    TEILEN            ET=00.00.00 RC=0000
+ 210936 4000  21.09.36 JOB    5 STEP: QTAG3    SORT1             ET=00.00.01 RC=0000
+ 210937 4000  21.09.37 JOB    5 STEP: QTAG3    DISPO             ET=00.00.00 RC=0000
+ 210938 4000  21.09.38 JOB    5 STEP: QTAG3    SORT2             ET=00.00.00 RC=0000
+ 210939 4000  21.09.39 JOB    5 STEP: QTAG3    BUCHEN            ET=00.00.01 RC=0000
+ 210940 4000  21.09.40 JOB    5 STEP: QTAG3    SORT4             ET=00.00.00 RC=0000
+ 210943 4000  21.09.43 JOB    5 STEP: QTAG3    PRIVAT            ET=00.00.03 RC=0000
+ 210950 4000  21.09.50 JOB    5 STEP: QTAG3    UMSATZ            ET=00.00.06 RC=0000
+ 210950 4000  21.09.50 JOB    5 STEP: QTAG3    WEGA              ET=00.00.00 RC=0000
+ 210950 4000  21.09.50 JOB    5 STEP: QTAG3    ARCHIV            ET=00.00.00 RC=0000
+ 210951 4000  21.09.51 JOB    5 STEP: QTAG3    SICH1             ET=00.00.00 RC=0000
+ 210952 4000  21.09.52 JOB    5 STEP: QTAG3    SICH2             ET=00.00.01 RC=0000
+ 210952 4000  21.09.52 JOB    5 STEP: QTAG3    WEGM              ET=00.00.00 RC=0000
+ 210953 4000  21.09.53 JOB    5 STEP: QTAG3    MORGEN            ET=00.00.00 RC=0000
+ 210953 4000  21.09.53 JOB    5 STEP: QTAG3    SORTM             ET=00.00.00 RC=0000
+ 210953 4000  21.09.53 JOB    5 STEP: QTAG3    MORGDRU           ET=00.00.00 RC=0000
+ 210953 4000  21.09.53 JOB    5 STEP: QTAG3    WEGH              ET=00.00.00 RC=0000
+ 210955 4000  21.09.55 JOB    5 STEP: QTAG3    HAUPT             ET=00.00.01 RC=0000
+ 210955 C000 $21.09.55 JOB    6 -- QKAT     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 210955 C000 $21.09.55 JOB    5 END EXECUTION.
+ 210955 0200 $21.09.55 JOB    5 PRINTING ON PRINTER1
+ 210955 0200 $21.09.55 PRINTER1 IDLE - CLASS=AJ
+ 210955 0200 $21.09.55 JOB    5 IS PURGED
+ 210955 0200* 21.09.55 IEA000A  00C,INT REQ,42,0200,4000,,,HASP
+ 210956 4000  21.09.56 JOB    6 STEP: QKAT     LISTE             ET=00.00.00 RC=0000
+ 210956 C000 $21.09.56 INIT 1  IDLE-CLASS=RA9
+ 210956 C000 $21.09.56 JOB    6 END EXECUTION.
+ 210956 0200 $21.09.56 JOB    6 PRINTING ON PRINTER1
+ 210956 0200 $21.09.56 PRINTER1 IDLE - CLASS=AJ
+ 210956 0200 $21.09.56 JOB    6 IS PURGED
+ 211004 0000  21.10.04 V 581,ONLINE
+ 211004 0000  21.10.04 IEE302I 581     ONLINE
+ 211006 0200 $21.10.06 JOB    7 ON READER1  -- QARCH     EBERSBR. BANK
+ 211006 C000 $21.10.06 JOB    7 -- QARCH    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211006 2000  21.10.06 JOB    7 IEF234E R 581,,QARCH
+ 211006 2800* 21.10.06 JOB    7 IEF233A M 581,B00362,,QARCH,AUF
+ 211009 4000  21.10.09 JOB    7 STEP: QARCH    AUF               ET=00.00.02 RC=0000
+ 211010 4000  21.10.10 JOB    7 STEP: QARCH    VERGL             ET=00.00.00 RC=0000
+ 211010 2000  21.10.10 JOB    7 IEF280E K 581,B00362,QARCH,VERGL,SYS36334.T210801.RV000.QARCH.R0000208
+ 211010 C000 $21.10.10 INIT 1  IDLE-CLASS=RA9
+ 211010 C000 $21.10.10 JOB    7 END EXECUTION.
+ 211010 0200 $21.10.10 JOB    7 PRINTING ON PRINTER1
+ 211010 0200 $21.10.10 PRINTER1 IDLE - CLASS=AJ
+ 211010 0200 $21.10.10 JOB    7 IS PURGED
+ 211010 FF4C $21.10.10 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211016 0000  21.10.16 V 581,OFFLINE
+ 211021 0000  21.10.21 V 581,ONLINE
+ 211021 0000  21.10.21 IEE302I 581     ONLINE
+ 211024 0200 $21.10.24 JOB    8 ON READER1  -- QSICH     EBERSBR. BANK
+ 211024 C000 $21.10.24 JOB    8 -- QSICH    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211024 2000  21.10.24 JOB    8 IEF234E R 581,,QSICH
+ 211024 2800* 21.10.24 JOB    8 IEF233A M 581,B00363,,QSICH,AUF1
+ 211026 4000  21.10.26 JOB    8 STEP: QSICH    AUF1              ET=00.00.01 RC=0000
+ 211027 4000  21.10.27 JOB    8 STEP: QSICH    AUF2              ET=00.00.01 RC=0000
+ 211027 4000  21.10.27 JOB    8 STEP: QSICH    AUF3              ET=00.00.00 RC=0000
+ 211028 4000  21.10.28 JOB    8 STEP: QSICH    VERGL1            ET=00.00.00 RC=0000
+ 211029 4000  21.10.29 JOB    8 STEP: QSICH    VERGL2            ET=00.00.01 RC=0000
+ 211029 4000  21.10.29 JOB    8 STEP: QSICH    VERGL3            ET=00.00.00 RC=0000
+ 211029 2000  21.10.29 JOB    8 IEF280E K 581,B00363,QSICH,VERGL3,SYS36334.T210801.RV000.QSICH.R0000217
+ 211029 C000 $21.10.29 INIT 1  IDLE-CLASS=RA9
+ 211029 C000 $21.10.29 JOB    8 END EXECUTION.
+ 211029 0200 $21.10.29 JOB    8 PRINTING ON PRINTER1
+ 211029 0200 $21.10.29 PRINTER1 IDLE - CLASS=AJ
+ 211029 0200 $21.10.29 JOB    8 IS PURGED
+ 211029 FF4C $21.10.29 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211035 0000  21.10.35 V 581,OFFLINE
+ 211043 0000  21.10.43 $PI1
+ 211043 0000 $21.10.43 OK
+ 211045 0200 $21.10.44 JOB    9 ON READER1  -- WLAD      EBERSBR. BANK
+ 211045 0200 $21.10.44 JOB   10 ON READER1  -- QTAG1     EBERSBR. BANK
+ 211045 0200 $21.10.44 JOB   11 ON READER1  -- QTAG2     EBERSBR. BANK
+ 211045 0200 $21.10.45 JOB   12 ON READER1  -- QPRUF     EBERSBR. BANK
+ 211045 0200 $21.10.45 JOB   13 ON READER1  -- QKAT      EBERSBR. BANK
+ 211045 FF4C $21.10.45 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211048 0000  21.10.48 $SI1
+ 211048 0000 $21.10.48 OK
+ 211048 C000 $21.10.48 JOB    9 -- WLAD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211048 6000  21.10.48 JOB    9 IEF281I 581   NOW OFFLINE
+ 211048 4000  21.10.48 JOB    9 STEP: WLAD     WEG               ET=00.00.00 RC=0000
+ 211048 2000  21.10.48 JOB    9 IEF234E R 580,,WLAD
+ 211048 2800* 21.10.48 JOB    9 IEF233A M 580,GIROEI,,WLAD,L1
+ 211049 4000  21.10.49 JOB    9 STEP: WLAD     L1                ET=00.00.01 RC=0000
+ 211050 4000  21.10.50 JOB    9 STEP: WLAD     L2                ET=00.00.00 RC=0000
+ 211050 4000  21.10.50 JOB    9 STEP: WLAD     L3                ET=00.00.00 RC=0000
+ 211050 4000  21.10.50 JOB    9 STEP: WLAD     L4                ET=00.00.00 RC=0000
+ 211050 4000  21.10.50 JOB    9 STEP: WLAD     L5                ET=00.00.00 RC=0000
+ 211050 4000  21.10.50 JOB    9 STEP: WLAD     L6                ET=00.00.00 RC=0000
+ 211051 4000  21.10.51 JOB    9 STEP: WLAD     L7                ET=00.00.00 RC=0000
+ 211051 2000  21.10.51 JOB    9 IEF280E K 580,GIROEI,WLAD,L7,SYS36334.T210801.RV000.WLAD.R0000226
+ 211051 C000 $21.10.51 JOB   10 -- QTAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211051 C000 $21.10.51 JOB    9 END EXECUTION.
+ 211051 0200 $21.10.51 JOB    9 PRINTING ON PRINTER1
+ 211051 0200 $21.10.51 PRINTER1 IDLE - CLASS=AJ
+ 211051 0200 $21.10.51 JOB    9 IS PURGED
+ 211052 4000  21.10.52 JOB   10 STEP: QTAG1    SORTFREI          ET=00.00.00 RC=0000
+ 211052 4000  21.10.52 JOB   10 STEP: QTAG1    WEG               ET=00.00.00 RC=0000
+ 211054 4000  21.10.54 JOB   10 STEP: QTAG1    AENDERN           ET=00.00.01 RC=0000
+ 211054 4000  21.10.54 JOB   10 STEP: QTAG1    DAUER             ET=00.00.00 RC=0000
+ 211054 4000  21.10.54 JOB   10 STEP: QTAG1    TEILEN            ET=00.00.00 RC=0000
+ 211055 4000  21.10.55 JOB   10 STEP: QTAG1    SORT1             ET=00.00.00 RC=0000
+ 211057 4000  21.10.57 JOB   10 STEP: QTAG1    DISPO             ET=00.00.01 RC=0000
+ 211058 4000  21.10.58 JOB   10 STEP: QTAG1    SORT2             ET=00.00.01 RC=0000
+ 211059 4000  21.10.59 JOB   10 STEP: QTAG1    BUCHEN            ET=00.00.01 RC=0000
+ 211100 4000  21.11.00 JOB   10 STEP: QTAG1    SORT4             ET=00.00.00 RC=0000
+ 211102 4000  21.11.02 JOB   10 STEP: QTAG1    PRIVAT            ET=00.00.01 RC=0000
+ 211105 0200* 21.11.05 IEA000A  00C,INT REQ,42,0200,4000,,,HASP
+ 211107 4000  21.11.07 JOB   10 STEP: QTAG1    UMSATZ            ET=00.00.05 RC=0000
+ 211107 4000  21.11.07 JOB   10 STEP: QTAG1    WEGA              ET=00.00.00 RC=0000
+ 211108 4000  21.11.08 JOB   10 STEP: QTAG1    ARCHIV            ET=00.00.00 RC=0000
+ 211108 4000  21.11.08 JOB   10 STEP: QTAG1    SICH1             ET=00.00.00 RC=0000
+ 211114 4000  21.11.14 JOB   10 STEP: QTAG1    SICH2             ET=00.00.05 RC=0000
+ 211114 4000  21.11.14 JOB   10 STEP: QTAG1    WEGM              ET=00.00.00 RC=0000
+ 211117 4000  21.11.17 JOB   10 STEP: QTAG1    MORGEN            ET=00.00.03 RC=0000
+ 211117 4000  21.11.17 JOB   10 STEP: QTAG1    SORTM             ET=00.00.00 RC=0000
+ 211117 4000  21.11.17 JOB   10 STEP: QTAG1    MORGDRU           ET=00.00.00 RC=0000
+ 211117 4000  21.11.17 JOB   10 STEP: QTAG1    WEGH              ET=00.00.00 RC=0000
+ 211118 4000  21.11.18 JOB   10 STEP: QTAG1    HAUPT             ET=00.00.00 RC=0000
+ 211118 C000 $21.11.18 JOB   11 -- QTAG2    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211118 C000 $21.11.18 JOB   10 END EXECUTION.
+ 211118 0200 $21.11.18 JOB   10 PRINTING ON PRINTER1
+ 211118 0200 $21.11.18 PRINTER1 IDLE - CLASS=AJ
+ 211118 0200 $21.11.18 JOB   10 IS PURGED
+ 211118 4000  21.11.18 JOB   11 STEP: QTAG2    SORTFREI          ET=00.00.00 RC=0000
+ 211118 4000  21.11.18 JOB   11 STEP: QTAG2    WEG               ET=00.00.00 RC=0000
+ 211121 4000  21.11.21 JOB   11 STEP: QTAG2    AENDERN           ET=00.00.02 RC=0000
+ 211122 4000  21.11.22 JOB   11 STEP: QTAG2    DAUER             ET=00.00.00 RC=0000
+ 211123 4000  21.11.23 JOB   11 STEP: QTAG2    TEILEN            ET=00.00.01 RC=0000
+ 211126 4000  21.11.26 JOB   11 STEP: QTAG2    SORT1             ET=00.00.02 RC=0000
+ 211130 4000  21.11.30 JOB   11 STEP: QTAG2    DISPO             ET=00.00.04 RC=0000
+ 211133 4000  21.11.33 JOB   11 STEP: QTAG2    SORT2             ET=00.00.02 RC=0000
+ 211139 4000  21.11.39 JOB   11 STEP: QTAG2    BUCHEN            ET=00.00.06 RC=0000
+ 211147 4000  21.11.47 JOB   11 STEP: QTAG2    SORT4             ET=00.00.08 RC=0000
+ 211205 4000  21.12.05 JOB   11 STEP: QTAG2    PRIVAT            ET=00.00.17 RC=0000
+ 211211 4000  21.12.11 JOB   11 STEP: QTAG2    UMSATZ            ET=00.00.05 RC=0000
+ 211211 4000  21.12.11 JOB   11 STEP: QTAG2    WEGA              ET=00.00.00 RC=0000
+ 211211 4000  21.12.11 JOB   11 STEP: QTAG2    ARCHIV            ET=00.00.00 RC=0000
+ 211212 4000  21.12.12 JOB   11 STEP: QTAG2    SICH1             ET=00.00.00 RC=0000
+ 211214 4000  21.12.14 JOB   11 STEP: QTAG2    SICH2             ET=00.00.02 RC=0000
+ 211214 4000  21.12.14 JOB   11 STEP: QTAG2    WEGM              ET=00.00.00 RC=0000
+ 211215 4000  21.12.15 JOB   11 STEP: QTAG2    MORGEN            ET=00.00.00 RC=0000
+ 211215 4000  21.12.15 JOB   11 STEP: QTAG2    SORTM             ET=00.00.00 RC=0000
+ 211215 4000  21.12.15 JOB   11 STEP: QTAG2    MORGDRU           ET=00.00.00 RC=0000
+ 211215 4000  21.12.15 JOB   11 STEP: QTAG2    WEGH              ET=00.00.00 RC=0000
+ 211215 4000  21.12.15 JOB   11 STEP: QTAG2    HAUPT             ET=00.00.00 RC=0000
+ 211215 C000 $21.12.15 JOB   12 -- QPRUF    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211215 C000 $21.12.15 JOB   11 END EXECUTION.
+ 211215 0200 $21.12.15 JOB   11 PRINTING ON PRINTER1
+ 211215 0200 $21.12.15 PRINTER1 IDLE - CLASS=AJ
+ 211215 0200 $21.12.15 JOB   11 IS PURGED
+ 211216 4000  21.12.16 JOB   12 STEP: QPRUF    PRUEFEN           ET=00.00.00 RC=0000
+ 211216 C000 $21.12.16 JOB   13 -- QKAT     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211216 C000 $21.12.16 JOB   12 END EXECUTION.
+ 211216 0200 $21.12.16 JOB   12 PRINTING ON PRINTER1
+ 211216 0200 $21.12.16 PRINTER1 IDLE - CLASS=AJ
+ 211216 0200 $21.12.16 JOB   12 IS PURGED
+ 211217 4000  21.12.17 JOB   13 STEP: QKAT     LISTE             ET=00.00.00 RC=0000
+ 211217 C000 $21.12.17 INIT 1  IDLE-CLASS=RA9
+ 211217 C000 $21.12.17 JOB   13 END EXECUTION.
+ 211217 0200 $21.12.17 JOB   13 PRINTING ON PRINTER1
+ 211217 0200 $21.12.17 PRINTER1 IDLE - CLASS=AJ
+ 211217 0200 $21.12.17 JOB   13 IS PURGED
+ 211225 0000  21.12.25 V 581,ONLINE
+ 211225 0000  21.12.25 IEE302I 581     ONLINE
+ 211227 0200 $21.12.27 JOB   14 ON READER1  -- QARCH     EBERSBR. BANK
+ 211227 C000 $21.12.27 JOB   14 -- QARCH    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211227 2000  21.12.27 JOB   14 IEF234E R 581,,QARCH
+ 211227 2800* 21.12.27 JOB   14 IEF233A M 581,B00366,,QARCH,AUF
+ 211229 4000  21.12.29 JOB   14 STEP: QARCH    AUF               ET=00.00.01 RC=0000
+ 211229 4000  21.12.29 JOB   14 STEP: QARCH    VERGL             ET=00.00.00 RC=0000
+ 211229 2000  21.12.29 JOB   14 IEF280E K 581,B00366,QARCH,VERGL,SYS36334.T210801.RV000.QARCH.R0000365
+ 211229 C000 $21.12.29 INIT 1  IDLE-CLASS=RA9
+ 211229 C000 $21.12.29 JOB   14 END EXECUTION.
+ 211229 0200 $21.12.29 JOB   14 PRINTING ON PRINTER1
+ 211229 0200 $21.12.29 PRINTER1 IDLE - CLASS=AJ
+ 211229 0200 $21.12.29 JOB   14 IS PURGED
+ 211229 FF4C $21.12.29 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211236 0000  21.12.36 V 581,OFFLINE
+ 211242 0000  21.12.42 V 581,ONLINE
+ 211242 0000  21.12.42 IEE302I 581     ONLINE
+ 211244 0200 $21.12.44 JOB   15 ON READER1  -- QSICH     EBERSBR. BANK
+ 211244 C000 $21.12.44 JOB   15 -- QSICH    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211244 2000  21.12.44 JOB   15 IEF234E R 581,,QSICH
+ 211244 2800* 21.12.44 JOB   15 IEF233A M 581,B00367,,QSICH,AUF1
+ 211246 4000  21.12.46 JOB   15 STEP: QSICH    AUF1              ET=00.00.01 RC=0000
+ 211248 4000  21.12.48 JOB   15 STEP: QSICH    AUF2              ET=00.00.02 RC=0000
+ 211248 4000  21.12.48 JOB   15 STEP: QSICH    AUF3              ET=00.00.00 RC=0000
+ 211249 4000  21.12.49 JOB   15 STEP: QSICH    VERGL1            ET=00.00.00 RC=0000
+ 211251 4000  21.12.51 JOB   15 STEP: QSICH    VERGL2            ET=00.00.01 RC=0000
+ 211251 4000  21.12.51 JOB   15 STEP: QSICH    VERGL3            ET=00.00.00 RC=0000
+ 211251 2000  21.12.51 JOB   15 IEF280E K 581,B00367,QSICH,VERGL3,SYS36334.T210801.RV000.QSICH.R0000374
+ 211251 C000 $21.12.51 INIT 1  IDLE-CLASS=RA9
+ 211251 C000 $21.12.51 JOB   15 END EXECUTION.
+ 211251 0200 $21.12.51 JOB   15 PRINTING ON PRINTER1
+ 211251 0200 $21.12.51 PRINTER1 IDLE - CLASS=AJ
+ 211251 0200 $21.12.51 JOB   15 IS PURGED
+ 211251 FF4C $21.12.51 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211256 0000  21.12.56 V 581,OFFLINE
+ 211343 0200 $21.13.43 JOB   16 ON READER1  -- HDARL     EBERSBR. BANK
+ 211343 C000 $21.13.43 JOB   16 -- HDARL    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211343 6000  21.13.43 JOB   16 IEF281I 581   NOW OFFLINE
+ 211343 4000  21.13.43 JOB   16 STEP: HDARL    WEG               ET=00.00.00 RC=0000
+ 211344 4000  21.13.44 JOB   16 STEP: HDARL    DARLEHEN          ET=00.00.00 RC=0000
+ 211344 C000 $21.13.44 INIT 1  IDLE-CLASS=RA9
+ 211344 C000 $21.13.44 JOB   16 END EXECUTION.
+ 211344 0200 $21.13.44 JOB   16 PRINTING ON PRINTER1
+ 211344 0200 $21.13.44 PRINTER1 IDLE - CLASS=AJ
+ 211344 0200 $21.13.44 JOB   16 IS PURGED
+ 211344 FF4C $21.13.44 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211354 0200 $21.13.54 JOB   17 ON READER1  -- LMON      EBERSBR. BANK
+ 211354 C000 $21.13.54 JOB   17 -- LMON     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211354 4000  21.13.54 JOB   17 STEP: LMON     WEG               ET=00.00.00 RC=0000
+ 211354 4000  21.13.54 JOB   17 STEP: LMON     NEUE              ET=00.00.00 RC=0000
+ 211355 4000  21.13.55 JOB   17 STEP: LMON     RATEN             ET=00.00.00 RC=0000
+ 211356 4000  21.13.56 JOB   17 STEP: LMON     PRUEFEN           ET=00.00.00 RC=0000
+ 211356 4000  21.13.56 JOB   17 STEP: LMON     ALT               ET=00.00.00 RC=0000
+ 211356 C000 $21.13.56 INIT 1  IDLE-CLASS=RA9
+ 211356 C000 $21.13.56 JOB   17 END EXECUTION.
+ 211356 0200 $21.13.56 JOB   17 PRINTING ON PRINTER1
+ 211356 0200 $21.13.56 PRINTER1 IDLE - CLASS=AJ
+ 211356 0200 $21.13.56 JOB   17 IS PURGED
+ 211356 FF4C $21.13.56 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211405 0000  21.14.05 V 581,ONLINE
+ 211405 0000  21.14.05 IEE302I 581     ONLINE
+ 211407 0200 $21.14.07 JOB   18 ON READER1  -- QDARL     EBERSBR. BANK
+ 211407 C000 $21.14.07 JOB   18 -- QDARL    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211407 2000  21.14.07 JOB   18 IEF234E R 581,,QDARL
+ 211407 2800* 21.14.07 JOB   18 IEF233A M 581,B00368,,QDARL,AUF
+ 211409 4000  21.14.09 JOB   18 STEP: QDARL    AUF               ET=00.00.01 RC=0000
+ 211409 4000  21.14.09 JOB   18 STEP: QDARL    VERGL             ET=00.00.00 RC=0000
+ 211409 2000  21.14.09 JOB   18 IEF280E K 581,B00368,QDARL,VERGL,SYS36334.T210801.RV000.QDARL.R0000400
+ 211409 C000 $21.14.09 INIT 1  IDLE-CLASS=RA9
+ 211409 C000 $21.14.09 JOB   18 END EXECUTION.
+ 211409 0200 $21.14.09 JOB   18 PRINTING ON PRINTER1
+ 211409 0200 $21.14.09 PRINTER1 IDLE - CLASS=AJ
+ 211409 0200 $21.14.09 JOB   18 IS PURGED
+ 211409 FF4C $21.14.09 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211417 0000  21.14.17 V 581,OFFLINE
+ 211421 0200 $21.14.21 JOB   19 ON READER1  -- QPLATZ    EBERSBR. BANK
+ 211421 C000 $21.14.21 JOB   19 -- QPLATZ   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211421 6000  21.14.21 JOB   19 IEF281I 581   NOW OFFLINE
+ 211421 4000  21.14.21 JOB   19 STEP: QPLATZ   LISTE             ET=00.00.00 RC=0000
+ 211422 C000 $21.14.21 INIT 1  IDLE-CLASS=RA9
+ 211422 C000 $21.14.22 JOB   19 END EXECUTION.
+ 211422 0200 $21.14.22 JOB   19 PRINTING ON PRINTER1
+ 211422 0200 $21.14.22 PRINTER1 IDLE - CLASS=AJ
+ 211422 0200 $21.14.22 JOB   19 IS PURGED
+ 211422 FF4C $21.14.22 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211431 0200 $21.14.31 JOB   20 ON READER1  -- HDARL     EBERSBR. BANK
+ 211431 C000 $21.14.31 JOB   20 -- HDARL    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211431 4000  21.14.31 JOB   20 STEP: HDARL    WEG               ET=00.00.00 RC=0000
+ 211431 4000  21.14.31 JOB   20 STEP: HDARL    DARLEHEN          ET=00.00.00 RC=0000
+ 211431 C000 $21.14.31 INIT 1  IDLE-CLASS=RA9
+ 211431 C000 $21.14.31 JOB   20 END EXECUTION.
+ 211432 0200 $21.14.31 JOB   20 PRINTING ON PRINTER1
+ 211432 0200 $21.14.31 PRINTER1 IDLE - CLASS=AJ
+ 211432 0200 $21.14.31 JOB   20 IS PURGED
+ 211432 FF4C $21.14.32 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211444 0200 $21.14.44 JOB   21 ON READER1  -- HSPAR     EBERSBR. BANK
+ 211444 C000 $21.14.44 JOB   21 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211444 4000  21.14.44 JOB   21 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 211444 4000  21.14.44 JOB   21 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+ 211444 C000 $21.14.44 INIT 1  IDLE-CLASS=RA9
+ 211444 C000 $21.14.44 JOB   21 END EXECUTION.
+ 211444 0200 $21.14.44 JOB   21 PRINTING ON PRINTER1
+ 211444 0200 $21.14.44 PRINTER1 IDLE - CLASS=AJ
+ 211444 0200 $21.14.44 JOB   21 IS PURGED
+ 211444 FF4C $21.14.44 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211445 0200* 21.14.45 IEA000A  00C,INT REQ,42,0200,4000,,,HASP
+ 211449 0200 $21.14.49 JOB   22 ON READER1  -- HSPAR     EBERSBR. BANK
+ 211449 C000 $21.14.49 JOB   22 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211449 4000  21.14.49 JOB   22 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 211449 4000  21.14.49 JOB   22 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+ 211449 C000 $21.14.49 INIT 1  IDLE-CLASS=RA9
+ 211449 C000 $21.14.49 JOB   22 END EXECUTION.
+ 211449 0200 $21.14.49 JOB   22 PRINTING ON PRINTER1
+ 211449 0200 $21.14.49 PRINTER1 IDLE - CLASS=AJ
+ 211449 0200 $21.14.49 JOB   22 IS PURGED
+ 211449 FF4C $21.14.49 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211450 0200* 21.14.50 IEA000A  00C,INT REQ,42,0200,4000,,,HASP
+ 211500 0200 $21.15.00 JOB   23 ON READER1  -- HWOCHE    EBERSBR. BANK
+ 211500 C000 $21.15.00 JOB   23 -- HWOCHE   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211500 4000  21.15.00 JOB   23 STEP: HWOCHE   B761101           *********** FLUSHED
+ 211500 C000 $21.15.00 INIT 1  IDLE-CLASS=RA9
+ 211500 C000 $21.15.00 JOB   23 END EXECUTION.
+ 211500 0200 $21.15.00 JOB   23 PRINTING ON PRINTER1
+ 211500 0200 $21.15.00 PRINTER1 IDLE - CLASS=AJ
+ 211500 0200 $21.15.00 JOB   23 IS PURGED
+ 211500 FF4C $21.15.00 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211500 4000  21.15.00 IEF453I HWOCHE   JOB FAILED - JCL ERROR TIME=21.15.00
+ 211516 0200 $21.15.16 JOB   24 ON READER1  -- QAUSK     EBERSBR. BANK
+ 211516 C000 $21.15.16 JOB   24 -- QAUSK    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211516 C000 $21.15.16 JOB   24 ESTIMATED CARDS EXCEEDED
+ 211516 C000 $21.15.16 JOB   24 ESTIMATED CARDS EXCEEDED BY   2000.
+ 211516 C000 $21.15.16 JOB   24 ESTIMATED CARDS EXCEEDED BY   4000.
+ 211516 C000 $21.15.16 JOB   24 ESTIMATED CARDS EXCEEDED BY   6000.
+ 211516 C000 $21.15.16 JOB   24 ESTIMATED CARDS EXCEEDED BY   8000.
+ 211516 C000 $21.15.16 JOB   24 ESTIMATED CARDS EXCEEDED BY  10000.
+ 211517 4000  21.15.17 JOB   24 STEP: QAUSK    AUSKUNFT          ET=00.00.00 RC=0000
+ 211517 C000 $21.15.17 INIT 1  IDLE-CLASS=RA9
+ 211517 C000 $21.15.17 JOB   24 END EXECUTION.
+ 211517 0200 $21.15.17 JOB   24 PRINTING ON PRINTER1
+ 211517 0200 $21.15.17 JOB   24 PUNCHING ON PUNCH1
+ 211517 0200 $21.15.17 PRINTER1 IDLE - CLASS=AJ
+ 211517 0200 $21.15.17 PUNCH1   IDLE - CLASS=BK
+ 211517 0200 $21.15.17 JOB   24 IS PURGED
+ 211517 FF4C $21.15.17 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211533 0000  21.15.33 V 581,ONLINE
+ 211533 0000  21.15.33 IEE302I 581     ONLINE
+ 211536 0200 $21.15.36 JOB   25 ON READER1  -- QUAB      EBERSBR. BANK
+ 211536 C000 $21.15.36 JOB   25 -- QUAB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 211536 2000  21.15.36 JOB   25 IEF234E R 581,,QUAB
+ 211536 2800* 21.15.36 JOB   25 IEF233A M 581,B00100,,QUAB,AUF1
+ 211539 4000  21.15.39 JOB   25 STEP: QUAB     AUF1              ET=00.00.02 RC=0000
+ 211540 4000  21.15.40 JOB   25 STEP: QUAB     AUF2              ET=00.00.00 RC=0000
+ 211540 2000  21.15.40 JOB   25 IEF280E K 581,B00100,QUAB,AUF2
+ 211540 C000 $21.15.40 INIT 1  IDLE-CLASS=RA9
+ 211540 C000 $21.15.40 JOB   25 END EXECUTION.
+ 211540 0200 $21.15.40 JOB   25 PRINTING ON PRINTER1
+ 211540 0200 $21.15.40 PRINTER1 IDLE - CLASS=AJ
+ 211540 0200 $21.15.40 JOB   25 IS PURGED
+ 211540 FF4C $21.15.40 ALL AVAILABLE FUNCTIONS COMPLETE
+ 211545 0000  21.15.45 V 581,OFFLINE

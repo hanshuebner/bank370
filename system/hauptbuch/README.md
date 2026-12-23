@@ -16,8 +16,10 @@ The ledger of a day is `HAUPT.B<YYMMDD>` on BANK04 and is never written twice. A
 ## Every evening (from November 1976)
 
 - Current accounts: last step `HAUPT` of the evening job writes `HAUPT.G<YYMMDD>`.
-- Savings: `hspar` after `taglauf` in `savings/parallel.sh`; at the end of a week `hauptaus` punches the cards as a job for user MVS. The file waits on hold until the evenings are over.
+- Savings: `hspar` after `taglauf` in `savings/parallel.sh`; at the end of a week `hauptaus` punches the cards as a job for user MVS. The file waits on hold in class S until the evenings are over; `mvsup.sh` clears only class A, and `evenings.sh` gives it class A when it is its turn (the reader of OS/360 takes no other).
 - Loans: `hdarl` after the month's run.
 - `evenings.sh before|after YYYY-MM` (called by `system/after-evenings.sh`) posts all evenings and compares: every evening current accounts, savings and clearing account, at the end every ledger account. `system/work/ledger.day` is the last day posted. `ONEDAY=1` takes the month as one day (October 1976).
+
+- December: first `savings/yearend.sh` with the guest up, then `hspar` once more and `hauptaus` with `hkopf 761231 761231J`, then `evenings.sh after`: the last evening takes the savings with the year's interest.
 
 Not yet done: result accounts at the change of the year (`vouchers.py` stops in January).

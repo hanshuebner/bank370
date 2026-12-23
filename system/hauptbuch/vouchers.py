@@ -58,7 +58,9 @@ def evenings(month, g, p, out):
             if w[0] in ('evening', 'closing'): G[w[2] if w[0] == 'evening' else w[1]] = pf(w[w.index('new') + 1])
     days = sorted(G); assert days == sorted(S), 'the plans have different days'
     for d in days: week[d] = max(x for x in days if dt.date.fromisoformat(x).isocalendar()[:2] == dt.date.fromisoformat(d).isocalendar()[:2]) if d not in LIVE else d      # a day played at the counters hands over its own totals
-    a, b = ledger(before(month)), ledger(month); D = {k: b[k] - a[k] for k in CHART}; short = lambda d: d[2:].replace('-', '')
+    a, b = ledger(before(month)), ledger(month)
+    interest = -b['200'] - S[days[-1]] if month[5:] == '12' else 0; S[days[-1]] += interest      # the year's interest is credited after the last evening; the savings hand over their totals once more (HAUPT.S<day>J)
+    D = {k: b[k] - a[k] for k in CHART}; short = lambda d: d[2:].replace('-', '')
     have = a['100'] + a['200'] + a['310']; pay = [d for d in days if d[8:] <= '15'][-1]; plan = []; loans = sum(D[k] for k in ('320', '330', '340'))
     for d in days:
         rows = []; now = -(G[d] + S[d]); n = now - have + (loans if d == days[-1] else 0); have = now; no = 0
@@ -66,12 +68,13 @@ def evenings(month, g, p, out):
             nonlocal no; no += 1
             for k, x in sides:
                 if x: rows.append(f"{d[8:]}{no:04d}{k}{'S' if x > 0 else 'H'}{abs(x):015d}{text:30.30}BUHABULE".ljust(80))
-        v('KUNDENGELDER UND KREDITE', ('900', n), ('030', -n))
+        credited = -interest if d == days[-1] else 0; v('KUNDENGELDER UND KREDITE', ('900', n - credited), ('030', credited - n)); v('ZINSGUTSCHRIFT SPAREINLAGEN', ('900', credited), ('030', -credited))
         if d == pay: v(CHART['700'][1], ('700', D['700']), ('030', -D['700']))
         if d == days[-1]:
             v('NEUE DARLEHEN', ('345', D['345']), ('030', -D['345']))
             for k in ('040', '210', '220', '230', '400', '500', '510', '520', '530', '600', '710', '720', '730'): v(CHART[k][1], (k, D[k]), ('030', -D[k]))
         (out / f'{short(d)}.belege').write_text('\n'.join(rows) + '\n'); plan.append(f'{short(d)} {short(week[d])} {G[d]} {S[d]}')
     assert have == b['100'] + b['200'] + b['310'], 'the last evening is not the end of the month in the books'
+    if interest: plan[-1] = plan[-1].replace(f'{short(days[-1])} {short(week[days[-1]])}', f'{short(days[-1])} {short(days[-1])}J')
     (out / 'plan').write_text('\n'.join(plan) + '\n'); return [f'{len(days)} evenings']
 if __name__ == '__main__': print('\n'.join(globals()[sys.argv[1]](*sys.argv[2:])))

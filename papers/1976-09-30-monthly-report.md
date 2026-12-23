@@ -9,7 +9,7 @@
 | | Savings | Current accounts | Loans |
 |---|---:|---:|---:|
 | Evenings | 22 | 22 | one run |
-| Cards, orders or instalments, the counters' postings included | 45,310 | 629,500 | 20,095 |
+| Cards, orders or instalments, the counters' postings included | 47,422 | 629,500 | 20,095 |
 | Accounts compared at the end | 56,260 | 44,598 | 20,095 |
 | Different | none | none | none |
 

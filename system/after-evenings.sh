@@ -4,7 +4,7 @@ G=system/mvt/guest; L=$S/l${LM:2:2}${LM:5:2}; n=${LM:2:2}${LM:5:2}; python3 syst
 NOLIST=1 KEEP=1 MAX=200 bash $G/sub.sh lmon | grep "LMON.*RC=\|ABEND" | grep -v RC=0000; bash $G/lst.sh $S/lmon.txt; grep -a "^RATEN\|^NEUE\|^DIFF\|^\*\*\* [A-Z]\|^DARLEHEN V" $S/lmon.txt
 bash system/giro/save.sh loans $(python3 -c "import json; print(json.load(open('sim/clock.json'))['date'])")
 NOLIST=1 KEEP=1 MAX=100 bash $G/sub.sh qplatz | grep "QPLATZ.*RC=\|ABEND"; bash $G/lst.sh $S/qplatz.txt
-[[ $LM < 1976-10 ]] || bash system/hauptbuch/evenings.sh after $LM
+[[ $LM < 1976-10 || $LM = *-12 ]] || bash system/hauptbuch/evenings.sh after $LM      # December only after the year's interest (system/hauptbuch/README.md)
 bash system/giro/handover.sh
 bash system/giro/save.sh counter
 python3 tools/measure.py $LM $S/p$n $S/g$n $S/qplatz.txt
