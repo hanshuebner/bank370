@@ -42,3 +42,5 @@ All on a copy: 98,511 accounts, 424,439,678.83 DM. Staff numbers and customers' 
 | Rehearsal, with a failure of VM as well | Hassel | 15 May |
 
 If the evening run does not take the journal by 12 May, the rehearsal moves to 29 May and stage 1 to July. The limits do not change.
+
+*Added on 21 May: all of this is done. Results: [dress rehearsal](1976-05-21-rehearsal.md).*

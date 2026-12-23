@@ -115,3 +115,9 @@ The morning list was not part of the trial; it is checked in the first real run.
 ## Added on 30 April 1976
 
 The first month in the evening run is without a difference (figures in the [monthly report](1976-04-30-monthly-report.md)). Stops and blocks at the screen, with a second signature, passed in the [load program](1976-04-30-load-program.md). The deck of cards stays until the evening run takes the journal of the counters (12 May).
+
+## Added on 21 May 1976
+
+- **Stops and blocks from the screen reach the evening run of the same day.** One can enter ten checks at once (C10), release a single check (G), block debits (V) or the whole account (K), and lift a block (F). Always with a second person of Lending, Internal Audit or the Board.
+- **Released is only the check that is named.** The rehearsal showed that the whole range came free; corrected on 15 May.
+- All cases of the rehearsal passed: [paper](1976-05-21-rehearsal.md).

@@ -76,6 +76,7 @@
 | 72 | The counters' program has passed (30 April 1976) | 47 imitated terminals on a copy, no difference, also after a stop at full load ([paper](../papers/1976-04-30-load-program.md)). Rehearsal on 15 May as planned, if by 12 May the evening run takes the journal of the counters; else 29 May and stage 1 in July |
 | 73 | Loans in charge of the machine (3 May 1976) | February, March and April side by side without a difference, Internal Audit agrees (assumed). The ledger cards of the loans are closed; the list of all loans is printed every month and kept |
 | 74 | 48 displays under OS/360 (April 1976) | Only the device tables were made again, on copies of two system packs (`system/mvt/README.md`). Change-over before the rehearsal, after a trial evening; the old packs stay as the way back until the end of 1976 |
+| 75 | First branch at the screen (21 May 1976) | Rehearsal on 15 May on copies: one fault (a released check freed the whole stopped range), corrected, repeated without a difference; VM stopped twice at full load, counters back after 4½ minutes ([paper](../papers/1976-05-21-rehearsal.md)). Management Board and Internal Audit release Handwerkerhof for 1 June, with conditions. The day of the counters: `system/kasse/README.md` |
 
 ## Assumptions made by the chief engineer
 
