@@ -49,7 +49,35 @@
        77  N-AUSZUEGE          PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  N-ZEILEN            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
        77  N-WARTEN            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-GEPRUEFT          PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-FALSCH            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  SUMME               PICTURE S9(13) COMPUTATIONAL-3 VALUE 0.
+       77  WERT                PICTURE S9(13) COMPUTATIONAL-3 VALUE 0.
        77  A-N                 PICTURE Z(6)9.
+      *    DIE ZEILE, WIE GIROBUCH SIE SCHREIBT (POSTEN-Z)
+       01  PRUEF-Z.
+           02  FILLER          PICTURE X(8).
+           02  PRUEF-ART       PICTURE X(18).
+           02  FILLER          PICTURE X(10).
+           02  PRUEF-BETRAG.
+               03  PB1         PICTURE X.
+               03  FILLER      PICTURE X.
+               03  PB2         PICTURE XXX.
+               03  FILLER      PICTURE X.
+               03  PB3         PICTURE XXX.
+               03  FILLER      PICTURE X.
+               03  PB4         PICTURE XXX.
+               03  FILLER      PICTURE X.
+               03  PB5         PICTURE XX.
+               03  PB-ZEICHEN  PICTURE X.
+           02  FILLER          PICTURE X(11).
+       01  PRUEF-ZIFFERN.
+           02  PW1             PICTURE X.
+           02  PW2             PICTURE XXX.
+           02  PW3             PICTURE XXX.
+           02  PW4             PICTURE XXX.
+           02  PW5             PICTURE XX.
+       01  PRUEF-WERT REDEFINES PRUEF-ZIFFERN PICTURE 9(12).
        01  SALDO-ZEILE         PICTURE X(80).
        01  A.
            02  A-KEY           PICTURE X(10).
@@ -93,11 +121,8 @@
                MOVE A TO ESATZ
                PERFORM ALTE-LESEN.
            IF E-KONTO NOT = VORIGES PERFORM NEUES-KONTO.
-           IF DRAN = 'N'
-               ADD 1 TO N-WARTEN
-               WRITE WARTEN-AUS FROM ESATZ
-               GO TO LESEN.
-      *    KOPF UND ALTER SALDO NUR EINMAL, DER NEUE SALDO ZULETZT
+      *    KOPF UND ALTER SALDO NUR EINMAL, DER NEUE SALDO ZULETZT.
+      *    DAS GILT AUCH FUER DIE ZEILEN, DIE WARTEN: DAS SPART PLATZ
            IF E-LFD LESS 3 AND ZNR GREATER 1 GO TO LESEN.
            IF E-VORSCHUB = 'S'
                MOVE ESATZ TO SALDO-ZEILE
@@ -125,13 +150,44 @@
        SALDO-DRUCKEN.
            IF SALDO-DA = 'J'
                MOVE SALDO-ZEILE TO ZSATZ
-               MOVE SPACE TO Z-VORSCHUB
                PERFORM DRUCKEN.
            MOVE 'N' TO SALDO-DA.
        DRUCKEN.
-           ADD 1 TO ZNR N-ZEILEN.
+           ADD 1 TO ZNR.
+           IF DRAN = 'N'
+               ADD 1 TO N-WARTEN
+               WRITE WARTEN-AUS FROM ZSATZ
+           ELSE
+               ADD 1 TO N-ZEILEN
+               PERFORM AUSGEBEN.
+       AUSGEBEN.
+           IF Z-VORSCHUB = 'S' MOVE SPACE TO Z-VORSCHUB.
+           PERFORM PRUEFEN.
            MOVE ZNR TO Z-ZEILE.
            WRITE AUSZUG-AUS FROM ZSATZ.
+      *    KONTROLLE: ALTER SALDO UND POSTEN ERGEBEN DEN NEUEN SALDO
+       PRUEFEN.
+           MOVE Z-TEXT TO PRUEF-Z.
+           EXAMINE PRUEF-BETRAG REPLACING ALL ' ' BY '0'.
+           MOVE PB1 TO PW1.
+           MOVE PB2 TO PW2.
+           MOVE PB3 TO PW3.
+           MOVE PB4 TO PW4.
+           MOVE PB5 TO PW5.
+           IF PB-ZEICHEN = '-' COMPUTE WERT = 0 - PRUEF-WERT
+           ELSE MOVE PRUEF-WERT TO WERT.
+           IF ZNR = 1
+               MOVE ZERO TO SUMME
+           ELSE
+           IF PRUEF-ART = 'NEUER SALDO'
+               ADD 1 TO N-GEPRUEFT
+               PERFORM VERGLEICHEN
+           ELSE
+               ADD WERT TO SUMME.
+       VERGLEICHEN.
+           IF WERT NOT = SUMME
+               ADD 1 TO N-FALSCH
+               DISPLAY '*** AUSZUG FALSCH ' Z-KONTO.
        SCHLUSS.
            PERFORM SALDO-DRUCKEN.
            CLOSE TAGKART ZEILEN NEUE WARTEN AUSZUG.
@@ -141,4 +197,8 @@
            DISPLAY 'ZEILEN                ' A-N.
            MOVE N-WARTEN TO A-N.
            DISPLAY 'ZEILEN, DIE WARTEN    ' A-N.
+           COMPUTE N-FALSCH = N-FALSCH + N-AUSZUEGE - N-GEPRUEFT.
+           MOVE N-FALSCH TO A-N.
+           DISPLAY 'AUSZUEGE FALSCH       ' A-N.
+           IF N-FALSCH NOT = ZERO MOVE 16 TO RETURN-CODE.
            STOP RUN.

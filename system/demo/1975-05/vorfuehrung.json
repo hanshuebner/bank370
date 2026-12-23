@@ -1,0 +1,85 @@
+{
+ "titel": "Die Kontoauszüge der Girokonten",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 2. Mai 1975: Kontoauszüge der Girokonten. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Seit dem 1. April laufen alle Girokonten jeden Abend neben dem Papier über die Maschine. Das Ergebnis des ersten Monats:",
+   "tippe": "type april bericht"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Kein Konto weicht ab. Dieselbe Nacht druckt auch die Kontoauszüge. Wir sehen in die Auszüge vom 18. April. Zuerst starten wir das Suchprogramm:",
+   "tippe": "auszug"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Ein Geschäftskunde. Er bekommt an jedem Tag mit Bewegung einen Auszug, mit alter und neuer Summe und jeder Belegnummer.",
+   "tippe": "10000100"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Ein Privatkunde. Er bekommt einmal im Monat einen Auszug mit allen Bewegungen seit dem letzten. Der Tag hängt von der Kontonummer ab, damit die Drucker jeden Abend gleich viel zu tun haben.",
+   "tippe": "10555498"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^KONTONUMMER, ODER ENDE",
+   "sagt": "Noch ein Privatkunde. Sie können auch selbst eine Nummer eintippen, zum Beispiel 10001875.",
+   "tippe": "10497498"
+  },
+  {
+   "vor": "^KONTONUMMER, ODER ENDE",
+   "bis": "^Ready",
+   "sagt": "Das genügt.",
+   "tippe": "ende"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Bis Ende September gilt noch das Papier; die Auszüge gehen erst ab Oktober an die Kunden. Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. Juli: der erste Quartalsabschluss der Girokonten auf der Maschine."
+}

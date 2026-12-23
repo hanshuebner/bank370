@@ -57,5 +57,11 @@ What the rehearsal showed, and what was changed:
 - SORT cannot merge two files here (abend 0C1); `giroausz` does it itself.
 - `week_check.py` compares the listing with the plan.
 
+**A real stop, April 1975:** the evening of 1 April cancelled while `girobuch` was writing. After the restart the job ran again from the start and posted once; a third start was refused ("DER STAMM STEHT AUF DEM ABEND 750401, ERWARTET 750327").
+After a cancelled job the initiator does not come back by itself: `mvsdown.sh`, `mvsup.sh`, `warm.sh`.
+
 ## Still missing
 The keyed file for the screen, correction of the system's year.
+- `giroausz` checks every statement of a private customer (old balance and items give the new balance) and ends with RC 16 if one is wrong. The largest day of the waiting lines (`GIRO.WARTEN`) is the last evening of the month.
+- `parallel.sh` starts the guest again by itself when an evening was not made valid, at most twice a week, and goes on with that evening.
+- On the evening an account is closed, its last orders are marked as promised by the branch: the rest is paid out before ordinary orders.

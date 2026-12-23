@@ -75,6 +75,7 @@ for l in open(sys.argv[2], encoding='latin-1'):
 bad = [k for k in want if got.get(k) != want[k]] + [k for k in got if got[k] and k not in want]
 print(f'Every account compared: {len(want)} open, {sum(want.values()) / 100:.2f} DM in the books, {sum(got.values()) / 100:.2f} on the machine, {len(bad)} different', bad[:5]); sys.exit(bool(bad))
 PY
+    cp $PUNCH $P/end.punch; python3 system/savings/interest_check.py $M figures "$P/end.punch" || exit 1
     : > $PUNCH
   fi
 done 3< "$P/plan.csv"

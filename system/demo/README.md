@@ -105,3 +105,9 @@ To prepare it: `python3 system/demo/1975-01/deck.py > DECK`, read it on CMSUSER,
 The fourth quarter of 1974 by hand and by machine, the closing for the 3,957 accounts of Bahnhofstraße with the programs written for OS/360, single settlements.
 Commands: `type quartal bericht`, `quartal`, `abfrag` (try `10341684` and `10835806`, end with `ende`).
 To prepare it: `python3 system/demo/1975-03/deck.py > DECK`, read it on CMSUSER, `cobol girodat`, `giroabsl`, `quartlad`, `abfrag`.
+
+# The statements of the current accounts, 2 May 1975 (`1975-05/`)
+
+The first month of the current accounts side by side with the paper, and statements of the evening of 18 April as OS/360 printed them (job `qdruck`): business customers every day with a movement, private customers once a month.
+Commands: `type april bericht`, `auszug` (the numbers are in `vorfuehrung.json`; end with `ende`), `cp logoff`.
+To prepare it: `extract.py LISTING > auszuege.txt`, `python3 system/demo/1975-05/deck.py > DECK`, read it on CMSUSER, `cobol abfrag`.

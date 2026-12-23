@@ -37,11 +37,13 @@ fees = {x['account']: x for x in read(BANK / f'closings/{y}-Q{m // 3}.csv')} if 
 for k, d in new.items():
     v = int(rows[k]['closing_pf']) - (int(fees[k]['interest_paid_pf']) - int(fees[k]['interest_charged_pf']) - int(fees[k]['fees_pf']) if k in fees else 0)
     orders[d].append(('EINZAHLUNG', None, k, v, True)); net[d] += v; end[k] = v
+# An account closed tonight: its last orders were seen by the branch before the rest was paid out, so they must be paid like the rest itself
+last = {k for k, v in when.items() if v == month and giro(k)}; sent_back = {id(i) for i in back}
 seq = collections.Counter()
 for i in items:
     if i.pf <= 0 or not (i.debit or i.credit): continue
     if i.kind == 'DAUERAUFTRAG' and i.debit and not i.must: seq[i.debit] += 1; own[i.day].append((i.debit, seq[i.debit], i.credit, i.pf))
-    else: orders[i.day].append((i.kind, i.debit, i.credit, i.pf, i.must))
+    else: orders[i.day].append((i.kind, i.debit, i.credit, i.pf, i.must or (i.debit in last and i.day == days[-1] and id(i) not in sent_back)))
 for k in [k for k, v in when.items() if v == month and giro(k)]:      # closed: what is left is paid out on the last evening
     cards[days[-1]].append((num[k], 'S', '', k, days[-1])); v = end[k]
     if v: orders[days[-1]].append(('AUSZAHLUNG', k, None, v, True)); net[days[-1]] -= v; end[k] = 0

@@ -46,6 +46,12 @@ def interest(month):
         z = max(0, math.floor((s - early[k]) / Fraction(3600000) + Fraction(1, 2))); out[k] = b, z, math.floor(s - early[k])
     return out
 if __name__ == '__main__':
+    if sys.argv[2:3] == ['figures']:            # the running interest figure in every record of the machine (SPARALT DATEN, punched), with all rates and early withdrawals of the year
+        num = {x['account']: x['new_number'] for x in read(BANK / 'new-numbers.csv')}; want = {num[k]: f for k, (_, _, f) in interest(sys.argv[1]).items()}; got = {}
+        for l in open(sys.argv[3], encoding='latin-1'):
+            l = l.rstrip('\r\n').lstrip('\f')
+            if l[:8].isdigit() and len(l) >= 60: s = l[45:60]; i, j = '{ABCDEFGHI'.find(s[-1]), '}JKLMNOPQR'.find(s[-1]); got[l[:8]] = int(s) if s.isdigit() else int(s[:-1] + str(max(i, j))) * (-1 if j >= 0 else 1)
+        bad = [n for n in want if want[n] != got.get(n)]; print(f'Interest figure compared: {len(want)} accounts, {len(bad)} different', [(n, want[n], got.get(n)) for n in sorted(bad)[:4]]); sys.exit(bool(bad))
     month = sys.argv[1]; num = {x['account']: x['new_number'] for x in read(BANK / 'new-numbers.csv')}; want = {num[k]: (z, b + z) for k, (b, z, _) in interest(month).items()}
     print(month, len(want), 'accounts, interest', dm(sum(z for z, _ in want.values())), 'new total', dm(sum(b for _, b in want.values())))
     if len(sys.argv) > 2:

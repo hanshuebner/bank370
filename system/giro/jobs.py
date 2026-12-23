@@ -8,7 +8,7 @@ import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
 PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
-PACK = {'BANK03': ('GIRO.STAMM', 'GIRO.SAMMEL', 'GIRO.DAUER'), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+PACK = {'BANK03': ('GIRO.STAMM', 'GIRO.DAUER'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
 def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text())
@@ -21,6 +21,14 @@ def gueb():
     steps = ''.join(mvt.schritte(p.upper(), i, n=str(i)) for i, p in enumerate(PROGRAMS)).replace('BANK.LOAD', 'GIRO.LOAD').replace('//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR', '//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR\n//         DD DSN=GIRO.LOAD,DISP=SHR')
     return mvt.job('GUEB', mvt.weg('GIRO.LOAD', 'BANK.SPARALT', 'BANK.SPARNEU', 'BANK.GIRO', 'BANK.PROTOK', 'BANK.AUFTRAG', 'BANK.SOLL', 'BANK.POSTEN') + lib + steps, *map(source, PROGRAMS))
 LIB = '//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR\n//SYSOUT   DD SYSOUT=A\n//SYSUDUMP DD SYSOUT=A\n'
+# sort files of a run that was cut off stay on SORTA0; then there is no room for new ones and the initiator ends with S804
+SORTFREI = """//SORTFREI EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=2314,VOL=SER=SORTA0,DISP=OLD
+//SYSIN    DD *
+ SCRATCH VTOC,VOL=2314=SORTA0,PURGE,SYS
+/*
+"""
 def tape(n): return f"UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=({n},NL),\n//             DISP=(OLD,PASS),{FB(80, 8000)}"
 def gen(name, dsn, cyl, n):
     """Copy file n of the tape to disk."""
@@ -138,7 +146,7 @@ def qtag(d, n, lines=200):
     """Evening n of quarter.py: changes, standing orders, the evening run, and after the last evening of the quarter the closing."""
     plan = [l.split() for l in open(Path(d) / 'plan')]; e = [l for l in plan if l[0] == 'evening'][int(n) - 1]; day, before = e[2], e[3]; close = any(l[:2] == ['closing', day] for l in plan)
     c = lambda x: x[8:] + x[5:7] + x[2:4]; date = '//DATUMK   DD *\n##0\n/*\n'
-    text = mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.SAMHEUT', 'GIRO.DIVERSE', 'GIRO.SAMS', 'GIRO.PRIVAT', 'GIRO.WARTEN', 'GIRO.STAMA', 'GIRO.STAMB', 'GIRO.STAMC', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
+    text = SORTFREI + mvt.weg('GIRO.DAUF', 'GIRO.TEIL', 'GIRO.TEILS', 'GIRO.BUCH', 'GIRO.BUCHS', 'GIRO.OFFEN', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 'GIRO.SAMHEUT', 'GIRO.DIVERSE', 'GIRO.SAMS', 'GIRO.PRIVAT', 'GIRO.WARTEN', 'GIRO.STAMA', 'GIRO.STAMB', 'GIRO.STAMC', *(['GIRO.ABRECH'] if close else [])) + f"""//AENDERN  EXEC PGM=GIROAEND
 {LIB}//STAMALT  DD DSN={GEN(0)},DISP=SHR
 //STAMNEU  DD {new('GIRO.STAMA', 25, 120, 6000)}
 //KARTEN   DD DSN=GIRO.AEND{n},DISP=SHR
@@ -167,7 +175,7 @@ def qtag(d, n, lines=200):
     text += sort('SORT4', 'GIRO.SAMHEUT', 'GIRO.SAMS', 40, '1,15,CH,A', 64) + f"""//PRIVAT   EXEC PGM=GIROAUSZ,COND=(0,NE)
 {LIB}//ZEILEN   DD DSN=GIRO.SAMMEL(0),DISP=SHR
 //NEUE     DD DSN=GIRO.SAMS,DISP=(OLD,DELETE)
-//WARTEN   DD {new('GIRO.WARTEN', 60)}
+//WARTEN   DD {new('GIRO.WARTEN', 120)}
 //AUSZUG   DD {new('GIRO.PRIVAT', 40)}
 //TAGKART  DD *
 ##2
@@ -182,8 +190,18 @@ def qtag(d, n, lines=200):
 /*
 """
     # only now the new state gets its generation; after a stop before SICH1 the job runs again from the start, after it with RESTART=SICH2
-    text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 60).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
+    text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
     return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}')
+def qdruck(lines=3000):
+    """Print the statements of the last evening: private customers, then business customers; at most so many lines each (0: all)."""
+    step = lambda n, ds: f"""//{n:8} EXEC PGM=GIRODRUC,COND=(0,NE)
+{LIB}//AUSZUG   DD DSN={ds},DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+##0
+/*
+"""
+    return mvt.job('QDRUCK', mvt.weg('GIRO.AUSZUGS') + sort('SORT3', 'GIRO.AUSZUG', 'GIRO.AUSZUGS', 60, '1,15,CH,A', 64) + step('PRIV', 'GIRO.PRIVAT') + step('GESCH', 'GIRO.AUSZUGS'), f'{int(lines):07d}')
 def qpruf(d=None):
     return gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0))
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))
