@@ -34,7 +34,7 @@
 | Current accounts (million DM) | 161.7 | 164.9 |
 | Savings (million DM) | 312.5 | 313.4 |
 | Term deposits (million DM) | 138.3 | 139.0 |
-| Total assets (million DM) | 759.8 | 767.4 |
+| Total assets (million DM) | 759.8 | 765.2 |
 
 Result 0.71 million DM in November before loan losses, writing off and tax; 7.85 million since January.
 
