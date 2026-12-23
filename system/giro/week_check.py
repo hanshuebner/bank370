@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compare the listing of a week's jobs with the plan of evenings.py. Usage: week_check.py WEEK-DIRECTORY [first]"""
-import re, sys
+import os, re, sys
 from pathlib import Path
 d = Path(sys.argv[1]); lines = [l.rstrip().lstrip('\f') for l in open(d / 'list', encoding='latin-1')]; num = lambda s: int(re.sub(r'[.,]', '', s.rstrip('-')) or 0) * (-1 if s.endswith('-') else 1)
 part, name = {}, None
@@ -28,7 +28,8 @@ for l in open(d / 'plan'):
         if saved('QTAG' + x[1]) != 0 and posted(x[1], x[2]): print(x[2], 'orders', x[5], 'new total', x[15], '- posted, its listing is lost'); continue
         job = 'QTAG' + x[1]; want = dict(standing=int(x[7]), unpaid=int(x[10]), unpaid_pf=num(x[11]), old=num(x[13]), new=num(x[15]), refused=int(x[19]), accounts=int(x[21]), saved=0, statements_wrong=0)
         got = dict(standing=get(job, 'HEUTE FAELLIG', 0, -2), unpaid=get(job, 'NICHT BEZAHLT', 0, -2), unpaid_pf=get(job, 'NICHT BEZAHLT'), old=get(job, 'ALTER BESTAND'), new=total(job), refused=get(job, 'ABGELEHNT  '), accounts=get(job, 'KONTEN IM STAMM'), saved=saved(job), statements_wrong=get(job, 'AUSZUEGE FALSCH'))
-        if x[2] >= '1975-11': want['movements_wrong'] = 0; got['movements_wrong'] = get(job, 'UMSAETZE FALSCH')
+        if x[2] >= '1975-11' and not os.environ.get('NACHLAUF'): want['movements_wrong'] = 0; got['movements_wrong'] = get(job, 'UMSAETZE FALSCH')
+        if x[2] >= '1976' or os.environ.get('NACHLAUF'): want['archive'] = get(job, 'ZEILEN  '), True; got['archive'] = get(job, 'ARCHIV PRIVATKUNDEN'), bool(get(job, 'ARCHIV GESCH.KUNDEN'))      # every line printed is in the archive
         wrong = {k: (want[k], got[k]) for k in want if want[k] != got[k]}; bad += bool(wrong)
         print(x[2], 'orders', x[5], 'new total', x[15], '-', 'as expected' if not wrong else f'WRONG (expected, machine) {wrong}', '- statements', get(job, 'AUSZUEGE PRIVATKUNDEN'), 'private')
     elif x[0] == 'conversion':

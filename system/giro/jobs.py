@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Card decks for the current accounts under OS/360 MVT (user MVS). Usage: jobs.py JOB [DIRECTORY] > DECK
 Jobs: gueb (compile all programs), glad (master file, orders and expected balances from the tape made by data.py and tape.py, mounted as 580), gabend DIR (the evening run), gpruf DIR (compare every account)."""
-import sys
+import os, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa', 'giroums'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa', 'giroums', 'giroarch', 'girozwei'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
-PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.WARTEN2'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER'), 'BANK05': ('GIRO.SAMMEL', 'GIRO.ARCH'), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+# the waiting lines of a quarter's end stand on BANK05: beside the movements for the counter there was no room on BANK03 on 31 December 1975
+PACK['BANK05'] += ('GIRO.WARTEN2',)
+if os.environ.get('NACHLAUF'): PACK = {'PERMA0': ('GIRO.SAMMEL', 'GIRO.WARTEN2'), 'WORKA0': ('GIRO.ARCH',), **{v: l for v, l in PACK.items() if v != 'BANK05'}}      # a second set of files needs packs of its own
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
 def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text()).replace('           COPY UMSATZ.\n', (HERE / 'umsatz.copy').read_text())
@@ -130,7 +133,7 @@ def wlad(d):
     """A week of evenings.py from the tape to disk; the first week of all also builds the master file and the empty collection of the private customers' lines."""
     n, files = week_files(d); at = {f: i for i, f in enumerate(files, 1)}; ds = {'dauer': ('GIRO.DAUER', 6), 'soll': ('GIRO.SOLL', 20)}
     for i in range(1, n + 1): ds[f'auftrag{i}'] = f'GIRO.AUFTR{i}', 25; ds[f'aender{i}'] = f'GIRO.AEND{i}', 1
-    return mvt.job('WLAD', mvt.weg(*(f'GIRO.{x}{i}' for i in range(1, 6) for x in ('AUFTR', 'AEND')), *(ds[f][0] for f in ('dauer', 'soll') if f in at)) + (f"""//LADEN    EXEC PGM=GIROLADE
+    return redo(mvt.job('WLAD', mvt.weg(*(f'GIRO.{x}{i}' for i in range(1, 6) for x in ('AUFTR', 'AEND')), *(ds[f][0] for f in ('dauer', 'soll') if f in at)) + (f"""//LADEN    EXEC PGM=GIROLADE
 {LIB}//STAMNEU  DD {master(1)}
 //KARTEN   DD {tape(at['stamm'])}
 //LEER     EXEC PGM=IEBGENER
@@ -138,7 +141,7 @@ def wlad(d):
 //SYSIN    DD DUMMY
 //SYSUT1   DD DUMMY,{FB(80, 6400)}
 //SYSUT2   DD {new('GIRO.SAMMEL(+1)', 1).replace('DCB=(', 'DCB=(GIRO.MODELL,')}
-""" if 'stamm' in at else '') + ''.join(gen(f'L{i}', *ds[f], i) for f, i in at.items() if f != 'stamm'))
+""" if 'stamm' in at else '') + ''.join(gen(f'L{i}', *ds[f], i) for f, i in at.items() if f != 'stamm')))
 def keep(name, a, b):
     return f"""//{name:8} EXEC PGM=IEBGENER,COND=(0,NE)
 //SYSPRINT DD SYSOUT=A
@@ -247,6 +250,13 @@ def qtag(d, n, lines=200):
 ##2
 /*
 """
+    if day == os.environ.get('URSCHRIFT', '1975-12-12') and not REDO: text += f"""//URSCHR   EXEC PGM=GIRODRUC,COND=(0,NE)
+{LIB}//AUSZUG   DD DSN=GIRO.PRIVAT,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+##3
+/*
+"""      # the original statements of one evening printed in full, to compare a second copy with (decision 63)
     if close: text += f"""//ABSCHL   EXEC PGM=GIROABSL,COND=(0,NE)
 {LIB}//STAMALT  DD DSN=GIRO.STAMB,DISP=SHR
 //STAMNEU  DD {new('GIRO.STAMC', 25, 120, 6000)}
@@ -255,10 +265,16 @@ def qtag(d, n, lines=200):
 ##1
 /*
 """ + settle_lines('GIRO.STAMC', 'GIRO.WARTEN', new('GIRO.WARTEN2', 120))
-    if day >= '1975-11': text += movements('GIRO.STAMC' if close else 'GIRO.STAMB', c(day) + ('J' if close else 'N'))
+    if day >= '1975-11' and not REDO: text += movements('GIRO.STAMC' if close else 'GIRO.STAMB', c(day) + ('J' if close else 'N'))
+    if day >= '1976-01' or REDO: text += mvt.weg(f'GIRO.ARCH{n}').replace('//WEG  ', '//WEGA ') + f"""//ARCHIV   EXEC PGM=GIROARCH,COND=(0,NE)
+{LIB}//PRIVAT   DD DSN=GIRO.PRIVAT,DISP=SHR
+//GESCH    DD DSN=GIRO.AUSZUG,DISP=SHR
+//ABRECH   DD {'DSN=GIRO.ABRECH,DISP=SHR' if close else 'DUMMY,' + FB(80, 6400)}
+//ARCHIV   DD {new(f'GIRO.ARCH{n}', 45, *ARCH)}
+{date}"""
     # only now the new state gets its generation; after a stop before SICH1 the job runs again from the start, after it with RESTART=SICH2
     text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
-    return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1000' if day >= '1975-10' else '1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}')
+    return redo(mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1000' if day >= '1975-10' else '1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}', '0000000'))
 def qdruck(lines=3000):
     """Print the statements of the last evening: private customers, then business customers; at most so many lines each (0: all)."""
     step = lambda n, ds: f"""//{n:8} EXEC PGM=GIRODRUC,COND=(0,NE)
@@ -279,7 +295,7 @@ def qabr(lines=6000):
 /*
 """, f'{int(lines):07d}')
 def qpruf(d=None):
-    return gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0))
+    return redo(gpruf().replace('GPRUF', 'QPRUF').replace('GIRO.STAMNEU', GEN(0)))
 def qausk(d=None):
     """The balances for the counter screen, punched (class B); VM hands the cards to SCHALTER when the guest's punch is spooled there (handover.sh)."""
     return mvt.job('QAUSK', f"""//AUSKUNFT EXEC PGM=GIROAUSK
@@ -288,6 +304,66 @@ def qausk(d=None):
 //KARTEN   DD SYSOUT=B,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
 """)
 SAVED = (GEN(0), 120, 6000), ('GIRO.SAMMEL(0)', 80, 6400), ('GIRO.DAUER', 80, 6400)
+ARCH = 88, 13024
+def qarch(d, volume):
+    """The statements of a week, line by line as they were printed, to tape 581, read back and compared (save.sh archive)."""
+    n = week_files(d)[0]; disk = '\n//         DD '.join(f'DSN=GIRO.ARCH{i},DISP=SHR' for i in range(1, n + 1))
+    return redo(mvt.job('QARCH', f"""//AUF      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD {disk}
+//SYSUT2   DD DISP=(NEW,PASS),{cards(volume, 1, *ARCH)}
+//VERGL    EXEC PGM=IEBCOMPR,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD {disk}
+//SYSUT2   DD DISP=(OLD,PASS),{cards(volume, 1, *ARCH)}
+//SYSIN    DD *
+ COMPARE TYPORG=PS
+/*
+"""))
+def qzwei(request, *volumes):
+    """A second copy from the archive: REQUEST is the card (account 8, from and to JJMMTT, number of the request 8, date 8); the tapes in the order of their days."""
+    dd = '\n//         DD '.join(f"UNIT={'AFF=ARCHIV' if i else '(581,,DEFER)'},VOL=SER={v},LABEL=(1,NL),\n//             DISP=(OLD,KEEP),{FB(*ARCH)}" for i, v in enumerate(volumes))
+    return mvt.job('QZWEI', f"""//ZWEIT    EXEC PGM=GIROZWEI
+{LIB}//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//ARCHIV   DD {dd}
+//ANTRAG   DD *
+##0
+/*
+""", request)
+# NACHLAUF=1: evenings of the past once more, beside the accounts of today, only for the archive (decision 63). Master file, waiting lines, orders and statements have
+# names of their own; the work files are shared, so never while an evening run is not finished.
+REDO = os.environ.get('NACHLAUF')
+def redo(text):
+    if REDO:
+        for x in ('STAMM', 'SAMMEL', 'DAUER', 'AUFTR', 'AEND', 'SOLL', 'ABRECH', 'PRIVAT', 'AUSZUG', 'ARCH'): text = text.replace(f'GIRO.{x}', f'NACH.{x}')
+    return text
+def nidx(volume):
+    """Once, for NACHLAUF: the indexes, and accounts, waiting lines and standing orders of the month-end tape 581 the run starts from."""
+    out = master(1), new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'), new('GIRO.DAUER', 6)
+    return mvt.job('NIDX', """//INDEX    EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//SYSIN    DD *
+ BLDG INDEX=NACH.STAMM,ENTRIES=4,DELETE
+ BLDG INDEX=NACH.SAMMEL,ENTRIES=1,DELETE
+/*
+""" + ''.join(f"""//HOL{i}     EXEC PGM=IEBGENER,COND=(4,LT)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DISP=(OLD,PASS),{cards(volume, i, l, b)}
+//SYSUT2   DD {out[i - 1].replace('GIRO.STAMM', 'NACH.STAMM').replace('GIRO.SAMMEL', 'NACH.SAMMEL').replace('GIRO.DAUER', 'NACH.DAUER')}
+""" for i, (dsn, l, b) in enumerate(SAVED, 1)))
+def nvgl(volume):
+    """NACHLAUF at the end of a month: accounts and waiting lines, record by record, against the month-end tape 581 of the real run."""
+    return mvt.job('NVGL', ''.join(f"""//VERGL{i}   EXEC PGM=IEBCOMPR,COND=(4,LT)
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD DSN={dsn},DISP=SHR
+//SYSUT2   DD DISP=(OLD,PASS),{cards(volume, i, l, b)}
+//SYSIN    DD *
+ COMPARE TYPORG=PS
+/*
+""" for i, (dsn, l, b) in enumerate((('NACH.STAMM(0)', 120, 6000), ('NACH.SAMMEL(0)', 80, 6400)), 1)))
 def cards(volume, n, l, b): return f"UNIT=581,\n//             VOL=(,RETAIN,SER={volume}),LABEL=({n},NL),\n//             {FB(l, b)}"
 def qsich(volume):
     """The accounts, the waiting lines of the private customers and the standing orders to tape 581, then the tape read back and compared with the disk (save.sh)."""
@@ -323,4 +399,21 @@ def qplatz(d=None):
     """The contents of the bank's four OS/360 packs, for tools/measure.py."""
     vols = 'BANK03', 'BANK04', 'BANK05', 'WORK02'
     return mvt.job('QPLATZ', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(vols, 1)) + '//SYSIN    DD *\n' + ''.join(f' LISTVTOC VOL=3330={v}\n' for v in vols) + '/*\n')
+def qkat(d=None):
+    """Catalogue and packs, to find what an evening that was cut off has left behind (qrest)."""
+    return mvt.job('QKAT', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0', 'ASPRES'), 1)) + """//SYSIN    DD *
+ LISTCTLG VOL=3330=ASPRES,NODE=GIRO
+ LISTCTLG VOL=3330=ASPRES,NODE=NACH
+ LISTVTOC VOL=3330=BANK03
+ LISTVTOC VOL=3330=BANK05
+ LISTVTOC VOL=3330=PERMA0
+ LISTVTOC VOL=3330=WORKA0
+/*
+""")
+def qrest(listing):
+    """Scratch the generations that are on a pack but in no catalogue: half written, and the next run could not make them again (S804). Nothing to do: no job."""
+    text = open(listing, encoding='latin-1').read(); gen = r'^\s*((?:GIRO|NACH)\.\w+\.G\d{4}V00)\s+'
+    known = set(re.findall(gen + r'\w{5}\d\s+\d{6}\s', text, re.M)); there = set(re.findall(gen + r'\d{5}\s.*?(BANK\d\d|PERMA0|WORKA0)', text, re.M)); left = sorted(x for x in there if x[0] not in known)
+    if not left or not any('.STAMM.' in k for k in known): return ''
+    return mvt.job('QREST', '//RAEUMEN  EXEC PGM=IEHPROGM\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0'), 1)) + '//SYSIN    DD *\n' + ''.join(f' SCRATCH DSNAME={n},VOL=3330={v},PURGE\n' for n, v in left) + '/*\n')
 if __name__ == '__main__': sys.stdout.write(globals()[sys.argv[1]](*sys.argv[2:]))

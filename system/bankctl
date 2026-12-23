@@ -27,7 +27,7 @@ ROOT, WORK, BASE = SYS.parent, SYS / 'work', SYS / 'vm/work/machine/disks'
 PRINTS = ROOT / 'runs/prints'
 SESSION, LOG = 'bank370', WORK / 'machine.log'
 TAPES, CATALOGUE = WORK / 'tapes', ROOT / 'sim/tapes/catalogue.csv'
-TAPE_HEAD = ['volume', 'last_written', 'contents', 'keep_until', 'location']
+TAPE_HEAD = ['volume', 'last_written', 'contents', 'keep_until', 'location', 'hold']
 
 def sim_date(): return json.loads((ROOT / 'sim/clock.json').read_text())['date']
 def closed(d): return d['kind'] == 'terminals' and d['where'].startswith(('Counter', 'Head office'))     # belong to the counter program, never to VM
@@ -250,7 +250,15 @@ def stop():
         p.unlink()
 
 # ---- tape library ----
-def catalogue(): return {t['volume']: t for t in csv.DictReader(open(CATALOGUE))} if CATALOGUE.exists() else {}
+# Retention (decision 63, papers/1975-12-31-second-copies.md). § 44b HGB of 1965: books and balance sheets ten years, vouchers seven, both from the end of the year.
+# We keep everything with movements or states of accounts for ten. Only Friday and daily copies go round, and none of them while HOLD_FROM is set.
+HOLD_FROM, HOLD = '1975-12-24', 'decision 63: archive of the statements not yet checked'
+YEARS = 10
+def retention(contents, written):
+    return '' if ' Friday copy' in contents or ' daily copy' in contents or not written else f'{int(written[:4]) + YEARS}-12-31'
+def number(c): n = 1 + max([int(k[1:]) for k in c if k != 'B00100'] or [0]); return f"B{n + (n == 100):05d}"       # B00100 is the tape for the counter
+def scratch(c): v = number(c); run('hetinit', '-n', '-d', str(TAPES / f'{v}.het')); c[v] = dict(zip(TAPE_HEAD, (v, '', 'scratch', '', 'Machine room', ''))); return v
+def catalogue(): return {t['volume']: {'hold': '', **{k: v or '' for k, v in t.items() if k}} for t in csv.DictReader(open(CATALOGUE))} if CATALOGUE.exists() else {}
 def save_catalogue(c):
     CATALOGUE.parent.mkdir(parents=True, exist_ok=True)
     with open(CATALOGUE, 'w', newline='') as f:
@@ -267,25 +275,21 @@ def tape(a):
     c = catalogue(); TAPES.mkdir(parents=True, exist_ok=True)
     if a[:1] == ['new'] and len(a) == 2 and a[1].isdigit():
         for _ in range(int(a[1])):
-            v = f"B{1 + max([int(k[1:]) for k in c if k < 'B00100'] or [0]):05d}"
-            r = run('hetinit', '-n', '-d', str(TAPES / f'{v}.het'))
-            if r.returncode: sys.exit(r.stdout + r.stderr)
-            c[v] = dict(zip(TAPE_HEAD, (v, '', 'scratch', '', 'Machine room')))
+            scratch(c)
         save_catalogue(c); print(len(c), 'tapes in the library')
     elif a[:1] == ['free'] and len(a) == 2:         # a tape that may be written on this day; five new ones are bought when there is none
-        dt.date.fromisoformat(a[1]); pick = lambda: next((k for k in sorted(c) if c[k]['contents'] == 'scratch'), None) or next((k for k in sorted(c) if ' copy of ' in c[k]['contents'] and c[k]['keep_until'] < a[1]), None)
+        dt.date.fromisoformat(a[1]); pick = lambda: next((k for k in sorted(c) if c[k]['contents'] == 'scratch'), None) or next((k for k in sorted(c) if (' Friday copy' in c[k]['contents'] or ' daily copy' in c[k]['contents']) and c[k]['keep_until'] < a[1] and not c[k]['hold']), None)
         if not pick():
-            for v in (f"B{n:05d}" for n in range(1 + max(int(k[1:]) for k in c if k < 'B00100'), 6 + max(int(k[1:]) for k in c if k < 'B00100'))):
-                run('hetinit', '-n', '-d', str(TAPES / f'{v}.het')); c[v] = dict(zip(TAPE_HEAD, (v, '', 'scratch', '', 'Machine room')))
+            for _ in range(5): scratch(c)
             save_catalogue(c)
-        v = pick(); c[v].update(contents='scratch', keep_until='', location='Machine room'); save_catalogue(c); print(v)
+        v = pick(); c[v].update(contents='scratch', keep_until='', location='Machine room', hold=''); save_catalogue(c); print(v)
     elif a[:1] == ['mount'] and (len(a) == 3 or len(a) == 4 and a[3] == 'ring'):
         n, v, ring = a[1].upper(), a[2].upper(), len(a) == 4
         addr = drive(n)
         if v not in c: sys.exit(f'{v} is not in the library')
         if not (TAPES / f'{v}.het').exists(): sys.exit(f'{v} is in the catalogue, but the tape itself is missing')
         if c[v]['location'] != 'Machine room': sys.exit(f"{v} is kept at {c[v]['location']}; fetch it first")
-        if ring and c[v]['keep_until'] >= sim_date(): sys.exit(f"{v} must be kept until {c[v]['keep_until']} ({c[v]['contents']}); it gets no write ring")
+        if ring and (c[v]['hold'] or c[v]['keep_until'] >= sim_date()) and c[v]['contents'] != 'scratch' and v != 'B00100': sys.exit(f"{v} must be kept until {c[v]['keep_until']} ({c[v]['contents']}); it gets no write ring")
         load(addr, f"tapes/{v}.het{'' if ring else ' noring'}")
         if ring: c[v]['last_written'] = sim_date(); save_catalogue(c)
         print(f"{v} is on {n} ({addr}), {'with write ring' if ring else 'read only'}")
@@ -293,9 +297,9 @@ def tape(a):
     elif a[:1] == ['note'] and len(a) == 5:
         v = a[1].upper(); dt.date.fromisoformat(a[3])
         if v not in c: sys.exit(f'{v} is not in the library')
-        c[v].update(contents=a[2], keep_until=a[3], location=a[4]); save_catalogue(c)
+        c[v].update(contents=a[2], keep_until=max(a[3], retention(a[2], c[v]['last_written'])), location=a[4], hold=c[v].get('hold') or (HOLD if HOLD_FROM and v != 'B00100' else '')); save_catalogue(c)
     elif not a:
-        for t in c.values(): print(f"  {t['volume']}  {t['last_written'] or '-':10}  keep until {t['keep_until'] or '-':10}  {t['location']:18}{t['contents']}")
+        for t in c.values(): print(f"  {t['volume']}  {t['last_written'] or '-':10}  keep until {t['keep_until'] or '-':10}  {t['location']:20}{t['contents']}{' [HOLD]' if t['hold'] else ''}")
     else: sys.exit('tape | tape new N | tape free DATE | tape mount DRIVE VOLUME [ring] | tape unmount DRIVE | tape note VOLUME "CONTENTS" KEEP-UNTIL LOCATION')
 
 def in_use():
@@ -537,6 +541,7 @@ def backup():
     if alive(): sys.exit('Stop the machine first.')
     t = WORK / 'backup' / time.strftime('%Y%m%d-%H%M%S'); shutil.copytree(WORK / 'disks', t / 'disks')
     if TAPES.exists(): shutil.copytree(TAPES, t / 'tapes')
+    if (WORK / 'orders').exists(): shutil.copytree(WORK / 'orders', t / 'orders')
     print('Disks and tapes copied to', t)
 
 def main():

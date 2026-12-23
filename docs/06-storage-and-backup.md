@@ -26,7 +26,7 @@ postings would need about 90 packs. We could buy a few more drives, but not that
 | 4 tape drives 3420, 1600 bpi | Feb 1974 | Backup, archive, and sorting large files |
 
 The packs are removable, so a failed drive does not stop us: the pack moves to another one.
-A 2,400-foot tape holds about 40 MB.
+A 2,400-foot tape holds about 40 MB in large blocks, but only 26,000 blocks of 805 bytes: the whole disk of the savings accounts needs two reels as CMS writes it ([run times](../papers/1976-01-02-run-times.md)).
 
 ## What we keep
 
@@ -55,10 +55,13 @@ This needs about 175 tapes in the first full year and about 56 more each year af
 The last quarter is answered from disk. For older ones the branch keeps the printed
 statements, on microfilm later. Fetching a tape is the last resort and takes until the next day.
 
+**From 24 December 1975 (decision 63):** the tapes in the vault did not hold the statements at all. Now every printed line goes onto an archive tape once a week, and the table above is replaced by the periods in
+[the paper on second copies](../papers/1975-12-31-second-copies.md): all tapes with states, orders or statements ten years, only Friday copies go round. The catalogue has the column `hold`; while it is filled the tape gets no write ring.
+
 ## Not certain yet
 
-- **How long the law requires.** Ten years is my planning figure for the books. Our
-  auditor must confirm this, and whether tape is accepted as a record at all. Until then
+- **How long the law requires.** § 44b HGB in the version of 1965: books, inventories and balance sheets ten years, vouchers and letters seven, from the end of the year ([text](https://lexetius.com/HGB/44b/2)). Tape is not
+  mentioned there. Our auditor must confirm that statements count as books, and whether tape is accepted at all. Until then
   the printed ledger is the legal record.
 - **Hardware dates and capacities** are from memory. An IBM brochure of August 1972 lists
   the 3330 disk and 3420 tape systems for the Model 145. The same source gives 512 KB as
@@ -76,7 +79,8 @@ protected tape was refused.
 
 **Restore test on 30 September 1974:** all of SPAREN's disk from tape B00006 (27 September) onto the test disk, then the cards of 30 September posted, with a crash on purpose. Total equal to the live accounts. Next test in December.
 **Restore test on 30 June 1975:** the accounts from tape B00013 (30 June) onto the test disk, 54,760 accounts, none different from the books. The tests of December and March had been forgotten. Next test in September.
-**Restore tests on 30 September 1975:** savings from tape B00027 (55,940 accounts) and current accounts from tape B00018 (42,582), none different. Next in December.
+**Restore tests on 30 September 1975:** savings from tape B00027 (55,940 accounts) and current accounts from tape B00018 (42,582), none different.
+**Restore tests on 31 December 1975:** savings from tape B00040 (56,570 accounts) and current accounts from tape B00052 (43,086), none different. Next in March.
 Since October 1974 the evening run writes a tape every day: the accounts and the day's cards, on Fridays and at the month's end the whole disk.
 
 First real backup on 4 March 1974: tape B00001 holds everything on SPAREN's accounts disk. The accounts were loaded onto another pack and compared: no difference.

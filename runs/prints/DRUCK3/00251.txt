@@ -1,0 +1,3002 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 12/31/75 *** 19:53:35 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         12/31/75 19:53:30                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1132                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          00260963                                  333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 12/31/75 *** 19:53:35 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         12/31/75 19:53:30                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1132                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          00260963                                  333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+           XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXX
+          XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX        XX  XX       XX   XX        XX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXXXXX
+          XX    XX  XX  XX        XX  XX       XX   XX    XX
+          XX     XX XX  XX        XX  XX        XX  XX     XX
+          XX      XXXX  XX        XX  XX        XX  XX      XX
+          XXXXXXXXXXX   XX        XX  XXXXXXXXXXXX  XX       XX
+           XXXXXXXX XX  XX        XX  XXXXXXXXXXX   XX        XX
+
+
+
+                             XX            XX             XXX                                                XXXXXXXXXX
+                            XXX           XXX            XXXX                                               XXXXXXXXXXXX
+                           XXXX          XXXX           XX XX                                               XX        XX
+                             XX            XX          XX  XX                                               XX        XX
+                             XX            XX         XX   XX                                               XX        XX
+                             XX            XX        XXXXXXXXXXX                                            XXXXXXXXXXXX
+                             XX            XX       XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                             XX            XX              XX                                               XX        XX
+                             XX            XX              XX                                               XX        XX
+                             XX            XX              XX                                               XX        XX
+                         XXXXXXXXXX    XXXXXXXXXX          XX                                               XX        XX
+                         XXXXXXXXXX    XXXXXXXXXX          XX                                               XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  114....10.50.02 PM 30 DEC 35....ROOM     ....QABR    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$22.49.52 JOB  114 -- QABR     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 22.49.52 JOB  114 IEF281I 581   NOW OFFLINE
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY   2000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY   4000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY   6000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY   8000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  10000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  12000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  14000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  16000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  18000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  20000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  22000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  24000.
+$22.49.53 JOB  114 ESTIMATED LINES EXCEEDED BY  26000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  28000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  30000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  32000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  34000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  36000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  38000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  40000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  42000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  44000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  46000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  48000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  50000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  52000.
+$22.49.54 JOB  114 ESTIMATED LINES EXCEEDED BY  54000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  56000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  58000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  60000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  62000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  64000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  66000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  68000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  70000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  72000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  74000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  76000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  78000.
+$22.49.55 JOB  114 ESTIMATED LINES EXCEEDED BY  80000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  82000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  84000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  86000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  88000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  90000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  92000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  94000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  96000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY  98000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY 100000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY 102000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY 104000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY 106000.
+$22.49.56 JOB  114 ESTIMATED LINES EXCEEDED BY 108000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 110000.$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 112000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 114000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 116000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 118000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 120000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 122000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 124000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 126000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 128000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 130000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 132000.
+$22.49.57 JOB  114 ESTIMATED LINES EXCEEDED BY 134000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 136000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 138000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 140000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 142000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 144000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 146000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 148000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 150000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 152000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 154000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 156000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 158000.
+$22.49.58 JOB  114 ESTIMATED LINES EXCEEDED BY 160000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 162000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 164000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 166000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 168000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 170000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 172000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 174000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 176000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 178000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 180000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 182000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 184000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 186000.
+$22.49.59 JOB  114 ESTIMATED LINES EXCEEDED BY 188000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 190000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 192000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 194000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 196000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 198000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 200000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 202000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 204000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 206000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 208000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 210000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 212000.
+$22.50.00 JOB  114 ESTIMATED LINES EXCEEDED BY 214000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 216000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 218000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 220000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 222000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 224000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 226000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 228000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 230000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 232000.$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 234000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 236000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 238000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 240000.
+$22.50.01 JOB  114 ESTIMATED LINES EXCEEDED BY 242000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 244000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 246000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 248000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 250000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 252000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 254000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 256000.
+$22.50.02 JOB  114 ESTIMATED LINES EXCEEDED BY 258000.
+ 22.50.02 JOB  114 STEP: QABR     DRUCK             ET=00.00.09 RC=0000
+$22.50.02 JOB  114 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       12 CARDS READ
+
+
+
+  260,846 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.16 MINUTES EXECUTION TIME
+//QABR     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB  114
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//DRUCK    EXEC PGM=GIRODRUC
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//AUSZUG   DD DSN=GIRO.ABRECH,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+//
+IEF236I ALLOC. FOR QABR     DRUCK
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 701   ALLOCATED TO GRENZE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.ABRECH                                  KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /DRUCK   / START 35364.2249
+IEF374I STEP /DRUCK   / STOP  35364.2250 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 22:49:52.91   ALLOC START    22:49:52.92   MAIN REGION ----- 512K                          *
+*   STEP NAME DRUCK      STEP END TIME  22:50:02.65   PGM START TIME 22:49:52.93   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:09.74   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODRUC   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0155 --------- 2833       0723 ------- 260661    *
+*   0701 ------------ 2                                                                                                            *
+************************************************************************************************************************************
+
+IEF375I  JOB /QABR    / START 35364.2249
+IEF376I  JOB /QABR    / STOP  35364.2250 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QABR       JOB READ TIME 22:49:52.90   JOB READ DATE 2035.364 2035/12/30 SUNDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 22:49:52.91   JOB INIT DATE 1935.364 1935/12/30 MONDAY      JOB ELAPSED TIME  00:00:09.74   *
+*   JOB ID    JOB00114   JOB END TIME  22:50:02.65   JOB END DATE  2035.364 2035/12/30 SUNDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+KONTOAUSZUEGE 0042465 ZEILEN 0226450
+EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10000100  LANDHANDEL OTTO                ABRECHNUNG
+          31.12.  SALDO                              29.943,04
+          31.12.  HABENZINSEN                            33,09
+          31.12.  KONTOFUEHRUNG                          87,90-
+          31.12.  NEUER SALDO                        29.888,23EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10000399  BAUMANN DRUCKEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              29.170,88-
+          31.12.  SOLLZINSEN                            546,36-
+          31.12.  KONTOFUEHRUNG                          65,10-
+          31.12.  NEUER SALDO                        29.782,34-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10000437  HOLZWERK KEPPER                ABRECHNUNG
+          31.12.  SALDO                              77.525,92
+          31.12.  HABENZINSEN                           100,15
+          31.12.  KONTOFUEHRUNG                          55,20-
+          31.12.  NEUER SALDO                        77.570,87EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10000445  LEDDERHOSE AUTOHAUS GMBH       ABRECHNUNG
+          31.12.  SALDO                               7.721,48
+          31.12.  HABENZINSEN                             9,83
+          31.12.  KONTOFUEHRUNG                          41,40-
+          31.12.  NEUER SALDO                         7.689,91EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10000542  MASCHINENBAU HEINEMANN         ABRECHNUNG
+          31.12.  SALDO                              11.689,62
+          31.12.  HABENZINSEN                            21,81
+          31.12.  SOLLZINSEN                             20,28-
+          31.12.  KONTOFUEHRUNG                         149,70-
+          31.12.  NEUER SALDO                        11.541,45EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10000607  TISCHLEREI PAUL WEBER          ABRECHNUNG
+          31.12.  SALDO                              33.349,27
+          31.12.  HABENZINSEN                            30,93
+          31.12.  KONTOFUEHRUNG                         154,50-
+          31.12.  NEUER SALDO                        33.225,70EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10000771  MEIER GAERTNEREI GMBH          ABRECHNUNG
+          31.12.  SALDO                               4.510,56-
+          31.12.  HABENZINSEN                             0,34
+          31.12.  SOLLZINSEN                             56,58-
+          31.12.  KONTOFUEHRUNG                          80,10-
+          31.12.  NEUER SALDO                         4.646,90-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10000844  LANDHANDEL OTTO                ABRECHNUNG
+          31.12.  SALDO                              61.480,32
+          31.12.  HABENZINSEN                            70,79
+          31.12.  KONTOFUEHRUNG                         211,20-
+          31.12.  NEUER SALDO                        61.339,91EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10000976  LEHMANN & SOHN, DROGERIE       ABRECHNUNG
+          31.12.  SALDO                               7.608,58-
+          31.12.  SOLLZINSEN                            190,57-
+          31.12.  KONTOFUEHRUNG                          56,70-
+          31.12.  NEUER SALDO                         7.855,85-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10001093  MASCHINENBAU HOFMANN           ABRECHNUNG
+          31.12.  SALDO                              23.460,28
+          31.12.  HABENZINSEN                            34,10
+          31.12.  KONTOFUEHRUNG                         250,50-
+          31.12.  NEUER SALDO                        23.243,88
+
+
+          KONTO 10001220  MALERBETRIEB WERNER ZIMMERMANN ABRECHNUNG
+          31.12.  SALDO                              17.788,21
+          31.12.  HABENZINSEN                            21,55
+          31.12.  KONTOFUEHRUNG                          60,60-
+          31.12.  NEUER SALDO                        17.749,16
+
+
+          KONTO 10001301  MEIER & SOHN, LANDHANDEL       ABRECHNUNG
+          31.12.  SALDO                               8.776,52
+          31.12.  HABENZINSEN                             6,98
+          31.12.  SOLLZINSEN                             35,92-
+          31.12.  KONTOFUEHRUNG                         107,40-
+          31.12.  NEUER SALDO                         8.640,18EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10001670  BAUGESCHAEFT OTTO UMBACH       ABRECHNUNG
+          31.12.  SALDO                              25.365,31
+          31.12.  HABENZINSEN                            37,04
+          31.12.  KONTOFUEHRUNG                         132,30-
+          31.12.  NEUER SALDO                        25.270,05
+
+
+          KONTO 10001689  GRAF AUTOHAUS GMBH             ABRECHNUNG
+          31.12.  SALDO                              20.369,38
+          31.12.  HABENZINSEN                            20,99
+          31.12.  KONTOFUEHRUNG                          84,60-
+          31.12.  NEUER SALDO                        20.305,77EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10001794  HAHN METZGEREI GMBH            ABRECHNUNG
+          31.12.  SALDO                              26.939,25-
+          31.12.  SOLLZINSEN                            588,47-
+          31.12.  KONTOFUEHRUNG                         124,50-
+          31.12.  NEUER SALDO                        27.652,22-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10001875  TEXTILHAUS MAIER               ABRECHNUNG
+          31.12.  SALDO                              23.506,58
+          31.12.  HABENZINSEN                            35,82
+          31.12.  KONTOFUEHRUNG                         152,10-
+          31.12.  NEUER SALDO                        23.390,30EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10001921  SCHOMBERG SCHLOSSEREI GMBH     ABRECHNUNG
+          31.12.  SALDO                              21.438,55-
+          31.12.  SOLLZINSEN                            432,70-
+          31.12.  KONTOFUEHRUNG                          45,90-
+          31.12.  NEUER SALDO                        21.917,15-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10002073  SANITAER KARL BAUMANN          ABRECHNUNG
+          31.12.  SALDO                              14.270,35
+          31.12.  HABENZINSEN                            22,01
+          31.12.  KONTOFUEHRUNG                          41,10-
+          31.12.  NEUER SALDO                        14.251,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10002278  TEXTILHAUS THOMAS BERGER       ABRECHNUNG
+          31.12.  SALDO                               4.320,73
+          31.12.  HABENZINSEN                             4,87
+          31.12.  KONTOFUEHRUNG                          42,90-
+          31.12.  NEUER SALDO                         4.282,70EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10002286  WINKLER BAUGESCHAEFT GMBH      ABRECHNUNG
+          31.12.  SALDO                              60.952,30
+          31.12.  HABENZINSEN                            59,79
+          31.12.  KONTOFUEHRUNG                         261,60-
+          31.12.  NEUER SALDO                        60.750,49EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10002367  MARTIN METZGEREI GMBH          ABRECHNUNG
+          31.12.  SALDO                              10.476,16-
+          31.12.  SOLLZINSEN                            262,18-
+          31.12.  KONTOFUEHRUNG                          38,40-
+          31.12.  NEUER SALDO                        10.776,74-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10002375  SCHLOSSEREI GEORG SCHULZE      ABRECHNUNG
+          31.12.  SALDO                              23.451,95
+          31.12.  HABENZINSEN                            29,54
+          31.12.  KONTOFUEHRUNG                          34,50-
+          31.12.  NEUER SALDO                        23.446,99EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10002480  SPEDITION SCHULZE              ABRECHNUNG
+          31.12.  SALDO                               8.234,02
+          31.12.  HABENZINSEN                            16,78
+          31.12.  KONTOFUEHRUNG                          63,30-
+          31.12.  NEUER SALDO                         8.187,50EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10002618  SCHREIBER & SOHN, MASCHINENBAU ABRECHNUNG
+          31.12.  SALDO                              65.336,20-
+          31.12.  SOLLZINSEN                          1.462,80-
+          31.12.  KONTOFUEHRUNG                          58,20-
+          31.12.  NEUER SALDO                        66.857,20-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10002707  SCHLOSSEREI KEPPER             ABRECHNUNG
+          31.12.  SALDO                              11.227,35
+          31.12.  HABENZINSEN                            18,09
+          31.12.  SOLLZINSEN                              1,83-
+          31.12.  KONTOFUEHRUNG                          97,20-
+          31.12.  NEUER SALDO                        11.146,41EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10002715  TEXTILHAUS KELLER              ABRECHNUNG
+          31.12.  SALDO                              18.060,25
+          31.12.  HABENZINSEN                            20,40
+          31.12.  KONTOFUEHRUNG                          86,40-
+          31.12.  NEUER SALDO                        17.994,25EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10002855  ENGEL SCHLOSSEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              14.398,14-
+          31.12.  SOLLZINSEN                            295,58-
+          31.12.  KONTOFUEHRUNG                          39,00-
+          31.12.  NEUER SALDO                        14.732,72-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10002944  DRUCKEREI HEINZ HARTMANN       ABRECHNUNG
+          31.12.  SALDO                                 592,01
+          31.12.  HABENZINSEN                             1,58
+          31.12.  SOLLZINSEN                             28,75-
+          31.12.  KONTOFUEHRUNG                          42,30-
+          31.12.  NEUER SALDO                           522,54EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10003266  SCHUHHAUS JOSEF WEISS          ABRECHNUNG
+          31.12.  SALDO                              14.935,91
+          31.12.  HABENZINSEN                            18,59
+          31.12.  KONTOFUEHRUNG                          94,20-
+          31.12.  NEUER SALDO                        14.860,30EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10003347  WINTER GASTHOF GMBH            ABRECHNUNG
+          31.12.  SALDO                              37.483,46
+          31.12.  HABENZINSEN                            56,46
+          31.12.  KONTOFUEHRUNG                         222,90-
+          31.12.  NEUER SALDO                        37.317,02EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10003436  DROGERIE RUDOLF STEIN          ABRECHNUNG
+          31.12.  SALDO                              13.383,34
+          31.12.  HABENZINSEN                            15,52
+          31.12.  KONTOFUEHRUNG                          42,60-
+          31.12.  NEUER SALDO                        13.356,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10003460  SANITAER HOFFMANN              ABRECHNUNG
+          31.12.  SALDO                               6.122,27-
+          31.12.  HABENZINSEN                             0,47
+          31.12.  SOLLZINSEN                             53,00-
+          31.12.  KONTOFUEHRUNG                          47,40-
+          31.12.  NEUER SALDO                         6.222,20-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10003479  DACHDECKEREI KRAEMER           ABRECHNUNG
+          31.12.  SALDO                              64.593,68
+          31.12.  HABENZINSEN                            77,67
+          31.12.  KONTOFUEHRUNG                         371,40-
+          31.12.  NEUER SALDO                        64.299,95EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10003991  BAUER SANITAER GMBH            ABRECHNUNG
+          31.12.  SALDO                              19.912,26
+          31.12.  HABENZINSEN                            25,61
+          31.12.  KONTOFUEHRUNG                          62,40-
+          31.12.  NEUER SALDO                        19.875,47EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10004033  GAERTNEREI ALFRED SCHUSTER     ABRECHNUNG
+          31.12.  SALDO                              59.391,87
+          31.12.  HABENZINSEN                            72,67
+          31.12.  KONTOFUEHRUNG                         123,60-
+          31.12.  NEUER SALDO                        59.340,94EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10004122  TISCHLEREI HERMANN MAYER       ABRECHNUNG
+          31.12.  SALDO                               3.203,34-
+          31.12.  HABENZINSEN                             1,54
+          31.12.  SOLLZINSEN                             96,53-
+          31.12.  KONTOFUEHRUNG                          66,00-
+          31.12.  NEUER SALDO                         3.364,33-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10004289  ROTH & SOHN, TEXTILHAUS        ABRECHNUNG
+          31.12.  SALDO                               6.231,89
+          31.12.  HABENZINSEN                             7,87
+          31.12.  KONTOFUEHRUNG                          75,30-
+          31.12.  NEUER SALDO                         6.164,46EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10004475  AUTOHAUS HEINRICH              ABRECHNUNG
+          31.12.  SALDO                               3.314,98
+          31.12.  HABENZINSEN                             2,07
+          31.12.  SOLLZINSEN                             30,99-
+          31.12.  KONTOFUEHRUNG                          42,60-
+          31.12.  NEUER SALDO                         3.243,46EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10004661  HUPFELD & SOHN, AUTOHAUS       ABRECHNUNG
+          31.12.  SALDO                                 260,48-
+          31.12.  HABENZINSEN                             1,26
+          31.12.  SOLLZINSEN                            138,85-
+          31.12.  KONTOFUEHRUNG                          59,70-
+          31.12.  NEUER SALDO                           457,77-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10004688  SANITAER HUBER                 ABRECHNUNG
+          31.12.  SALDO                               1.357,06
+          31.12.  HABENZINSEN                             1,28
+          31.12.  SOLLZINSEN                              9,50-
+          31.12.  KONTOFUEHRUNG                          34,80-
+          31.12.  NEUER SALDO                         1.314,04EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10004920  BAUGESCHAEFT FRIEDRICH KOENIG  ABRECHNUNG
+          31.12.  SALDO                              11.821,55
+          31.12.  HABENZINSEN                            15,38
+          31.12.  SOLLZINSEN                              9,15-
+          31.12.  KONTOFUEHRUNG                         122,10-
+          31.12.  NEUER SALDO                        11.705,68EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10005188  KLEIN SCHLOSSEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              40.510,87
+          31.12.  HABENZINSEN                            50,03
+          31.12.  KONTOFUEHRUNG                          78,30-
+          31.12.  NEUER SALDO                        40.482,60EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10005196  MOELLER HOLZWERK GMBH          ABRECHNUNG
+          31.12.  SALDO                              12.067,45-
+          31.12.  SOLLZINSEN                            252,80-
+          31.12.  KONTOFUEHRUNG                          61,20-
+          31.12.  NEUER SALDO                        12.381,45-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10005390  WINKLER SANITAER GMBH          ABRECHNUNG
+          31.12.  SALDO                              10.054,94
+          31.12.  HABENZINSEN                            15,63
+          31.12.  KONTOFUEHRUNG                          82,20-
+          31.12.  NEUER SALDO                         9.988,37EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10005447  KELLER & SOHN, SCHUHHAUS       ABRECHNUNG
+          31.12.  SALDO                              27.702,78-
+          31.12.  SOLLZINSEN                            585,97-
+          31.12.  KONTOFUEHRUNG                          75,00-
+          31.12.  NEUER SALDO                        28.363,75-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10005765  TISCHLEREI HELMUT WERNER       ABRECHNUNG
+          31.12.  SALDO                               5.618,77-
+          31.12.  HABENZINSEN                             4,80
+          31.12.  SOLLZINSEN                             62,05-
+          31.12.  KONTOFUEHRUNG                         137,40-
+          31.12.  NEUER SALDO                         5.813,42-
+
+
+          KONTO 10006095  MASCHINENBAU GROSS             ABRECHNUNG
+          31.12.  SALDO                                 246,05-
+          31.12.  HABENZINSEN                             0,45
+          31.12.  SOLLZINSEN                             88,28-
+          31.12.  KONTOFUEHRUNG                          65,70-
+          31.12.  NEUER SALDO                           399,58-
+
+
+          KONTO 10006265  SANITAER DIETER BRAUN          ABRECHNUNG
+          31.12.  SALDO                                 390,49
+          31.12.  HABENZINSEN                             7,65
+          31.12.  SOLLZINSEN                             34,86-
+          31.12.  KONTOFUEHRUNG                         107,70-
+          31.12.  NEUER SALDO                           255,58EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10006281  SCHLOSSEREI WALTER KRAEMER     ABRECHNUNG
+          31.12.  SALDO                               6.545,50
+          31.12.  HABENZINSEN                            13,17
+          31.12.  KONTOFUEHRUNG                          67,20-
+          31.12.  NEUER SALDO                         6.491,47EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10006532  BAUMANN SPEDITION GMBH         ABRECHNUNG
+          31.12.  SALDO                               5.989,35
+          31.12.  HABENZINSEN                             9,60
+          31.12.  KONTOFUEHRUNG                          56,70-
+          31.12.  NEUER SALDO                         5.942,25EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10006559  GAERTNEREI FRANZ SIEBERT       ABRECHNUNG
+          31.12.  SALDO                              29.831,63
+          31.12.  HABENZINSEN                            34,04
+          31.12.  KONTOFUEHRUNG                         190,80-
+          31.12.  NEUER SALDO                        29.674,87EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10006567  GAERTNEREI REINHARD BAUMANN    ABRECHNUNG
+          31.12.  SALDO                               9.486,70-
+          31.12.  SOLLZINSEN                            222,36-
+          31.12.  KONTOFUEHRUNG                          38,10-
+          31.12.  NEUER SALDO                         9.747,16-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10006850  SAUER & SOHN, TISCHLEREI       ABRECHNUNG
+          31.12.  SALDO                              40.493,37
+          31.12.  HABENZINSEN                            51,20
+          31.12.  KONTOFUEHRUNG                          69,30-
+          31.12.  NEUER SALDO                        40.475,27EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10006990  BAUGESCHAEFT WAGNER            ABRECHNUNG
+          31.12.  SALDO                              59.212,98-
+          31.12.  SOLLZINSEN                          1.556,92-
+          31.12.  KONTOFUEHRUNG                          62,40-
+          31.12.  NEUER SALDO                        60.832,30-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10007091  DROGERIE SCHUMACHER            ABRECHNUNG
+          31.12.  SALDO                              14.731,16
+          31.12.  HABENZINSEN                            19,53
+          31.12.  KONTOFUEHRUNG                         100,20-
+          31.12.  NEUER SALDO                        14.650,49EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10007164  DRUCKEREI HERMANN ZIEGLER      ABRECHNUNG
+          31.12.  SALDO                              22.518,59
+          31.12.  HABENZINSEN                            34,34
+          31.12.  KONTOFUEHRUNG                         115,80-
+          31.12.  NEUER SALDO                        22.437,13
+
+
+          KONTO 10007342  TEXTILHAUS JUNG                ABRECHNUNG
+          31.12.  SALDO                              22.289,67-
+          31.12.  HABENZINSEN                             0,43
+          31.12.  SOLLZINSEN                            317,97-
+          31.12.  KONTOFUEHRUNG                         200,10-
+          31.12.  NEUER SALDO                        22.807,31-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10007393  KAISER SANITAER GMBH           ABRECHNUNG
+          31.12.  SALDO                               1.205,89
+          31.12.  HABENZINSEN                            10,79
+          31.12.  SOLLZINSEN                              8,67-
+          31.12.  KONTOFUEHRUNG                         102,30-
+          31.12.  NEUER SALDO                         1.105,71
+
+
+          KONTO 10007407  HOLZWERK WOLFGANG LORENZ       ABRECHNUNG
+          31.12.  SALDO                              18.923,80-
+          31.12.  SOLLZINSEN                            474,72-
+          31.12.  KONTOFUEHRUNG                          46,80-
+          31.12.  NEUER SALDO                        19.445,32-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10007504  METZGEREI GERHARD BECKER       ABRECHNUNG
+          31.12.  SALDO                               7.171,70
+          31.12.  HABENZINSEN                             9,51
+          31.12.  KONTOFUEHRUNG                          43,80-
+          31.12.  NEUER SALDO                         7.137,41EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10007547  MALERBETRIEB HARTMANN          ABRECHNUNG
+          31.12.  SALDO                              21.859,50
+          31.12.  HABENZINSEN                            27,22
+          31.12.  KONTOFUEHRUNG                          34,80-
+          31.12.  NEUER SALDO                        21.851,92EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10007776  BAUGESCHAEFT UMBACH            ABRECHNUNG
+          31.12.  SALDO                              40.912,45
+          31.12.  HABENZINSEN                            44,70
+          31.12.  KONTOFUEHRUNG                          51,00-
+          31.12.  NEUER SALDO                        40.906,15EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10008144  DROGERIE NEUMANN               ABRECHNUNG
+          31.12.  SALDO                               2.971,09-
+          31.12.  HABENZINSEN                             0,04
+          31.12.  SOLLZINSEN                             65,46-
+          31.12.  KONTOFUEHRUNG                          46,50-
+          31.12.  NEUER SALDO                         3.083,01-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10008217  DRUCKEREI VOIGT                ABRECHNUNG
+          31.12.  SALDO                              22.343,93
+          31.12.  HABENZINSEN                            30,47
+          31.12.  KONTOFUEHRUNG                          72,00-
+          31.12.  NEUER SALDO                        22.302,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10008233  SPEDITION SCHMIDT              ABRECHNUNG
+          31.12.  SALDO                              19.831,09
+          31.12.  HABENZINSEN                            10,60
+          31.12.  SOLLZINSEN                             30,79-
+          31.12.  KONTOFUEHRUNG                         113,10-
+          31.12.  NEUER SALDO                        19.697,80EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10008322  GAERTNEREI HELMUT WEISS        ABRECHNUNG
+          31.12.  SALDO                               5.873,57
+          31.12.  HABENZINSEN                             7,09
+          31.12.  KONTOFUEHRUNG                          44,70-
+          31.12.  NEUER SALDO                         5.835,96EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10008381  SCHUHHAUS FRANZ GOEBEL         ABRECHNUNG
+          31.12.  SALDO                               9.134,80
+          31.12.  HABENZINSEN                            12,05
+          31.12.  KONTOFUEHRUNG                          45,60-
+          31.12.  NEUER SALDO                         9.101,25EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10008659  LANDHANDEL BECK                ABRECHNUNG
+          31.12.  SALDO                               8.874,37-
+          31.12.  SOLLZINSEN                            178,10-
+          31.12.  KONTOFUEHRUNG                          45,90-
+          31.12.  NEUER SALDO                         9.098,37-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10008713  ELEKTRO PETER SCHUBERT         ABRECHNUNG
+          31.12.  SALDO                               7.698,74
+          31.12.  HABENZINSEN                            11,12
+          31.12.  KONTOFUEHRUNG                          42,60-
+          31.12.  NEUER SALDO                         7.667,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10008810  MALERBETRIEB WINKLER           ABRECHNUNG
+          31.12.  SALDO                              39.203,77
+          31.12.  HABENZINSEN                            44,02
+          31.12.  KONTOFUEHRUNG                          93,00-
+          31.12.  NEUER SALDO                        39.154,79
+
+
+          KONTO 10008829  VOGEL SPEDITION GMBH           ABRECHNUNG
+          31.12.  SALDO                              98.420,48
+          31.12.  HABENZINSEN                           135,42
+          31.12.  KONTOFUEHRUNG                          98,10-
+          31.12.  NEUER SALDO                        98.457,80EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10009094  DROGERIE MEYER                 ABRECHNUNG
+          31.12.  SALDO                               6.881,98
+          31.12.  HABENZINSEN                             7,28
+          31.12.  SOLLZINSEN                              2,12-
+          31.12.  KONTOFUEHRUNG                         118,20-
+          31.12.  NEUER SALDO                         6.768,94
+
+
+          KONTO 10009108  TISCHLEREI HEINRICH ROTH       ABRECHNUNG
+          31.12.  SALDO                              13.439,21-
+          31.12.  SOLLZINSEN                            330,78-
+          31.12.  KONTOFUEHRUNG                          35,40-
+          31.12.  NEUER SALDO                        13.805,39-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10009191  SCHOMBERG & SOHN, TEXTILHAUS   ABRECHNUNG
+          31.12.  SALDO                              35.391,81
+          31.12.  HABENZINSEN                            42,62
+          31.12.  KONTOFUEHRUNG                          51,90-
+          31.12.  NEUER SALDO                        35.382,53EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10009205  SCHUHHAUS HEINZ FUCHS          ABRECHNUNG
+          31.12.  SALDO                              38.777,44
+          31.12.  HABENZINSEN                            53,83
+          31.12.  KONTOFUEHRUNG                         192,60-
+          31.12.  NEUER SALDO                        38.638,67EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10009418  MASCHINENBAU WILHELM WICKE     ABRECHNUNG
+          31.12.  SALDO                              57.664,01
+          31.12.  HABENZINSEN                            69,09
+          31.12.  KONTOFUEHRUNG                         117,60-
+          31.12.  NEUER SALDO                        57.615,50EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10009620  TEXTILHAUS REHBEIN             ABRECHNUNG
+          31.12.  SALDO                              12.918,41
+          31.12.  HABENZINSEN                            17,00
+          31.12.  KONTOFUEHRUNG                          38,70-
+          31.12.  NEUER SALDO                        12.896,71EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10009639  SCHWARZ & SOHN, GAERTNEREI     ABRECHNUNG
+          31.12.  SALDO                              46.009,19-
+          31.12.  SOLLZINSEN                            972,54-
+          31.12.  KONTOFUEHRUNG                         242,40-
+          31.12.  NEUER SALDO                        47.224,13-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10009841  MARTIN & SOHN, DACHDECKEREI    ABRECHNUNG
+          31.12.  SALDO                              24.251,71
+          31.12.  HABENZINSEN                            26,83
+          31.12.  KONTOFUEHRUNG                         124,20-
+          31.12.  NEUER SALDO                        24.154,34EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10009957  BAUGESCHAEFT JAEGER            ABRECHNUNG
+          31.12.  SALDO                              56.543,96
+          31.12.  HABENZINSEN                            64,84
+          31.12.  KONTOFUEHRUNG                         113,40-
+          31.12.  NEUER SALDO                        56.495,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10010408  DRUCKEREI THOMAS STEIN         ABRECHNUNG
+          31.12.  SALDO                              45.291,59
+          31.12.  HABENZINSEN                            61,11
+          31.12.  KONTOFUEHRUNG                         120,30-
+          31.12.  NEUER SALDO                        45.232,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10010548  HUPFELD & SOHN, AUTOHAUS       ABRECHNUNG
+          31.12.  SALDO                             101.144,31
+          31.12.  HABENZINSEN                           122,68
+          31.12.  KONTOFUEHRUNG                         156,00-
+          31.12.  NEUER SALDO                       101.110,99EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10010815  DACHDECKEREI SCHULTE           ABRECHNUNG
+          31.12.  SALDO                              17.164,76
+          31.12.  HABENZINSEN                            28,09
+          31.12.  SOLLZINSEN                              4,01-
+          31.12.  KONTOFUEHRUNG                         173,40-
+          31.12.  NEUER SALDO                        17.015,44EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10010858  SANITAER WEISS                 ABRECHNUNG
+          31.12.  SALDO                             180.825,92
+          31.12.  HABENZINSEN                           227,35
+          31.12.  KONTOFUEHRUNG                          31,50-
+          31.12.  NEUER SALDO                       181.021,77EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10011013  TISCHLEREI MANFRED HARTMANN    ABRECHNUNG
+          31.12.  SALDO                              22.551,46-
+          31.12.  SOLLZINSEN                            557,38-
+          31.12.  KONTOFUEHRUNG                          30,60-
+          31.12.  NEUER SALDO                        23.139,44-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10011277  LEDDERHOSE & SOHN, MASCHINENBA ABRECHNUNG
+          31.12.  SALDO                               8.261,14
+          31.12.  HABENZINSEN                            19,18
+          31.12.  KONTOFUEHRUNG                          72,90-
+          31.12.  NEUER SALDO                         8.207,42
+
+
+          KONTO 10011374  GAERTNEREI RUDOLF MAIER        ABRECHNUNG
+          31.12.  SALDO                              40.935,59
+          31.12.  HABENZINSEN                            56,40
+          31.12.  KONTOFUEHRUNG                         120,30-
+          31.12.  NEUER SALDO                        40.871,69EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10011447  BOEHM & SOHN, BAECKEREI        ABRECHNUNG
+          31.12.  SALDO                               5.759,29
+          31.12.  HABENZINSEN                             2,42
+          31.12.  SOLLZINSEN                             34,23-
+          31.12.  KONTOFUEHRUNG                         132,90-
+          31.12.  NEUER SALDO                         5.594,58EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10011579  SCHUHHAUS THOMAS MARTIN        ABRECHNUNG
+          31.12.  SALDO                               8.090,84-
+          31.12.  HABENZINSEN                             0,02
+          31.12.  SOLLZINSEN                            231,99-
+          31.12.  KONTOFUEHRUNG                          69,90-
+          31.12.  NEUER SALDO                         8.392,71-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10011684  MUELLER & SOHN, TEXTILHAUS     ABRECHNUNG
+          31.12.  SALDO                              72.799,84
+          31.12.  HABENZINSEN                            91,61
+          31.12.  KONTOFUEHRUNG                          85,50-
+          31.12.  NEUER SALDO                        72.805,95EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10011714  MASCHINENBAU ZIMMERMANN        ABRECHNUNG
+          31.12.  SALDO                               8.413,64
+          31.12.  HABENZINSEN                            11,03
+          31.12.  KONTOFUEHRUNG                          40,80-
+          31.12.  NEUER SALDO                         8.383,87EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10011951  BERGMANN ELEKTRO GMBH          ABRECHNUNG
+          31.12.  SALDO                              63.938,45
+          31.12.  HABENZINSEN                            80,68
+          31.12.  KONTOFUEHRUNG                          30,00-
+          31.12.  NEUER SALDO                        63.989,13
+
+
+          KONTO 10011978  KRUEGER GAERTNEREI GMBH        ABRECHNUNG
+          31.12.  SALDO                              30.940,30
+          31.12.  HABENZINSEN                            41,79
+          31.12.  KONTOFUEHRUNG                          80,10-
+          31.12.  NEUER SALDO                        30.901,99EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10012052  AUTOHAUS KARL HOFMANN          ABRECHNUNG
+          31.12.  SALDO                              31.032,08
+          31.12.  HABENZINSEN                            45,84
+          31.12.  KONTOFUEHRUNG                          32,10-
+          31.12.  NEUER SALDO                        31.045,82EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10012311  GASTHOF WILHELM BRAUN          ABRECHNUNG
+          31.12.  SALDO                               5.275,58-
+          31.12.  SOLLZINSEN                            141,62-
+          31.12.  KONTOFUEHRUNG                          27,60-
+          31.12.  NEUER SALDO                         5.444,80-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10012354  GOEBEL & SOHN, MASCHINENBAU    ABRECHNUNG
+          31.12.  SALDO                              91.703,11
+          31.12.  HABENZINSEN                           119,47
+          31.12.  KONTOFUEHRUNG                         421,50-
+          31.12.  NEUER SALDO                        91.401,08EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10012370  SCHUHHAUS KRAEMER              ABRECHNUNG
+          31.12.  SALDO                               2.697,62
+          31.12.  HABENZINSEN                             7,06
+          31.12.  KONTOFUEHRUNG                         103,20-
+          31.12.  NEUER SALDO                         2.601,48EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10012516  GASTHOF DIETRICH               ABRECHNUNG
+          31.12.  SALDO                                 203,96-
+          31.12.  HABENZINSEN                             4,03
+          31.12.  SOLLZINSEN                             15,80-
+          31.12.  KONTOFUEHRUNG                         147,30-
+          31.12.  NEUER SALDO                           363,03-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10012524  DROGERIE GUENTER SCHULZE       ABRECHNUNG
+          31.12.  SALDO                               5.038,23-
+          31.12.  HABENZINSEN                             0,55
+          31.12.  SOLLZINSEN                             99,19-
+          31.12.  KONTOFUEHRUNG                          53,70-
+          31.12.  NEUER SALDO                         5.190,57-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10012532  DIETRICH GAERTNEREI GMBH       ABRECHNUNG
+          31.12.  SALDO                              18.973,62-
+          31.12.  SOLLZINSEN                            321,70-
+          31.12.  KONTOFUEHRUNG                          91,80-
+          31.12.  NEUER SALDO                        19.387,12-
+
+
+          KONTO 10012575  HERRMANN & SOHN, TISCHLEREI    ABRECHNUNG
+          31.12.  SALDO                              99.891,32
+          31.12.  HABENZINSEN                           127,97
+          31.12.  KONTOFUEHRUNG                          45,60-
+          31.12.  NEUER SALDO                        99.973,69EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10012672  LANDHANDEL WEBER               ABRECHNUNG
+          31.12.  SALDO                              24.894,33
+          31.12.  HABENZINSEN                            24,07
+          31.12.  KONTOFUEHRUNG                          74,70-
+          31.12.  NEUER SALDO                        24.843,70EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10012958  MARTIN & SOHN, DRUCKEREI       ABRECHNUNG
+          31.12.  SALDO                              18.956,29-
+          31.12.  HABENZINSEN                             0,04
+          31.12.  SOLLZINSEN                            447,84-
+          31.12.  KONTOFUEHRUNG                          89,70-
+          31.12.  NEUER SALDO                        19.493,79-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10013059  DROGERIE RUDOLF HEINRICH       ABRECHNUNG
+          31.12.  SALDO                              21.205,90
+          31.12.  HABENZINSEN                            22,68
+          31.12.  SOLLZINSEN                              0,17-
+          31.12.  KONTOFUEHRUNG                         221,10-
+          31.12.  NEUER SALDO                        21.007,31EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10013091  KAISER AUTOHAUS GMBH           ABRECHNUNG
+          31.12.  SALDO                              28.766,96
+          31.12.  HABENZINSEN                            37,42
+          31.12.  KONTOFUEHRUNG                          42,00-
+          31.12.  NEUER SALDO                        28.762,38EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10013350  SCHUMACHER BAUGESCHAEFT GMBH   ABRECHNUNG
+          31.12.  SALDO                              51.660,17-
+          31.12.  SOLLZINSEN                          1.252,11-
+          31.12.  KONTOFUEHRUNG                          40,80-
+          31.12.  NEUER SALDO                        52.953,08-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10013911  ELEKTRO WILLI HERRMANN         ABRECHNUNG
+          31.12.  SALDO                              11.506,57
+          31.12.  HABENZINSEN                            27,71
+          31.12.  KONTOFUEHRUNG                         154,80-
+          31.12.  NEUER SALDO                        11.379,48EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10014128  SIMON SCHLOSSEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                               2.806,94-
+          31.12.  HABENZINSEN                             1,10
+          31.12.  SOLLZINSEN                             42,48-
+          31.12.  KONTOFUEHRUNG                          38,10-
+          31.12.  NEUER SALDO                         2.886,42-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10014144  TISCHLEREI SCHUMACHER          ABRECHNUNG
+          31.12.  SALDO                              40.355,13
+          31.12.  HABENZINSEN                            54,18
+          31.12.  KONTOFUEHRUNG                         160,20-
+          31.12.  NEUER SALDO                        40.249,11EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10014160  SEIDEL AUTOHAUS GMBH           ABRECHNUNG
+          31.12.  SALDO                              16.348,37
+          31.12.  HABENZINSEN                            14,84
+          31.12.  KONTOFUEHRUNG                          91,50-
+          31.12.  NEUER SALDO                        16.271,71EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10014225  BAUMANN DRUCKEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              58.814,05
+          31.12.  HABENZINSEN                            68,54
+          31.12.  KONTOFUEHRUNG                          82,50-
+          31.12.  NEUER SALDO                        58.800,09EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10014527  GASTHOF MANFRED WOLFF          ABRECHNUNG
+          31.12.  SALDO                               4.356,86-
+          31.12.  HABENZINSEN                             0,97
+          31.12.  SOLLZINSEN                             61,64-
+          31.12.  KONTOFUEHRUNG                          84,30-
+          31.12.  NEUER SALDO                         4.501,83-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10014802  SCHULZE SANITAER GMBH          ABRECHNUNG
+          31.12.  SALDO                              10.107,66-
+          31.12.  SOLLZINSEN                            244,02-
+          31.12.  KONTOFUEHRUNG                          33,30-
+          31.12.  NEUER SALDO                        10.384,98-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10014993  BACHMANN ELEKTRO GMBH          ABRECHNUNG
+          31.12.  SALDO                              48.877,09
+          31.12.  HABENZINSEN                            66,69
+          31.12.  KONTOFUEHRUNG                          90,60-
+          31.12.  NEUER SALDO                        48.853,18EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10015221  MEIER & SOHN, SCHUHHAUS        ABRECHNUNG
+          31.12.  SALDO                              25.621,47-
+          31.12.  SOLLZINSEN                            534,71-
+          31.12.  KONTOFUEHRUNG                          97,20-
+          31.12.  NEUER SALDO                        26.253,38-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10015302  DROGERIE HEINRICH              ABRECHNUNG
+          31.12.  SALDO                              48.988,89
+          31.12.  HABENZINSEN                            61,45
+          31.12.  KONTOFUEHRUNG                         103,80-
+          31.12.  NEUER SALDO                        48.946,54EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10015507  SIMON MALERBETRIEB GMBH        ABRECHNUNG
+          31.12.  SALDO                              23.775,05-
+          31.12.  SOLLZINSEN                            541,17-
+          31.12.  KONTOFUEHRUNG                          46,50-
+          31.12.  NEUER SALDO                        24.362,72-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10015515  AUTOHAUS WOLFGANG SCHREIBER    ABRECHNUNG
+          31.12.  SALDO                               1.210,53
+          31.12.  HABENZINSEN                             4,45
+          31.12.  SOLLZINSEN                             27,61-
+          31.12.  KONTOFUEHRUNG                          94,80-
+          31.12.  NEUER SALDO                         1.092,57EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10015582  GASTHOF HORST VOGT             ABRECHNUNG
+          31.12.  SALDO                             124.645,23-
+          31.12.  SOLLZINSEN                          3.128,68-
+          31.12.  KONTOFUEHRUNG                          47,40-
+          31.12.  NEUER SALDO                       127.821,31-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10015612  SCHAEFER & SOHN, BAECKEREI     ABRECHNUNG
+          31.12.  SALDO                              16.136,63
+          31.12.  HABENZINSEN                            16,42
+          31.12.  KONTOFUEHRUNG                          81,30-
+          31.12.  NEUER SALDO                        16.071,75EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10015663  MALERBETRIEB LEHMANN           ABRECHNUNG
+          31.12.  SALDO                              11.230,94
+          31.12.  HABENZINSEN                            16,70
+          31.12.  KONTOFUEHRUNG                          47,70-
+          31.12.  NEUER SALDO                        11.199,94
+
+
+          KONTO 10015779  HOLZWERK GEORG SCHOMBERG       ABRECHNUNG
+          31.12.  SALDO                              25.306,17
+          31.12.  HABENZINSEN                            32,96
+          31.12.  KONTOFUEHRUNG                          40,20-
+          31.12.  NEUER SALDO                        25.298,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10016112  DIETRICH GAERTNEREI GMBH       ABRECHNUNG
+          31.12.  SALDO                               4.776,61
+          31.12.  HABENZINSEN                             2,12
+          31.12.  SOLLZINSEN                             57,21-
+          31.12.  KONTOFUEHRUNG                         105,00-
+          31.12.  NEUER SALDO                         4.616,52EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10016155  KLEIN SCHUHHAUS GMBH           ABRECHNUNG
+          31.12.  SALDO                               2.591,72
+          31.12.  HABENZINSEN                             4,33
+          31.12.  SOLLZINSEN                              2,46-
+          31.12.  KONTOFUEHRUNG                          56,10-
+          31.12.  NEUER SALDO                         2.537,49
+
+
+          KONTO 10016333  GASTHOF VOGEL                  ABRECHNUNG
+          31.12.  SALDO                               5.423,41-
+          31.12.  SOLLZINSEN                            122,71-
+          31.12.  KONTOFUEHRUNG                          43,80-
+          31.12.  NEUER SALDO                         5.589,92-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10016449  BAECKEREI KOCH                 ABRECHNUNG
+          31.12.  SALDO                              29.768,44
+          31.12.  HABENZINSEN                            38,74
+          31.12.  KONTOFUEHRUNG                          49,50-
+          31.12.  NEUER SALDO                        29.757,68EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10016554  FRANK & SOHN, TEXTILHAUS       ABRECHNUNG
+          31.12.  SALDO                              35.252,23
+          31.12.  HABENZINSEN                            44,29
+          31.12.  KONTOFUEHRUNG                         138,60-
+          31.12.  NEUER SALDO                        35.157,92EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10016708  PFEIFFER & SOHN, HOLZWERK      ABRECHNUNG
+          31.12.  SALDO                               3.911,71
+          31.12.  HABENZINSEN                             3,69
+          31.12.  SOLLZINSEN                            111,88-
+          31.12.  KONTOFUEHRUNG                          45,30-
+          31.12.  NEUER SALDO                         3.758,22EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10016864  KRAEMER DRUCKEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                               8.439,70
+          31.12.  HABENZINSEN                            14,36
+          31.12.  KONTOFUEHRUNG                          59,40-
+          31.12.  NEUER SALDO                         8.394,66EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10017062  KRAUSE & SOHN, GAERTNEREI      ABRECHNUNG
+          31.12.  SALDO                              48.398,65
+          31.12.  HABENZINSEN                            62,22
+          31.12.  KONTOFUEHRUNG                          84,60-
+          31.12.  NEUER SALDO                        48.376,27EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10017097  BAUGESCHAEFT BOEHM             ABRECHNUNG
+          31.12.  SALDO                              22.523,40
+          31.12.  HABENZINSEN                            20,20
+          31.12.  KONTOFUEHRUNG                          63,60-
+          31.12.  NEUER SALDO                        22.480,00EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10017569  MEYER SPEDITION GMBH           ABRECHNUNG
+          31.12.  SALDO                              15.825,23
+          31.12.  HABENZINSEN                            25,56
+          31.12.  KONTOFUEHRUNG                          52,50-
+          31.12.  NEUER SALDO                        15.798,29EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10017763  ZIEGLER BAUGESCHAEFT GMBH      ABRECHNUNG
+          31.12.  SALDO                              32.783,14
+          31.12.  HABENZINSEN                            34,42
+          31.12.  KONTOFUEHRUNG                          59,70-
+          31.12.  NEUER SALDO                        32.757,86EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10018220  HOLZWERK HUBER                 ABRECHNUNG
+          31.12.  SALDO                              23.467,83
+          31.12.  HABENZINSEN                            30,13
+          31.12.  KONTOFUEHRUNG                          35,10-
+          31.12.  NEUER SALDO                        23.462,86EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10018271  KOEHLER ELEKTRO GMBH           ABRECHNUNG
+          31.12.  SALDO                              19.251,30
+          31.12.  HABENZINSEN                            41,70
+          31.12.  KONTOFUEHRUNG                         202,50-
+          31.12.  NEUER SALDO                        19.090,50EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10018379  SCHULZE & SOHN, AUTOHAUS       ABRECHNUNG
+          31.12.  SALDO                              63.294,36
+          31.12.  HABENZINSEN                            82,70
+          31.12.  KONTOFUEHRUNG                          82,80-
+          31.12.  NEUER SALDO                        63.294,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10018425  MASCHINENBAU PETERS            ABRECHNUNG
+          31.12.  SALDO                              13.855,98
+          31.12.  HABENZINSEN                             7,31
+          31.12.  SOLLZINSEN                              2,98-
+          31.12.  KONTOFUEHRUNG                          60,30-
+          31.12.  NEUER SALDO                        13.800,01EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10018646  SCHULZ SANITAER GMBH           ABRECHNUNG
+          31.12.  SALDO                              15.974,54-
+          31.12.  SOLLZINSEN                            348,68-
+          31.12.  KONTOFUEHRUNG                          76,80-
+          31.12.  NEUER SALDO                        16.400,02-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10018905  LANDHANDEL SCHAEFER            ABRECHNUNG
+          31.12.  SALDO                              30.726,51
+          31.12.  HABENZINSEN                            31,26
+          31.12.  KONTOFUEHRUNG                         140,40-
+          31.12.  NEUER SALDO                        30.617,37EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10019030  TEXTILHAUS REINHARD SCHREIBER  ABRECHNUNG
+          31.12.  SALDO                              34.166,75-
+          31.12.  SOLLZINSEN                            917,96-
+          31.12.  KONTOFUEHRUNG                         172,20-
+          31.12.  NEUER SALDO                        35.256,91-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10019154  ENGEL & SOHN, MALERBETRIEB     ABRECHNUNG
+          31.12.  SALDO                              59.186,31-
+          31.12.  SOLLZINSEN                          1.496,90-
+          31.12.  KONTOFUEHRUNG                          93,30-
+          31.12.  NEUER SALDO                        60.776,51-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10019200  SANITAER PETER HOFFMANN        ABRECHNUNG
+          31.12.  SALDO                               4.809,81-
+          31.12.  HABENZINSEN                            10,10
+          31.12.  SOLLZINSEN                             10,78-
+          31.12.  KONTOFUEHRUNG                          84,90-
+          31.12.  NEUER SALDO                         4.895,39-
+
+
+          KONTO 10019294  SCHLOSSEREI SCHUSTER           ABRECHNUNG
+          31.12.  SALDO                              19.781,43
+          31.12.  HABENZINSEN                            35,84
+          31.12.  KONTOFUEHRUNG                         101,40-
+          31.12.  NEUER SALDO                        19.715,87EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10019510  SCHULZE & SOHN, DACHDECKEREI   ABRECHNUNG
+          31.12.  SALDO                               6.332,50
+          31.12.  HABENZINSEN                             7,05
+          31.12.  SOLLZINSEN                              4,75-
+          31.12.  KONTOFUEHRUNG                          73,80-
+          31.12.  NEUER SALDO                         6.261,00EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10019715  KOEHLER AUTOHAUS GMBH          ABRECHNUNG
+          31.12.  SALDO                               7.722,97
+          31.12.  HABENZINSEN                            13,03
+          31.12.  KONTOFUEHRUNG                          81,60-
+          31.12.  NEUER SALDO                         7.654,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10019804  SCHOMBERG SCHLOSSEREI GMBH     ABRECHNUNG
+          31.12.  SALDO                              21.741,70-
+          31.12.  SOLLZINSEN                            379,04-
+          31.12.  KONTOFUEHRUNG                          61,50-
+          31.12.  NEUER SALDO                        22.182,24-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10019847  DRUCKEREI SCHOMBERG            ABRECHNUNG
+          31.12.  SALDO                              48.773,13-
+          31.12.  SOLLZINSEN                          1.270,16-
+          31.12.  KONTOFUEHRUNG                          43,20-
+          31.12.  NEUER SALDO                        50.086,49-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10020268  HAHN METZGEREI GMBH            ABRECHNUNG
+          31.12.  SALDO                              35.321,62
+          31.12.  HABENZINSEN                            48,15
+          31.12.  KONTOFUEHRUNG                          92,10-
+          31.12.  NEUER SALDO                        35.277,67EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10020349  GAERTNEREI GEORG KUHN          ABRECHNUNG
+          31.12.  SALDO                               3.740,36-
+          31.12.  HABENZINSEN                             0,18
+          31.12.  SOLLZINSEN                             58,46-
+          31.12.  KONTOFUEHRUNG                          48,00-
+          31.12.  NEUER SALDO                         3.846,64-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10020357  MALERBETRIEB WILLI HAHN        ABRECHNUNG
+          31.12.  SALDO                              20.848,91
+          31.12.  HABENZINSEN                            23,80
+          31.12.  KONTOFUEHRUNG                          87,30-
+          31.12.  NEUER SALDO                        20.785,41EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10020578  TISCHLEREI HAAS                ABRECHNUNG
+          31.12.  SALDO                              15.202,09
+          31.12.  HABENZINSEN                            18,31
+          31.12.  KONTOFUEHRUNG                          38,10-
+          31.12.  NEUER SALDO                        15.182,30EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10020640  ZINN TEXTILHAUS GMBH           ABRECHNUNG
+          31.12.  SALDO                               9.303,18
+          31.12.  HABENZINSEN                            15,83
+          31.12.  KONTOFUEHRUNG                          65,10-
+          31.12.  NEUER SALDO                         9.253,91EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10020659  SCHLOSSEREI MUELLER            ABRECHNUNG
+          31.12.  SALDO                               7.300,87
+          31.12.  HABENZINSEN                            10,61
+          31.12.  KONTOFUEHRUNG                          66,60-
+          31.12.  NEUER SALDO                         7.244,88EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10020829  ELEKTRO JUERGEN BAUMANN        ABRECHNUNG
+          31.12.  SALDO                              20.157,43
+          31.12.  HABENZINSEN                            24,39
+          31.12.  KONTOFUEHRUNG                          65,70-
+          31.12.  NEUER SALDO                        20.116,12
+
+
+          KONTO 10020993  ELEKTRO HERMANN SCHULTE        ABRECHNUNG
+          31.12.  SALDO                               1.915,89
+          31.12.  HABENZINSEN                             8,86
+          31.12.  SOLLZINSEN                              0,80-
+          31.12.  KONTOFUEHRUNG                          81,00-
+          31.12.  NEUER SALDO                         1.842,95EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10021027  TISCHLEREI JOSEF KEPPER        ABRECHNUNG
+          31.12.  SALDO                              12.153,77-
+          31.12.  HABENZINSEN                             5,55
+          31.12.  SOLLZINSEN                             71,16-
+          31.12.  KONTOFUEHRUNG                         132,90-
+          31.12.  NEUER SALDO                        12.352,28-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10021035  KOCH TEXTILHAUS GMBH           ABRECHNUNG
+          31.12.  SALDO                              79.074,37
+          31.12.  HABENZINSEN                            97,35
+          31.12.  KONTOFUEHRUNG                          73,80-
+          31.12.  NEUER SALDO                        79.097,92EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10021108  TISCHLEREI SCHROEDER           ABRECHNUNG
+          31.12.  SALDO                             101.969,69
+          31.12.  HABENZINSEN                           105,95
+          31.12.  KONTOFUEHRUNG                         344,40-
+          31.12.  NEUER SALDO                       101.731,24EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10021183  KOEHLER & SOHN, MASCHINENBAU   ABRECHNUNG
+          31.12.  SALDO                              17.012,74-
+          31.12.  SOLLZINSEN                            377,34-
+          31.12.  KONTOFUEHRUNG                          50,40-
+          31.12.  NEUER SALDO                        17.440,48-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10021302  HOFFMANN & SOHN, AUTOHAUS      ABRECHNUNG
+          31.12.  SALDO                               3.464,40-
+          31.12.  HABENZINSEN                             0,13
+          31.12.  SOLLZINSEN                            237,42-
+          31.12.  KONTOFUEHRUNG                          43,50-
+          31.12.  NEUER SALDO                         3.745,19-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10021388  MOELLER & SOHN, SCHLOSSEREI    ABRECHNUNG
+          31.12.  SALDO                               2.171,76
+          31.12.  HABENZINSEN                            18,52
+          31.12.  SOLLZINSEN                              0,01-
+          31.12.  KONTOFUEHRUNG                         114,00-
+          31.12.  NEUER SALDO                         2.076,27EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10021434  BAUMANN & SOHN, TISCHLEREI     ABRECHNUNG
+          31.12.  SALDO                              43.657,25
+          31.12.  HABENZINSEN                            54,13
+          31.12.  KONTOFUEHRUNG                          59,40-
+          31.12.  NEUER SALDO                        43.651,98
+
+
+          KONTO 10021442  HORN & SOHN, MASCHINENBAU      ABRECHNUNG
+          31.12.  SALDO                              15.986,39
+          31.12.  HABENZINSEN                            16,23
+          31.12.  KONTOFUEHRUNG                          48,30-
+          31.12.  NEUER SALDO                        15.954,32EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10021671  WEISS SCHLOSSEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                                 841,18
+          31.12.  HABENZINSEN                             3,29
+          31.12.  SOLLZINSEN                             15,24-
+          31.12.  KONTOFUEHRUNG                          39,60-
+          31.12.  NEUER SALDO                           789,63EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10021744  BOEHM SPEDITION GMBH           ABRECHNUNG
+          31.12.  SALDO                              32.701,73
+          31.12.  HABENZINSEN                            38,72
+          31.12.  KONTOFUEHRUNG                          84,00-
+          31.12.  NEUER SALDO                        32.656,45EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10021825  AUTOHAUS KNOCHE                ABRECHNUNG
+          31.12.  SALDO                              17.985,20
+          31.12.  HABENZINSEN                            31,31
+          31.12.  KONTOFUEHRUNG                         156,90-
+          31.12.  NEUER SALDO                        17.859,61EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10021981  LEDDERHOSE ELEKTRO GMBH        ABRECHNUNG
+          31.12.  SALDO                               3.344,20-
+          31.12.  HABENZINSEN                             0,17
+          31.12.  SOLLZINSEN                            112,81-
+          31.12.  KONTOFUEHRUNG                          36,60-
+          31.12.  NEUER SALDO                         3.493,44-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10022244  WOLFF SCHLOSSEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              28.158,55
+          31.12.  HABENZINSEN                            29,60
+          31.12.  KONTOFUEHRUNG                         118,20-
+          31.12.  NEUER SALDO                        28.069,95EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10022317  MALERBETRIEB THOMAS ZIMMERMANN ABRECHNUNG
+          31.12.  SALDO                              71.716,29
+          31.12.  HABENZINSEN                            81,82
+          31.12.  KONTOFUEHRUNG                         120,30-
+          31.12.  NEUER SALDO                        71.677,81EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10022325  ZIMMERMANN TISCHLEREI GMBH     ABRECHNUNG
+          31.12.  SALDO                              38.425,32
+          31.12.  HABENZINSEN                            41,71
+          31.12.  KONTOFUEHRUNG                          89,70-
+          31.12.  NEUER SALDO                        38.377,33EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10022368  DRUCKEREI GERHARD MUELLER      ABRECHNUNG
+          31.12.  SALDO                              22.929,17-
+          31.12.  SOLLZINSEN                            562,92-
+          31.12.  KONTOFUEHRUNG                          34,20-
+          31.12.  NEUER SALDO                        23.526,29-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10022376  METZGEREI FRIEDRICH            ABRECHNUNG
+          31.12.  SALDO                               2.902,18-
+          31.12.  SOLLZINSEN                            132,71-
+          31.12.  KONTOFUEHRUNG                          65,10-
+          31.12.  NEUER SALDO                         3.099,99-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10022651  HOLZWERK ZIEGLER               ABRECHNUNG
+          31.12.  SALDO                              50.310,50
+          31.12.  HABENZINSEN                            48,76
+          31.12.  KONTOFUEHRUNG                         220,50-
+          31.12.  NEUER SALDO                        50.138,76EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10022902  ELEKTRO ERNST KRAEMER          ABRECHNUNG
+          31.12.  SALDO                              73.681,54-
+          31.12.  SOLLZINSEN                          1.820,66-
+          31.12.  KONTOFUEHRUNG                          35,70-
+          31.12.  NEUER SALDO                        75.537,90-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10022945  LORENZ DROGERIE GMBH           ABRECHNUNG
+          31.12.  SALDO                              18.206,51
+          31.12.  HABENZINSEN                            22,61
+          31.12.  KONTOFUEHRUNG                         109,20-
+          31.12.  NEUER SALDO                        18.119,92EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10023151  BAUGESCHAEFT FRANK             ABRECHNUNG
+          31.12.  SALDO                               4.276,40
+          31.12.  HABENZINSEN                             8,48
+          31.12.  SOLLZINSEN                              8,51-
+          31.12.  KONTOFUEHRUNG                          72,60-
+          31.12.  NEUER SALDO                         4.203,77EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10023313  GASTHOF KAISER                 ABRECHNUNG
+          31.12.  SALDO                               4.584,79
+          31.12.  HABENZINSEN                             5,74
+          31.12.  KONTOFUEHRUNG                          43,50-
+          31.12.  NEUER SALDO                         4.547,03EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10023321  TROTT & SOHN, SANITAER         ABRECHNUNG
+          31.12.  SALDO                              26.047,77
+          31.12.  HABENZINSEN                            17,37
+          31.12.  SOLLZINSEN                              6,25-
+          31.12.  KONTOFUEHRUNG                          68,40-
+          31.12.  NEUER SALDO                        25.990,49EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10023348  GUENTHER & SOHN, MASCHINENBAU  ABRECHNUNG
+          31.12.  SALDO                              19.029,05
+          31.12.  HABENZINSEN                            12,71
+          31.12.  SOLLZINSEN                              0,81-
+          31.12.  KONTOFUEHRUNG                          64,20-
+          31.12.  NEUER SALDO                        18.976,75EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10023445  SANITAER SCHULTE               ABRECHNUNG
+          31.12.  SALDO                               4.911,24
+          31.12.  HABENZINSEN                            13,05
+          31.12.  SOLLZINSEN                              0,09-
+          31.12.  KONTOFUEHRUNG                          83,70-
+          31.12.  NEUER SALDO                         4.840,50EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10023623  SANITAER KLAUS SCHMITT         ABRECHNUNG
+          31.12.  SALDO                              37.872,97
+          31.12.  HABENZINSEN                            49,77
+          31.12.  KONTOFUEHRUNG                          84,00-
+          31.12.  NEUER SALDO                        37.838,74EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10023798  MASCHINENBAU KUEHN             ABRECHNUNG
+          31.12.  SALDO                              39.480,40
+          31.12.  HABENZINSEN                            42,53
+          31.12.  KONTOFUEHRUNG                          44,10-
+          31.12.  NEUER SALDO                        39.478,83EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10023844  DROGERIE KELLER                ABRECHNUNG
+          31.12.  SALDO                                 580,78-
+          31.12.  HABENZINSEN                             0,40
+          31.12.  SOLLZINSEN                             78,47-
+          31.12.  KONTOFUEHRUNG                          82,20-
+          31.12.  NEUER SALDO                           741,05-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10023941  LEDDERHOSE & SOHN, DRUCKEREI   ABRECHNUNG
+          31.12.  SALDO                               9.147,23
+          31.12.  HABENZINSEN                            21,43
+          31.12.  KONTOFUEHRUNG                         113,10-
+          31.12.  NEUER SALDO                         9.055,56EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10024042  TISCHLEREI VOGEL               ABRECHNUNG
+          31.12.  SALDO                              48.392,08
+          31.12.  HABENZINSEN                            55,85
+          31.12.  KONTOFUEHRUNG                         119,70-
+          31.12.  NEUER SALDO                        48.328,23EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10024166  ROTH MALERBETRIEB GMBH         ABRECHNUNG
+          31.12.  SALDO                              20.070,33
+          31.12.  HABENZINSEN                            24,59
+          31.12.  KONTOFUEHRUNG                          40,50-
+          31.12.  NEUER SALDO                        20.054,42EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10024247  DRUCKEREI WERNER PFEIFFER      ABRECHNUNG
+          31.12.  SALDO                                 243,56-
+          31.12.  HABENZINSEN                             3,43
+          31.12.  SOLLZINSEN                             25,45-
+          31.12.  KONTOFUEHRUNG                          76,20-
+          31.12.  NEUER SALDO                           341,78-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10024301  GASTHOF ZIEGLER                ABRECHNUNG
+          31.12.  SALDO                              10.315,37
+          31.12.  HABENZINSEN                            21,05
+          31.12.  KONTOFUEHRUNG                         176,70-
+          31.12.  NEUER SALDO                        10.159,72EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10024328  VIEHMEIER DROGERIE GMBH        ABRECHNUNG
+          31.12.  SALDO                               2.105,46
+          31.12.  HABENZINSEN                             4,25
+          31.12.  KONTOFUEHRUNG                          43,50-
+          31.12.  NEUER SALDO                         2.066,21EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10024352  SPEDITION BERND SCHULTE        ABRECHNUNG
+          31.12.  SALDO                              83.868,18
+          31.12.  HABENZINSEN                           100,43
+          31.12.  KONTOFUEHRUNG                          70,80-
+          31.12.  NEUER SALDO                        83.897,81
+
+
+          KONTO 10024433  GASTHOF UWE MARTIN             ABRECHNUNG
+          31.12.  SALDO                               2.168,08-
+          31.12.  SOLLZINSEN                             92,04-
+          31.12.  KONTOFUEHRUNG                          49,80-
+          31.12.  NEUER SALDO                         2.309,92-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10024441  SEIDEL BAUGESCHAEFT GMBH       ABRECHNUNG
+          31.12.  SALDO                              15.336,48
+          31.12.  HABENZINSEN                            15,64
+          31.12.  KONTOFUEHRUNG                         105,60-
+          31.12.  NEUER SALDO                        15.246,52EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10024506  METZGEREI WILLI WERNER         ABRECHNUNG
+          31.12.  SALDO                               9.516,78
+          31.12.  HABENZINSEN                            13,17
+          31.12.  KONTOFUEHRUNG                          77,10-
+          31.12.  NEUER SALDO                         9.452,85
+
+
+          KONTO 10024654  TISCHLEREI MANFRED WINTER      ABRECHNUNG
+          31.12.  SALDO                               6.477,50
+          31.12.  HABENZINSEN                             9,96
+          31.12.  KONTOFUEHRUNG                          37,80-
+          31.12.  NEUER SALDO                         6.449,66EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10024670  SCHWARZ & SOHN, HOLZWERK       ABRECHNUNG
+          31.12.  SALDO                             123.055,49
+          31.12.  HABENZINSEN                           159,06
+          31.12.  KONTOFUEHRUNG                          63,00-
+          31.12.  NEUER SALDO                       123.151,55EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10024727  SCHUSTER & SOHN, SANITAER      ABRECHNUNG
+          31.12.  SALDO                              18.946,37
+          31.12.  HABENZINSEN                            27,12
+          31.12.  KONTOFUEHRUNG                          47,70-
+          31.12.  NEUER SALDO                        18.925,79EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10024875  ALBRECHT AUTOHAUS GMBH         ABRECHNUNG
+          31.12.  SALDO                               8.526,60-
+          31.12.  SOLLZINSEN                            237,27-
+          31.12.  KONTOFUEHRUNG                          56,70-
+          31.12.  NEUER SALDO                         8.820,57-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10024980  BAECKEREI MICHAEL FRANKE       ABRECHNUNG
+          31.12.  SALDO                              18.900,00-
+          31.12.  SOLLZINSEN                            460,43-
+          31.12.  KONTOFUEHRUNG                          83,40-
+          31.12.  NEUER SALDO                        19.443,83-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10024999  MALERBETRIEB KUHN              ABRECHNUNG
+          31.12.  SALDO                              34.123,57
+          31.12.  HABENZINSEN                            37,54
+          31.12.  KONTOFUEHRUNG                          45,00-
+          31.12.  NEUER SALDO                        34.116,11EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10025154  METZGEREI FRIEDRICH            ABRECHNUNG
+          31.12.  SALDO                               7.077,08
+          31.12.  HABENZINSEN                             6,89
+          31.12.  SOLLZINSEN                              4,68-
+          31.12.  KONTOFUEHRUNG                          92,40-
+          31.12.  NEUER SALDO                         6.986,89
+
+
+          KONTO 10025316  AUTOHAUS PAUL SCHOMBERG        ABRECHNUNG
+          31.12.  SALDO                              23.721,70
+          31.12.  HABENZINSEN                            31,10
+          31.12.  KONTOFUEHRUNG                          56,10-
+          31.12.  NEUER SALDO                        23.696,70EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10025561  BAUGESCHAEFT UMBACH            ABRECHNUNG
+          31.12.  SALDO                              85.482,27
+          31.12.  HABENZINSEN                           108,12
+          31.12.  KONTOFUEHRUNG                          49,50-
+          31.12.  NEUER SALDO                        85.540,89EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10025731  GRAF & SOHN, SPEDITION         ABRECHNUNG
+          31.12.  SALDO                               6.940,51
+          31.12.  HABENZINSEN                            10,50
+          31.12.  SOLLZINSEN                              0,86-
+          31.12.  KONTOFUEHRUNG                          55,80-
+          31.12.  NEUER SALDO                         6.894,35EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10025782  SCHROEDER AUTOHAUS GMBH        ABRECHNUNG
+          31.12.  SALDO                             136.377,35
+          31.12.  HABENZINSEN                           162,80
+          31.12.  KONTOFUEHRUNG                         554,10-
+          31.12.  NEUER SALDO                       135.986,05EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10026479  GROSS GASTHOF GMBH             ABRECHNUNG
+          31.12.  SALDO                              30.583,28-
+          31.12.  SOLLZINSEN                            695,51-
+          31.12.  KONTOFUEHRUNG                          89,70-
+          31.12.  NEUER SALDO                        31.368,49-
+
+
+          KONTO 10026576  BAECKEREI WILHELM SCHMID       ABRECHNUNG
+          31.12.  SALDO                               6.480,86
+          31.12.  HABENZINSEN                            11,26
+          31.12.  KONTOFUEHRUNG                          89,10-
+          31.12.  NEUER SALDO                         6.403,02EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10026606  ELEKTRO HEINRICH KRAUSE        ABRECHNUNG
+          31.12.  SALDO                               4.658,00-
+          31.12.  HABENZINSEN                             0,48
+          31.12.  SOLLZINSEN                             67,73-
+          31.12.  KONTOFUEHRUNG                          43,50-
+          31.12.  NEUER SALDO                         4.768,75-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10026894  KLEIN GASTHOF GMBH             ABRECHNUNG
+          31.12.  SALDO                              12.008,54-
+          31.12.  SOLLZINSEN                            323,20-
+          31.12.  KONTOFUEHRUNG                          32,10-
+          31.12.  NEUER SALDO                        12.363,84-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10026975  KOENIG TISCHLEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              28.576,62
+          31.12.  HABENZINSEN                            38,35
+          31.12.  KONTOFUEHRUNG                          44,10-
+          31.12.  NEUER SALDO                        28.570,87EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10027289  DACHDECKEREI GEORG KOCH        ABRECHNUNG
+          31.12.  SALDO                              30.935,84
+          31.12.  HABENZINSEN                            44,67
+          31.12.  KONTOFUEHRUNG                         110,70-
+          31.12.  NEUER SALDO                        30.869,81EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10027300  VOIGT & SOHN, SCHUHHAUS        ABRECHNUNG
+          31.12.  SALDO                               7.876,40
+          31.12.  HABENZINSEN                             6,93
+          31.12.  KONTOFUEHRUNG                          54,00-
+          31.12.  NEUER SALDO                         7.829,33EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10027319  SCHNEIDER & SOHN, SANITAER     ABRECHNUNG
+          31.12.  SALDO                              72.775,93-
+          31.12.  SOLLZINSEN                          1.670,73-
+          31.12.  KONTOFUEHRUNG                          83,70-
+          31.12.  NEUER SALDO                        74.530,36-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10027424  AUTOHAUS KURT BECKER           ABRECHNUNG
+          31.12.  SALDO                              14.252,34
+          31.12.  HABENZINSEN                            20,83
+          31.12.  KONTOFUEHRUNG                          71,40-
+          31.12.  NEUER SALDO                        14.201,77EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10027467  SPEDITION FRIEDRICH            ABRECHNUNG
+          31.12.  SALDO                              13.239,18
+          31.12.  HABENZINSEN                            21,98
+          31.12.  KONTOFUEHRUNG                          69,60-
+          31.12.  NEUER SALDO                        13.191,56EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10027912  SOMMER HOLZWERK GMBH           ABRECHNUNG
+          31.12.  SALDO                             411.077,48-
+          31.12.  SOLLZINSEN                          9.973,72-
+          31.12.  KONTOFUEHRUNG                          33,00-
+          31.12.  NEUER SALDO                       421.084,20-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10028048  DROGERIE MICHAEL HORN          ABRECHNUNG
+          31.12.  SALDO                              23.036,34
+          31.12.  HABENZINSEN                            29,24
+          31.12.  KONTOFUEHRUNG                          76,80-
+          31.12.  NEUER SALDO                        22.988,78EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10028196  KRAEMER AUTOHAUS GMBH          ABRECHNUNG
+          31.12.  SALDO                              18.145,50
+          31.12.  HABENZINSEN                            18,65
+          31.12.  KONTOFUEHRUNG                          66,60-
+          31.12.  NEUER SALDO                        18.097,55EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10028234  METZGEREI BERND KRAUS          ABRECHNUNG
+          31.12.  SALDO                              43.880,18
+          31.12.  HABENZINSEN                            54,75
+          31.12.  KONTOFUEHRUNG                          93,00-
+          31.12.  NEUER SALDO                        43.841,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10028390  SCHROEDER ELEKTRO GMBH         ABRECHNUNG
+          31.12.  SALDO                                 171,96
+          31.12.  HABENZINSEN                             1,98
+          31.12.  SOLLZINSEN                             50,96-
+          31.12.  KONTOFUEHRUNG                          71,70-
+          31.12.  NEUER SALDO                            51,28EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10028536  GASTHOF KRUEGER                ABRECHNUNG
+          31.12.  SALDO                               5.904,92
+          31.12.  HABENZINSEN                            10,74
+          31.12.  KONTOFUEHRUNG                          93,60-
+          31.12.  NEUER SALDO                         5.822,06EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10028552  WINTER & SOHN, HOLZWERK        ABRECHNUNG
+          31.12.  SALDO                              46.725,23
+          31.12.  HABENZINSEN                            60,66
+          31.12.  KONTOFUEHRUNG                          78,00-
+          31.12.  NEUER SALDO                        46.707,89
+
+
+          KONTO 10028617  TROTT DACHDECKEREI GMBH        ABRECHNUNG
+          31.12.  SALDO                              27.028,85
+          31.12.  HABENZINSEN                            34,84
+          31.12.  KONTOFUEHRUNG                          90,00-
+          31.12.  NEUER SALDO                        26.973,69EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10029141  FRIEDRICH METZGEREI GMBH       ABRECHNUNG
+          31.12.  SALDO                               6.277,46
+          31.12.  HABENZINSEN                             7,60
+          31.12.  KONTOFUEHRUNG                          48,00-
+          31.12.  NEUER SALDO                         6.237,06EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10029222  MASCHINENBAU HOFFMANN          ABRECHNUNG
+          31.12.  SALDO                               3.680,68
+          31.12.  HABENZINSEN                            13,65
+          31.12.  SOLLZINSEN                              9,16-
+          31.12.  KONTOFUEHRUNG                          65,40-
+          31.12.  NEUER SALDO                         3.619,77EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10029230  SCHAEFER & SOHN, GAERTNEREI    ABRECHNUNG
+          31.12.  SALDO                               9.883,77
+          31.12.  HABENZINSEN                            13,39
+          31.12.  KONTOFUEHRUNG                         116,40-
+          31.12.  NEUER SALDO                         9.780,76
+
+
+          KONTO 10029281  SCHLOSSEREI KURT LUDWIG        ABRECHNUNG
+          31.12.  SALDO                               7.994,37
+          31.12.  HABENZINSEN                            11,20
+          31.12.  SOLLZINSEN                             17,58-
+          31.12.  KONTOFUEHRUNG                         133,80-
+          31.12.  NEUER SALDO                         7.854,19EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10029435  MASCHINENBAU LEDDERHOSE        ABRECHNUNG
+          31.12.  SALDO                              16.528,05
+          31.12.  HABENZINSEN                            23,49
+          31.12.  SOLLZINSEN                              2,11-
+          31.12.  KONTOFUEHRUNG                          97,50-
+          31.12.  NEUER SALDO                        16.451,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10029532  FRANK & SOHN, TISCHLEREI       ABRECHNUNG
+          31.12.  SALDO                               6.778,43
+          31.12.  HABENZINSEN                             7,10
+          31.12.  KONTOFUEHRUNG                          52,20-
+          31.12.  NEUER SALDO                         6.733,33EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10029648  TROTT & SOHN, DRUCKEREI        ABRECHNUNG
+          31.12.  SALDO                              13.311,19
+          31.12.  HABENZINSEN                            18,41
+          31.12.  KONTOFUEHRUNG                         142,80-
+          31.12.  NEUER SALDO                        13.186,80EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10029753  SIEBERT HOLZWERK GMBH          ABRECHNUNG
+          31.12.  SALDO                                 511,65-
+          31.12.  HABENZINSEN                             2,18
+          31.12.  SOLLZINSEN                             10,58-
+          31.12.  KONTOFUEHRUNG                          47,10-
+          31.12.  NEUER SALDO                           567,15-
+
+
+          KONTO 10030115  TISCHLEREI SCHWARZ             ABRECHNUNG
+          31.12.  SALDO                              45.956,65-
+          31.12.  SOLLZINSEN                            856,27-
+          31.12.  KONTOFUEHRUNG                         150,30-
+          31.12.  NEUER SALDO                        46.963,22-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10030417  ZIEGLER & SOHN, SCHLOSSEREI    ABRECHNUNG
+          31.12.  SALDO                             140.391,40-
+          31.12.  SOLLZINSEN                          3.456,95-
+          31.12.  KONTOFUEHRUNG                          34,50-
+          31.12.  NEUER SALDO                       143.882,85-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10031162  HARTMANN & SOHN, SCHLOSSEREI   ABRECHNUNG
+          31.12.  SALDO                               7.981,19
+          31.12.  HABENZINSEN                             6,98
+          31.12.  KONTOFUEHRUNG                          41,70-
+          31.12.  NEUER SALDO                         7.946,47EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10031170  MALERBETRIEB FRIEDRICH SCHMIDT ABRECHNUNG
+          31.12.  SALDO                             107.678,58
+          31.12.  HABENZINSEN                           134,15
+          31.12.  KONTOFUEHRUNG                          43,20-
+          31.12.  NEUER SALDO                       107.769,53EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10031189  TISCHLEREI UWE KRAUSE          ABRECHNUNG
+          31.12.  SALDO                             110.080,47
+          31.12.  HABENZINSEN                           144,95
+          31.12.  KONTOFUEHRUNG                          99,00-
+          31.12.  NEUER SALDO                       110.126,42
+
+
+          KONTO 10031197  GAERTNEREI ERNST FRIEDRICH     ABRECHNUNG
+          31.12.  SALDO                              43.384,02
+          31.12.  HABENZINSEN                            56,98
+          31.12.  KONTOFUEHRUNG                          72,60-
+          31.12.  NEUER SALDO                        43.368,40
+
+
+          KONTO 10031367  DRUCKEREI LEHMANN              ABRECHNUNG
+          31.12.  SALDO                             126.516,63
+          31.12.  HABENZINSEN                           182,84
+          31.12.  KONTOFUEHRUNG                         264,90-
+          31.12.  NEUER SALDO                       126.434,57EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10031642  GAERTNEREI KURT MARTIN         ABRECHNUNG
+          31.12.  SALDO                              37.506,61
+          31.12.  HABENZINSEN                            45,57
+          31.12.  KONTOFUEHRUNG                          69,90-
+          31.12.  NEUER SALDO                        37.482,28EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10031782  KOCH & SOHN, BAUGESCHAEFT      ABRECHNUNG
+          31.12.  SALDO                              20.539,23
+          31.12.  HABENZINSEN                            24,24
+          31.12.  KONTOFUEHRUNG                          52,20-
+          31.12.  NEUER SALDO                        20.511,27EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10032207  REHBEIN & SOHN, GASTHOF        ABRECHNUNG
+          31.12.  SALDO                               6.196,65
+          31.12.  HABENZINSEN                             5,13
+          31.12.  SOLLZINSEN                              1,07-
+          31.12.  KONTOFUEHRUNG                          91,20-
+          31.12.  NEUER SALDO                         6.109,51EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10032274  VOGT & SOHN, MALERBETRIEB      ABRECHNUNG
+          31.12.  SALDO                               2.021,79
+          31.12.  HABENZINSEN                            11,55
+          31.12.  SOLLZINSEN                              0,96-
+          31.12.  KONTOFUEHRUNG                         101,40-
+          31.12.  NEUER SALDO                         1.930,98EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10032355  VOIGT & SOHN, DACHDECKEREI     ABRECHNUNG
+          31.12.  SALDO                              21.005,85-
+          31.12.  SOLLZINSEN                            485,13-
+          31.12.  KONTOFUEHRUNG                          53,70-
+          31.12.  NEUER SALDO                        21.544,68-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10032428  WEISS & SOHN, DROGERIE         ABRECHNUNG
+          31.12.  SALDO                              14.256,84
+          31.12.  HABENZINSEN                            18,91
+          31.12.  KONTOFUEHRUNG                          74,40-
+          31.12.  NEUER SALDO                        14.201,35EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10032460  SCHUHHAUS BERND HAAS           ABRECHNUNG
+          31.12.  SALDO                               3.363,63-
+          31.12.  HABENZINSEN                             0,54
+          31.12.  SOLLZINSEN                             66,43-
+          31.12.  KONTOFUEHRUNG                          79,50-
+          31.12.  NEUER SALDO                         3.509,02-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10032592  LANDHANDEL STEIN               ABRECHNUNG
+          31.12.  SALDO                              36.217,77
+          31.12.  HABENZINSEN                            40,15
+          31.12.  KONTOFUEHRUNG                          57,90-
+          31.12.  NEUER SALDO                        36.200,02EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10032800  DROGERIE FUCHS                 ABRECHNUNG
+          31.12.  SALDO                              10.159,74-
+          31.12.  SOLLZINSEN                            282,97-
+          31.12.  KONTOFUEHRUNG                         105,30-
+          31.12.  NEUER SALDO                        10.548,01-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10033254  DROGERIE JOSEF BERGMANN        ABRECHNUNG
+          31.12.  SALDO                              27.479,45-
+          31.12.  SOLLZINSEN                            961,43-
+          31.12.  KONTOFUEHRUNG                         437,70-
+          31.12.  NEUER SALDO                        28.878,58-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10033327  MASCHINENBAU PAUL BACHMANN     ABRECHNUNG
+          31.12.  SALDO                              18.937,82
+          31.12.  HABENZINSEN                            25,56
+          31.12.  KONTOFUEHRUNG                          92,70-
+          31.12.  NEUER SALDO                        18.870,68EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10033521  VOGT SPEDITION GMBH            ABRECHNUNG
+          31.12.  SALDO                              11.471,33
+          31.12.  HABENZINSEN                            10,68
+          31.12.  SOLLZINSEN                              5,00-
+          31.12.  KONTOFUEHRUNG                          54,00-
+          31.12.  NEUER SALDO                        11.423,01
+
+
+          KONTO 10033610  SCHLOSSEREI VOGEL              ABRECHNUNG
+          31.12.  SALDO                              24.032,51
+          31.12.  HABENZINSEN                            32,81
+          31.12.  KONTOFUEHRUNG                          99,30-
+          31.12.  NEUER SALDO                        23.966,02EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10033645  PFEIFFER & SOHN, LANDHANDEL    ABRECHNUNG
+          31.12.  SALDO                              20.262,78
+          31.12.  HABENZINSEN                            25,10
+          31.12.  KONTOFUEHRUNG                          70,50-
+          31.12.  NEUER SALDO                        20.217,38EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10033653  SOMMER & SOHN, SANITAER        ABRECHNUNG
+          31.12.  SALDO                              11.777,44
+          31.12.  HABENZINSEN                            25,10
+          31.12.  KONTOFUEHRUNG                          48,90-
+          31.12.  NEUER SALDO                        11.753,64EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10033874  SPEDITION WOLFF                ABRECHNUNG
+          31.12.  SALDO                              24.995,31-
+          31.12.  SOLLZINSEN                            481,97-
+          31.12.  KONTOFUEHRUNG                          69,30-
+          31.12.  NEUER SALDO                        25.546,58-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10034013  DACHDECKEREI KARL WERNER       ABRECHNUNG
+          31.12.  SALDO                               5.758,02
+          31.12.  HABENZINSEN                            10,43
+          31.12.  KONTOFUEHRUNG                          54,30-
+          31.12.  NEUER SALDO                         5.714,15
+
+
+          KONTO 10034129  TEXTILHAUS LEDDERHOSE          ABRECHNUNG
+          31.12.  SALDO                              21.188,89
+          31.12.  HABENZINSEN                            10,02
+          31.12.  KONTOFUEHRUNG                         110,10-
+          31.12.  NEUER SALDO                        21.088,81EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10034137  WINTER & SOHN, METZGEREI       ABRECHNUNG
+          31.12.  SALDO                              14.259,72
+          31.12.  HABENZINSEN                            15,49
+          31.12.  KONTOFUEHRUNG                          51,60-
+          31.12.  NEUER SALDO                        14.223,61EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10034250  BOEHM & SOHN, LANDHANDEL       ABRECHNUNG
+          31.12.  SALDO                              10.205,47
+          31.12.  HABENZINSEN                            12,21
+          31.12.  KONTOFUEHRUNG                          34,80-
+          31.12.  NEUER SALDO                        10.182,88EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10034404  GRAF ELEKTRO GMBH              ABRECHNUNG
+          31.12.  SALDO                               5.861,32-
+          31.12.  SOLLZINSEN                            115,36-
+          31.12.  KONTOFUEHRUNG                          42,60-
+          31.12.  NEUER SALDO                         6.019,28-
+
+
+          KONTO 10034412  ELEKTRO HORN                   ABRECHNUNG
+          31.12.  SALDO                              21.229,83
+          31.12.  HABENZINSEN                            25,35
+          31.12.  KONTOFUEHRUNG                          69,00-
+          31.12.  NEUER SALDO                        21.186,18EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10034439  UMBACH DRUCKEREI GMBH          ABRECHNUNG
+          31.12.  SALDO                             134.233,82
+          31.12.  HABENZINSEN                           165,69
+          31.12.  KONTOFUEHRUNG                          67,20-
+          31.12.  NEUER SALDO                       134.332,31EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10034633  METZGEREI MICHAEL MUELLER      ABRECHNUNG
+          31.12.  SALDO                                 451,29
+          31.12.  HABENZINSEN                             2,76
+          31.12.  SOLLZINSEN                             37,27-
+          31.12.  KONTOFUEHRUNG                          74,10-
+          31.12.  NEUER SALDO                           342,68EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10034811  HOLZWERK SCHOMBERG             ABRECHNUNG
+          31.12.  SALDO                              11.259,89
+          31.12.  HABENZINSEN                            22,59
+          31.12.  KONTOFUEHRUNG                          87,30-
+          31.12.  NEUER SALDO                        11.195,18EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10034854  SCHULTE & SOHN, SCHUHHAUS      ABRECHNUNG
+          31.12.  SALDO                              12.694,79
+          31.12.  HABENZINSEN                            10,61
+          31.12.  SOLLZINSEN                             16,02-
+          31.12.  KONTOFUEHRUNG                         184,50-
+          31.12.  NEUER SALDO                        12.504,88EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10034900  KELLER DRUCKEREI GMBH          ABRECHNUNG
+          31.12.  SALDO                               1.321,79-
+          31.12.  HABENZINSEN                             1,03
+          31.12.  SOLLZINSEN                              7,30-
+          31.12.  KONTOFUEHRUNG                          30,00-
+          31.12.  NEUER SALDO                         1.358,06-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10034927  METZGEREI REINHARD HAAS        ABRECHNUNG
+          31.12.  SALDO                               4.761,70-
+          31.12.  SOLLZINSEN                            164,48-
+          31.12.  KONTOFUEHRUNG                          90,60-
+          31.12.  NEUER SALDO                         5.016,78-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10034935  SANITAER HARTMANN              ABRECHNUNG
+          31.12.  SALDO                              44.390,91
+          31.12.  HABENZINSEN                            48,71
+          31.12.  KONTOFUEHRUNG                          98,40-
+          31.12.  NEUER SALDO                        44.341,22EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10034994  ZIMMERMANN HOLZWERK GMBH       ABRECHNUNG
+          31.12.  SALDO                              12.180,53
+          31.12.  HABENZINSEN                            16,73
+          31.12.  SOLLZINSEN                              0,16-
+          31.12.  KONTOFUEHRUNG                          56,70-
+          31.12.  NEUER SALDO                        12.140,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10035265  PFEIFFER & SOHN, DRUCKEREI     ABRECHNUNG
+          31.12.  SALDO                              18.301,13
+          31.12.  HABENZINSEN                            19,17
+          31.12.  KONTOFUEHRUNG                          53,70-
+          31.12.  NEUER SALDO                        18.266,60
+
+
+          KONTO 10035338  LANDHANDEL MICHAEL LEHMANN     ABRECHNUNG
+          31.12.  SALDO                              25.460,69
+          31.12.  HABENZINSEN                            19,50
+          31.12.  KONTOFUEHRUNG                          63,30-
+          31.12.  NEUER SALDO                        25.416,89EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10035389  BAUER DROGERIE GMBH            ABRECHNUNG
+          31.12.  SALDO                               7.819,54
+          31.12.  HABENZINSEN                             9,43
+          31.12.  SOLLZINSEN                              2,78-
+          31.12.  KONTOFUEHRUNG                         201,60-
+          31.12.  NEUER SALDO                         7.624,59EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10035508  DROGERIE JAEGER                ABRECHNUNG
+          31.12.  SALDO                               5.803,10-
+          31.12.  SOLLZINSEN                            183,51-
+          31.12.  KONTOFUEHRUNG                          67,20-
+          31.12.  NEUER SALDO                         6.053,81-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10035524  EMDE GAERTNEREI GMBH           ABRECHNUNG
+          31.12.  SALDO                              14.304,79
+          31.12.  HABENZINSEN                            21,52
+          31.12.  KONTOFUEHRUNG                          81,30-
+          31.12.  NEUER SALDO                        14.245,01EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10036040  GRAF & SOHN, SPEDITION         ABRECHNUNG
+          31.12.  SALDO                              19.162,48
+          31.12.  HABENZINSEN                            19,51
+          31.12.  KONTOFUEHRUNG                          96,60-
+          31.12.  NEUER SALDO                        19.085,39EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10036059  TISCHLEREI GRAF                ABRECHNUNG
+          31.12.  SALDO                              13.204,56
+          31.12.  HABENZINSEN                            12,58
+          31.12.  SOLLZINSEN                              4,04-
+          31.12.  KONTOFUEHRUNG                          83,70-
+          31.12.  NEUER SALDO                        13.129,40EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10036105  SCHLOSSEREI MAIER              ABRECHNUNG
+          31.12.  SALDO                              39.698,24
+          31.12.  HABENZINSEN                            48,43
+          31.12.  KONTOFUEHRUNG                          54,90-
+          31.12.  NEUER SALDO                        39.691,77
+
+
+          KONTO 10036113  SCHULZ & SOHN, SCHLOSSEREI     ABRECHNUNG
+          31.12.  SALDO                              14.542,80
+          31.12.  HABENZINSEN                            16,89
+          31.12.  KONTOFUEHRUNG                          72,60-
+          31.12.  NEUER SALDO                        14.487,09
+
+
+          KONTO 10036121  GAERTNEREI RUDOLF KELLER       ABRECHNUNG
+          31.12.  SALDO                              10.262,59-
+          31.12.  SOLLZINSEN                            265,68-
+          31.12.  KONTOFUEHRUNG                          42,30-
+          31.12.  NEUER SALDO                        10.570,57-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10036210  HAHN TISCHLEREI GMBH           ABRECHNUNG
+          31.12.  SALDO                              18.909,21
+          31.12.  HABENZINSEN                            22,18
+          31.12.  KONTOFUEHRUNG                          33,60-
+          31.12.  NEUER SALDO                        18.897,79EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10036237  KUEHN LANDHANDEL GMBH          ABRECHNUNG
+          31.12.  SALDO                               6.944,79
+          31.12.  HABENZINSEN                             4,41
+          31.12.  SOLLZINSEN                              3,67-
+          31.12.  KONTOFUEHRUNG                          56,40-
+          31.12.  NEUER SALDO                         6.889,13EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10036687  SCHLOSSEREI PETER SIMON        ABRECHNUNG
+          31.12.  SALDO                              29.324,33
+          31.12.  HABENZINSEN                            40,96
+          31.12.  KONTOFUEHRUNG                          65,70-
+          31.12.  NEUER SALDO                        29.299,59EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10036857  ELEKTRO DIETRICH               ABRECHNUNG
+          31.12.  SALDO                              17.623,32
+          31.12.  HABENZINSEN                            21,24
+          31.12.  KONTOFUEHRUNG                          30,60-
+          31.12.  NEUER SALDO                        17.613,96EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10036970  DRUCKEREI HORST NEUMANN        ABRECHNUNG
+          31.12.  SALDO                              32.169,73
+          31.12.  HABENZINSEN                            44,15
+          31.12.  KONTOFUEHRUNG                         187,20-
+          31.12.  NEUER SALDO                        32.026,68EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10037063  TEXTILHAUS ROLF KNOCHE         ABRECHNUNG
+          31.12.  SALDO                                 720,38
+          31.12.  HABENZINSEN                             0,41
+          31.12.  SOLLZINSEN                             36,29-
+          31.12.  KONTOFUEHRUNG                          46,80-
+          31.12.  NEUER SALDO                           637,70EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10037098  SAUER ELEKTRO GMBH             ABRECHNUNG
+          31.12.  SALDO                               6.463,42
+          31.12.  HABENZINSEN                             7,13
+          31.12.  SOLLZINSEN                             24,54-
+          31.12.  KONTOFUEHRUNG                          63,90-
+          31.12.  NEUER SALDO                         6.382,11EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10037411  MASCHINENBAU KOCH              ABRECHNUNG
+          31.12.  SALDO                              29.144,90
+          31.12.  HABENZINSEN                            33,92
+          31.12.  KONTOFUEHRUNG                         168,00-
+          31.12.  NEUER SALDO                        29.010,82EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10037500  SPEDITION HEINRICH JUNG        ABRECHNUNG
+          31.12.  SALDO                              22.400,02
+          31.12.  HABENZINSEN                            25,66
+          31.12.  KONTOFUEHRUNG                          45,60-
+          31.12.  NEUER SALDO                        22.380,08EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10037683  TEXTILHAUS ZIEGLER             ABRECHNUNG
+          31.12.  SALDO                              13.811,58
+          31.12.  HABENZINSEN                            16,57
+          31.12.  KONTOFUEHRUNG                          84,60-
+          31.12.  NEUER SALDO                        13.743,55
+
+
+          KONTO 10037691  MALERBETRIEB RUDOLF WEBER      ABRECHNUNG
+          31.12.  SALDO                              23.607,81
+          31.12.  HABENZINSEN                            25,84
+          31.12.  KONTOFUEHRUNG                         108,00-
+          31.12.  NEUER SALDO                        23.525,65EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10038108  KOEHLER & SOHN, DRUCKEREI      ABRECHNUNG
+          31.12.  SALDO                              10.223,98-
+          31.12.  SOLLZINSEN                            270,57-
+          31.12.  KONTOFUEHRUNG                          29,10-
+          31.12.  NEUER SALDO                        10.523,65-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10038183  SEIDEL DACHDECKEREI GMBH       ABRECHNUNG
+          31.12.  SALDO                              37.539,62
+          31.12.  HABENZINSEN                            41,45
+          31.12.  KONTOFUEHRUNG                          40,50-
+          31.12.  NEUER SALDO                        37.540,57EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10038256  GASTHOF SCHMITT                ABRECHNUNG
+          31.12.  SALDO                               4.473,45
+          31.12.  HABENZINSEN                             6,13
+          31.12.  SOLLZINSEN                              0,30-
+          31.12.  KONTOFUEHRUNG                          79,20-
+          31.12.  NEUER SALDO                         4.400,08EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10038329  DACHDECKEREI WERNER            ABRECHNUNG
+          31.12.  SALDO                              14.389,88
+          31.12.  HABENZINSEN                            19,25
+          31.12.  KONTOFUEHRUNG                          55,20-
+          31.12.  NEUER SALDO                        14.353,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10038426  DROGERIE WILHELM SCHROEDER     ABRECHNUNG
+          31.12.  SALDO                              18.919,56
+          31.12.  HABENZINSEN                             4,14
+          31.12.  SOLLZINSEN                             57,44-
+          31.12.  KONTOFUEHRUNG                         116,40-
+          31.12.  NEUER SALDO                        18.749,86EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10038485  HEINRICH & SOHN, ELEKTRO       ABRECHNUNG
+          31.12.  SALDO                              14.063,04-
+          31.12.  HABENZINSEN                             0,26
+          31.12.  SOLLZINSEN                            261,00-
+          31.12.  KONTOFUEHRUNG                         143,10-
+          31.12.  NEUER SALDO                        14.466,88-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10038612  BAECKEREI JUERGEN GOEBEL       ABRECHNUNG
+          31.12.  SALDO                              78.198,64
+          31.12.  HABENZINSEN                           100,65
+          31.12.  KONTOFUEHRUNG                         113,70-
+          31.12.  NEUER SALDO                        78.185,59EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10038663  KEPPER & SOHN, MASCHINENBAU    ABRECHNUNG
+          31.12.  SALDO                              38.321,26
+          31.12.  HABENZINSEN                            55,57
+          31.12.  KONTOFUEHRUNG                          56,70-
+          31.12.  NEUER SALDO                        38.320,13EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10039589  ELEKTRO UWE BUSCH              ABRECHNUNG
+          31.12.  SALDO                               9.912,98
+          31.12.  HABENZINSEN                            11,51
+          31.12.  KONTOFUEHRUNG                          53,40-
+          31.12.  NEUER SALDO                         9.871,09
+
+
+          KONTO 10039597  DRUCKEREI BACHMANN             ABRECHNUNG
+          31.12.  SALDO                               4.331,95
+          31.12.  HABENZINSEN                             6,43
+          31.12.  KONTOFUEHRUNG                          40,20-
+          31.12.  NEUER SALDO                         4.298,18EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10039813  KELLER & SOHN, GAERTNEREI      ABRECHNUNG
+          31.12.  SALDO                              92.669,91
+          31.12.  HABENZINSEN                           121,50
+          31.12.  KONTOFUEHRUNG                         129,30-
+          31.12.  NEUER SALDO                        92.662,11EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10039880  MALERBETRIEB WERNER            ABRECHNUNG
+          31.12.  SALDO                               4.980,97-
+          31.12.  HABENZINSEN                             8,42
+          31.12.  SOLLZINSEN                             50,49-
+          31.12.  KONTOFUEHRUNG                         165,60-
+          31.12.  NEUER SALDO                         5.188,64-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10040129  SIEBERT & SOHN, GAERTNEREI     ABRECHNUNG
+          31.12.  SALDO                              29.489,15-
+          31.12.  SOLLZINSEN                            663,31-
+          31.12.  KONTOFUEHRUNG                         107,70-
+          31.12.  NEUER SALDO                        30.260,16-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10040544  METZGEREI HELMUT EMDE          ABRECHNUNG
+          31.12.  SALDO                               8.229,12
+          31.12.  HABENZINSEN                             7,44
+          31.12.  KONTOFUEHRUNG                          81,30-
+          31.12.  NEUER SALDO                         8.155,26
+
+
+          KONTO 10040617  DROGERIE FRIEDRICH WOLFF       ABRECHNUNG
+          31.12.  SALDO                              69.565,92
+          31.12.  HABENZINSEN                            83,10
+          31.12.  KONTOFUEHRUNG                          82,50-
+          31.12.  NEUER SALDO                        69.566,52
+
+
+          KONTO 10040625  KLEIN SANITAER GMBH            ABRECHNUNG
+          31.12.  SALDO                              65.991,10-
+          31.12.  SOLLZINSEN                          1.591,30-
+          31.12.  KONTOFUEHRUNG                          46,80-
+          31.12.  NEUER SALDO                        67.629,20-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 6
+
+
+          KONTO 10040811  TEXTILHAUS SEIDEL              ABRECHNUNG
+          31.12.  SALDO                              19.182,36-
+          31.12.  SOLLZINSEN                            442,44-
+          31.12.  KONTOFUEHRUNG                          81,30-
+          31.12.  NEUER SALDO                        19.706,10-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10040838  SCHUHHAUS HORST MEYER          ABRECHNUNG
+          31.12.  SALDO                              15.454,32
+          31.12.  HABENZINSEN                            20,94
+          31.12.  KONTOFUEHRUNG                          64,50-
+          31.12.  NEUER SALDO                        15.410,76EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10041567  BAUER SPEDITION GMBH           ABRECHNUNG
+          31.12.  SALDO                               3.659,90
+          31.12.  HABENZINSEN                             6,97
+          31.12.  KONTOFUEHRUNG                          47,40-
+          31.12.  NEUER SALDO                         3.619,47EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10041621  KELLER & SOHN, GASTHOF         ABRECHNUNG
+          31.12.  SALDO                              64.369,01-
+          31.12.  SOLLZINSEN                          1.589,74-
+          31.12.  KONTOFUEHRUNG                          48,00-
+          31.12.  NEUER SALDO                        66.006,75-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 9
+
+
+          KONTO 10041745  WINTER & SOHN, HOLZWERK        ABRECHNUNG
+          31.12.  SALDO                              55.913,57-
+          31.12.  SOLLZINSEN                          1.263,13-
+          31.12.  KONTOFUEHRUNG                         108,90-
+          31.12.  NEUER SALDO                        57.285,60-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10041850  KRUEGER & SOHN, MASCHINENBAU   ABRECHNUNG
+          31.12.  SALDO                              10.262,20
+          31.12.  HABENZINSEN                            15,55
+          31.12.  SOLLZINSEN                              9,35-
+          31.12.  KONTOFUEHRUNG                          89,10-
+          31.12.  NEUER SALDO                        10.179,30
+
+
+          KONTO 10041982  GROSS DRUCKEREI GMBH           ABRECHNUNG
+          31.12.  SALDO                              27.867,82
+          31.12.  HABENZINSEN                            25,20
+          31.12.  KONTOFUEHRUNG                          62,70-
+          31.12.  NEUER SALDO                        27.830,32EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10042121  GAERTNEREI FRANZ FRANK         ABRECHNUNG
+          31.12.  SALDO                              18.972,53-
+          31.12.  SOLLZINSEN                            509,93-
+          31.12.  KONTOFUEHRUNG                          47,40-
+          31.12.  NEUER SALDO                        19.529,86-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10042393  TEXTILHAUS ALFRED WINKLER      ABRECHNUNG
+          31.12.  SALDO                               9.039,91
+          31.12.  HABENZINSEN                            12,42
+          31.12.  KONTOFUEHRUNG                          77,40-
+          31.12.  NEUER SALDO                         8.974,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10042598  KOCH & SOHN, DACHDECKEREI      ABRECHNUNG
+          31.12.  SALDO                              19.519,64
+          31.12.  HABENZINSEN                            33,65
+          31.12.  KONTOFUEHRUNG                         126,90-
+          31.12.  NEUER SALDO                        19.426,39EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10042911  WERNER TISCHLEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              36.922,87-
+          31.12.  SOLLZINSEN                            906,21-
+          31.12.  KONTOFUEHRUNG                          42,60-
+          31.12.  NEUER SALDO                        37.871,68-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10042938  TEXTILHAUS RICHTER             ABRECHNUNG
+          31.12.  SALDO                               3.611,59-
+          31.12.  SOLLZINSEN                            137,18-
+          31.12.  KONTOFUEHRUNG                          37,80-
+          31.12.  NEUER SALDO                         3.786,57-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10042954  WEBER SANITAER GMBH            ABRECHNUNG
+          31.12.  SALDO                              33.417,75
+          31.12.  HABENZINSEN                            42,98
+          31.12.  SOLLZINSEN                              4,92-
+          31.12.  KONTOFUEHRUNG                         417,90-
+          31.12.  NEUER SALDO                        33.037,91EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10043071  TEXTILHAUS WINTER              ABRECHNUNG
+          31.12.  SALDO                               9.890,31
+          31.12.  HABENZINSEN                             6,73
+          31.12.  KONTOFUEHRUNG                          72,00-
+          31.12.  NEUER SALDO                         9.825,04EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10043292  HUPFELD DRUCKEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                               9.722,65
+          31.12.  HABENZINSEN                             7,15
+          31.12.  SOLLZINSEN                             13,69-
+          31.12.  KONTOFUEHRUNG                          82,50-
+          31.12.  NEUER SALDO                         9.633,61
+
+
+          KONTO 10043306  HAAS & SOHN, MASCHINENBAU      ABRECHNUNG
+          31.12.  SALDO                             109.009,03
+          31.12.  HABENZINSEN                           155,42
+          31.12.  KONTOFUEHRUNG                         101,10-
+          31.12.  NEUER SALDO                       109.063,35EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10043594  AUTOHAUS SCHWARZ               ABRECHNUNG
+          31.12.  SALDO                               3.274,46-
+          31.12.  HABENZINSEN                             3,12
+          31.12.  SOLLZINSEN                             14,01-
+          31.12.  KONTOFUEHRUNG                          90,90-
+          31.12.  NEUER SALDO                         3.376,25-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10043667  AUTOHAUS SOMMER                ABRECHNUNG
+          31.12.  SALDO                              40.561,57
+          31.12.  HABENZINSEN                            50,80
+          31.12.  KONTOFUEHRUNG                          61,20-
+          31.12.  NEUER SALDO                        40.551,17EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10043748  GAERTNEREI GEORG HOFFMANN      ABRECHNUNG
+          31.12.  SALDO                              11.418,59
+          31.12.  HABENZINSEN                            15,78
+          31.12.  KONTOFUEHRUNG                          74,70-
+          31.12.  NEUER SALDO                        11.359,67EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10043993  LORENZ & SOHN, SPEDITION       ABRECHNUNG
+          31.12.  SALDO                              65.518,74
+          31.12.  HABENZINSEN                            86,79
+          31.12.  KONTOFUEHRUNG                          98,70-
+          31.12.  NEUER SALDO                        65.506,83
+
+
+          KONTO 10044000  BAUGESCHAEFT GUENTHER          ABRECHNUNG
+          31.12.  SALDO                               3.425,60
+          31.12.  HABENZINSEN                             7,06
+          31.12.  SOLLZINSEN                             85,54-
+          31.12.  KONTOFUEHRUNG                         155,10-
+          31.12.  NEUER SALDO                         3.192,02EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10044116  KOCH & SOHN, HOLZWERK          ABRECHNUNG
+          31.12.  SALDO                              25.199,43
+          31.12.  HABENZINSEN                            37,36
+          31.12.  SOLLZINSEN                             11,04-
+          31.12.  KONTOFUEHRUNG                         233,10-
+          31.12.  NEUER SALDO                        24.992,65EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10044132  SCHMITT TISCHLEREI GMBH        ABRECHNUNG
+          31.12.  SALDO                              15.603,07-
+          31.12.  SOLLZINSEN                            408,07-
+          31.12.  KONTOFUEHRUNG                          37,80-
+          31.12.  NEUER SALDO                        16.048,94-
+
+
+          KONTO 10044493  LANDHANDEL WINTER              ABRECHNUNG
+          31.12.  SALDO                              65.105,22
+          31.12.  HABENZINSEN                            52,79
+          31.12.  KONTOFUEHRUNG                         258,90-
+          31.12.  NEUER SALDO                        64.899,11EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.11
+
+
+          KONTO 10044620  MASCHINENBAU SCHOMBERG         ABRECHNUNG
+          31.12.  SALDO                              15.101,52
+          31.12.  HABENZINSEN                            13,90
+          31.12.  SOLLZINSEN                             32,64-
+          31.12.  KONTOFUEHRUNG                         176,10-
+          31.12.  NEUER SALDO                        14.906,68EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10044663  AUTOHAUS KRAEMER               ABRECHNUNG
+          31.12.  SALDO                               9.785,77
+          31.12.  HABENZINSEN                            10,37
+          31.12.  SOLLZINSEN                              2,14-
+          31.12.  KONTOFUEHRUNG                          73,50-
+          31.12.  NEUER SALDO                         9.720,50EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10044884  METZGEREI BERND HOFMANN        ABRECHNUNG
+          31.12.  SALDO                              53.237,37
+          31.12.  HABENZINSEN                            69,29
+          31.12.  KONTOFUEHRUNG                          53,40-
+          31.12.  NEUER SALDO                        53.253,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10045309  TEXTILHAUS MICHAEL BACHMANN    ABRECHNUNG
+          31.12.  SALDO                              32.530,06
+          31.12.  HABENZINSEN                            39,20
+          31.12.  KONTOFUEHRUNG                          42,60-
+          31.12.  NEUER SALDO                        32.526,66EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.12
+
+
+          KONTO 10045368  HAHN ELEKTRO GMBH              ABRECHNUNG
+          31.12.  SALDO                              20.212,94
+          31.12.  HABENZINSEN                            24,11
+          31.12.  KONTOFUEHRUNG                          54,90-
+          31.12.  NEUER SALDO                        20.182,15EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10045376  MALERBETRIEB HERMANN KRAUSE    ABRECHNUNG
+          31.12.  SALDO                              25.689,43
+          31.12.  HABENZINSEN                            49,66
+          31.12.  KONTOFUEHRUNG                         182,10-
+          31.12.  NEUER SALDO                        25.556,99EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10045422  ELEKTRO MICHAEL VOGT           ABRECHNUNG
+          31.12.  SALDO                             125.474,37
+          31.12.  HABENZINSEN                           153,11
+          31.12.  KONTOFUEHRUNG                          87,90-
+          31.12.  NEUER SALDO                       125.539,58EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10045465  SCHOLZ & SOHN, ELEKTRO         ABRECHNUNG
+          31.12.  SALDO                              30.066,22-
+          31.12.  SOLLZINSEN                            647,46-
+          31.12.  KONTOFUEHRUNG                          36,60-
+          31.12.  NEUER SALDO                        30.750,28-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.14
+
+
+          KONTO 10045651  GASTHOF TROTT                  ABRECHNUNG
+          31.12.  SALDO                              80.343,33
+          31.12.  HABENZINSEN                            99,44
+          31.12.  KONTOFUEHRUNG                          41,10-
+          31.12.  NEUER SALDO                        80.401,67EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 2
+
+
+          KONTO 10045848  SCHAEFER AUTOHAUS GMBH         ABRECHNUNG
+          31.12.  SALDO                              64.581,37
+          31.12.  HABENZINSEN                            85,78
+          31.12.  KONTOFUEHRUNG                          82,50-
+          31.12.  NEUER SALDO                        64.584,65EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10045929  SCHULZE & SOHN, SANITAER       ABRECHNUNG
+          31.12.  SALDO                              17.123,98
+          31.12.  HABENZINSEN                            33,85
+          31.12.  KONTOFUEHRUNG                         137,40-
+          31.12.  NEUER SALDO                        17.020,43EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10045953  SANITAER ROTH                  ABRECHNUNG
+          31.12.  SALDO                              15.965,66
+          31.12.  HABENZINSEN                            28,19
+          31.12.  KONTOFUEHRUNG                         113,70-
+          31.12.  NEUER SALDO                        15.880,15EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 5
+
+
+          KONTO 10046216  ELEKTRO JUERGEN LUDWIG         ABRECHNUNG
+          31.12.  SALDO                               3.708,20
+          31.12.  HABENZINSEN                             6,87
+          31.12.  SOLLZINSEN                              2,71-
+          31.12.  KONTOFUEHRUNG                          66,60-
+          31.12.  NEUER SALDO                         3.645,76EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.15
+
+
+          KONTO 10046399  SCHMID TISCHLEREI GMBH         ABRECHNUNG
+          31.12.  SALDO                              15.896,45
+          31.12.  HABENZINSEN                            16,71
+          31.12.  KONTOFUEHRUNG                          62,70-
+          31.12.  NEUER SALDO                        15.850,46EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10046445  MASCHINENBAU WILHELM GOEBEL    ABRECHNUNG
+          31.12.  SALDO                              21.234,10
+          31.12.  HABENZINSEN                            25,92
+          31.12.  KONTOFUEHRUNG                          52,80-
+          31.12.  NEUER SALDO                        21.207,22
+
+
+          KONTO 10046526  LANG & SOHN, BAUGESCHAEFT      ABRECHNUNG
+          31.12.  SALDO                              26.025,61
+          31.12.  HABENZINSEN                            29,36
+          31.12.  KONTOFUEHRUNG                          43,20-
+          31.12.  NEUER SALDO                        26.011,77EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.10
+
+
+          KONTO 10046593  DROGERIE JOSEF KEPPER          ABRECHNUNG
+          31.12.  SALDO                              33.432,27
+          31.12.  HABENZINSEN                            39,20
+          31.12.  KONTOFUEHRUNG                          91,80-
+          31.12.  NEUER SALDO                        33.379,67EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 8
+
+
+          KONTO 10046666  MALERBETRIEB JUERGEN WEBER     ABRECHNUNG
+          31.12.  SALDO                              23.977,24
+          31.12.  HABENZINSEN                            30,29
+          31.12.  KONTOFUEHRUNG                          38,10-
+          31.12.  NEUER SALDO                        23.969,43EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10046747  WINTER & SOHN, TEXTILHAUS      ABRECHNUNG
+          31.12.  SALDO                              23.696,88
+          31.12.  HABENZINSEN                            29,42
+          31.12.  KONTOFUEHRUNG                          52,50-
+          31.12.  NEUER SALDO                        23.673,80EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 3
+
+
+          KONTO 10046755  GOEBEL & SOHN, SCHUHHAUS       ABRECHNUNG
+          31.12.  SALDO                              14.463,86
+          31.12.  HABENZINSEN                            14,71
+          31.12.  KONTOFUEHRUNG                          37,50-
+          31.12.  NEUER SALDO                        14.441,07EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10047425  TEXTILHAUS WALTER              ABRECHNUNG
+          31.12.  SALDO                              13.432,84-
+          31.12.  SOLLZINSEN                            326,65-
+          31.12.  KONTOFUEHRUNG                          35,70-
+          31.12.  NEUER SALDO                        13.795,19-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 4
+
+
+          KONTO 10047778  ELEKTRO RUDOLF MEYER           ABRECHNUNG
+          31.12.  SALDO                             378.543,41
+          31.12.  HABENZINSEN                           478,68
+          31.12.  KONTOFUEHRUNG                          52,80-
+          31.12.  NEUER SALDO                       378.969,29EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST.13
+
+
+          KONTO 10047824  HOLZWERK VOGEL                 ABRECHNUNG
+          31.12.  SALDO                              94.336,11-
+          31.12.  SOLLZINSEN                          2.367,85-
+          31.12.  KONTOFUEHRUNG                          79,50-
+          31.12.  NEUER SALDO                        96.783,46-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 7
+
+
+          KONTO 10047891  MALERBETRIEB FRANK             ABRECHNUNG
+          31.12.  SALDO                              30.108,04
+          31.12.  HABENZINSEN                            47,25
+
+(the rest of this comparison print is not kept: 311896 lines)

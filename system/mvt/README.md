@@ -27,5 +27,8 @@ CMS stays for development. Result and recommendation: `papers/1974-08-01-operati
 - HASP asks once per job that was running at the last stop, and does nothing until every question is answered. With old jobs in the way: `warm.sh cold`.
 - Three initiators are defined; two are drained at the start, since our jobs depend on each other. REGION=512K; with 1024K a second one waits for storage without a word.
 - The packs BANK03, BANK04, BANK05 (private) and WORK02 (public) were built with `dasdload` (IEHDASDR is refused by the drives here) and stand in `SYS1.PARMLIB(PRESRES)`.
+- All decks are read before the first job starts (`sub.sh` holds the initiator). With a job running beside the card reader the guest lost a disk interrupt twice in December 1975: no message, `D A` shows the step, PSW in enabled wait.
+- An evening that is cut off can leave a half-written generation on a pack that is in no catalogue. The next run then ends with S804 at the step that wants to make it. `parallel.sh` compares catalogue and packs after such a restart and scratches only what is in no catalogue (`qkat`, `qrest` in `system/giro/jobs.py`).
+  Never clean up a generation with `(+1),DISP=(MOD,DELETE)`: it catalogues an empty one and pushes out the oldest.
 - Never stop the guest while a job runs (first `C job`, or wait), and leave no decks in its reader (`/purge mvs rdr NUMBER`): they run at the next start.
   A job cut off while it sorts leaves its sort files on SORTA0. Then there is no room for new ones, and the initiator ends with S804 at the next sort step, every time. The evening job of the current accounts clears SORTA0 first (step SORTFREI: `IEHPROGM`, `SCRATCH VTOC,VOL=2314=SORTA0,PURGE,SYS`).

@@ -1,0 +1,3002 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 12/31/75 *** 19:52:21 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         12/31/75 19:52:18                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1128                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          00045193                                  333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 12/31/75 *** 19:52:21 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         12/31/75 19:52:18                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1128                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          00045193                                  333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+           XXXXXXXXXX   XXXXXXXXX     XXXXXXXXXXX   XX        XX   XXXXXXXXXX   XX        XX
+          XXXXXXXXXXXX  XXXXXXXXXX    XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX  XX       XX
+          XX        XX  XX       XX   XX        XX  XX        XX  XX        XX  XX      XX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX            XX     XX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX            XX    XX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XX        XX  XX            XXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXX   XX        XX  XX            XXXXXXX
+          XX    XX  XX  XX        XX  XX    XX      XX        XX  XX            XX    XX
+          XX     XX XX  XX        XX  XX     XX     XX        XX  XX            XX     XX
+          XX      XXXX  XX       XX   XX      XX    XX        XX  XX        XX  XX      XX
+          XXXXXXXXXXX   XXXXXXXXXX    XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX  XX       XX
+           XXXXXXXX XX  XXXXXXXXX     XX        XX   XXXXXXXXXX    XXXXXXXXXX   XX        XX
+
+
+
+                             XX            XX        XXXXXXXXXX                                              XXXXXXXXXX
+                            XXX           XXX       XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                           XXXX          XXXX       XX        XX                                            XX        XX
+                             XX            XX                 XX                                            XX        XX
+                             XX            XX                 XX                                            XX        XX
+                             XX            XX                XX                                             XXXXXXXXXXXX
+                             XX            XX              XX                                               XXXXXXXXXXXX
+                             XX            XX            XX                                                 XX        XX
+                             XX            XX          XX                                                   XX        XX
+                             XX            XX        XX                                                     XX        XX
+                         XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX                                            XX        XX
+                         XXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB  112....10.48.51 PM 30 DEC 35....ROOM     ....QDRUCK  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$22.48.48 JOB  112 -- QDRUCK   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 22.48.48 JOB  112 IEF281I 581   NOW OFFLINE
+ 22.48.48 JOB  112 STEP: QDRUCK   WEG               ET=00.00.00 RC=0000
+ 22.48.49 JOB  112 STEP: QDRUCK   SORT3             ET=00.00.01 RC=0000
+ 22.48.49 JOB  112 STEP: QDRUCK   PRIV              ET=00.00.00 RC=0000
+$22.48.49 JOB  112 ESTIMATED LINES EXCEEDED
+$22.48.49 JOB  112 ESTIMATED LINES EXCEEDED BY   2000.
+$22.48.49 JOB  112 ESTIMATED LINES EXCEEDED BY   4000.
+$22.48.49 JOB  112 ESTIMATED LINES EXCEEDED BY   6000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY   8000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  10000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  12000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  14000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  16000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  18000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  20000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  22000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  24000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  26000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  28000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  30000.
+$22.48.50 JOB  112 ESTIMATED LINES EXCEEDED BY  32000.
+$22.48.51 JOB  112 ESTIMATED LINES EXCEEDED BY  34000.
+$22.48.51 JOB  112 ESTIMATED LINES EXCEEDED BY  36000.
+$22.48.51 JOB  112 ESTIMATED LINES EXCEEDED BY  38000.
+$22.48.51 JOB  112 ESTIMATED LINES EXCEEDED BY  40000.
+$22.48.51 JOB  112 ESTIMATED LINES EXCEEDED BY  42000.
+ 22.48.51 JOB  112 STEP: QDRUCK   GESCH             ET=00.00.01 RC=0000
+$22.48.51 JOB  112 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       38 CARDS READ
+
+
+
+   45,076 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.05 MINUTES EXECUTION TIME
+//QDRUCK   JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB  112
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=GIRO.AUSZUGS,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR QDRUCK   WEG
+IEF237I 157   ALLOCATED TO D0
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.AUSZUGS                                 DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /WEG     / START 35364.2248
+IEF374I STEP /WEG     / STOP  35364.2248 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 22:48:48.04   ALLOC START    22:48:48.04   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  22:48:48.07   PGM START TIME 22:48:48.06   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT                                                                                                            *
+*   0157 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//SORT3    EXEC PGM=SORT,PARM='MSG=AP',COND=(0,NE)
+//SYSOUT   DD SYSOUT=A
+//SORTLIB  DD DSN=SYS1.SORTLIB,DISP=SHR
+//SORTWK01 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK02 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTWK03 DD UNIT=2314,VOL=SER=SORTA0,SPACE=(CYL,(64),,CONTIG)
+//SORTIN   DD DSN=GIRO.AUSZUG,DISP=(OLD,DELETE)
+//SORTOUT  DD DSN=GIRO.AUSZUGS,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(CYL,(60,5),RLSE),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSIN    DD *
+IEF236I ALLOC. FOR QDRUCK   SORT3
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 150   ALLOCATED TO SORTLIB
+IEF237I 130   ALLOCATED TO SORTWK01
+IEF237I 130   ALLOCATED TO SORTWK02
+IEF237I 130   ALLOCATED TO SORTWK03
+IEF237I 155   ALLOCATED TO SORTIN
+IEF237I 155   ALLOCATED TO SORTOUT
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS1.SORTLIB                                 KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS35364.T220018.RV000.QDRUCK.R0003021       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35364.T220018.RV000.QDRUCK.R0003022       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   SYS35364.T220018.RV000.QDRUCK.R0003023       DELETED
+IEF285I   VOL SER NOS= SORTA0.
+IEF285I   GIRO.AUSZUG                                  UNCATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUSZUG                                  DELETED
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   GIRO.AUSZUGS                                 CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /SORT3   / START 35364.2248IEF374I STEP /SORT3   / STOP  35364.2248 CPU   0MIN 00.00SEC MAIN  78K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 22:48:48.07   ALLOC START    22:48:48.07   MAIN REGION ----- 512K                          *
+*   STEP NAME SORT3      STEP END TIME  22:48:49.56   PGM START TIME 22:48:48.09   MAIN STORAGE ----- 78K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.49   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  SORT       STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ------------ 7       0150 ------------ 0       0130 --------- 1052       0130 --------- 1511       0130 ---------- 487    *
+*   0155 ---------- 551       0155 ---------- 549       0701 ------------ 2                                                        *
+************************************************************************************************************************************
+
+//PRIV     EXEC PGM=GIRODRUC,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//AUSZUG   DD DSN=GIRO.PRIVAT,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+IEF236I ALLOC. FOR QDRUCK   PRIV
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 701   ALLOCATED TO GRENZE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.PRIVAT                                  KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /PRIV    / START 35364.2248
+IEF374I STEP /PRIV    / STOP  35364.2248 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 22:48:49.56   ALLOC START    22:48:49.56   MAIN REGION ----- 512K                          *
+*   STEP NAME PRIV       STEP END TIME  22:48:49.60   PGM START TIME 22:48:49.58   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.04   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODRUC   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0155 ------------ 2       0723 ------------ 0    *
+*   0701 ------------ 2                                                                                                            *
+************************************************************************************************************************************
+
+//GESCH    EXEC PGM=GIRODRUC,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//AUSZUG   DD DSN=GIRO.AUSZUGS,DISP=SHR
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=133,BLKSIZE=133)
+//GRENZE   DD *
+//
+IEF236I ALLOC. FOR QDRUCK   GESCH
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUTIEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 155   ALLOCATED TO AUSZUG
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 701   ALLOCATED TO GRENZE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   GIRO.AUSZUGS                                 KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /GESCH   / START 35364.2248
+IEF374I STEP /GESCH   / STOP  35364.2248 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 22:48:49.61   ALLOC START    22:48:49.61   MAIN REGION ----- 512K                          *
+*   STEP NAME GESCH      STEP END TIME  22:48:51.36   PGM START TIME 22:48:49.63   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:01.75   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  GIRODRUC   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 2       0722 ------------ 0       0155 ---------- 551       0723 -------- 44878    *
+*   0701 ------------ 2                                                                                                            *
+************************************************************************************************************************************
+
+IEF375I  JOB /QDRUCK  / START 35364.2248
+IEF376I  JOB /QDRUCK  / STOP  35364.2248 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QDRUCK     JOB READ TIME 22:48:48.01   JOB READ DATE 2035.364 2035/12/30 SUNDAY      JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 22:48:48.04   JOB INIT DATE 1935.364 1935/12/30 MONDAY      JOB ELAPSED TIME  00:00:03.32   *
+*   JOB ID    JOB00112   JOB END TIME  22:48:51.36   JOB END DATE  2035.364 2035/12/30 SUNDAY      JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+IER036I - B =   90
+IER037I - G =   292
+IER038I - NMAX =  229860
+IER045I - END SORT PH
+IER050I - END MERGE PH
+IER054I - RCD IN   43917,OUT   43917
+IER052I - EOJ
+
+KONTOAUSZUEGE 0000000 ZEILEN 0000000
+
+KONTOAUSZUEGE 0005216 ZEILEN 0043917
+EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10000100  LANDHANDEL OTTO                AUSZUG 186
+                  ALTER SALDO                        34.073,16
+          31.12.  GUTSCHRIFT        00048244            160,27
+          31.12.  GUTSCHRIFT        00048245            365,43
+          31.12.  LOHN SAMMEL       00048246          3.731,40-
+          31.12.  VERRECHN.-SCHECK  00048247            536,00-
+          31.12.  UEBERWEISUNG      00048248            388,42-
+          31.12.  NEUER SALDO                        29.943,04
+
+
+          KONTO 10001875  TEXTILHAUS MAIER               AUSZUG 189
+                  ALTER SALDO                        40.795,25
+          31.12.  EINZAHLUNG        00047900          2.525,00
+          31.12.  GUTSCHRIFT        00047901             92,30
+          31.12.  GUTSCHRIFT        00047902            184,83
+          31.12.  LOHN              00012364            714,00-
+          31.12.  LOHN              00018401            477,00-
+          31.12.  LOHN              00038375            876,00-
+          31.12.  LOHN SAMMEL       00047903          6.950,26-
+          31.12.  VERRECHN.-SCHECK  00047904          1.971,00-
+          31.12.  UEBERWEISUNG      00047905            376,07-
+          31.12.  VERRECHN.-SCHECK  00047906          2.526,31-
+          31.12.  VERRECHN.-SCHECK  00047907            409,36-
+          31.12.  VERRECHN.-SCHECK  00047908          1.922,80-
+          31.12.  VERRECHN.-SCHECK  00047909          3.868,00-
+          31.12.  NEUER SALDO                        23.506,58
+
+
+          KONTO 10002375  SCHLOSSEREI GEORG SCHULZE      AUSZUG 138
+                  ALTER SALDO                        25.941,38
+          31.12.  LOHN SAMMEL       00044227          2.489,43-
+          31.12.  NEUER SALDO                        23.451,95
+
+
+          KONTO 10005188  KLEIN SCHLOSSEREI GMBH         AUSZUG 184
+                  ALTER SALDO                        49.439,63
+          31.12.  EINZAHLUNG        00045655            350,00
+          31.12.  GUTSCHRIFT        00045656            424,59
+          31.12.  LOHN SAMMEL       00045657          9.545,05-
+          31.12.  VERRECHN.-SCHECK  00045658            203,12-
+          31.12.  UEBERWEISUNG      00045659            586,12-
+          31.12.  UEBERWEISUNG      00059833            630,94
+          31.12.  NEUER SALDO                        40.510,87
+
+
+          KONTO 10006532  BAUMANN SPEDITION GMBH         AUSZUG 163
+                  ALTER SALDO                         3.812,86
+          31.12.  EINZAHLUNG        00043396             45,00
+          31.12.  SCHECKEINREICHUNG 00043397          1.952,25
+          31.12.  GUTSCHRIFT        00043398          1.380,47
+          31.12.  LOHN              00011825          1.292,00-
+          31.12.  UEBERWEISUNG      00024077             90,77
+          31.12.  NEUER SALDO                         5.989,35EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10007547  MALERBETRIEB HARTMANN          AUSZUG 141
+                  ALTER SALDO                        24.264,75
+          31.12.  EINZAHLUNG        00042068             70,00
+          31.12.  GUTSCHRIFT        00042069            257,27
+          31.12.  LOHN SAMMEL       00042070          2.732,52-
+          31.12.  NEUER SALDO                        21.859,50
+
+
+          KONTO 10008217  DRUCKEREI VOIGT                AUSZUG 182
+                  ALTER SALDO                        21.838,97
+          31.12.  AUSLAND EINGANG   00047650            242,44
+          31.12.  GUTSCHRIFT        00047651          1.693,65
+          31.12.  GUTSCHRIFT        00047652            625,88
+          31.12.  GUTSCHRIFT        00047653          2.297,36
+          31.12.  GUTSCHRIFT        00047654            551,74
+          31.12.  LOHN              00019439            489,00-
+          31.12.  LOHN              00022778            525,60-
+          31.12.  LOHN SAMMEL       00047655          3.891,51-
+          31.12.  NEUER SALDO                        22.343,93
+
+
+          KONTO 10009191  SCHOMBERG & SOHN, TEXTILHAUS   AUSZUG 166
+                  ALTER SALDO                        35.771,43
+          31.12.  EINZAHLUNG        00042774            830,00
+          31.12.  GUTSCHRIFT        00042775            727,13
+          31.12.  LOHN SAMMEL       00042776          2.023,67-
+          31.12.  EC-SCHECK         00016242             86,92
+          31.12.  NEUER SALDO                        35.391,81
+
+
+          KONTO 10009639  SCHWARZ & SOHN, GAERTNEREI     AUSZUG 189
+                  ALTER SALDO                        11.593,39-
+          31.12.  EINZAHLUNG        00043828          2.530,00
+          31.12.  SCHECKEINREICHUNG 00043829            618,15
+          31.12.  GUTSCHRIFT        00043830            442,09
+          31.12.  GUTSCHRIFT        00043831            579,20
+          31.12.  GUTSCHRIFT        00043832            407,06
+          31.12.  GUTSCHRIFT        00043833            251,89
+          31.12.  LOHN              00004530          2.124,00-
+          31.12.  LOHN              00006770          1.039,00-
+          31.12.  LOHN              00012777          1.055,00-
+          31.12.  LOHN              00016004            932,00-
+          31.12.  LOHN              00023252          1.881,00-
+          31.12.  LOHN              00027375          1.056,00-
+          31.12.  LOHN SAMMEL       00043834         24.145,30-
+          31.12.  UEBERWEISUNG      00043835          1.826,68-
+          31.12.  UEBERWEISUNG      00043836            425,52-
+          31.12.  UEBERWEISUNG      00043837          1.938,19-
+          31.12.  UEBERWEISUNG      00043838          3.148,47-
+          31.12.  EC-SCHECK         00020187             44,02
+          31.12.  EC-SCHECK         00039937            282,95
+          31.12.  NEUER SALDO                        46.009,19-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10010815  DACHDECKEREI SCHULTE           AUSZUG 189
+                  ALTER SALDO                        46.039,00
+          31.12.  EINZAHLUNG        00044909            565,00
+          31.12.  SCHECKEINREICHUNG 00044910            795,08
+          31.12.  SCHECKEINREICHUNG 00044911          1.663,78
+          31.12.  LOHN              00001011          2.064,00-
+          31.12.  LOHN              00004849          1.154,00-
+          31.12.  LOHN              00005879          1.139,00-
+          31.12.  LOHN              00006671          2.795,00-
+          31.12.  LOHN              00011649          1.705,00-
+          31.12.  LOHN              00027842          1.173,00-
+          31.12.  LOHN              00041174          1.041,00-
+          31.12.  LOHN SAMMEL       00044912         20.420,07-
+          31.12.  VERRECHN.-SCHECK  00044913            259,89-
+          31.12.  VERRECHN.-SCHECK  00044914            147,14-
+          31.12.  NEUER SALDO                        17.164,76
+
+
+          KONTO 10011447  BOEHM & SOHN, BAECKEREI        AUSZUG 189
+                  ALTER SALDO                         8.682,96
+          31.12.  EINZAHLUNG        00042987          2.360,00
+          31.12.  SCHECKEINREICHUNG 00042988             20,26
+          31.12.  LOHN              00001824            596,40-
+          31.12.  LOHN              00019633            968,00-
+          31.12.  LOHN              00031978            669,00-
+          31.12.  UEBERWEISUNG      00042989          2.362,49-
+          31.12.  VERRECHN.-SCHECK  00042990            237,75-
+          31.12.  UEBERWEISUNG      00042991            470,29-
+          31.12.  NEUER SALDO                         5.759,29
+
+
+          KONTO 10012516  GASTHOF DIETRICH               AUSZUG 189
+                  ALTER SALDO                        14.140,35
+          31.12.  EINZAHLUNG        00042981          2.160,00
+          31.12.  GUTSCHRIFT        00042982             63,26
+          31.12.  LOHN SAMMEL       00042983         14.235,92-
+          31.12.  VERRECHN.-SCHECK  00042984            718,31-
+          31.12.  VERRECHN.-SCHECK  00042985          1.695,11-
+          31.12.  EC-SCHECK         00002761             81,77
+          31.12.  NEUER SALDO                           203,96-
+
+
+          KONTO 10012532  DIETRICH GAERTNEREI GMBH       AUSZUG 189
+                  ALTER SALDO                        13.438,05-
+          31.12.  EINZAHLUNG        00049271            930,00
+          31.12.  GUTSCHRIFT        00049272            629,86
+          31.12.  LOHN SAMMEL       00049273          7.157,28-
+          31.12.  EC-SCHECK         00003115             61,85
+          31.12.  NEUER SALDO                        18.973,62-
+
+
+          KONTO 10012575  HERRMANN & SOHN, TISCHLEREI    AUSZUG 166
+                  ALTER SALDO                       103.261,32
+          31.12.  EINZAHLUNG        00044646            175,00
+          31.12.  LOHN              00035229          1.603,00-
+          31.12.  LOHN SAMMEL       00044647          2.428,45-
+          31.12.  LASTSCHRIFT       00054734            486,45
+          31.12.  NEUER SALDO                        99.891,32EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10013059  DROGERIE RUDOLF HEINRICH       AUSZUG 189
+                  ALTER SALDO                        27.107,52
+          31.12.  EINZAHLUNG        00046819          5.065,00
+          31.12.  SCHECKEINREICHUNG 00046820            886,29
+          31.12.  SCHECKEINREICHUNG 00046821            308,59
+          31.12.  GUTSCHRIFT        00046822            440,79
+          31.12.  GUTSCHRIFT        00046823            212,21
+          31.12.  GUTSCHRIFT        00046824            120,99
+          31.12.  LOHN              00001289            822,00-
+          31.12.  LOHN              00001902            706,00-
+          31.12.  LOHN              00009270          1.030,20-
+          31.12.  LOHN              00011553          1.176,00-
+          31.12.  LOHN              00030037          1.003,00-
+          31.12.  LOHN              00030272            888,00-
+          31.12.  LOHN              00036058          1.953,00-
+          31.12.  UEBERWEISUNG      00046825          5.488,34-
+          31.12.  EC-SCHECK         00003350             74,52
+          31.12.  EC-SCHECK         00031177             56,53
+          31.12.  NEUER SALDO                        21.205,90
+
+
+          KONTO 10014128  SIMON SCHLOSSEREI GMBH         AUSZUG 142
+                  ALTER SALDO                           103,62
+          31.12.  LOHN              00003759            962,00-
+          31.12.  LOHN              00010911            907,00-
+          31.12.  LOHN SAMMEL       00042510          1.041,56-
+          31.12.  NEUER SALDO                         2.806,94-
+
+
+          KONTO 10014160  SEIDEL AUTOHAUS GMBH           AUSZUG 184
+                  ALTER SALDO                        20.693,68
+          31.12.  GUTSCHRIFT        00046211             82,88
+          31.12.  GUTSCHRIFT        00046212            320,66
+          31.12.  GUTSCHRIFT        00046213            192,07
+          31.12.  LOHN              00007968          1.159,00-
+          31.12.  LOHN SAMMEL       00046214          2.411,53-
+          31.12.  VERRECHN.-SCHECK  00046215          1.588,11-
+          31.12.  EC-SCHECK         00015341            209,52
+          31.12.  EC-SCHECK         00020478              8,20
+          31.12.  NEUER SALDO                        16.348,37
+
+
+          KONTO 10014993  BACHMANN ELEKTRO GMBH          AUSZUG 186
+                  ALTER SALDO                        58.798,45
+          31.12.  SCHECKEINREICHUNG 00047192            757,96
+          31.12.  GUTSCHRIFT        00047193            323,61
+          31.12.  LOHN SAMMEL       00047194          9.805,89-
+          31.12.  UEBERWEISUNG      00047195          1.197,04-
+          31.12.  NEUER SALDO                        48.877,09
+
+
+          KONTO 10015612  SCHAEFER & SOHN, BAECKEREI     AUSZUG 189
+                  ALTER SALDO                        14.776,63
+          31.12.  EINZAHLUNG        00044733          1.360,00
+          31.12.  NEUER SALDO                        16.136,63EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10016554  FRANK & SOHN, TEXTILHAUS       AUSZUG 189
+                  ALTER SALDO                        39.847,04
+          31.12.  EINZAHLUNG        00047492          2.110,00
+          31.12.  GUTSCHRIFT        00047493             67,01
+          31.12.  LOHN              00018824          1.005,00-
+          31.12.  LOHN              00027116            697,00-
+          31.12.  LOHN              00030725          1.110,00-
+          31.12.  LOHN              00040268            399,00-
+          31.12.  LOHN SAMMEL       00047494          2.828,03-
+          31.12.  UEBERWEISUNG      00047495            732,79-
+          31.12.  NEUER SALDO                        35.252,23
+
+
+          KONTO 10017763  ZIEGLER BAUGESCHAEFT GMBH      AUSZUG 172
+                  ALTER SALDO                        32.917,03
+          31.12.  EINZAHLUNG        00045595             70,00
+          31.12.  GUTSCHRIFT        00045596          5.114,24
+          31.12.  GUTSCHRIFT        00045597            110,81
+          31.12.  LOHN              00019376          1.214,00-
+          31.12.  LOHN              00029132          1.263,00-
+          31.12.  LOHN              00036149            902,00-
+          31.12.  LOHN SAMMEL       00045598          3.675,40-
+          31.12.  VERRECHN.-SCHECK  00045599            114,58-
+          31.12.  UEBERWEISUNG      00055443          1.740,04
+          31.12.  NEUER SALDO                        32.783,14
+
+
+          KONTO 10018379  SCHULZE & SOHN, AUTOHAUS       AUSZUG 186
+                  ALTER SALDO                        68.043,01
+          31.12.  GUTSCHRIFT        00045019            912,16
+          31.12.  LOHN              00009977            977,00-
+          31.12.  LOHN              00011873          1.005,60-
+          31.12.  LOHN SAMMEL       00045020            711,07-
+          31.12.  VERRECHN.-SCHECK  00045021            501,07-
+          31.12.  LASTSCHRIFT       00045022          4.746,10-
+          31.12.  UEBERWEISUNG      00001526             97,55
+          31.12.  VERRECHN.-SCHECK  00060329          2.182,48
+          31.12.  NEUER SALDO                        63.294,36
+
+
+          KONTO 10018646  SCHULZ SANITAER GMBH           AUSZUG 178
+                  ALTER SALDO                         8.845,49-
+          31.12.  EINZAHLUNG        00045532            460,00
+          31.12.  GUTSCHRIFT        00045533            285,06
+          31.12.  GUTSCHRIFT        00045534            316,51
+          31.12.  LOHN SAMMEL       00045535          7.075,90-
+          31.12.  LASTSCHRIFT       00045536          1.043,27-
+          31.12.  UEBERWEISUNG      00045537            726,93-
+          31.12.  UEBERWEISUNG      00058558            655,48
+          31.12.  NEUER SALDO                        15.974,54-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10021388  MOELLER & SOHN, SCHLOSSEREI    AUSZUG 186
+                  ALTER SALDO                        14.399,76
+          31.12.  EINZAHLUNG        00042812            685,00
+          31.12.  SCHECKEINREICHUNG 00042813            830,80
+          31.12.  GUTSCHRIFT        00042814            436,54
+          31.12.  LOHN SAMMEL       00042815         17.048,79-
+          31.12.  UEBERWEISUNG      00042816            787,90-
+          31.12.  UEBERWEISUNG      00042817            668,03-
+          31.12.  UEBERWEISUNG      00042818            457,06-
+          31.12.  VERRECHN.-SCHECK  00048047          4.781,44
+          31.12.  NEUER SALDO                         2.171,76
+
+
+          KONTO 10022317  MALERBETRIEB THOMAS ZIMMERMANN AUSZUG 188
+                  ALTER SALDO                        64.813,47
+          31.12.  EINZAHLUNG        00042707            645,00
+          31.12.  GUTSCHRIFT        00042708            947,35
+          31.12.  LOHN              00040379            932,00-
+          31.12.  UEBERWEISUNG      00042709            127,93-
+          31.12.  UEBERWEISUNG      00042710             39,53-
+          31.12.  UEBERWEISUNG      00050453          6.409,93
+          31.12.  NEUER SALDO                        71.716,29
+
+
+          KONTO 10023313  GASTHOF KAISER                 AUSZUG 157
+                  ALTER SALDO                         4.105,81
+          31.12.  EINZAHLUNG        00042802            445,00
+          31.12.  GUTSCHRIFT        00042803             33,98
+          31.12.  NEUER SALDO                         4.584,79
+
+
+          KONTO 10023348  GUENTHER & SOHN, MASCHINENBAU  AUSZUG 182
+                  ALTER SALDO                        12.263,96
+          31.12.  GUTSCHRIFT        00049478          2.167,72
+          31.12.  VERRECHN.-SCHECK  00007536            125,14
+          31.12.  VERRECHN.-SCHECK  00047544          2.014,67
+          31.12.  LASTSCHRIFT       00054300          2.457,56
+          31.12.  NEUER SALDO                        19.029,05
+
+
+          KONTO 10023844  DROGERIE KELLER                AUSZUG 189
+                  ALTER SALDO                           576,80
+          31.12.  EINZAHLUNG        00047280          1.020,00
+          31.12.  SCHECKEINREICHUNG 00047281            854,15
+          31.12.  GUTSCHRIFT        00047282            523,27
+          31.12.  LOHN              00011655          1.010,00-
+          31.12.  LOHN SAMMEL       00047283          2.545,00-
+          31.12.  NEUER SALDO                           580,78-
+
+
+          KONTO 10024328  VIEHMEIER DROGERIE GMBH        AUSZUG 161
+                  ALTER SALDO                         2.748,46
+          31.12.  EINZAHLUNG        00048519            685,00
+          31.12.  LOHN              00003499          1.328,00-
+          31.12.  NEUER SALDO                         2.105,46EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10025561  BAUGESCHAEFT UMBACH            AUSZUG 165
+                  ALTER SALDO                        89.691,18
+          31.12.  GUTSCHRIFT        00049390            423,88
+          31.12.  LOHN SAMMEL       00049391          4.722,52-
+          31.12.  UEBERWEISUNG      00043620             89,73
+          31.12.  NEUER SALDO                        85.482,27
+
+
+          KONTO 10026479  GROSS GASTHOF GMBH             AUSZUG 189
+                  ALTER SALDO                        31.530,10-
+          31.12.  EINZAHLUNG        00042487          1.075,00
+          31.12.  VERRECHN.-SCHECK  00042488            230,39-
+          31.12.  UEBERWEISUNG      00003748            102,21
+          31.12.  NEUER SALDO                        30.583,28-
+
+
+          KONTO 10026576  BAECKEREI WILHELM SCHMID       AUSZUG 189
+                  ALTER SALDO                        11.695,30
+          31.12.  EINZAHLUNG        00042676          1.155,00
+          31.12.  SCHECKEINREICHUNG 00042677             36,14
+          31.12.  GUTSCHRIFT        00042678             73,06
+          31.12.  LOHN SAMMEL       00042679          6.048,92-
+          31.12.  VERRECHN.-SCHECK  00042680            429,72-
+          31.12.  NEUER SALDO                         6.480,86
+
+
+          KONTO 10029753  SIEBERT HOLZWERK GMBH          AUSZUG 160
+                  ALTER SALDO                           621,93
+          31.12.  EINZAHLUNG        00045092             60,00
+          31.12.  LOHN              00029285          1.205,00-
+          31.12.  UEBERWEISUNG      00032332             11,42
+          31.12.  NEUER SALDO                           511,65-
+
+
+          KONTO 10030115  TISCHLEREI SCHWARZ             AUSZUG 188
+                  ALTER SALDO                        29.977,57-
+          31.12.  EINZAHLUNG        00044888          1.155,00
+          31.12.  GUTSCHRIFT        00044889          3.325,26
+          31.12.  LOHN              00003906          1.029,00-
+          31.12.  LOHN              00020391          1.507,00-
+          31.12.  LOHN              00032874            838,80-
+          31.12.  LOHN              00033672            946,00-
+          31.12.  LOHN              00037683          1.066,00-
+          31.12.  LOHN SAMMEL       00044890         14.974,06-
+          31.12.  LASTSCHRIFT       00044891            636,57-
+          31.12.  UEBERWEISUNG      00044892          1.062,00-
+          31.12.  UEBERWEISUNG      00044893            568,09-
+          31.12.  UEBERWEISUNG      00030634            111,64
+          31.12.  VERRECHN.-SCHECK  00046531          2.056,54
+          31.12.  NEUER SALDO                        45.956,65-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10031170  MALERBETRIEB FRIEDRICH SCHMIDT AUSZUG 157
+                  ALTER SALDO                       112.597,83
+          31.12.  LOHN SAMMEL       00045896          4.919,25-
+          31.12.  NEUER SALDO                       107.678,58
+
+
+          KONTO 10032207  REHBEIN & SOHN, GASTHOF        AUSZUG 189
+                  ALTER SALDO                        10.593,97
+          31.12.  EINZAHLUNG        00047461            945,00
+          31.12.  LOHN SAMMEL       00047462          5.515,25-
+          31.12.  UEBERWEISUNG      00023633            172,93
+          31.12.  NEUER SALDO                         6.196,65
+
+
+          KONTO 10032428  WEISS & SOHN, DROGERIE         AUSZUG 189
+                  ALTER SALDO                        13.763,38
+          31.12.  EINZAHLUNG        00047898          1.070,00
+          31.12.  GUTSCHRIFT        00047899            365,46
+          31.12.  LOHN              00037160            942,00-
+          31.12.  NEUER SALDO                        14.256,84
+
+
+          KONTO 10034994  ZIMMERMANN HOLZWERK GMBH       AUSZUG 168
+                  ALTER SALDO                        13.846,93
+          31.12.  EINZAHLUNG        00046158            100,00
+          31.12.  SCHECKEINREICHUNG 00046159          1.383,09
+          31.12.  LOHN              00030384          1.141,00-
+          31.12.  LOHN SAMMEL       00046160          2.008,49-
+          31.12.  NEUER SALDO                        12.180,53
+
+
+          KONTO 10035389  BAUER DROGERIE GMBH            AUSZUG 189
+                  ALTER SALDO                         7.902,01
+          31.12.  EINZAHLUNG        00044020          4.180,00
+          31.12.  SCHECKEINREICHUNG 00044021            620,55
+          31.12.  SCHECKEINREICHUNG 00044022            343,24
+          31.12.  GUTSCHRIFT        00044023            117,47
+          31.12.  GUTSCHRIFT        00044024            228,67
+          31.12.  GUTSCHRIFT        00044025             82,54
+          31.12.  GUTSCHRIFT        00044026             61,26
+          31.12.  GUTSCHRIFT        00044027            366,32
+          31.12.  LOHN              00006493            947,00-
+          31.12.  LOHN              00032028          1.525,00-
+          31.12.  LASTSCHRIFT       00044028            348,88-
+          31.12.  UEBERWEISUNG      00044029          1.083,02-
+          31.12.  VERRECHN.-SCHECK  00044030            277,31-
+          31.12.  UEBERWEISUNG      00044031          2.033,41-
+          31.12.  UEBERWEISUNG      00015269             84,20
+          31.12.  EC-SCHECK         00034820             47,90
+          31.12.  NEUER SALDO                         7.819,54EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10038663  KEPPER & SOHN, MASCHINENBAU    AUSZUG 172
+                  ALTER SALDO                        41.945,75
+          31.12.  EINZAHLUNG        00044594             30,00
+          31.12.  GUTSCHRIFT        00044595          1.318,07
+          31.12.  GUTSCHRIFT        00044596            653,56
+          31.12.  LOHN SAMMEL       00044597          5.915,79-
+          31.12.  VERRECHN.-SCHECK  00045326            289,67
+          31.12.  NEUER SALDO                        38.321,26
+
+
+          KONTO 10040129  SIEBERT & SOHN, GAERTNEREI     AUSZUG 189
+                  ALTER SALDO                        13.923,55-
+          31.12.  EINZAHLUNG        00044195          1.090,00
+          31.12.  GUTSCHRIFT        00044196             67,55
+          31.12.  LOHN              00004300            528,00-
+          31.12.  LOHN SAMMEL       00044197         10.675,60-
+          31.12.  VERRECHN.-SCHECK  00044198          4.508,51-
+          31.12.  UEBERWEISUNG      00044199          1.060,50-
+          31.12.  EC-SCHECK         00034756             49,46
+          31.12.  NEUER SALDO                        29.489,15-
+
+
+          KONTO 10043594  AUTOHAUS SCHWARZ               AUSZUG 186
+                  ALTER SALDO                         2.087,65-
+          31.12.  LOHN              00015944          1.297,00-
+          31.12.  EC-SCHECK         00028587            110,19
+          31.12.  NEUER SALDO                         3.274,46-
+
+
+          KONTO 10043993  LORENZ & SOHN, SPEDITION       AUSZUG 185
+                  ALTER SALDO                        65.375,98
+          31.12.  UEBERWEISUNG      00046850            110,98-
+          31.12.  UEBERWEISUNG      00049060            253,74
+          31.12.  NEUER SALDO                        65.518,74
+
+
+          KONTO 10044000  BAUGESCHAEFT GUENTHER          AUSZUG 189
+                  ALTER SALDO                         1.367,78
+          31.12.  UEBERWEISUNG      00045192          2.057,82
+          31.12.  NEUER SALDO                         3.425,60
+
+
+          KONTO 10044132  SCHMITT TISCHLEREI GMBH        AUSZUG 151
+                  ALTER SALDO                        15.059,15-
+          31.12.  UEBERWEISUNG      00048600            543,92-
+          31.12.  NEUER SALDO                        15.603,07-
+
+
+          KONTO 10044493  LANDHANDEL WINTER              AUSZUG 189
+                  ALTER SALDO                        72.733,68
+          31.12.  EINZAHLUNG        00047126          1.900,00
+          31.12.  AUSLAND EINGANG   00047127            192,44
+          31.12.  GUTSCHRIFT        00047128            449,85
+          31.12.  GUTSCHRIFT        00047129          1.128,44
+          31.12.  LOHN              00020590            625,20-
+          31.12.  LOHN              00023683          1.030,00-
+          31.12.  LOHN              00026202          1.144,00-
+          31.12.  LOHN              00032310          1.188,00-          31.12.  LOHN              00037448            554,00-
+          31.12.  LOHN SAMMEL       00047130          5.257,02-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  UEBERWEISUNG      00047131          1.962,67-
+          31.12.  VERRECHN.-SCHECK  00047132            428,31-
+          31.12.  VERRECHN.-SCHECK  00047133             53,08-
+          31.12.  UEBERWEISUNG      00047134            346,43-
+          31.12.  VERRECHN.-SCHECK  00047135            505,24-
+          31.12.  UEBERWEISUNG      00043545            694,39
+          31.12.  VERRECHN.-SCHECK  00049972          1.100,37
+          31.12.  NEUER SALDO                        65.105,22
+
+
+          KONTO 10045953  SANITAER ROTH                  AUSZUG 187
+                  ALTER SALDO                        25.431,26
+          31.12.  SCHECKEINREICHUNG 00045507          3.286,36
+          31.12.  GUTSCHRIFT        00045508          2.003,52
+          31.12.  GUTSCHRIFT        00045509          1.756,25
+          31.12.  LOHN              00009735          1.230,00-
+          31.12.  LOHN              00012935          1.068,00-
+          31.12.  LOHN              00041373          1.641,00-
+          31.12.  LOHN SAMMEL       00045510         12.149,26-
+          31.12.  VERRECHN.-SCHECK  00045511            423,47-
+          31.12.  NEUER SALDO                        15.965,66
+
+
+          KONTO 10046445  MASCHINENBAU WILHELM GOEBEL    AUSZUG 166
+                  ALTER SALDO                        21.267,77
+          31.12.  EINZAHLUNG        00042528             30,00
+          31.12.  GUTSCHRIFT        00042529          1.530,33
+          31.12.  LOHN              00040441          1.594,00-
+          31.12.  NEUER SALDO                        21.234,10
+
+
+          KONTO 10046526  LANG & SOHN, BAUGESCHAEFT      AUSZUG 156
+                  ALTER SALDO                        27.387,61
+          31.12.  LOHN              00004919          1.362,00-
+          31.12.  NEUER SALDO                        26.025,61
+
+
+          KONTO 10046747  WINTER & SOHN, TEXTILHAUS      AUSZUG 170
+                  ALTER SALDO                        25.524,68
+          31.12.  EINZAHLUNG        00042308          1.040,00
+          31.12.  GUTSCHRIFT        00042309             94,63
+          31.12.  GUTSCHRIFT        00042310            124,13
+          31.12.  LOHN              00011209          2.354,00-
+          31.12.  LASTSCHRIFT       00042311            732,56-
+          31.12.  NEUER SALDO                        23.696,88
+
+
+          KONTO 10047425  TEXTILHAUS WALTER              AUSZUG 145
+                  ALTER SALDO                        11.518,44-
+          31.12.  EINZAHLUNG        00047048            340,00
+          31.12.  LOHN SAMMEL       00047049            798,19-
+          31.12.  AUSLAND ZAHLUNG   00047050          1.456,21-
+          31.12.  NEUER SALDO                        13.432,84-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10047964  GAERTNEREI MEIER               AUSZUG 189
+                  ALTER SALDO                        61.575,38
+          31.12.  EINZAHLUNG        00045769            535,00
+          31.12.  GUTSCHRIFT        00045770            495,46
+          31.12.  LOHN SAMMEL       00045771          6.776,13-
+          31.12.  NEUER SALDO                        55.829,71
+
+
+          KONTO 10048383  JAEGER HOLZWERK GMBH           AUSZUG 160
+                  ALTER SALDO                        17.471,07
+          31.12.  EINZAHLUNG        00048990             65,00
+          31.12.  LOHN              00003387          1.328,00-
+          31.12.  UEBERWEISUNG      00048991            358,45-
+          31.12.  VERRECHN.-SCHECK  00048992          1.020,99-
+          31.12.  NEUER SALDO                        14.828,63
+
+
+          KONTO 10050221  SCHUHHAUS KURT MAYER           AUSZUG 168
+                  ALTER SALDO                        19.089,01-
+          31.12.  EINZAHLUNG        00043407            880,00
+          31.12.  LOHN SAMMEL       00043408          2.474,63-
+          31.12.  NEUER SALDO                        20.683,64-
+
+
+          KONTO 10050698  GASTHOF SEIDEL                 AUSZUG 189
+                  ALTER SALDO                         2.974,39-
+          31.12.  EINZAHLUNG        00048022            725,00
+          31.12.  GUTSCHRIFT        00048023              1,17
+          31.12.  LOHN SAMMEL       00048024          6.133,01-
+          31.12.  EC-SCHECK         00019123            158,19
+          31.12.  NEUER SALDO                         8.223,04-
+
+
+          KONTO 10051554  SCHLOSSEREI SCHULZ             AUSZUG 181
+                  ALTER SALDO                         6.392,72-
+          31.12.  SCHECKEINREICHUNG 00044626          1.333,47
+          31.12.  GUTSCHRIFT        00044627          1.220,00
+          31.12.  LOHN              00001891          1.060,80-
+          31.12.  LOHN SAMMEL       00044628          9.000,67-
+          31.12.  UEBERWEISUNG      00044629            848,61-
+          31.12.  NEUER SALDO                        14.749,33-
+
+
+          KONTO 10052437  FRANKE METZGEREI GMBH          AUSZUG 189
+                  ALTER SALDO                        17.706,35-
+          31.12.  EINZAHLUNG        00045518          3.520,00
+          31.12.  SCHECKEINREICHUNG 00045519            222,04
+          31.12.  LOHN              00016757          1.372,00-
+          31.12.  LOHN              00027143            791,00-
+          31.12.  LOHN              00032118          1.322,00-
+          31.12.  LOHN              00041027          1.087,00-
+          31.12.  LOHN SAMMEL       00045520         10.770,40-
+          31.12.  UEBERWEISUNG      00045521            211,31-
+          31.12.  UEBERWEISUNG      00045522            915,49-
+          31.12.  EC-SCHECK         00022281            300,00
+          31.12.  NEUER SALDO                        30.133,51-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10052690  DRUCKEREI SCHUBERT             AUSZUG 134
+                  ALTER SALDO                        32.187,10-
+          31.12.  EINZAHLUNG        00047518             60,00
+          31.12.  NEUER SALDO                        32.127,10-
+
+
+          KONTO 10052933  GAERTNEREI MAYER               AUSZUG 189
+                  ALTER SALDO                         5.580,96-
+          31.12.  EINZAHLUNG        00048981          2.855,00
+          31.12.  SCHECKEINREICHUNG 00048982            980,59
+          31.12.  GUTSCHRIFT        00048983            144,16
+          31.12.  GUTSCHRIFT        00048984            501,60
+          31.12.  GUTSCHRIFT        00048985            224,07
+          31.12.  LOHN              00004244            926,00-
+          31.12.  LOHN              00004872          1.883,00-
+          31.12.  LOHN              00027208            679,20-
+          31.12.  LOHN              00035841          1.455,00-
+          31.12.  LOHN SAMMEL       00048986         18.106,73-
+          31.12.  UEBERWEISUNG      00048987            563,59-
+          31.12.  UEBERWEISUNG      00048988            276,41-
+          31.12.  VERRECHN.-SCHECK  00048989          1.515,88-
+          31.12.  UEBERWEISUNG      00016388            104,14
+          31.12.  NEUER SALDO                        26.177,21-
+
+
+          KONTO 10054030  MALERBETRIEB FRANK             AUSZUG 187
+                  ALTER SALDO                        97.983,24
+          31.12.  GUTSCHRIFT        00047694            877,14
+          31.12.  GUTSCHRIFT        00047695            822,55
+          31.12.  LOHN              00001295            562,00-
+          31.12.  LOHN              00013228            606,00-
+          31.12.  LOHN              00039311            909,00-
+          31.12.  LOHN SAMMEL       00047696         13.412,78-
+          31.12.  LASTSCHRIFT       00047697             46,68-
+          31.12.  LASTSCHRIFT       00047698             73,65-
+          31.12.  UEBERWEISUNG      00047699            139,29-
+          31.12.  VERRECHN.-SCHECK  00047700            304,19-
+          31.12.  VERRECHN.-SCHECK  00043046            136,72
+          31.12.  NEUER SALDO                        83.766,06
+
+
+          KONTO 10054162  SANITAER WOLFF                 AUSZUG 187
+                  ALTER SALDO                        20.175,08
+          31.12.  SCHECKEINREICHUNG 00044986            920,16
+          31.12.  GUTSCHRIFT        00044987          1.303,19
+          31.12.  LOHN              00008607            765,00-
+          31.12.  LOHN              00016807          1.004,40-
+          31.12.  LOHN              00019862            580,20-
+          31.12.  LOHN              00023507            592,20-
+          31.12.  LOHN              00029296          1.267,00-
+          31.12.  LOHN              00036173            701,00-
+          31.12.  LOHN              00038155            497,40-
+          31.12.  UEBERWEISUNG      00044988          2.568,09-
+          31.12.  NEUER SALDO                        14.423,14EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10055118  AUTOHAUS SCHUSTER              AUSZUG 168
+                  ALTER SALDO                        48.497,46
+          31.12.  EC-SCHECK         00035890            158,05
+          31.12.  NEUER SALDO                        48.655,51
+
+
+          KONTO 10056645  KUHN ELEKTRO GMBH              AUSZUG 120
+                  ALTER SALDO                        27.019,98
+          31.12.  LOHN SAMMEL       00046016          1.576,58-
+          31.12.  NEUER SALDO                        25.443,40
+
+
+          KONTO 10057110  SCHULZ & SOHN, GAERTNEREI      AUSZUG 159
+                  ALTER SALDO                        25.175,96
+          31.12.  EINZAHLUNG        00048028            385,00
+          31.12.  LOHN              00039677          1.500,00-
+          31.12.  LOHN SAMMEL       00048029            937,96-
+          31.12.  EC-SCHECK         00002481            150,64
+          31.12.  NEUER SALDO                        23.273,64
+
+
+          KONTO 10057692  MAIER & SOHN, DACHDECKEREI     AUSZUG 184
+                  ALTER SALDO                        46.983,13
+          31.12.  EINZAHLUNG        00043522            155,00
+          31.12.  LOHN SAMMEL       00043523          8.020,20-
+          31.12.  VERRECHN.-SCHECK  00051146          2.373,24
+          31.12.  NEUER SALDO                        41.491,17
+
+
+          KONTO 10058281  AUTOHAUS KLEIN                 AUSZUG 164
+                  ALTER SALDO                           884,84
+          31.12.  EINZAHLUNG        00048146            170,00
+          31.12.  GUTSCHRIFT        00048147          1.184,61
+          31.12.  LOHN SAMMEL       00048148          1.712,47-
+          31.12.  VERRECHN.-SCHECK  00057412            592,86
+          31.12.  NEUER SALDO                         1.119,84
+
+
+          KONTO 10058621  SANITAER GEORG BUSCH           AUSZUG 188
+                  ALTER SALDO                       321.033,96-
+          31.12.  LOHN              00016541          1.056,00-
+          31.12.  UEBERWEISUNG      00046886             93,96-
+          31.12.  NEUER SALDO                       322.183,92-
+
+
+          KONTO 10058699  BAECKEREI FRIEDRICH KEPPER     AUSZUG 132
+                  ALTER SALDO                        13.373,38-
+          31.12.  EINZAHLUNG        00044406            405,00
+          31.12.  LOHN              00001051          1.395,00-
+          31.12.  VERRECHN.-SCHECK  00044407          2.944,83-
+          31.12.  NEUER SALDO                        17.308,21-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10060057  SCHUHHAUS MANFRED SCHULTE      AUSZUG 189
+                  ALTER SALDO                        16.913,28
+          31.12.  EINZAHLUNG        00044217            640,00
+          31.12.  LOHN              00000864            483,00-
+          31.12.  LOHN              00014087          1.153,00-
+          31.12.  LOHN SAMMEL       00044218            808,70-
+          31.12.  LASTSCHRIFT       00044219          1.902,00-
+          31.12.  UEBERWEISUNG      00044220            141,47-
+          31.12.  EC-SCHECK         00002812            234,61
+          31.12.  NEUER SALDO                        13.299,72
+
+
+          KONTO 10060278  BAUGESCHAEFT RUDOLF MUELLER    AUSZUG 184
+                  ALTER SALDO                        21.583,06-
+          31.12.  GUTSCHRIFT        00043527          1.829,14
+          31.12.  GUTSCHRIFT        00043528          1.129,45
+          31.12.  LOHN              00006968          1.027,00-
+          31.12.  LOHN              00035479          1.320,00-
+          31.12.  LOHN SAMMEL       00043529          6.052,64-
+          31.12.  UEBERWEISUNG      00048418          1.192,10
+          31.12.  NEUER SALDO                        25.832,01-
+
+
+          KONTO 10060502  THOMAS & SOHN, GASTHOF         AUSZUG 189
+                  ALTER SALDO                        16.588,14
+          31.12.  EINZAHLUNG        00042004            775,00
+          31.12.  GUTSCHRIFT        00042005             74,53
+          31.12.  GUTSCHRIFT        00042006            145,48
+          31.12.  LOHN SAMMEL       00042007          4.645,77-
+          31.12.  UEBERWEISUNG      00029463             66,28
+          31.12.  NEUER SALDO                        13.003,66
+
+
+          KONTO 10060510  STEIN MASCHINENBAU GMBH        AUSZUG 172
+                  ALTER SALDO                        37.184,58
+          31.12.  LOHN SAMMEL       00044569          2.201,40-
+          31.12.  UEBERWEISUNG      00045735            744,61
+          31.12.  NEUER SALDO                        35.727,79
+
+
+          KONTO 10061525  AUTOHAUS FUCHS                 AUSZUG 182
+                  ALTER SALDO                         2.564,50
+          31.12.  SCHECKEINREICHUNG 00048832          1.728,74
+          31.12.  GUTSCHRIFT        00048833            777,80
+          31.12.  LOHN SAMMEL       00048834          1.606,95-
+          31.12.  UEBERWEISUNG      00048835          1.900,42-
+          31.12.  NEUER SALDO                         1.563,67
+
+
+          KONTO 10061703  ZIEGLER TISCHLEREI GMBH        AUSZUG 187
+                  ALTER SALDO                        16.894,24
+          31.12.  EINZAHLUNG        00045881            530,00
+          31.12.  GUTSCHRIFT        00045882          2.493,74
+          31.12.  GUTSCHRIFT        00045883            532,06
+          31.12.  LOHN              00010252          1.638,00-
+          31.12.  LOHN              00015209            956,40-
+          31.12.  LOHN              00022032          1.012,00-
+          31.12.  LOHN              00023432            789,00-          31.12.  LOHN              00025832          1.403,00-
+          31.12.  LOHN SAMMEL       00045884          6.062,24-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  UEBERWEISUNG      00045885            529,52-
+          31.12.  UEBERWEISUNG      00045886             96,74-
+          31.12.  UEBERWEISUNG      00056109            116,10
+          31.12.  NEUER SALDO                         8.079,24
+
+
+          KONTO 10062211  SANITAER STEIN                 AUSZUG 188
+                  ALTER SALDO                        44.157,80-
+          31.12.  GUTSCHRIFT        00045523            481,58
+          31.12.  GUTSCHRIFT        00045524            360,62
+          31.12.  LOHN              00003268            620,40-
+          31.12.  LOHN              00009274          1.514,00-
+          31.12.  LOHN              00020063            893,00-
+          31.12.  LOHN              00031553          1.453,00-
+          31.12.  LOHN SAMMEL       00045525          6.824,26-
+          31.12.  UEBERWEISUNG      00045526            725,60-
+          31.12.  NEUER SALDO                        55.345,86-
+
+
+          KONTO 10062793  MASCHINENBAU WERNER            AUSZUG 182
+                  ALTER SALDO                        39.809,46
+          31.12.  GUTSCHRIFT        00043866          1.011,39
+          31.12.  GUTSCHRIFT        00043867            392,73
+          31.12.  GUTSCHRIFT        00043868            363,93
+          31.12.  LOHN              00019083            650,00-
+          31.12.  LOHN SAMMEL       00043869          7.854,17-
+          31.12.  NEUER SALDO                        33.073,34
+
+
+          KONTO 10066616  VOGT & SOHN, DACHDECKEREI      AUSZUG 184
+                  ALTER SALDO                         8.138,37
+          31.12.  SCHECKEINREICHUNG 00045394            855,10
+          31.12.  GUTSCHRIFT        00045395            140,31
+          31.12.  LASTSCHRIFT       00045396            349,17-
+          31.12.  UEBERWEISUNG      00045397             26,26-
+          31.12.  VERRECHN.-SCHECK  00045398             14,71-
+          31.12.  NEUER SALDO                         8.743,64
+
+
+          KONTO 10066683  GRAF & SOHN, LANDHANDEL        AUSZUG 181
+                  ALTER SALDO                        29.501,58
+          31.12.  GUTSCHRIFT        00048560            584,67
+          31.12.  LOHN              00013631          1.094,00-
+          31.12.  LOHN SAMMEL       00048561          1.295,45-
+          31.12.  VERRECHN.-SCHECK  00048562            173,12-
+          31.12.  UEBERWEISUNG      00060235            549,41
+          31.12.  NEUER SALDO                        28.073,09
+
+
+          KONTO 10067566  MASCHINENBAU BERGMANN          AUSZUG 147
+                  ALTER SALDO                        30.274,37
+          31.12.  SCHECKEINREICHUNG 00048940          1.025,19
+          31.12.  GUTSCHRIFT        00048941          1.850,97
+          31.12.  LOHN              00023478          1.019,00-
+          31.12.  NEUER SALDO                        32.131,53EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10069623  BAUMANN & SOHN, DROGERIE       AUSZUG 189
+                  ALTER SALDO                         2.235,37
+          31.12.  EINZAHLUNG        00048131          1.425,00
+          31.12.  SCHECKEINREICHUNG 00048132            310,22
+          31.12.  SCHECKEINREICHUNG 00048133            278,52
+          31.12.  GUTSCHRIFT        00048134             88,69
+          31.12.  GUTSCHRIFT        00048135             79,59
+          31.12.  NEUER SALDO                         4.417,39
+
+
+          KONTO 10071091  DRUCKEREI PAUL SCHAEFER        AUSZUG 186
+                  ALTER SALDO                         9.682,17
+          31.12.  EINZAHLUNG        00042214            260,00
+          31.12.  GUTSCHRIFT        00042215          1.815,52
+          31.12.  GUTSCHRIFT        00042216            868,21
+          31.12.  LOHN SAMMEL       00042217         11.448,00-
+          31.12.  UEBERWEISUNG      00042218          1.003,57-
+          31.12.  UEBERWEISUNG      00042219            634,79-
+          31.12.  UEBERWEISUNG      00043211            228,48
+          31.12.  NEUER SALDO                           231,98-
+
+
+          KONTO 10072276  FUCHS SCHUHHAUS GMBH           AUSZUG 161
+                  ALTER SALDO                         8.096,35
+          31.12.  EINZAHLUNG        00045372            590,00
+          31.12.  GUTSCHRIFT        00045373            259,47
+          31.12.  LOHN SAMMEL       00045374          1.612,58-
+          31.12.  NEUER SALDO                         7.333,24
+
+
+          KONTO 10072837  BERGER BAUGESCHAEFT GMBH       AUSZUG 168
+                  ALTER SALDO                        22.186,67
+          31.12.  GUTSCHRIFT        00042700            838,57
+          31.12.  LOHN SAMMEL       00042701          4.588,40-
+          31.12.  UEBERWEISUNG      00042702            148,89-
+          31.12.  NEUER SALDO                        18.287,95
+
+
+          KONTO 10073752  BERGMANN METZGEREI GMBH        AUSZUG 189
+                  ALTER SALDO                         6.204,28
+          31.12.  EINZAHLUNG        00044285          2.635,00
+          31.12.  SCHECKEINREICHUNG 00044286            784,88
+          31.12.  GUTSCHRIFT        00044287             79,51
+          31.12.  GUTSCHRIFT        00044288            847,23
+          31.12.  GUTSCHRIFT        00044289            127,54
+          31.12.  UEBERWEISUNG      00044290          1.480,64-
+          31.12.  UEBERWEISUNG      00044291            116,04-
+          31.12.  UEBERWEISUNG      00044292            316,03-
+          31.12.  UEBERWEISUNG      00044293          1.298,80-
+          31.12.  NEUER SALDO                         7.466,93EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10076263  WINKLER ELEKTRO GMBH           AUSZUG 153
+                  ALTER SALDO                       118.371,24-
+          31.12.  GUTSCHRIFT        00048181            911,35
+          31.12.  GUTSCHRIFT        00048182            850,56
+          31.12.  LOHN SAMMEL       00048183          3.004,24-
+          31.12.  NEUER SALDO                       119.613,57-
+
+
+          KONTO 10076956  SIMON ELEKTRO GMBH             AUSZUG 169
+                  ALTER SALDO                         9.829,56
+          31.12.  GUTSCHRIFT        00042037            849,37
+          31.12.  LOHN              00012164            321,60-
+          31.12.  LOHN SAMMEL       00042038          3.751,38-
+          31.12.  NEUER SALDO                         6.605,95
+
+
+          KONTO 10077170  DROGERIE GUENTHER              AUSZUG 159
+                  ALTER SALDO                        16.568,05
+          31.12.  EINZAHLUNG        00048126          1.240,00
+          31.12.  GUTSCHRIFT        00048127            300,68
+          31.12.  LOHN              00004943          1.310,00-
+          31.12.  LOHN              00007610          2.135,00-
+          31.12.  NEUER SALDO                        14.663,73
+
+
+          KONTO 10079602  MASCHINENBAU PETER LANGE       AUSZUG 173
+                  ALTER SALDO                        10.126,58
+          31.12.  GUTSCHRIFT        00047275            594,53
+          31.12.  GUTSCHRIFT        00047276            264,69
+          31.12.  LOHN SAMMEL       00047277          3.728,86-
+          31.12.  UEBERWEISUNG      00042067            132,78
+          31.12.  UEBERWEISUNG      00054113          1.252,05
+          31.12.  UEBERWEISUNG      00057031            410,41
+          31.12.  UEBERWEISUNG      00058880             61,42
+          31.12.  NEUER SALDO                         9.113,60
+
+
+          KONTO 10079688  SPEDITION KOENIG               AUSZUG 186
+                  ALTER SALDO                         9.073,53-
+          31.12.  EINZAHLUNG        00041928            115,00
+          31.12.  SCHECKEINREICHUNG 00041929            559,83
+          31.12.  GUTSCHRIFT        00041930          1.673,93
+          31.12.  LOHN              00004466            724,00-
+          31.12.  LOHN              00013776          1.984,00-
+          31.12.  UEBERWEISUNG      00041931            233,89-
+          31.12.  VERRECHN.-SCHECK  00003649            136,83
+          31.12.  NEUER SALDO                         9.529,83-
+
+
+          KONTO 10080457  UMBACH LANDHANDEL GMBH         AUSZUG 187
+                  ALTER SALDO                        38.415,02
+          31.12.  EINZAHLUNG        00042274            865,00
+          31.12.  GUTSCHRIFT        00042275            546,00
+          31.12.  LOHN              00032579            836,00-
+          31.12.  LOHN SAMMEL       00042276          4.358,10-
+          31.12.  UEBERWEISUNG      00053011            230,28
+          31.12.  VERRECHN.-SCHECK  00054493            544,14
+          31.12.  NEUER SALDO                        35.406,34EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10081550  DRUCKEREI KELLER               AUSZUG 186
+                  ALTER SALDO                        32.779,63
+          31.12.  LOHN              00010408          1.585,00-
+          31.12.  LOHN              00018432          1.162,00-
+          31.12.  LOHN SAMMEL       00044559          6.439,08-
+          31.12.  UEBERWEISUNG      00044560            752,91-
+          31.12.  NEUER SALDO                        22.840,64
+
+
+          KONTO 10081801  SCHOMBERG & SOHN, ELEKTRO      AUSZUG 166
+                  ALTER SALDO                         7.420,89
+          31.12.  EINZAHLUNG        00044546          1.230,00
+          31.12.  LOHN              00010540          1.113,00-
+          31.12.  LOHN              00040337            807,00-
+          31.12.  NEUER SALDO                         6.730,89
+
+
+          KONTO 10082425  MALERBETRIEB WILHELM KUEHN     AUSZUG 140
+                  ALTER SALDO                        40.526,36
+          31.12.  SCHECKEINREICHUNG 00048970          1.434,84
+          31.12.  GUTSCHRIFT        00048971            938,42
+          31.12.  GUTSCHRIFT        00048972            585,96
+          31.12.  LOHN              00037114          1.616,00-
+          31.12.  LOHN SAMMEL       00048973          2.022,61-
+          31.12.  UEBERWEISUNG      00048974            717,29-
+          31.12.  NEUER SALDO                        39.129,68
+
+
+          KONTO 10083804  SPEDITION WALTER               AUSZUG 147
+                  ALTER SALDO                        60.526,27
+          31.12.  LOHN              00025702            648,00-
+          31.12.  NEUER SALDO                        59.878,27
+
+
+          KONTO 10085491  MAYER & SOHN, TEXTILHAUS       AUSZUG 189
+                  ALTER SALDO                        18.174,30
+          31.12.  EINZAHLUNG        00043431          1.075,00
+          31.12.  GUTSCHRIFT        00043432            245,42
+          31.12.  LOHN SAMMEL       00043433          2.740,76-
+          31.12.  AUSLAND ZAHLUNG   00043434          3.197,71-
+          31.12.  UEBERWEISUNG      00043435            390,14-
+          31.12.  VERRECHN.-SCHECK  00043436            903,11-
+          31.12.  UEBERWEISUNG      00043437          2.181,25-
+          31.12.  NEUER SALDO                        10.081,75
+
+
+          KONTO 10086331  DACHDECKEREI PFEIFFER          AUSZUG 189
+                  ALTER SALDO                       111.671,34
+          31.12.  EINZAHLUNG        00048487            890,00
+          31.12.  GUTSCHRIFT        00048488            768,05
+          31.12.  GUTSCHRIFT        00048489            317,83
+          31.12.  GUTSCHRIFT        00048490            615,29
+          31.12.  GUTSCHRIFT        00048491            759,97
+          31.12.  LOHN              00005355          1.021,00-
+          31.12.  LOHN              00015876          1.172,00-
+          31.12.  LOHN              00022115            848,00-
+          31.12.  LOHN              00025233          1.252,00-
+          31.12.  LOHN              00035530          1.086,00-          31.12.  LOHN              00039988          1.074,00-
+          31.12.  LOHN SAMMEL       00048492         49.030,12-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  VERRECHN.-SCHECK  00048493            369,42-
+          31.12.  VERRECHN.-SCHECK  00048494            743,59-
+          31.12.  UEBERWEISUNG      00048495            119,14-
+          31.12.  UEBERWEISUNG      00048496            350,44-
+          31.12.  UEBERWEISUNG      00048497            362,38-
+          31.12.  UEBERWEISUNG      00030930             76,72
+          31.12.  UEBERWEISUNG      00043641             49,86
+          31.12.  VERRECHN.-SCHECK  00049639            531,79
+          31.12.  UEBERWEISUNG      00050643            100,39
+          31.12.  NEUER SALDO                        58.353,15
+
+
+          KONTO 10087672  GAERTNEREI SCHOLZ              AUSZUG 189
+                  ALTER SALDO                         9.455,31
+          31.12.  EINZAHLUNG        00043459            680,00
+          31.12.  LOHN              00032854          1.225,00-
+          31.12.  LOHN SAMMEL       00043460          5.692,85-
+          31.12.  NEUER SALDO                         3.217,46
+
+
+          KONTO 10087958  DRUCKEREI HELMUT LANG          AUSZUG 177
+                  ALTER SALDO                        49.770,69
+          31.12.  SCHECKEINREICHUNG 00043987            832,99
+          31.12.  GUTSCHRIFT        00043988          1.125,59
+          31.12.  LOHN              00002591            868,20-
+          31.12.  LOHN SAMMEL       00043989          4.357,60-
+          31.12.  NEUER SALDO                        46.503,47
+
+
+          KONTO 10090274  DRUCKEREI THOMAS GOEBEL        AUSZUG 124
+                  ALTER SALDO                        10.050,13-
+          31.12.  LOHN              00001192          1.461,00-
+          31.12.  UEBERWEISUNG      00050451            552,25
+          31.12.  NEUER SALDO                        10.958,88-
+
+
+          KONTO 10091165  LANDHANDEL WALTER MAYER        AUSZUG 186
+                  ALTER SALDO                        31.123,08-
+          31.12.  GUTSCHRIFT        00042638            524,96
+          31.12.  LOHN SAMMEL       00042639          3.566,12-
+          31.12.  UEBERWEISUNG      00042640            398,66-
+          31.12.  UEBERWEISUNG      00042641            254,94-
+          31.12.  UEBERWEISUNG      00042642            630,54-
+          31.12.  NEUER SALDO                        35.448,38-
+
+
+          KONTO 10092161  BAECKEREI BECKER               AUSZUG 158
+                  ALTER SALDO                       117.937,90-
+          31.12.  EINZAHLUNG        00043537            965,00
+          31.12.  LOHN SAMMEL       00043538          2.458,39-
+          31.12.  UEBERWEISUNG      00043539            293,50-
+          31.12.  NEUER SALDO                       119.724,79-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10092447  DROGERIE SCHMITT               AUSZUG 189
+                  ALTER SALDO                        24.846,10
+          31.12.  EINZAHLUNG        00049159          2.665,00
+          31.12.  SCHECKEINREICHUNG 00049160            976,32
+          31.12.  SCHECKEINREICHUNG 00049161            405,83
+          31.12.  GUTSCHRIFT        00049162            191,99
+          31.12.  GUTSCHRIFT        00049163            350,40
+          31.12.  GUTSCHRIFT        00049164             58,77
+          31.12.  LOHN              00021550          1.636,00-
+          31.12.  LOHN              00022906          1.481,00-
+          31.12.  LOHN              00028348          1.330,20-
+          31.12.  LOHN SAMMEL       00049165          1.035,91-
+          31.12.  VERRECHN.-SCHECK  00049166            718,02-
+          31.12.  UEBERWEISUNG      00030198             75,88
+          31.12.  NEUER SALDO                        23.369,16
+
+
+          KONTO 10092455  METZGEREI SCHREIBER            AUSZUG 189
+                  ALTER SALDO                        60.319,65
+          31.12.  EINZAHLUNG        00049513          1.115,00
+          31.12.  LOHN              00014031            828,00-
+          31.12.  UEBERWEISUNG      00049514          3.845,34-
+          31.12.  NEUER SALDO                        56.761,31
+
+
+          KONTO 10092706  BOEHM & SOHN, SANITAER         AUSZUG 174
+                  ALTER SALDO                        49.445,60
+          31.12.  EINZAHLUNG        00044083            340,00
+          31.12.  GUTSCHRIFT        00044084          1.879,31
+          31.12.  GUTSCHRIFT        00044085            424,70
+          31.12.  VERRECHN.-SCHECK  00044086            594,56-
+          31.12.  NEUER SALDO                        51.495,05
+
+
+          KONTO 10093346  SCHLOSSEREI SCHUMACHER         AUSZUG 182
+                  ALTER SALDO                        10.592,86
+          31.12.  EINZAHLUNG        00045228            265,00
+          31.12.  NEUER SALDO                        10.857,86
+
+
+          KONTO 10094016  DROGERIE WOLFGANG SEIDEL       AUSZUG 169
+                  ALTER SALDO                        39.691,27
+          31.12.  EINZAHLUNG        00048261          1.070,00
+          31.12.  GUTSCHRIFT        00048262             63,35
+          31.12.  GUTSCHRIFT        00048263             28,22
+          31.12.  LOHN SAMMEL       00048264            656,06-
+          31.12.  NEUER SALDO                        40.196,78
+
+
+          KONTO 10094164  SCHUMACHER & SOHN, DROGERIE    AUSZUG 189
+                  ALTER SALDO                         3.876,68-
+          31.12.  EINZAHLUNG        00046907          1.685,00
+          31.12.  SCHECKEINREICHUNG 00046908            347,03
+          31.12.  SCHECKEINREICHUNG 00046909            205,20
+          31.12.  GUTSCHRIFT        00046910            717,29
+          31.12.  LOHN              00027770            980,00-
+          31.12.  LOHN SAMMEL       00046911          3.892,18-
+          31.12.  NEUER SALDO                         5.794,34-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10095349  AUTOHAUS WILLI MEIER           AUSZUG 185
+                  ALTER SALDO                        33.375,17
+          31.12.  EINZAHLUNG        00044104            510,00
+          31.12.  LOHN SAMMEL       00044105            915,51-
+          31.12.  UEBERWEISUNG      00044106          4.055,75-
+          31.12.  NEUER SALDO                        28.913,91
+
+
+          KONTO 10095454  ZIMMERMANN & SOHN, SCHUHHAUS   AUSZUG 155
+                  ALTER SALDO                        13.623,85
+          31.12.  EINZAHLUNG        00048059            480,00
+          31.12.  EC-SCHECK         00008194             32,42
+          31.12.  NEUER SALDO                        14.136,27
+
+
+          KONTO 10096663  LANDHANDEL SEIDEL              AUSZUG 186
+                  ALTER SALDO                           926,28-
+          31.12.  GUTSCHRIFT        00047044            724,28
+          31.12.  GUTSCHRIFT        00047045          1.193,98
+          31.12.  GUTSCHRIFT        00047046            335,22
+          31.12.  LOHN              00015691            912,00-
+          31.12.  VERRECHN.-SCHECK  00047047          1.148,17-
+          31.12.  NEUER SALDO                           732,97-
+
+
+          KONTO 10096825  BAUMANN & SOHN, DACHDECKEREI   AUSZUG 189
+                  ALTER SALDO                        37.069,05
+          31.12.  EINZAHLUNG        00044467            210,00
+          31.12.  SCHECKEINREICHUNG 00044468          1.899,04
+          31.12.  LOHN              00011153          1.214,00-
+          31.12.  LOHN SAMMEL       00044469         15.291,50-
+          31.12.  UEBERWEISUNG      00044470            132,85-
+          31.12.  UEBERWEISUNG      00044471             67,50-
+          31.12.  UEBERWEISUNG      00044210            859,35
+          31.12.  UEBERWEISUNG      00055011            780,29
+          31.12.  UEBERWEISUNG      00057243            768,36
+          31.12.  NEUER SALDO                        24.880,24
+
+
+          KONTO 10096930  BAUGESCHAEFT THOMAS SCHULZE    AUSZUG 189
+                  ALTER SALDO                       109.360,84
+          31.12.  SCHECKEINREICHUNG 00047405            428,47
+          31.12.  GUTSCHRIFT        00047406            465,57
+          31.12.  GUTSCHRIFT        00047407            726,81
+          31.12.  GUTSCHRIFT        00047408            886,78
+          31.12.  LOHN              00008371            550,80-
+          31.12.  LOHN              00013212            821,00-
+          31.12.  LOHN              00015998          1.497,00-
+          31.12.  LOHN SAMMEL       00047409         30.036,60-
+          31.12.  VERRECHN.-SCHECK  00047410            656,50-
+          31.12.  UEBERWEISUNG      00047411            404,00-
+          31.12.  VERRECHN.-SCHECK  00047412             53,49-
+          31.12.  UEBERWEISUNG      00047413            725,55-
+          31.12.  UEBERWEISUNG      00047414            230,25-
+          31.12.  UEBERWEISUNG      00047415            226,04-
+          31.12.  UEBERWEISUNG      00047416            225,70-
+          31.12.  UEBERWEISUNG      00047417            232,44-
+          31.12.  UEBERWEISUNG      00000042             25,46          31.12.  UEBERWEISUNG      00021540             65,75
+          31.12.  UEBERWEISUNG      00024044            170,25EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  VERRECHN.-SCHECK  00044378            448,68
+          31.12.  UEBERWEISUNG      00053132            515,34
+          31.12.  UEBERWEISUNG      00055207          1.100,70
+          31.12.  UEBERWEISUNG      00056198          1.096,14
+          31.12.  NEUER SALDO                        79.631,42
+
+
+          KONTO 10097430  MASCHINENBAU KARL SCHUBERT     AUSZUG 126
+                  ALTER SALDO                        30.984,96
+          31.12.  EINZAHLUNG        00045449             10,00
+          31.12.  LOHN SAMMEL       00045450          1.996,96-
+          31.12.  UEBERWEISUNG      00045749          1.390,25
+          31.12.  NEUER SALDO                        30.388,25
+
+
+          KONTO 10097627  WINTER & SOHN, HOLZWERK        AUSZUG 156
+                  ALTER SALDO                         7.118,28
+          31.12.  EINZAHLUNG        00047429             55,00
+          31.12.  LOHN SAMMEL       00047430          3.254,68-
+          31.12.  UEBERWEISUNG      00047431            147,90-
+          31.12.  NEUER SALDO                         3.770,70
+
+
+          KONTO 10098291  BAUGESCHAEFT JUERGEN KRAUSE    AUSZUG 186
+                  ALTER SALDO                         6.703,98
+          31.12.  EINZAHLUNG        00042648             75,00
+          31.12.  LOHN              00012438          1.044,00-
+          31.12.  LOHN SAMMEL       00042649          5.909,15-
+          31.12.  UEBERWEISUNG      00042650            312,70-
+          31.12.  UEBERWEISUNG      00007849             70,99
+          31.12.  NEUER SALDO                           415,88-
+
+
+          KONTO 10100717  HORN DRUCKEREI GMBH            AUSZUG 185
+                  ALTER SALDO                       105.697,23
+          31.12.  GUTSCHRIFT        00043365            484,11
+          31.12.  GUTSCHRIFT        00043366            841,90
+          31.12.  GUTSCHRIFT        00043367            577,11
+          31.12.  GUTSCHRIFT        00043368          4.483,52
+          31.12.  LOHN              00013394            801,00-
+          31.12.  LOHN              00020507          1.365,00-
+          31.12.  LOHN SAMMEL       00043369          6.429,81-
+          31.12.  NEUER SALDO                       103.488,06
+
+
+          KONTO 10101438  HOLZWERK DIETER KUEHN          AUSZUG 159
+                  ALTER SALDO                         1.924,25
+          31.12.  GUTSCHRIFT        00049262            179,60
+          31.12.  NEUER SALDO                         2.103,85
+
+
+          KONTO 10101896  SEIDEL ELEKTRO GMBH            AUSZUG 188
+                  ALTER SALDO                        64.465,39
+          31.12.  GUTSCHRIFT        00044791            845,43
+          31.12.  LOHN SAMMEL       00044792         10.038,23-
+          31.12.  VERRECHN.-SCHECK  00044793            434,26-
+          31.12.  NEUER SALDO                        54.838,33EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10102353  GUENTHER & SOHN, SCHUHHAUS     AUSZUG 189
+                  ALTER SALDO                        62.957,96
+          31.12.  EINZAHLUNG        00046030          1.145,00
+          31.12.  SCHECKEINREICHUNG 00046031          2.053,99
+          31.12.  LOHN              00003935            929,40-
+          31.12.  LOHN SAMMEL       00046032          2.131,87-
+          31.12.  UEBERWEISUNG      00013966             36,73
+          31.12.  UEBERWEISUNG      00029119             74,70
+          31.12.  NEUER SALDO                        63.207,11
+
+
+          KONTO 10102361  GAERTNEREI WERNER WICKE        AUSZUG 171
+                  ALTER SALDO                         8.794,39
+          31.12.  EINZAHLUNG        00047371            745,00
+          31.12.  LOHN SAMMEL       00047372          4.000,67-
+          31.12.  NEUER SALDO                         5.538,72
+
+
+          KONTO 10104593  BAECKEREI SCHREIBER            AUSZUG 189
+                  ALTER SALDO                       309.220,42
+          31.12.  EINZAHLUNG        00041941          2.155,00
+          31.12.  SCHECKEINREICHUNG 00041942             29,17
+          31.12.  LOHN              00021516          1.126,00-
+          31.12.  LOHN              00025868          1.304,00-
+          31.12.  UEBERWEISUNG      00041943          1.159,92-
+          31.12.  UEBERWEISUNG      00041944            731,73-
+          31.12.  UEBERWEISUNG      00041945          1.279,56-
+          31.12.  UEBERWEISUNG      00041946            584,61-
+          31.12.  LASTSCHRIFT       00041947          1.509,45-
+          31.12.  UEBERWEISUNG      00006080            693,02
+          31.12.  NEUER SALDO                       304.402,34
+
+
+          KONTO 10105115  DACHDECKEREI SCHWARZ           AUSZUG 185
+                  ALTER SALDO                        17.313,50
+          31.12.  GUTSCHRIFT        00048353            656,52
+          31.12.  GUTSCHRIFT        00048354             81,19
+          31.12.  LOHN              00001265          1.145,00-
+          31.12.  LOHN              00002727            954,00-
+          31.12.  LOHN              00015435            866,00-
+          31.12.  LOHN SAMMEL       00048355         10.762,49-
+          31.12.  VERRECHN.-SCHECK  00048356             84,52-
+          31.12.  UEBERWEISUNG      00048357             80,85-
+          31.12.  NEUER SALDO                         4.158,35
+
+
+          KONTO 10105123  DROGERIE SCHOLZ                AUSZUG 189
+                  ALTER SALDO                         1.783,57-
+          31.12.  EINZAHLUNG        00048405          1.375,00
+          31.12.  GUTSCHRIFT        00048406            126,81
+          31.12.  LOHN SAMMEL       00048407          1.904,20-
+          31.12.  UEBERWEISUNG      00048408            230,90-
+          31.12.  NEUER SALDO                         2.416,86-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10106545  MALERBETRIEB RUDOLF WEBER      AUSZUG 143
+                  ALTER SALDO                        25.280,21
+          31.12.  LOHN SAMMEL       00043703          3.690,63-
+          31.12.  UEBERWEISUNG      00043704             28,44-
+          31.12.  NEUER SALDO                        21.561,14
+
+
+          KONTO 10107541  ELEKTRO WILHELM KEPPER         AUSZUG 189
+                  ALTER SALDO                        50.555,17
+          31.12.  SCHECKEINREICHUNG 00044262          2.416,18
+          31.12.  GUTSCHRIFT        00044263          1.144,25
+          31.12.  LOHN              00004077          1.594,00-
+          31.12.  VERRECHN.-SCHECK  00044264            460,56-
+          31.12.  UEBERWEISUNG      00044265            262,01-
+          31.12.  VERRECHN.-SCHECK  00044266          1.046,37-
+          31.12.  NEUER SALDO                        50.752,66
+
+
+          KONTO 10107967  BAUGESCHAEFT GEORG FUCHS       AUSZUG 113
+                  ALTER SALDO                        23.153,27-
+          31.12.  GUTSCHRIFT        00043475            411,07
+          31.12.  LOHN SAMMEL       00043476          1.560,34-
+          31.12.  NEUER SALDO                        24.302,54-
+
+
+          KONTO 10108084  SCHULZE & SOHN, BAUGESCHAEFT   AUSZUG 137
+                  ALTER SALDO                        52.074,72-
+          31.12.  LOHN SAMMEL       00045544          1.476,07-
+          31.12.  NEUER SALDO                        53.550,79-
+
+
+          KONTO 10108092  METZGEREI BOEHM                AUSZUG 189
+                  ALTER SALDO                        21.674,13
+          31.12.  EINZAHLUNG        00046851          1.185,00
+          31.12.  GUTSCHRIFT        00046852            226,80
+          31.12.  LOHN SAMMEL       00046853          5.070,36-
+          31.12.  UEBERWEISUNG      00046854            358,50-
+          31.12.  UEBERWEISUNG      00046855            695,11-
+          31.12.  UEBERWEISUNG      00006998             96,95
+          31.12.  EC-SCHECK         00013116             76,20
+          31.12.  NEUER SALDO                        17.135,11
+
+
+          KONTO 10109412  SCHUSTER & SOHN, LANDHANDEL    AUSZUG 176
+                  ALTER SALDO                        16.714,65
+          31.12.  GUTSCHRIFT        00047296            335,70
+          31.12.  LOHN SAMMEL       00047297          2.649,08-
+          31.12.  AUSLAND ZAHLUNG   00047298            802,37-
+          31.12.  VERRECHN.-SCHECK  00047299            443,44-
+          31.12.  VERRECHN.-SCHECK  00015524             78,99
+          31.12.  NEUER SALDO                        13.234,45EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10109862  SCHMID & SOHN, AUTOHAUS        AUSZUG 177
+                  ALTER SALDO                        19.755,81
+          31.12.  LOHN SAMMEL       00048011          2.027,06-
+          31.12.  UEBERWEISUNG      00039457             55,23
+          31.12.  NEUER SALDO                        17.783,98
+
+
+          KONTO 10113339  WINKLER & SOHN, GAERTNEREI     AUSZUG 189
+                  ALTER SALDO                        15.020,08
+          31.12.  EINZAHLUNG        00046179            560,00
+          31.12.  LOHN SAMMEL       00046180          6.158,15-
+          31.12.  VERRECHN.-SCHECK  00046181            403,31-
+          31.12.  NEUER SALDO                         9.018,62
+
+
+          KONTO 10113347  HOLZWERK LANGE                 AUSZUG 188
+                  ALTER SALDO                        50.699,32
+          31.12.  EINZAHLUNG        00047056            250,00
+          31.12.  SCHECKEINREICHUNG 00047057          1.664,27
+          31.12.  GUTSCHRIFT        00047058          3.782,45
+          31.12.  GUTSCHRIFT        00047059            319,81
+          31.12.  LOHN              00037455            570,00-
+          31.12.  LOHN              00037688          1.036,00-
+          31.12.  LOHN SAMMEL       00047060         10.426,00-
+          31.12.  UEBERWEISUNG      00047061            503,49-
+          31.12.  VERRECHN.-SCHECK  00047062            633,48-
+          31.12.  VERRECHN.-SCHECK  00047063            683,52-
+          31.12.  UEBERWEISUNG      00047064          1.063,24-
+          31.12.  LASTSCHRIFT       00050377          1.329,11
+          31.12.  UEBERWEISUNG      00052010          1.018,20
+          31.12.  NEUER SALDO                        44.147,43
+
+
+          KONTO 10114300  LEDDERHOSE & SOHN, SCHUHHAUS   AUSZUG 164
+                  ALTER SALDO                        22.556,25
+          31.12.  EINZAHLUNG        00046161            935,00
+          31.12.  GUTSCHRIFT        00046162             94,52
+          31.12.  LOHN SAMMEL       00046163          2.058,52-
+          31.12.  UEBERWEISUNG      00046164            274,25-
+          31.12.  UEBERWEISUNG      00017703            113,39
+          31.12.  NEUER SALDO                        21.366,39
+
+
+          KONTO 10114505  SCHUHHAUS BECK                 AUSZUG 189
+                  ALTER SALDO                        13.677,98
+          31.12.  EINZAHLUNG        00047366          1.435,00
+          31.12.  GUTSCHRIFT        00047367            328,13
+          31.12.  LOHN              00000125          1.608,00-
+          31.12.  VERRECHN.-SCHECK  00047368            645,97-
+          31.12.  UEBERWEISUNG      00047369          3.384,63-
+          31.12.  UEBERWEISUNG      00047370          1.315,08-
+          31.12.  NEUER SALDO                         8.487,43EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10116451  BAUGESCHAEFT KLEIN             AUSZUG 179
+                  ALTER SALDO                        14.624,26
+          31.12.  GUTSCHRIFT        00047922            595,21
+          31.12.  GUTSCHRIFT        00047923            696,18
+          31.12.  GUTSCHRIFT        00047924          1.090,47
+          31.12.  GUTSCHRIFT        00047925            420,64
+          31.12.  LOHN              00005351          1.336,00-
+          31.12.  VERRECHN.-SCHECK  00047926            120,11-
+          31.12.  UEBERWEISUNG      00047927            882,70-
+          31.12.  NEUER SALDO                        15.087,95
+
+
+          KONTO 10117032  BAUGESCHAEFT GUENTER BACHMANN  AUSZUG 179
+                  ALTER SALDO                        39.948,27
+          31.12.  GUTSCHRIFT        00049128            580,47
+          31.12.  LOHN              00028877          1.237,00-
+          31.12.  LOHN SAMMEL       00049129          7.179,70-
+          31.12.  UEBERWEISUNG      00049130            235,70-
+          31.12.  VERRECHN.-SCHECK  00049131            168,35-
+          31.12.  NEUER SALDO                        31.707,99
+
+
+          KONTO 10117393  DACHDECKEREI GERHARD RICHTER   AUSZUG 184
+                  ALTER SALDO                        55.591,83
+          31.12.  SCHECKEINREICHUNG 00046924          3.002,17
+          31.12.  GUTSCHRIFT        00046925            220,30
+          31.12.  LOHN              00012152          2.226,00-
+          31.12.  LOHN              00020804          1.187,00-
+          31.12.  LOHN SAMMEL       00046926          9.712,30-
+          31.12.  NEUER SALDO                        45.689,00
+
+
+          KONTO 10119604  GOEBEL SANITAER GMBH           AUSZUG 137
+                  ALTER SALDO                            80,27
+          31.12.  EINZAHLUNG        00048848             85,00
+          31.12.  LOHN              00004168          1.720,00-
+          31.12.  LOHN SAMMEL       00048849            327,58-
+          31.12.  VERRECHN.-SCHECK  00048850          1.369,10-
+          31.12.  NEUER SALDO                         3.251,41-
+
+
+          KONTO 10119825  WALTER & SOHN, TISCHLEREI      AUSZUG 177
+                  ALTER SALDO                        14.465,48
+          31.12.  GUTSCHRIFT        00047952            208,95
+          31.12.  GUTSCHRIFT        00047953          3.638,42
+          31.12.  LOHN              00001744            933,00-
+          31.12.  NEUER SALDO                        17.379,85
+
+
+          KONTO 10124152  LANGE & SOHN, MALERBETRIEB     AUSZUG 185
+                  ALTER SALDO                        16.604,00
+          31.12.  LOHN SAMMEL       00042637         11.314,70-
+          31.12.  UEBERWEISUNG      00019394             34,96
+          31.12.  NEUER SALDO                         5.324,26EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10126805  DACHDECKEREI HEINRICH HEINRICH AUSZUG 175
+                  ALTER SALDO                         4.736,03-
+          31.12.  GUTSCHRIFT        00046816            871,81
+          31.12.  LOHN SAMMEL       00046817          8.750,63-
+          31.12.  UEBERWEISUNG      00046818             72,30-
+          31.12.  LASTSCHRIFT       00054192          3.337,71
+          31.12.  NEUER SALDO                         9.349,44-
+
+
+          KONTO 10127038  SPEDITION JUERGEN VOIGT        AUSZUG 165
+                  ALTER SALDO                        16.630,03
+          31.12.  EINZAHLUNG        00044588             40,00
+          31.12.  SCHECKEINREICHUNG 00044589            531,74
+          31.12.  LOHN SAMMEL       00044590          5.321,47-
+          31.12.  UEBERWEISUNG      00044591            171,56-
+          31.12.  VERRECHN.-SCHECK  00049614            498,48
+          31.12.  NEUER SALDO                        12.207,22
+
+
+          KONTO 10128212  GASTHOF WINKLER                AUSZUG 189
+                  ALTER SALDO                        10.863,61-
+          31.12.  EINZAHLUNG        00043335          1.670,00
+          31.12.  GUTSCHRIFT        00043336             35,13
+          31.12.  GUTSCHRIFT        00043337             74,33
+          31.12.  LOHN              00041740          1.499,00-
+          31.12.  LOHN SAMMEL       00043338          7.774,57-
+          31.12.  UEBERWEISUNG      00043339            405,14-
+          31.12.  VERRECHN.-SCHECK  00043340            574,21-
+          31.12.  NEUER SALDO                        19.337,07-
+
+
+          KONTO 10128484  BACHMANN ELEKTRO GMBH          AUSZUG 167
+                  ALTER SALDO                         8.303,71
+          31.12.  LASTSCHRIFT       00043870          2.336,03-
+          31.12.  NEUER SALDO                         5.967,68
+
+
+          KONTO 10129677  MASCHINENBAU BECKER            AUSZUG 185
+                  ALTER SALDO                        11.640,13
+          31.12.  SCHECKEINREICHUNG 00047051          1.858,70
+          31.12.  UEBERWEISUNG      00047052          1.833,20-
+          31.12.  NEUER SALDO                        11.665,63
+
+
+          KONTO 10129979  DRUCKEREI MEYER                AUSZUG 161
+                  ALTER SALDO                        11.051,05
+          31.12.  LOHN              00039042          1.561,00-
+          31.12.  LOHN SAMMEL       00044977          2.982,00-
+          31.12.  VERRECHN.-SCHECK  00044978            594,22-
+          31.12.  NEUER SALDO                         5.913,83EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10131744  SPEDITION KURT WEISS           AUSZUG 187
+                  ALTER SALDO                        21.151,73
+          31.12.  GUTSCHRIFT        00043763          1.089,82
+          31.12.  GUTSCHRIFT        00043764          1.143,39
+          31.12.  LOHN              00020981          1.058,00-
+          31.12.  LOHN              00026396          1.189,00-
+          31.12.  LOHN              00033028          1.508,00-
+          31.12.  UEBERWEISUNG      00043765            398,35-
+          31.12.  NEUER SALDO                        19.231,59
+
+
+          KONTO 10132775  FUCHS & SOHN, MASCHINENBAU     AUSZUG 109
+                  ALTER SALDO                         1.929,60-
+          31.12.  AUSLAND EINGANG   00043142          2.265,40
+          31.12.  LOHN              00019308            926,00-
+          31.12.  LOHN SAMMEL       00043143            746,08-
+          31.12.  UEBERWEISUNG      00012123             25,55
+          31.12.  NEUER SALDO                         1.310,73-
+
+
+          KONTO 10132783  GASTHOF WOLFGANG SCHOMBERG     AUSZUG 189
+                  ALTER SALDO                         6.293,19
+          31.12.  EINZAHLUNG        00045992          1.100,00
+          31.12.  GUTSCHRIFT        00045993             82,02
+          31.12.  LOHN SAMMEL       00045994          9.018,33-
+          31.12.  UEBERWEISUNG      00045995            423,83-
+          31.12.  UEBERWEISUNG      00045996            526,63-
+          31.12.  NEUER SALDO                         2.493,58-
+
+
+          KONTO 10133925  JAEGER & SOHN, ELEKTRO         AUSZUG 163
+                  ALTER SALDO                         5.922,86
+          31.12.  UEBERWEISUNG      00047382          1.062,50-
+          31.12.  EC-SCHECK         00033460             23,16
+          31.12.  NEUER SALDO                         4.883,52
+
+
+          KONTO 10136010  HEINEMANN DRUCKEREI GMBH       AUSZUG 180
+                  ALTER SALDO                        21.190,15
+          31.12.  LOHN              00028989          1.022,40-
+          31.12.  LASTSCHRIFT       00045316          1.185,98-
+          31.12.  UEBERWEISUNG      00043051            313,62
+          31.12.  NEUER SALDO                        19.295,39
+
+
+          KONTO 10137351  SCHLOSSEREI BAUER              AUSZUG 107
+                  ALTER SALDO                        32.177,91
+          31.12.  EINZAHLUNG        00044615             45,00
+          31.12.  NEUER SALDO                        32.222,91
+
+
+          KONTO 10139788  SANITAER PETER KRUEGER         AUSZUG 187
+                  ALTER SALDO                        10.957,05-
+          31.12.  EINZAHLUNG        00042170            875,00
+          31.12.  GUTSCHRIFT        00042171            366,87
+          31.12.  GUTSCHRIFT        00042172            771,16
+          31.12.  GUTSCHRIFT        00042173            928,79
+          31.12.  GUTSCHRIFT        00042174          1.569,65          31.12.  LOHN              00022105          1.163,00-
+          31.12.  LOHN SAMMEL       00042175         15.494,74-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  UEBERWEISUNG      00042176            273,30-
+          31.12.  UEBERWEISUNG      00042177          1.000,05-
+          31.12.  UEBERWEISUNG      00042178            295,64-
+          31.12.  VERRECHN.-SCHECK  00042179          1.231,01-
+          31.12.  UEBERWEISUNG      00046460            684,44
+          31.12.  NEUER SALDO                        25.218,88-
+
+
+          KONTO 10141081  HAHN ELEKTRO GMBH              AUSZUG 179
+                  ALTER SALDO                        16.258,31
+          31.12.  LOHN              00038109            626,00-
+          31.12.  LASTSCHRIFT       00046903            347,84-
+          31.12.  NEUER SALDO                        15.284,47
+
+
+          KONTO 10141642  FUCHS & SOHN, LANDHANDEL       AUSZUG 175
+                  ALTER SALDO                        23.387,48
+          31.12.  EINZAHLUNG        00042022            295,00
+          31.12.  LOHN SAMMEL       00042023          1.798,14-
+          31.12.  UEBERWEISUNG      00015802             82,20
+          31.12.  NEUER SALDO                        21.966,54
+
+
+          KONTO 10142525  AUTOHAUS MEYER                 AUSZUG 187
+                  ALTER SALDO                        19.974,85-
+          31.12.  GUTSCHRIFT        00049152            402,93
+          31.12.  GUTSCHRIFT        00049153          1.474,17
+          31.12.  LOHN SAMMEL       00049154          2.287,04-
+          31.12.  NEUER SALDO                        20.384,79-
+
+
+          KONTO 10143130  DRUCKEREI GEORG GUENTHER       AUSZUG 124
+                  ALTER SALDO                        35.543,93
+          31.12.  EINZAHLUNG        00048457             25,00
+          31.12.  LOHN SAMMEL       00048458          1.414,98-
+          31.12.  LASTSCHRIFT       00048459          2.972,62-
+          31.12.  NEUER SALDO                        31.181,33
+
+
+          KONTO 10143351  SEIDEL TEXTILHAUS GMBH         AUSZUG 189
+                  ALTER SALDO                         9.568,43-
+          31.12.  EINZAHLUNG        00047987            930,00
+          31.12.  GUTSCHRIFT        00047988            291,18
+          31.12.  LOHN              00005811            785,40-
+          31.12.  LOHN SAMMEL       00047989          2.522,02-
+          31.12.  UEBERWEISUNG      00047990            486,63-
+          31.12.  NEUER SALDO                        12.141,30-
+
+
+          KONTO 10143440  JUNG LANDHANDEL GMBH           AUSZUG 189
+                  ALTER SALDO                        31.743,12
+          31.12.  AUSLAND EINGANG   00045908             78,26
+          31.12.  AUSLAND EINGANG   00045909            153,68
+          31.12.  GUTSCHRIFT        00045910            380,63
+          31.12.  GUTSCHRIFT        00045911          1.051,25
+          31.12.  GUTSCHRIFT        00045912            457,00
+          31.12.  GUTSCHRIFT        00045913            928,31
+          31.12.  GUTSCHRIFT        00045914             56,72
+          31.12.  LOHN              00008446          2.052,00-
+          31.12.  LOHN              00011596          1.377,00-          31.12.  LOHN              00013257          1.723,00-
+          31.12.  LOHN              00017282          1.276,00-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  LOHN              00020366          1.453,00-
+          31.12.  LOHN              00034941            738,00-
+          31.12.  UEBERWEISUNG      00045915            165,87-
+          31.12.  UEBERWEISUNG      00058841            914,05
+          31.12.  NEUER SALDO                        26.978,15
+
+
+          KONTO 10143742  METZGEREI GEORG EMDE           AUSZUG 189
+                  ALTER SALDO                        10.046,49
+          31.12.  EINZAHLUNG        00046792          1.200,00
+          31.12.  GUTSCHRIFT        00046793             99,77
+          31.12.  GUTSCHRIFT        00046794            398,60
+          31.12.  LOHN SAMMEL       00046795          3.969,66-
+          31.12.  UEBERWEISUNG      00046796          1.292,09-
+          31.12.  NEUER SALDO                         6.483,11
+
+
+          KONTO 10144102  TEXTILHAUS MEYER               AUSZUG 189
+                  ALTER SALDO                        34.985,07
+          31.12.  EINZAHLUNG        00043783          2.445,00
+          31.12.  SCHECKEINREICHUNG 00043784          5.740,22
+          31.12.  GUTSCHRIFT        00043785          1.244,00
+          31.12.  GUTSCHRIFT        00043786             76,59
+          31.12.  LOHN              00017122          1.121,00-
+          31.12.  LOHN SAMMEL       00043787          7.128,81-
+          31.12.  LASTSCHRIFT       00043788            686,36-
+          31.12.  UEBERWEISUNG      00043789            786,17-
+          31.12.  UEBERWEISUNG      00043790          1.467,38-
+          31.12.  VERRECHN.-SCHECK  00043791          1.295,66-
+          31.12.  EC-SCHECK         00002815             56,26
+          31.12.  EC-SCHECK         00016246             56,36
+          31.12.  EC-SCHECK         00035661            158,33
+          31.12.  NEUER SALDO                        32.276,45
+
+
+          KONTO 10144374  JAEGER & SOHN, MASCHINENBAU    AUSZUG 183
+                  ALTER SALDO                         5.358,38
+          31.12.  EINZAHLUNG        00048166             45,00
+          31.12.  GUTSCHRIFT        00048167          1.725,44
+          31.12.  LOHN              00013139          1.542,60-
+          31.12.  LOHN              00029112            712,80-
+          31.12.  LOHN SAMMEL       00048168          3.604,98-
+          31.12.  VERRECHN.-SCHECK  00048169            127,35-
+          31.12.  VERRECHN.-SCHECK  00048170          1.340,27-
+          31.12.  UEBERWEISUNG      00048171          1.285,77-
+          31.12.  NEUER SALDO                         1.484,95-
+
+
+          KONTO 10144420  KOEHLER & SOHN, BAUGESCHAEFT   AUSZUG 167
+                  ALTER SALDO                        15.688,29
+          31.12.  SCHECKEINREICHUNG 00043963          1.655,59
+          31.12.  LOHN SAMMEL       00043964          6.173,57-
+          31.12.  UEBERWEISUNG      00043965            475,76-
+          31.12.  NEUER SALDO                        10.694,55EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10144692  SCHLOSSEREI VOGEL              AUSZUG 189
+                  ALTER SALDO                        39.993,26
+          31.12.  EINZAHLUNG        00045964          1.100,00
+          31.12.  SCHECKEINREICHUNG 00045965          6.080,50
+          31.12.  SCHECKEINREICHUNG 00045966            599,05
+          31.12.  GUTSCHRIFT        00045967            643,25
+          31.12.  GUTSCHRIFT        00045968          1.515,00
+          31.12.  GUTSCHRIFT        00045969          1.980,91
+          31.12.  GUTSCHRIFT        00045970            697,31
+          31.12.  GUTSCHRIFT        00045971            561,68
+          31.12.  GUTSCHRIFT        00045972          1.085,62
+          31.12.  GUTSCHRIFT        00045973            607,33
+          31.12.  LOHN              00014017          1.127,00-
+          31.12.  LOHN              00033107          2.348,00-
+          31.12.  LOHN              00035070          1.583,00-
+          31.12.  VERRECHN.-SCHECK  00045974            300,02-
+          31.12.  UEBERWEISUNG      00045975            990,07-
+          31.12.  VERRECHN.-SCHECK  00045976            920,64-
+          31.12.  UEBERWEISUNG      00006548              8,31
+          31.12.  UEBERWEISUNG      00018095             11,92
+          31.12.  NEUER SALDO                        47.615,41
+
+
+          KONTO 10145451  WEBER MALERBETRIEB GMBH        AUSZUG 162
+                  ALTER SALDO                         5.127,02-
+          31.12.  LOHN              00019764          1.497,00-
+          31.12.  LOHN SAMMEL       00046643          2.705,33-
+          31.12.  VERRECHN.-SCHECK  00046644            124,22-
+          31.12.  NEUER SALDO                         9.453,57-
+
+
+          KONTO 10146660  BRANDT BAUGESCHAEFT GMBH       AUSZUG 162
+                  ALTER SALDO                        19.582,28-
+          31.12.  GUTSCHRIFT        00046587          1.300,24
+          31.12.  LOHN SAMMEL       00046588          6.761,36-
+          31.12.  LASTSCHRIFT       00046589            105,22-
+          31.12.  NEUER SALDO                        25.148,62-
+
+
+          KONTO 10147063  SEIDEL TEXTILHAUS GMBH         AUSZUG 173
+                  ALTER SALDO                        17.810,29
+          31.12.  EINZAHLUNG        00047683          1.250,00
+          31.12.  GUTSCHRIFT        00047684            380,45
+          31.12.  LOHN              00011500          2.177,00-
+          31.12.  LOHN              00023959            972,00-
+          31.12.  LOHN              00027090            960,60-
+          31.12.  UEBERWEISUNG      00047685          1.157,18-
+          31.12.  NEUER SALDO                        14.173,96
+
+
+          KONTO 10147306  ZIEGLER & SOHN, ELEKTRO        AUSZUG 185
+                  ALTER SALDO                        56.633,17
+          31.12.  SCHECKEINREICHUNG 00043304            391,40
+          31.12.  LOHN              00023277          1.516,00-
+          31.12.  LOHN              00040405          2.009,00-
+          31.12.  VERRECHN.-SCHECK  00043305          2.234,51-
+          31.12.  EC-SCHECK         00029473             75,08
+          31.12.  NEUER SALDO                        51.340,14EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10151737  SPEDITION WAGNER               AUSZUG 189
+                  ALTER SALDO                        32.126,52
+          31.12.  EINZAHLUNG        00047657            195,00
+          31.12.  AUSLAND EINGANG   00047658          3.992,63
+          31.12.  AUSLAND EINGANG   00047659            443,98
+          31.12.  SCHECKEINREICHUNG 00047660            957,44
+          31.12.  GUTSCHRIFT        00047661          1.298,46
+          31.12.  GUTSCHRIFT        00047662          2.986,14
+          31.12.  GUTSCHRIFT        00047663          1.101,01
+          31.12.  GUTSCHRIFT        00047664            927,34
+          31.12.  GUTSCHRIFT        00047665          1.876,54
+          31.12.  LOHN              00014807          1.599,00-
+          31.12.  LOHN              00028513          1.815,00-
+          31.12.  UEBERWEISUNG      00047666            640,94-
+          31.12.  VERRECHN.-SCHECK  00047667            276,07-
+          31.12.  VERRECHN.-SCHECK  00045661            678,58
+          31.12.  NEUER SALDO                        42.252,63
+
+
+          KONTO 10151818  METZGEREI WILLI EMDE           AUSZUG 189
+                  ALTER SALDO                         4.182,68-
+          31.12.  EINZAHLUNG        00047383          1.845,00
+          31.12.  SCHECKEINREICHUNG 00047384            457,18
+          31.12.  GUTSCHRIFT        00047385             72,23
+          31.12.  GUTSCHRIFT        00047386            117,18
+          31.12.  UEBERWEISUNG      00047387            637,40-
+          31.12.  UEBERWEISUNG      00016521             53,37
+          31.12.  EC-SCHECK         00026595             25,99
+          31.12.  NEUER SALDO                         2.249,13-
+
+
+          KONTO 10152520  HOLZWERK HEINEMANN             AUSZUG 161
+                  ALTER SALDO                        25.584,26
+          31.12.  LOHN              00022312          1.851,00-
+          31.12.  LOHN SAMMEL       00043974          1.681,85-
+          31.12.  NEUER SALDO                        22.051,41
+
+
+          KONTO 10155120  SANITAER WILLI KUHN            AUSZUG 189
+                  ALTER SALDO                        17.883,75-
+          31.12.  EINZAHLUNG        00046868            855,00
+          31.12.  LOHN              00009766            789,00-
+          31.12.  LOHN              00012398          1.295,00-
+          31.12.  LOHN              00033636          1.367,00-
+          31.12.  LOHN              00040471          2.226,00-
+          31.12.  VERRECHN.-SCHECK  00046869          4.357,83-
+          31.12.  UEBERWEISUNG      00060475          2.104,52
+          31.12.  NEUER SALDO                        24.959,06-
+
+
+          KONTO 10157131  SCHOMBERG & SOHN, SANITAER     AUSZUG 189
+                  ALTER SALDO                        48.458,33
+          31.12.  SCHECKEINREICHUNG 00046502            695,16
+          31.12.  GUTSCHRIFT        00046503          1.035,38
+          31.12.  GUTSCHRIFT        00046504            306,81
+          31.12.  GUTSCHRIFT        00046505          1.761,86
+          31.12.  LOHN              00003682            488,40-
+          31.12.  LOHN              00023389            818,00-          31.12.  LOHN              00035585          1.264,00-
+          31.12.  LOHN SAMMEL       00046506         20.755,98-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  VERRECHN.-SCHECK  00046507            372,56-
+          31.12.  UEBERWEISUNG      00046508            999,18-
+          31.12.  UEBERWEISUNG      00048214          2.959,29
+          31.12.  VERRECHN.-SCHECK  00056101            915,63
+          31.12.  NEUER SALDO                        31.434,34
+
+
+          KONTO 10159630  FISCHER SPEDITION GMBH         AUSZUG 188
+                  ALTER SALDO                        19.250,95
+          31.12.  EINZAHLUNG        00043588            220,00
+          31.12.  GUTSCHRIFT        00043589            473,73
+          31.12.  LOHN              00002666          1.583,00-
+          31.12.  LOHN              00007944          1.168,00-
+          31.12.  AUSLAND ZAHLUNG   00043590            725,23-
+          31.12.  UEBERWEISUNG      00043591            268,88-
+          31.12.  UEBERWEISUNG      00043592            280,71-
+          31.12.  UEBERWEISUNG      00018759            132,05
+          31.12.  NEUER SALDO                        16.050,91
+
+
+          KONTO 10159770  BUSCH & SOHN, LANDHANDEL       AUSZUG 188
+                  ALTER SALDO                        29.825,63
+          31.12.  SCHECKEINREICHUNG 00046419            619,60
+          31.12.  GUTSCHRIFT        00046420            247,18
+          31.12.  LOHN              00035807          1.302,00-
+          31.12.  LOHN SAMMEL       00046421          3.285,44-
+          31.12.  UEBERWEISUNG      00046422            798,29-
+          31.12.  NEUER SALDO                        25.306,68
+
+
+          KONTO 10159908  BECKER DACHDECKEREI GMBH       AUSZUG 180
+                  ALTER SALDO                         8.291,74-
+          31.12.  EINZAHLUNG        00045946            160,00
+          31.12.  SCHECKEINREICHUNG 00045947          1.666,41
+          31.12.  LOHN              00007836            986,00-
+          31.12.  LOHN              00017770            638,00-
+          31.12.  LOHN              00036916          1.149,00-
+          31.12.  LOHN SAMMEL       00045948          9.539,06-
+          31.12.  UEBERWEISUNG      00045949             57,49-
+          31.12.  UEBERWEISUNG      00001496             18,91
+          31.12.  NEUER SALDO                        18.815,97-
+
+
+          KONTO 10160140  HOLZWERK FUCHS                 AUSZUG 157
+                  ALTER SALDO                        23.423,06-
+          31.12.  GUTSCHRIFT        00043608            379,71
+          31.12.  GUTSCHRIFT        00043609          1.291,03
+          31.12.  LOHN SAMMEL       00043610          3.243,33-
+          31.12.  NEUER SALDO                        24.995,65-
+
+
+          KONTO 10161279  BACHMANN SCHUHHAUS GMBH        AUSZUG 189
+                  ALTER SALDO                         6.644,42
+          31.12.  EINZAHLUNG        00045144          3.380,00
+          31.12.  SCHECKEINREICHUNG 00045145            824,74
+          31.12.  SCHECKEINREICHUNG 00045146            697,87
+          31.12.  SCHECKEINREICHUNG 00045147          1.171,06
+          31.12.  GUTSCHRIFT        00045148            160,30
+          31.12.  GUTSCHRIFT        00045149            225,19
+          31.12.  GUTSCHRIFT        00045150             64,61          31.12.  LOHN              00011927          1.614,00-
+          31.12.  LOHN              00030687            902,00-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  LOHN SAMMEL       00045151         14.853,77-
+          31.12.  VERRECHN.-SCHECK  00045152            941,52-
+          31.12.  VERRECHN.-SCHECK  00045153            476,06-
+          31.12.  UEBERWEISUNG      00045154            678,57-
+          31.12.  UEBERWEISUNG      00045155            797,72-
+          31.12.  NEUER SALDO                         7.095,45-
+
+
+          KONTO 10162712  SPEDITION FRIEDRICH            AUSZUG 145
+                  ALTER SALDO                        45.072,16
+          31.12.  EINZAHLUNG        00046130             20,00
+          31.12.  LOHN SAMMEL       00046131          2.668,38-
+          31.12.  NEUER SALDO                        42.423,78
+
+
+          KONTO 10163115  METZGEREI WOLF                 AUSZUG 133
+                  ALTER SALDO                       129.753,39-
+          31.12.  EINZAHLUNG        00047864            315,00
+          31.12.  UEBERWEISUNG      00047865          1.382,51-
+          31.12.  NEUER SALDO                       130.820,90-
+
+
+          KONTO 10164472  MASCHINENBAU WERNER            AUSZUG 146
+                  ALTER SALDO                        55.096,29
+          31.12.  SCHECKEINREICHUNG 00048875            412,97
+          31.12.  LOHN              00040592            820,00-
+          31.12.  UEBERWEISUNG      00048876          1.479,81-
+          31.12.  NEUER SALDO                        53.209,45
+
+
+          KONTO 10165215  TISCHLEREI FUCHS               AUSZUG 189
+                  ALTER SALDO                        18.223,77
+          31.12.  GUTSCHRIFT        00048467          1.569,00
+          31.12.  GUTSCHRIFT        00048468            427,06
+          31.12.  GUTSCHRIFT        00048469            661,59
+          31.12.  LOHN              00002492          1.329,00-
+          31.12.  LOHN              00013477            701,40-
+          31.12.  LOHN SAMMEL       00048470         22.506,24-
+          31.12.  UEBERWEISUNG      00048471            762,32-
+          31.12.  VERRECHN.-SCHECK  00048472          1.514,62-
+          31.12.  UEBERWEISUNG      00048078            637,01
+          31.12.  UEBERWEISUNG      00050257            847,37
+          31.12.  UEBERWEISUNG      00051332            384,16
+          31.12.  NEUER SALDO                         4.063,62-
+
+
+          KONTO 10165932  HERRMANN & SOHN, LANDHANDEL    AUSZUG 166
+                  ALTER SALDO                        63.356,32
+          31.12.  EINZAHLUNG        00044619            310,00
+          31.12.  VERRECHN.-SCHECK  00044620          1.238,13-
+          31.12.  UEBERWEISUNG      00016186             59,93
+          31.12.  NEUER SALDO                        62.488,12EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10170219  SANITAER JOSEF BRANDT          AUSZUG 189
+                  ALTER SALDO                        13.275,20
+          31.12.  EINZAHLUNG        00044549            880,00
+          31.12.  GUTSCHRIFT        00044550            673,79
+          31.12.  LOHN              00017034          1.699,00-
+          31.12.  LOHN              00022524          1.743,00-
+          31.12.  LOHN              00037027          1.945,00-
+          31.12.  LOHN SAMMEL       00044551         13.868,51-
+          31.12.  UEBERWEISUNG      00044552          2.080,45-
+          31.12.  VERRECHN.-SCHECK  00044553             76,64-
+          31.12.  NEUER SALDO                         6.583,61-
+
+
+          KONTO 10172890  LEDDERHOSE & SOHN, DACHDECKERE AUSZUG 161
+                  ALTER SALDO                        11.523,89
+          31.12.  GUTSCHRIFT        00049501            199,64
+          31.12.  LOHN SAMMEL       00049502          6.826,55-
+          31.12.  UEBERWEISUNG      00049503            172,06-
+          31.12.  NEUER SALDO                         4.724,92
+
+
+          KONTO 10173749  TISCHLEREI VOIGT               AUSZUG 126
+                  ALTER SALDO                         9.082,54
+          31.12.  LOHN SAMMEL       00046959          1.792,22-
+          31.12.  VERRECHN.-SCHECK  00031117            208,98
+          31.12.  NEUER SALDO                         7.499,30
+
+
+          KONTO 10173951  GRAF & SOHN, SCHLOSSEREI       AUSZUG 162
+                  ALTER SALDO                        13.780,05
+          31.12.  LOHN SAMMEL       00042307          4.979,79-
+          31.12.  UEBERWEISUNG      00004920            204,04
+          31.12.  NEUER SALDO                         9.004,30
+
+
+          KONTO 10173978  FRIEDRICH BAUGESCHAEFT GMBH    AUSZUG 184
+                  ALTER SALDO                        38.541,04
+          31.12.  LOHN              00034410            839,00-
+          31.12.  UEBERWEISUNG      00045543             34,67-
+          31.12.  NEUER SALDO                        37.667,37
+
+
+          KONTO 10178058  ZINN MALERBETRIEB GMBH         AUSZUG 189
+                  ALTER SALDO                        98.423,17
+          31.12.  GUTSCHRIFT        00045079            420,01
+          31.12.  GUTSCHRIFT        00045080            459,28
+          31.12.  LOHN SAMMEL       00045081         27.464,58-
+          31.12.  VERRECHN.-SCHECK  00045082            345,67-
+          31.12.  UEBERWEISUNG      00045083             49,47-
+          31.12.  UEBERWEISUNG      00056751          1.134,05
+          31.12.  NEUER SALDO                        72.576,79EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10179283  DRUCKEREI ROLF FUCHS           AUSZUG 165
+                  ALTER SALDO                        19.511,57
+          31.12.  EINZAHLUNG        00048322            130,00
+          31.12.  LOHN              00017707          1.025,00-
+          31.12.  LOHN SAMMEL       00048323          3.729,10-
+          31.12.  NEUER SALDO                        14.887,47
+
+
+          KONTO 10180060  KELLER MASCHINENBAU GMBH       AUSZUG 131
+                  ALTER SALDO                        17.135,17-
+          31.12.  GUTSCHRIFT        00042952            323,67
+          31.12.  LOHN              00006504            792,00-
+          31.12.  LOHN SAMMEL       00042953          1.024,91-
+          31.12.  NEUER SALDO                        18.628,41-
+
+
+          KONTO 10180214  SCHWARZ & SOHN, HOLZWERK       AUSZUG 142
+                  ALTER SALDO                        11.915,99
+          31.12.  EINZAHLUNG        00046949             40,00
+          31.12.  GUTSCHRIFT        00046950          1.614,92
+          31.12.  LOHN SAMMEL       00046951          2.134,74-
+          31.12.  NEUER SALDO                        11.436,17
+
+
+          KONTO 10181709  MASCHINENBAU SCHUMACHER        AUSZUG 177
+                  ALTER SALDO                         6.525,21
+          31.12.  LOHN              00002579            793,00-
+          31.12.  LOHN              00014732          1.472,00-
+          31.12.  LOHN              00028017          1.492,00-
+          31.12.  LOHN SAMMEL       00045853          1.542,15-
+          31.12.  UEBERWEISUNG      00045854          2.599,06-
+          31.12.  UEBERWEISUNG      00045855          1.338,03-
+          31.12.  UEBERWEISUNG      00003699             55,66
+          31.12.  NEUER SALDO                         2.655,37-
+
+
+          KONTO 10181989  BAUGESCHAEFT BRANDT            AUSZUG 152
+                  ALTER SALDO                         2.186,38
+          31.12.  EINZAHLUNG        00043479             35,00
+          31.12.  LOHN SAMMEL       00043480          2.362,25-
+          31.12.  UEBERWEISUNG      00043481            128,00-
+          31.12.  VERRECHN.-SCHECK  00055635          1.651,52
+          31.12.  NEUER SALDO                         1.382,65
+
+
+          KONTO 10182152  MASCHINENBAU SCHAEFER          AUSZUG 185
+                  ALTER SALDO                        33.761,32
+          31.12.  EINZAHLUNG        00043370             50,00
+          31.12.  SCHECKEINREICHUNG 00043371          1.662,14
+          31.12.  LOHN              00028667          1.287,00-
+          31.12.  LOHN SAMMEL       00043372          7.243,74-
+          31.12.  UEBERWEISUNG      00043373             82,49-
+          31.12.  UEBERWEISUNG      00043374          3.686,62-
+          31.12.  NEUER SALDO                        23.173,61EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10182233  HOLZWERK THOMAS ROTH           AUSZUG 158
+                  ALTER SALDO                        28.784,33
+          31.12.  LOHN              00032211          1.571,00-
+          31.12.  VERRECHN.-SCHECK  00060516          1.247,55
+          31.12.  NEUER SALDO                        28.460,88
+
+
+          KONTO 10183493  ELEKTRO LUDWIG                 AUSZUG 189
+                  ALTER SALDO                           818,56
+          31.12.  EINZAHLUNG        00044703          6.335,00
+          31.12.  SCHECKEINREICHUNG 00044704          1.117,77
+          31.12.  SCHECKEINREICHUNG 00044705          1.914,26
+          31.12.  GUTSCHRIFT        00044706            310,46
+          31.12.  GUTSCHRIFT        00044707             93,26
+          31.12.  GUTSCHRIFT        00044708            283,81
+          31.12.  LOHN              00001817          1.798,00-
+          31.12.  LOHN              00023471            723,00-
+          31.12.  LOHN              00030980          1.316,00-
+          31.12.  UEBERWEISUNG      00044709          1.263,06-
+          31.12.  LASTSCHRIFT       00044710            942,98-
+          31.12.  UEBERWEISUNG      00021486             16,70
+          31.12.  NEUER SALDO                         4.846,78
+
+
+          KONTO 10186557  DRUCKEREI KRAEMER              AUSZUG 189
+                  ALTER SALDO                        29.176,37
+          31.12.  SCHECKEINREICHUNG 00045263          2.224,65
+          31.12.  GUTSCHRIFT        00045264            915,57
+          31.12.  GUTSCHRIFT        00045265            399,96
+          31.12.  GUTSCHRIFT        00045266          1.334,94
+          31.12.  LOHN              00000307          2.320,00-
+          31.12.  LOHN              00002381          1.694,00-
+          31.12.  LOHN              00004895            842,00-
+          31.12.  LOHN              00035223            626,40-
+          31.12.  LOHN SAMMEL       00045267         11.654,88-
+          31.12.  UEBERWEISUNG      00045268            548,03-
+          31.12.  VERRECHN.-SCHECK  00045269          3.330,67-
+          31.12.  UEBERWEISUNG      00052127          1.825,38
+          31.12.  VERRECHN.-SCHECK  00052623            779,19
+          31.12.  UEBERWEISUNG      00054830          4.054,20
+          31.12.  NEUER SALDO                        19.694,28
+
+
+          KONTO 10186565  RICHTER & SOHN, SCHLOSSEREI    AUSZUG 181
+                  ALTER SALDO                        13.015,41
+          31.12.  EINZAHLUNG        00048202            230,00
+          31.12.  SCHECKEINREICHUNG 00048203          4.816,27
+          31.12.  GUTSCHRIFT        00048204          2.047,47
+          31.12.  LOHN              00036869          1.042,00-
+          31.12.  LOHN SAMMEL       00048205          6.187,76-
+          31.12.  NEUER SALDO                        12.879,39EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10188347  KAISER ELEKTRO GMBH            AUSZUG 189
+                  ALTER SALDO                        30.803,56
+          31.12.  GUTSCHRIFT        00045276            369,49
+          31.12.  GUTSCHRIFT        00045277            226,39
+          31.12.  LOHN              00026825          2.065,00-
+          31.12.  LOHN              00037660          1.201,20-
+          31.12.  LOHN SAMMEL       00045278          9.389,45-
+          31.12.  LASTSCHRIFT       00045279          1.809,94-
+          31.12.  UEBERWEISUNG      00045280            605,39-
+          31.12.  EC-SCHECK         00015294            113,89
+          31.12.  EC-SCHECK         00017514            105,96
+          31.12.  NEUER SALDO                        16.548,31
+
+
+          KONTO 10189300  THOMAS & SOHN, AUTOHAUS        AUSZUG 180
+                  ALTER SALDO                        13.229,38
+          31.12.  VERRECHN.-SCHECK  00043518            394,54-
+          31.12.  VERRECHN.-SCHECK  00059365            848,27
+          31.12.  NEUER SALDO                        13.683,11
+
+
+          KONTO 10190643  DRUCKEREI WEISS                AUSZUG 149
+                  ALTER SALDO                         4.846,90
+          31.12.  EINZAHLUNG        00044950             70,00
+          31.12.  LOHN SAMMEL       00044951          3.664,81-
+          31.12.  UEBERWEISUNG      00044952             34,60-
+          31.12.  NEUER SALDO                         1.217,49
+
+
+          KONTO 10191321  BAUGESCHAEFT TROTT             AUSZUG 182
+                  ALTER SALDO                        66.592,64
+          31.12.  EINZAHLUNG        00048708            110,00
+          31.12.  GUTSCHRIFT        00048709          3.507,80
+          31.12.  GUTSCHRIFT        00048710            426,57
+          31.12.  GUTSCHRIFT        00048711            732,50
+          31.12.  LOHN SAMMEL       00048712         11.406,62-
+          31.12.  LASTSCHRIFT       00048713             57,71-
+          31.12.  UEBERWEISUNG      00048714            437,18-
+          31.12.  UEBERWEISUNG      00048715            130,55-
+          31.12.  NEUER SALDO                        59.337,45
+
+
+          KONTO 10195696  METZGEREI GEORG ALBRECHT       AUSZUG 163
+                  ALTER SALDO                         1.205,31-
+          31.12.  EINZAHLUNG        00044147            990,00
+          31.12.  GUTSCHRIFT        00044148            109,85
+          31.12.  LOHN              00010159          3.231,00-
+          31.12.  EC-SCHECK         00029434            171,59
+          31.12.  EC-SCHECK         00036465            127,75
+          31.12.  NEUER SALDO                         3.037,12-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10196013  BRANDT DACHDECKEREI GMBH       AUSZUG 174
+                  ALTER SALDO                        10.983,42
+          31.12.  GUTSCHRIFT        00044128            603,79
+          31.12.  GUTSCHRIFT        00044129            638,73
+          31.12.  LOHN              00006011          1.560,00-
+          31.12.  LOHN SAMMEL       00044130          5.821,99-
+          31.12.  VERRECHN.-SCHECK  00044131             43,38-
+          31.12.  NEUER SALDO                         4.800,57
+
+
+          KONTO 10196021  SAUER & SOHN, DROGERIE         AUSZUG 189
+                  ALTER SALDO                        12.109,01-
+          31.12.  EINZAHLUNG        00044945          1.565,00
+          31.12.  SCHECKEINREICHUNG 00044946            342,60
+          31.12.  LOHN              00018844            951,00-
+          31.12.  LOHN              00036913          1.314,00-
+          31.12.  LASTSCHRIFT       00044947          4.492,59-
+          31.12.  UEBERWEISUNG      00044948          4.780,96-
+          31.12.  EC-SCHECK         00037930             53,80
+          31.12.  NEUER SALDO                        21.686,16-
+
+
+          KONTO 10196684  HEINRICH & SOHN, SANITAER      AUSZUG 172
+                  ALTER SALDO                        12.733,38
+          31.12.  EINZAHLUNG        00042542            335,00
+          31.12.  LOHN SAMMEL       00042543          6.199,18-
+          31.12.  UEBERWEISUNG      00042544            565,00-
+          31.12.  NEUER SALDO                         6.304,20
+
+
+          KONTO 10197486  HORN GASTHOF GMBH              AUSZUG 164
+                  ALTER SALDO                         2.289,47
+          31.12.  EINZAHLUNG        00044154            900,00
+          31.12.  SCHECKEINREICHUNG 00044155             45,37
+          31.12.  GUTSCHRIFT        00044156             11,42
+          31.12.  LOHN SAMMEL       00044157          2.738,96-
+          31.12.  LASTSCHRIFT       00044158            102,94-
+          31.12.  UEBERWEISUNG      00044159            470,88-
+          31.12.  NEUER SALDO                            66,52-
+
+
+          KONTO 10197656  JAEGER & SOHN, TEXTILHAUS      AUSZUG 189
+                  ALTER SALDO                        23.076,60
+          31.12.  EINZAHLUNG        00048745          3.935,00
+          31.12.  SCHECKEINREICHUNG 00048746          1.218,11
+          31.12.  GUTSCHRIFT        00048747          1.394,67
+          31.12.  GUTSCHRIFT        00048748            328,61
+          31.12.  GUTSCHRIFT        00048749            644,54
+          31.12.  LOHN              00006037          1.417,00-
+          31.12.  LOHN              00012484          1.231,00-
+          31.12.  LOHN              00024573          1.174,00-
+          31.12.  LOHN              00027031          1.615,00-
+          31.12.  LOHN              00032977            606,60-
+          31.12.  LOHN              00034915          1.553,00-
+          31.12.  LOHN SAMMEL       00048750          3.254,47-
+          31.12.  AUSLAND ZAHLUNG   00048751          4.481,96-
+          31.12.  VERRECHN.-SCHECK  00048752            453,45-
+          31.12.  UEBERWEISUNG      00048753            363,80-          31.12.  EC-SCHECK         00004481             24,01
+          31.12.  EC-SCHECK         00007570             61,91EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+          31.12.  EC-SCHECK         00014570             92,58
+          31.12.  EC-SCHECK         00015907            125,73
+          31.12.  EC-SCHECK         00017171             45,68
+          31.12.  EC-SCHECK         00029901             64,81
+          31.12.  EC-SCHECK         00036769             38,52
+          31.12.  NEUER SALDO                        14.900,49
+
+
+          KONTO 10199373  SCHWARZ GAERTNEREI GMBH        AUSZUG 146
+                  ALTER SALDO                        19.456,31-
+          31.12.  EINZAHLUNG        00043629            560,00
+          31.12.  LOHN SAMMEL       00043630          3.143,74-
+          31.12.  VERRECHN.-SCHECK  00030904            102,16
+          31.12.  NEUER SALDO                        21.937,89-
+
+
+          KONTO 10199586  SIEBERT & SOHN, LANDHANDEL     AUSZUG 187
+                  ALTER SALDO                        10.584,92
+          31.12.  EINZAHLUNG        00048726            860,00
+          31.12.  GUTSCHRIFT        00048727            421,56
+          31.12.  GUTSCHRIFT        00048728          2.634,91
+          31.12.  GUTSCHRIFT        00048729            190,57
+          31.12.  LOHN              00036884          1.475,00-
+          31.12.  LOHN SAMMEL       00048730            704,80-
+          31.12.  UEBERWEISUNG      00048731            888,23-
+          31.12.  UEBERWEISUNG      00048732            313,35-
+          31.12.  UEBERWEISUNG      00053661            260,33
+          31.12.  NEUER SALDO                        11.570,91
+
+
+          KONTO 10199926  SPEDITION NEUMANN              AUSZUG 121
+                  ALTER SALDO                         5.356,10
+          31.12.  EINZAHLUNG        00045070             20,00
+          31.12.  LOHN SAMMEL       00045071          1.911,18-
+          31.12.  NEUER SALDO                         3.464,92
+
+
+          KONTO 10202552  BAECKEREI LORENZ               AUSZUG 189
+                  ALTER SALDO                        18.356,97
+          31.12.  EINZAHLUNG        00048946          1.385,00
+          31.12.  GUTSCHRIFT        00048947            118,37
+          31.12.  GUTSCHRIFT        00048948            247,75
+          31.12.  LOHN              00013324          1.424,00-
+          31.12.  LOHN              00035894            592,20-
+          31.12.  LASTSCHRIFT       00048949          8.408,99-
+          31.12.  UEBERWEISUNG      00048950             99,93-
+          31.12.  NEUER SALDO                         9.582,97
+
+
+          KONTO 10204229  DACHDECKEREI MOELLER           AUSZUG 149
+                  ALTER SALDO                         6.178,97-
+          31.12.  EINZAHLUNG        00046105             55,00
+          31.12.  VERRECHN.-SCHECK  00046106            771,66-
+          31.12.  NEUER SALDO                         6.895,63-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10204237  SANITAER LANGE                 AUSZUG 106
+                  ALTER SALDO                         8.000,76
+          31.12.  EINZAHLUNG        00046963             45,00
+          31.12.  LOHN SAMMEL       00046964            999,16-
+          31.12.  NEUER SALDO                         7.046,60
+
+
+          KONTO 10205136  DACHDECKEREI PAUL SCHAEFER     AUSZUG 154
+                  ALTER SALDO                        16.437,67-
+          31.12.  GUTSCHRIFT        00048498          1.780,99
+          31.12.  LOHN              00011277          2.481,00-
+          31.12.  LOHN SAMMEL       00048499          1.448,15-
+          31.12.  NEUER SALDO                        18.585,83-
+
+
+          KONTO 10205608  BACHMANN & SOHN, TISCHLEREI    AUSZUG 125
+                  ALTER SALDO                        12.627,20-
+          31.12.  LOHN SAMMEL       00043843          2.141,35-
+          31.12.  NEUER SALDO                        14.768,55-
+
+
+          KONTO 10205667  METZGEREI BACHMANN             AUSZUG 189
+                  ALTER SALDO                        32.371,63-
+          31.12.  EINZAHLUNG        00048208          1.785,00
+          31.12.  LOHN              00035693            714,00-
+          31.12.  LOHN SAMMEL       00048209          4.711,37-
+          31.12.  UEBERWEISUNG      00048210            557,69-
+          31.12.  VERRECHN.-SCHECK  00048211          1.117,24-
+          31.12.  NEUER SALDO                        37.686,93-
+
+
+          KONTO 10207430  BAECKEREI BAUMANN              AUSZUG 189
+                  ALTER SALDO                         3.189,35-
+          31.12.  EINZAHLUNG        00048613          1.205,00
+          31.12.  LOHN              00022342          1.209,60-
+          31.12.  LOHN SAMMEL       00048614          3.990,00-
+          31.12.  NEUER SALDO                         7.183,95-
+
+
+          KONTO 10209514  LEDDERHOSE METZGEREI GMBH      AUSZUG 189
+                  ALTER SALDO                        68.398,30
+          31.12.  EINZAHLUNG        00043554          2.055,00
+          31.12.  LOHN              00001596          1.011,00-
+          31.12.  LOHN              00024952          1.268,00-
+          31.12.  LOHN SAMMEL       00043555          4.858,81-
+          31.12.  LASTSCHRIFT       00043556            301,57-
+          31.12.  NEUER SALDO                        63.013,92
+
+
+          KONTO 10210113  HUBER SPEDITION GMBH           AUSZUG 152
+                  ALTER SALDO                        16.716,60-
+          31.12.  EINZAHLUNG        00048552             40,00
+          31.12.  LOHN              00026187          1.528,00-
+          31.12.  LOHN SAMMEL       00048553          2.620,15-
+          31.12.  UEBERWEISUNG      00048554            591,31-
+          31.12.  NEUER SALDO                        21.416,06-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10210989  HOLZWERK HELMUT LUDWIG         AUSZUG 175
+                  ALTER SALDO                        12.513,51
+          31.12.  GUTSCHRIFT        00046672            952,86
+          31.12.  LOHN              00038515            944,00-
+          31.12.  LOHN SAMMEL       00046673          4.815,60-
+          31.12.  UEBERWEISUNG      00046674            422,35-
+          31.12.  VERRECHN.-SCHECK  00058962            412,17
+          31.12.  NEUER SALDO                         7.696,59
+
+
+          KONTO 10211888  SANITAER HORST HUPFELD         AUSZUG 168
+                  ALTER SALDO                        41.796,16-
+          31.12.  EINZAHLUNG        00044193            290,00
+          31.12.  UEBERWEISUNG      00044194          2.692,14-
+          31.12.  NEUER SALDO                        44.198,30-
+
+
+          KONTO 10212477  METZGEREI SCHREIBER            AUSZUG 164
+                  ALTER SALDO                        21.044,59-
+          31.12.  EINZAHLUNG        00047894            975,00
+          31.12.  LOHN SAMMEL       00047895            746,59-
+          31.12.  UEBERWEISUNG      00047896          1.168,51-
+          31.12.  UEBERWEISUNG      00047897            918,65-
+          31.12.  NEUER SALDO                        22.903,34-
+
+
+          KONTO 10212892  WAGNER & SOHN, ELEKTRO         AUSZUG 170
+                  ALTER SALDO                        24.950,94-
+          31.12.  LOHN              00030309          1.408,00-
+          31.12.  LOHN SAMMEL       00048473          3.181,55-
+          31.12.  UEBERWEISUNG      00048474          1.517,10-
+          31.12.  VERRECHN.-SCHECK  00048475            769,45-
+          31.12.  EC-SCHECK         00031937             12,24
+          31.12.  NEUER SALDO                        31.814,80-
+
+
+          KONTO 10212981  AUTOHAUS VOIGT                 AUSZUG 182
+                  ALTER SALDO                        24.292,01
+          31.12.  GUTSCHRIFT        00044648            932,58
+          31.12.  LOHN              00002733          1.176,00-
+          31.12.  LOHN              00028106          1.680,00-
+          31.12.  LOHN SAMMEL       00044649          1.502,25-
+          31.12.  VERRECHN.-SCHECK  00008265            449,90
+          31.12.  EC-SCHECK         00030546            273,89
+          31.12.  NEUER SALDO                        21.590,13
+
+
+          KONTO 10213139  MASCHINENBAU THOMAS BERGER     AUSZUG 121
+                  ALTER SALDO                        12.826,22
+          31.12.  UEBERWEISUNG      00044091            907,34
+          31.12.  NEUER SALDO                        13.733,56EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10213414  METZGEREI MEYER                AUSZUG 124
+                  ALTER SALDO                         8.659,81-
+          31.12.  EINZAHLUNG        00047509            260,00
+          31.12.  GUTSCHRIFT        00047510             23,91
+          31.12.  LOHN SAMMEL       00047511            632,46-
+          31.12.  NEUER SALDO                         9.008,36-
+
+
+          KONTO 10214224  WAGNER BAECKEREI GMBH          AUSZUG 189
+                  ALTER SALDO                         2.587,81-
+          31.12.  EINZAHLUNG        00043718            990,00
+          31.12.  GUTSCHRIFT        00043719            285,79
+          31.12.  LOHN              00002640          1.184,00-
+          31.12.  LOHN              00008096            933,00-
+          31.12.  VERRECHN.-SCHECK  00043720          1.121,40-
+          31.12.  EC-SCHECK         00035409            137,73
+          31.12.  NEUER SALDO                         4.412,69-
+
+
+          KONTO 10214232  WOLF BAUGESCHAEFT GMBH         AUSZUG 171
+                  ALTER SALDO                        20.121,77
+          31.12.  EINZAHLUNG        00044149             50,00
+          31.12.  GUTSCHRIFT        00044150          1.672,98
+          31.12.  GUTSCHRIFT        00044151          1.299,94
+          31.12.  LOHN SAMMEL       00044152          7.068,66-
+          31.12.  VERRECHN.-SCHECK  00044153            251,24-
+          31.12.  NEUER SALDO                        15.824,79
+
+
+          KONTO 10215573  HUBER & SOHN, LANDHANDEL       AUSZUG 186
+                  ALTER SALDO                        20.362,16
+          31.12.  LOHN              00021379          1.742,00-
+          31.12.  LOHN SAMMEL       00044681          1.386,51-
+          31.12.  UEBERWEISUNG      00044682          1.883,13-
+          31.12.  UEBERWEISUNG      00056398          1.812,44
+          31.12.  NEUER SALDO                        17.162,96
+
+
+          KONTO 10218637  BAUGESCHAEFT ROLF HUBER        AUSZUG 158
+                  ALTER SALDO                        13.723,47
+          31.12.  EINZAHLUNG        00043775             40,00
+          31.12.  LOHN SAMMEL       00043776          5.784,05-
+          31.12.  UEBERWEISUNG      00043777            181,36-
+          31.12.  UEBERWEISUNG      00043778            308,62-
+          31.12.  NEUER SALDO                         7.489,44
+
+
+          KONTO 10218696  METZGEREI HELMUT SCHREIBER     AUSZUG 189
+                  ALTER SALDO                        39.453,28
+          31.12.  EINZAHLUNG        00043729          1.890,00
+          31.12.  LOHN              00001928          2.268,00-
+          31.12.  LOHN              00039118          1.248,00-
+          31.12.  LOHN SAMMEL       00043730          1.425,05-
+          31.12.  UEBERWEISUNG      00043731          2.810,81-
+          31.12.  VERRECHN.-SCHECK  00043732            267,99-
+          31.12.  NEUER SALDO                        33.323,43EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10222812  TROTT & SOHN, MALERBETRIEB     AUSZUG 163
+                  ALTER SALDO                         5.244,31
+          31.12.  LOHN              00016367            607,00-
+          31.12.  LOHN SAMMEL       00048738          4.801,75-
+          31.12.  UEBERWEISUNG      00048739             67,59-
+          31.12.  NEUER SALDO                           232,03-
+
+
+          KONTO 10224327  FRANKE & SOHN, SCHLOSSEREI     AUSZUG 186
+                  ALTER SALDO                        33.523,22
+          31.12.  SCHECKEINREICHUNG 00043749            658,48
+          31.12.  GUTSCHRIFT        00043750            397,16
+          31.12.  GUTSCHRIFT        00043751            239,29
+          31.12.  LOHN SAMMEL       00043752         18.106,63-
+          31.12.  VERRECHN.-SCHECK  00043753            729,73-
+          31.12.  UEBERWEISUNG      00043754            120,76-
+          31.12.  UEBERWEISUNG      00043755            580,04-
+          31.12.  NEUER SALDO                        15.280,99
+
+
+          KONTO 10224726  SIMON & SOHN, MASCHINENBAU     AUSZUG 188
+                  ALTER SALDO                        39.422,04
+          31.12.  EINZAHLUNG        00048594             65,00
+          31.12.  AUSLAND EINGANG   00048595          3.373,71
+          31.12.  SCHECKEINREICHUNG 00048596          2.464,42
+          31.12.  GUTSCHRIFT        00048597            876,24
+          31.12.  GUTSCHRIFT        00048598            416,21
+          31.12.  LOHN              00018161            876,00-
+          31.12.  LOHN              00034810            842,00-
+          31.12.  LOHN SAMMEL       00048599         11.303,61-
+          31.12.  NEUER SALDO                        33.596,01
+
+
+          KONTO 10225277  UMBACH & SOHN, MASCHINENBAU    AUSZUG 185
+                  ALTER SALDO                        55.252,46
+          31.12.  EINZAHLUNG        00042229             55,00
+          31.12.  SCHECKEINREICHUNG 00042230            912,68
+          31.12.  GUTSCHRIFT        00042231            592,22
+          31.12.  LOHN              00037887          1.080,00-
+          31.12.  UEBERWEISUNG      00042232            605,50-
+          31.12.  UEBERWEISUNG      00042233            120,80-
+          31.12.  UEBERWEISUNG      00042234            399,93-
+          31.12.  VERRECHN.-SCHECK  00050509            902,02
+          31.12.  NEUER SALDO                        55.508,15
+
+
+          KONTO 10226001  SANITAER KURT SEIDEL           AUSZUG 184
+                  ALTER SALDO                           373,67
+          31.12.  GUTSCHRIFT        00044416            953,91
+          31.12.  LOHN SAMMEL       00044417          7.198,96-
+          31.12.  UEBERWEISUNG      00044418            448,74-
+          31.12.  UEBERWEISUNG      00045963          1.137,97
+          31.12.  NEUER SALDO                         5.182,15-EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+
+          KONTO 10226095  GASTHOF OTTO                   AUSZUG 189
+                  ALTER SALDO                         4.492,94
+          31.12.  EINZAHLUNG        00045186            685,00
+          31.12.  GUTSCHRIFT        00045187             82,98
+          31.12.  GUTSCHRIFT        00045188             23,79
+          31.12.  GUTSCHRIFT        00045189             32,62
+          31.12.  LOHN              00037063          1.035,00-
+          31.12.  LOHN SAMMEL       00045190          2.919,05-
+          31.12.  NEUER SALDO                         1.363,28
+
+
+          KONTO 10227369  SCHOMBERG & SOHN, METZGEREI    AUSZUG 189
+                  ALTER SALDO                         1.213,78-
+          31.12.  EINZAHLUNG        00047284            865,00
+          31.12.  SCHECKEINREICHUNG 00047285            121,74
+          31.12.  GUTSCHRIFT        00047286            112,51
+          31.12.  LOHN SAMMEL       00047287          3.419,70-
+          31.12.  UEBERWEISUNG      00047288            416,05-
+          31.12.  NEUER SALDO                         3.950,28-
+
+
+          KONTO 10227814  DROGERIE RUDOLF LEHMANN        AUSZUG 189
+                  ALTER SALDO                        14.488,87
+          31.12.  EINZAHLUNG        00042661          1.090,00
+          31.12.  LOHN SAMMEL       00042662          3.715,70-
+          31.12.  UEBERWEISUNG      00042663            770,10-
+          31.12.  UEBERWEISUNG      00042664          1.160,24-
+          31.12.  NEUER SALDO                         9.932,83
+
+
+          KONTO 10228012  ELEKTRO VOGT                   AUSZUG 171
+                  ALTER SALDO                        48.601,66
+          31.12.  LOHN SAMMEL       00043355          5.700,86-
+          31.12.  VERRECHN.-SCHECK  00043356          3.379,62-
+          31.12.  VERRECHN.-SCHECK  00043357            753,35-
+          31.12.  VERRECHN.-SCHECK  00043358            755,92-
+          31.12.  NEUER SALDO                        38.011,91
+
+
+          KONTO 10229108  DACHDECKEREI HUBER             AUSZUG 182
+                  ALTER SALDO                        51.427,92
+          31.12.  SCHECKEINREICHUNG 00043985          3.866,58
+          31.12.  LOHN SAMMEL       00043986          9.177,42-
+          31.12.  NEUER SALDO                        46.117,08
+
+
+          KONTO 10229744  LUDWIG & SOHN, AUTOHAUS        AUSZUG 189
+                  ALTER SALDO                        63.269,34
+          31.12.  SCHECKEINREICHUNG 00046294            699,60
+          31.12.  GUTSCHRIFT        00046295            822,13
+          31.12.  LOHN              00004030          1.548,00-
+          31.12.  LOHN SAMMEL       00046296          6.696,26-
+          31.12.  LASTSCHRIFT       00046297            383,43-
+          31.12.  UEBERWEISUNG      00007387             39,97
+          31.12.  UEBERWEISUNG      00044664            873,27
+          31.12.  UEBERWEISUNG      00050998            666,53
+          31.12.  NEUER SALDO                        57.743,15EBERSBRUECKER BANK AG  KONTOAUSZUEGE  GESCHAEFTSST. 1
+
+(the rest of this comparison print is not kept: 54699 lines)

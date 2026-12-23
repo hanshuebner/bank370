@@ -30,12 +30,14 @@ new hardware is bought for it.**
 - Two terminals at one account at the same moment: one waits, nothing is lost, nothing is posted twice.
 - A line breaks in the middle of a posting: afterwards it is either there completely or not at all, and the teller can see which.
 - The machine stops at the busiest moment: after the restart from the journal all confirmed postings are there.
+- Added in December: stopped checks and blocked accounts hold at every terminal, also when the block is entered at the same moment ([paper](1975-12-31-checks-and-blocks.md)).
 
 ## 3. The rehearsal
 
 - Terminals: the 14 of the head office and six at Handwerkerhof, Marktplatz and Bahnhofstraße. For this the three branches get theirs by 10 May; they stay closed for customers' business until released.
 - About 40 people for a day. Saturday work is paid as overtime: about 5,300 DM (assumed: 8 hours at 11 DM and half as much again).
 - The Works Council must agree to overtime. Günter Rahn is asked by 27 February 1976, not in May. We measure the machine, not people: no times by name.
+- Played through as well: a theft of checks, an attachment, a death, a check without cover.
 - A copy of the accounts on packs of its own. After the rehearsal it is erased.
 
 ## 4. Limits

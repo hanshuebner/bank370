@@ -70,3 +70,13 @@ The keyed file for the screen, correction of the system's year.
 - A test of a closing includes the evening after it: only then the statements show whether the settlement has arrived.
 - `parallel.sh` starts the guest again by itself when an evening was not made valid, at most twice a week, and goes on with that evening.
 - On the evening an account is closed, its last orders are marked as promised by the branch: the rest is paid out before ordinary orders.
+
+## Second copies (decision 63, `papers/1975-12-31-second-copies.md`)
+
+- **Archive.** From January 1976 step `ARCHIV` (`giroarch`) of the evening run keeps every printed line of the evening in `GIRO.ARCH1` to `5`; after the last evening of a week `save.sh archive WEEK-DIRECTORY` writes them to a tape of their own, reads it back and compares. `parallel.sh` does it
+  before anything else is saved and stops if it fails. `week_check.py` compares the lines printed with the lines kept.
+- **Orders.** The tape the document reader wrote (`giro.aws`) goes into the library before the next week is written.
+- **Second copy.** `jobs.py qzwei CARD VOLUME...` with the tapes in the order of their days, program `girozwei`. The card: account 8, from and to JJMMTT, request 8, date 8. Drive 581, the operator puts on one tape after the other. Script: `zweitschrift.sh ACCOUNT FROM TO REQUEST`.
+- **Check.** `zweit.py ACCOUNT LISTING DIR YYYY-MM ...` works out every line from the orders and the books alone.
+- **October to December 1975** were made again: `save.sh start B00018`, then `NACHLAUF=1 parallel.sh DIRECTORY` for every month and `save.sh compare VOLUME` against its month-end tape. Everything stands in data sets `NACH.*`; the accounts of the bank are only read. The orders come from
+  `system/work/orders` (checksums in `SHA256SUMS`; in the nightly backup, not in git).

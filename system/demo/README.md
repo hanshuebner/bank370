@@ -127,3 +127,7 @@ To prepare it: `python3 system/demo/1975-09/deck.py > DECK` (needs the closed mo
 
 At the counter's own screen, not under CMSUSER: `dial schalter`, visitor's number, account `10461817` (private) and `10019200` (business), PF8 for the movements. Nothing to prepare besides the month-end.
 New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern beginning with `~` is looked for on the whole screen.
+
+# The year in figures and the busiest hour, 1 January 1976 (`1976-01/`)
+
+`deck.py COUNT` makes two reports for CMSUSER from the books (`JAHR BERICHT`, `STUNDE BERICHT`; COUNT is the output of `tools/peak.py`); read them in with `readcard *`. The demonstration shows both, logs off and goes to the counter's screen: account `10019200`, PF8, the quarterly closing.

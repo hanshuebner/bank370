@@ -1,0 +1,160 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. GIROZWEI.
+       REMARKS. ZWEITSCHRIFT AUS DEM BANDARCHIV. KARTE: KONTO, VON UND
+                BIS (JJMMTT), NUMMER DES ANTRAGS. LIEST DIE
+                AUSZUGSBAENDER IN DER FOLGE DER TAGE UND DRUCKT JEDEN
+                AUSZUG DES KONTOS, WIE ER GEDRUCKT WURDE, MIT DEM
+                VERMERK ZWEITSCHRIFT. PRIVATKUNDEN BEKOMMEN EINEN
+                AUSZUG IM MONAT: DARUM GEHOERT DER ERSTE NACH DEM
+                ENDE DES ZEITRAUMS NOCH DAZU.
+                KONTROLLE: JEDER ALTE SALDO IST DER NEUE SALDO DES
+                VORIGEN AUSZUGS. SONST FEHLT EIN BAND: CODE 16.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-370.
+       OBJECT-COMPUTER. IBM-370.
+       SPECIAL-NAMES.
+           C01 IS NEUE-SEITE.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ANTRAG  ASSIGN TO UT-S-ANTRAG.
+           SELECT ARCHIV  ASSIGN TO UT-S-ARCHIV.
+           SELECT LISTE   ASSIGN TO UT-S-LISTE.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  ANTRAG  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS AKARTE.
+       01  AKARTE.
+           02  A-KONTO         PICTURE X(8).
+           02  A-VON           PICTURE X(6).
+           02  A-BIS           PICTURE X(6).
+           02  A-ANTRAG        PICTURE X(8).
+           02  A-HEUTE         PICTURE X(8).
+           02  FILLER          PICTURE X(44).
+       FD  ARCHIV  LABEL RECORDS ARE STANDARD BLOCK CONTAINS 0 RECORDS
+           RECORDING MODE IS F  DATA RECORD IS XSATZ.
+       01  XSATZ.
+           02  X-TAG.
+               03  X-JJ        PICTURE XX.
+               03  X-MM        PICTURE XX.
+               03  X-TT        PICTURE XX.
+           02  X-ART           PICTURE X.
+           02  FILLER          PICTURE X.
+           02  X-STELLE        PICTURE 99.
+           02  X-KONTO         PICTURE X(8).
+           02  X-ZEILE         PICTURE 9(5).
+           02  X-VORSCHUB      PICTURE X.
+           02  X-TEXT.
+               03  FILLER      PICTURE X(8).
+               03  X-WORT      PICTURE X(28).
+               03  X-BETRAG    PICTURE X(17).
+               03  FILLER      PICTURE X(11).
+       FD  LISTE   LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS LZEILE.
+       01  LZEILE              PICTURE X(133).
+       WORKING-STORAGE SECTION.
+       77  LETZTER-TAG         PICTURE X(6) VALUE LOW-VALUES.
+       77  DRIN                PICTURE X VALUE 'N'.
+       77  FERTIG              PICTURE X VALUE 'N'.
+       77  AUF-SEITE           PICTURE S9(5) COMPUTATIONAL-3 VALUE 99.
+       77  SALDO-VORHER        PICTURE X(17) VALUE SPACES.
+       77  N-AUSZUEGE          PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-ZEILEN            PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-LUECKEN           PICTURE S9(7) COMPUTATIONAL-3 VALUE 0.
+       77  N-GELESEN           PICTURE S9(9) COMPUTATIONAL-3 VALUE 0.
+       77  D-N                 PICTURE Z(8)9.
+       01  DRUCKZEILE.
+           02  FILLER          PICTURE X(11) VALUE SPACES.
+           02  D-TEXT          PICTURE X(64).
+           02  FILLER          PICTURE X(58) VALUE SPACES.
+       01  TITEL-1.
+           02  FILLER          PICTURE X(11) VALUE SPACES.
+           02  FILLER          PICTURE X(40) VALUE
+               'EBERSBRUECKER BANK AG'.
+           02  FILLER          PICTURE X(82) VALUE
+               '*** ZWEITSCHRIFT ***'.
+       01  TITEL-2.
+           02  FILLER          PICTURE X(11) VALUE SPACES.
+           02  FILLER          PICTURE X(6) VALUE 'KONTO'.
+           02  T-KONTO         PICTURE X(10).
+           02  FILLER          PICTURE X(7) VALUE 'ANTRAG'.
+           02  T-ANTRAG        PICTURE X(10).
+           02  FILLER          PICTURE X(12) VALUE 'AUSGESTELLT'.
+           02  T-HEUTE         PICTURE X(77).
+       01  TAG-ZEILE.
+           02  FILLER          PICTURE X(11) VALUE SPACES.
+           02  FILLER          PICTURE X(26) VALUE
+               'ZWEITSCHRIFT, URSCHRIFT V.'.
+           02  FILLER          PICTURE X VALUE SPACE.
+           02  T-TT            PICTURE XX.
+           02  FILLER          PICTURE X VALUE '.'.
+           02  T-MM            PICTURE XX.
+           02  FILLER          PICTURE X VALUE '.'.
+           02  T-JJ            PICTURE XX.
+           02  FILLER          PICTURE X(87) VALUE SPACES.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT ANTRAG ARCHIV OUTPUT LISTE.
+           READ ANTRAG AT END DISPLAY '*** ANTRAG FEHLT'
+               MOVE 16 TO RETURN-CODE
+               STOP RUN.
+           MOVE A-KONTO TO T-KONTO.
+           MOVE A-ANTRAG TO T-ANTRAG.
+           MOVE A-HEUTE TO T-HEUTE.
+       LESEN.
+           READ ARCHIV AT END GO TO SCHLUSS.
+           ADD 1 TO N-GELESEN.
+           IF X-TAG LESS LETZTER-TAG
+               DISPLAY '*** BAENDER NICHT IN DER FOLGE ' X-TAG
+               MOVE 16 TO RETURN-CODE
+               GO TO SCHLUSS.
+           MOVE X-TAG TO LETZTER-TAG.
+           IF X-KONTO NOT = A-KONTO GO TO LESEN.
+           IF X-TAG LESS A-VON GO TO LESEN.
+           IF X-ZEILE = 1 PERFORM NEUER-AUSZUG.
+           IF DRIN = 'N' GO TO LESEN.
+           IF AUF-SEITE GREATER 60 PERFORM SEITE.
+           MOVE X-TEXT TO D-TEXT.
+           WRITE LZEILE FROM DRUCKZEILE AFTER ADVANCING 1 LINES.
+           ADD 1 TO AUF-SEITE N-ZEILEN.
+           IF X-ART = 'R' GO TO LESEN.
+           IF X-WORT = 'ALTER SALDO' AND N-AUSZUEGE GREATER 1
+               AND X-BETRAG NOT = SALDO-VORHER
+               ADD 1 TO N-LUECKEN
+               DISPLAY '*** VOR DEM ' X-TAG ' FEHLT EIN AUSZUG'.
+           IF X-WORT = 'NEUER SALDO' MOVE X-BETRAG TO SALDO-VORHER.
+           GO TO LESEN.
+      *    DER ABSCHLUSS IST FUER GESCHAEFTSKUNDEN EIN EIGENES BLATT,
+      *    BEI PRIVATKUNDEN STEHT ER SCHON IM AUSZUG
+       NEUER-AUSZUG.
+           MOVE 'J' TO DRIN.
+           IF FERTIG = 'J' OR (X-TAG GREATER A-BIS AND X-ART = 'B')
+               MOVE 'N' TO DRIN.
+           IF X-ART = 'R' AND X-TAG GREATER A-BIS MOVE 'N' TO DRIN.
+           IF X-TAG GREATER A-BIS AND X-ART = 'P' MOVE 'J' TO FERTIG.
+           IF DRIN = 'J' PERFORM AUSZUG-TITEL.
+       AUSZUG-TITEL.
+           ADD 1 TO N-AUSZUEGE.
+           IF AUF-SEITE GREATER 48 PERFORM SEITE.
+           MOVE X-TT TO T-TT.
+           MOVE X-MM TO T-MM.
+           MOVE X-JJ TO T-JJ.
+           WRITE LZEILE FROM TAG-ZEILE AFTER ADVANCING 3 LINES.
+           ADD 3 TO AUF-SEITE.
+       SEITE.
+           WRITE LZEILE FROM TITEL-1 AFTER ADVANCING NEUE-SEITE.
+           WRITE LZEILE FROM TITEL-2 AFTER ADVANCING 1 LINES.
+           MOVE 2 TO AUF-SEITE.
+       SCHLUSS.
+           CLOSE ANTRAG ARCHIV LISTE.
+           MOVE N-GELESEN TO D-N.
+           DISPLAY 'ZEILEN GELESEN       ' D-N.
+           MOVE N-AUSZUEGE TO D-N.
+           DISPLAY 'AUSZUEGE GEDRUCKT    ' D-N.
+           MOVE N-ZEILEN TO D-N.
+           DISPLAY 'ZEILEN GEDRUCKT      ' D-N.
+           MOVE N-LUECKEN TO D-N.
+           DISPLAY 'LUECKEN              ' D-N.
+           IF N-LUECKEN NOT = ZERO OR N-AUSZUEGE = ZERO
+               MOVE 16 TO RETURN-CODE.
+           STOP RUN.

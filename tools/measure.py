@@ -28,3 +28,7 @@ if len(sys.argv) > 4:
 p = Path(__file__).resolve().parent.parent / 'sim/machine/measurements.csv'; old = [r for r in csv.DictReader(open(p, encoding='utf-8')) if r['month'] != month] if p.exists() else []
 with open(p, 'w', newline='', encoding='utf-8') as f: w = csv.DictWriter(f, ['month', 'what', 'value', 'unit', 'note'], lineterminator='\n'); w.writeheader(); w.writerows(sorted(old, key=lambda r: r['month']) + out)
 for r in out: print(*r.values())
+# every regular run by itself, with quarter's and year's runs on lines of their own (decision 65): sim/machine/runs.csv
+if len(sys.argv) > 4:
+    import runtimes
+    runtimes.collect(month, str(giro), str(sav), *(str(f) for f in (Path(sys.argv[4]).parent / f'{n}.txt' for n in ('qsich', 'qarch', 'quab', 'qausk', 'lmon')) if f.exists()))

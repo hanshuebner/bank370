@@ -1,0 +1,16 @@
+what,low,high,unit,kind,source
+disk 3330: one block of 6000-6400 bytes,17,46,ms,calculated,"low: one turn of 16.7 ms, arm stands still; high: average seek 30 + half a turn 8.4 + transfer 7.5 (IBM GA26-1615-3)"
+disk 3330: one block of 13024 bytes,25,55,ms,calculated,"the same with 16 ms transfer"
+disk 3330: one CMS block of 800 bytes,17,40,ms,calculated,"the same with 1 ms transfer; CMS reads and writes one block at a time"
+disk: bytes per cylinder,247570,247570,bytes,published,Datapro 1976
+tape 3420 model 5: transfer at 1600 bpi,200000,120000,bytes/s,published,"IBM GA32-0020-0; high value: model 3. Which model we have is assumed"
+tape 3420: gap between blocks,4.8,8.0,ms,published,"the same"
+tape: mount and take down one reel,1.5,4,min,assumed,"rewinding takes about 1 minute (published)"
+tape: length of a reel,2400,2400,feet,published,"1600 bytes an inch, gap 0.6 inch"
+printer 1403-N1,1100,800,lines/min,published/assumed,"1100 with 48 characters (IBM GA24-3073-8); with umlauts fewer, assumed"
+printer: one skip to a new form,0.15,0.4,s,calculated,"33 to 75 inches a second"
+card reader 2540,1000,1000,cards/min,published,IBM A21-9033-1
+emulated machine,30,44,million instructions/s,measured,"44 in a COBOL loop (docs/07); 30 for ordinary programs is assumed"
+real Model 145,0.30,0.25,million instructions/s,calculated,"no figure of IBM; from the ratio to the Model 158. Between 3 and 5 times a 360/40 (IBM GC20-1734-2)"
+computing under VM,1.4,2.0,times,published for other guests,"with VM assist, for DOS/VS and VS1; for MVT and CMS assumed"
+starting a job step,3,10,s,assumed,

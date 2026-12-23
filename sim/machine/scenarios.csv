@@ -1,0 +1,21 @@
+stage,run,nights,what,low,high,unit,kind,note
+1976-05,loans: orders and changes of the day,all,disk,3000,8000,blocks,assumed,"17,900 loans; from May 1976 in charge. Conversion on 30 January is a run of its own"
+1976-05,loans: orders and changes of the day,all,cpu_s,0.5,1.5,s emulated,assumed,
+1976-05,print: lists for the lending department,month quarter year,lines,4000,9000,lines,assumed,"arrears, new loans, changes"
+1976-06,checks and blocks: morning list and block file,all,disk,1500,4000,blocks,assumed,decision 64
+1976-06,print: morning list of unpaid items,all,lines,900,1500,lines,calculated,"about 325 unpaid orders an evening, three lines each"
+1976-09,counter: journal of the day to tape and into the evening run,all,disk,2000,5000,blocks,assumed,"10,440 counter postings a day counted in October and November (tools/peak.py)"
+1976-09,counter: journal of the day to tape and into the evening run,all,reels,1,1,reels,assumed,
+1976-09,"counter: balances and movements loaded, every evening",all,disk_800,21000,42000,blocks,calculated,"the monthly load every evening: 42,465 balances, 15 MB of movements; high: read back once"
+1976-09,"counter: balances and movements loaded, every evening",all,cpu_s,4,8,s emulated,assumed,
+1976-09,"print: balance lists of all branches, the way back",all,lines,33800,36000,lines,calculated,"every evening until stage 3 has run for a month: 55,000 savings and 43,000 current accounts, three to a line, and headings"
+1976-12,general ledger: day's entries and balance,all,disk,2000,6000,blocks,assumed,programs do not exist yet
+1976-12,general ledger: day's entries and balance,all,cpu_s,0.5,2,s emulated,assumed,
+1976-12,general ledger: month's closing,month quarter year,disk,5000,15000,blocks,assumed,
+1976-12,print: ledger and daily balance,all,lines,600,1500,lines,assumed,
+1976-12,cost accounting,year,disk,10000,30000,blocks,assumed,"once a year (decision 59); can run on any other day"
+1977-12,growth of all quantities,all,factor,1.03,1.15,times,assumed,"accounts grew by 1% a year, orders not at all since 1974; high: 7% a year"
+1975-12,"copy of all bank packs to tape, planned in docs/06, not done yet",friday,disk_large,19000,20000,blocks,calculated,"about 1,000 cylinders in use on five packs, track by track"
+1975-12,"copy of all bank packs to tape, planned in docs/06, not done yet",friday,tape_blocks,19000,20000,blocks,calculated,
+1975-12,"copy of all bank packs to tape, planned in docs/06, not done yet",friday,tape_bytes,240000000,250000000,bytes,calculated,
+1975-12,"copy of all bank packs to tape, planned in docs/06, not done yet",friday,reels,7,7,reels,calculated,
