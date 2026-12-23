@@ -122,3 +122,8 @@ To prepare it: `extract.py LISTING > auszuege.txt`, `python3 system/demo/1975-07
 
 All loans of one branch: loaded, the instalments of August, inquiry for one loan; before that the instalments charged twice. The programs are those of `system/darlehen/`, run under CMS.
 To prepare it: `python3 system/demo/1975-09/deck.py > DECK` (needs the closed month August), read it on CMSUSER, `cobol darlneu`, `cobol darlrate`, `cobol darlausk`, `cobol girodat`.
+
+# The last movements at the counter, 1 November 1975 (`1975-11/`)
+
+At the counter's own screen, not under CMSUSER: `dial schalter`, visitor's number, account `10461817` (private) and `10019200` (business), PF8 for the movements. Nothing to prepare besides the month-end.
+New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern beginning with `~` is looked for on the whole screen.

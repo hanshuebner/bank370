@@ -1,0 +1,85 @@
+{
+ "titel": "Die letzten Umsätze am Schalter",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. November 1975: die letzten Umsätze eines Kontos am Schalterbildschirm. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Diesmal melden wir uns nicht mit der Kennung für Vorführungen an, sondern wählen den Schalter, so wie ihn die Angestellten sehen.",
+   "tippe": "dial schalter",
+   "bis": "~JEDE AUSKUNFT WIRD NOTIERT"
+  },
+  {
+   "vor": "~JEDE AUSKUNFT WIRD NOTIERT",
+   "sagt": "Personalnummer und Geheimzahl. Wir nehmen die Nummer für Besucher; sie steht offen neben dem Terminal.",
+   "tippe": "9999197300",
+   "bis": "~BITTE FUNKTION WAEHLEN"
+  },
+  {
+   "vor": "~BITTE FUNKTION WAEHLEN",
+   "sagt": "Die Auswahl ist dieselbe wie bisher. Funktion 1, Privatkunden:",
+   "tippe": "1",
+   "bis": "~KONTOAUSKUNFT PRIVATKUNDEN"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT PRIVATKUNDEN[^]*BITTE KONTONUMMER",
+   "sagt": "Ein Gehaltskonto. Der Saldo ist der vom Abend des 31. Oktober; er kommt jetzt von OS/360, wo die Girokonten seit Oktober gebucht werden.",
+   "tippe": "10461817",
+   "bis": "~PF8 = LETZTE UMSAETZE"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT PRIVATKUNDEN[^]*PF8 = LETZTE UMSAETZE",
+   "sagt": "Neu ist die Zeile unten: PF8 zeigt die letzten Umsätze. Bisher musste man dafür die Auszüge heraussuchen.",
+   "taste": "PF8",
+   "bis": "~UMSAETZE 10461817"
+  },
+  {
+   "vor": "~UMSAETZE 10461817",
+   "sagt": "Das Neueste steht oben, rechts der Saldo nach jedem Umsatz. Bei Privatkunden sind es die letzten 24, bei Geschäftskunden die letzten 64. PF3 führt zum Konto zurück.",
+   "taste": "PF3",
+   "bis": "~KONTOAUSKUNFT PRIVATKUNDEN"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT PRIVATKUNDEN",
+   "sagt": "Und noch einmal PF3 zur Auswahl.",
+   "taste": "PF3",
+   "bis": "~BITTE FUNKTION WAEHLEN"
+  },
+  {
+   "vor": "~BITTE FUNKTION WAEHLEN",
+   "sagt": "Funktion 2, Geschäftskunden:",
+   "tippe": "2",
+   "bis": "~KONTOAUSKUNFT GESCH"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT GESCH[^]*BITTE KONTONUMMER",
+   "sagt": "Ein Geschäftskunde mit vielen Umsätzen.",
+   "tippe": "10019200",
+   "bis": "~PF8 = LETZTE UMSAETZE"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT GESCH[^]*PF8 = LETZTE UMSAETZE",
+   "sagt": "Wieder PF8.",
+   "taste": "PF8",
+   "bis": "~ZEILE +1 BIS"
+  },
+  {
+   "vor": "~UMSAETZE 10019200[^]*ZEILE +1 BIS",
+   "sagt": "Vier Seiten. Mit PF8 geht es zu den älteren, mit PF7 zurück.",
+   "taste": "PF8",
+   "bis": "~ZEILE +17 BIS"
+  },
+  {
+   "vor": "~UMSAETZE 10019200[^]*ZEILE +17 BIS",
+   "sagt": "Jeder Blick in die Umsätze wird notiert wie eine Auskunft, nur für die Innenrevision. Umsätze vom selben Tag erscheinen erst mit den Kassenterminals ab Juni 1976. PF12 meldet uns ab. Sie können vorher auch selbst blättern oder mit PF3 ein anderes Konto wählen.",
+   "taste": "PF12",
+   "bis": "~DROP FROM SCHALTER"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. Januar."
+}

@@ -56,6 +56,15 @@ dialled lines at the same time: 42 inquiries, none wrong. In 1976 there will be 
 PF12 signs off at once from anywhere. The page presses it when somebody closes the browser; from 23 November to 18 February it did not recognise the new forms, and the next person could have found
 the old one signed on for up to five minutes.
 
+## The last movements of a current account
+
+From the account form PF8 shows the last movements, the newest first, with the balance after each: 24 for private customers, 64 for business customers. PF7 and PF8 turn the page, PF3 goes back to the account.
+Whoever may see the account may see its movements; each look is recorded (`UMSAETZE`).
+
+- OS/360 keeps them (`system/giro/giroums.cobol`), one record per account, every evening after posting.
+- After the last evening `system/giro/save.sh counter` writes them to tape B00100; `month-end.sh` mounts it for SCHALTER, and `umsatz.exec` copies it to `UMSPRIV1`, `UMSPRIV2` (by `umslad.cobol`: a CMS file holds 12.8 MB at most) and `UMSGESCH DATEN`, together 20 MB of the 43 on its disk.
+- So they show the state of the last month-end, like the balances. Daily figures come when the counter runs under OS/360.
+
 ## The record
 
 Every sign-on, wrong sign-on, inquiry and sign-off adds one line to a file of the month (`PROTOKOL P7308` for August 1973) on SCHALTER's disk: date (month/day/year), time,

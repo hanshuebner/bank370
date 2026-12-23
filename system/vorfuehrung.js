@@ -1,5 +1,5 @@
 // A demonstration with one button: each click on "Weiter" types the next step into the terminal. Loaded by terminal.html
-// when the address ends in ?vorfuehrung. Whoever types in between is found again by what stands on the screen.
+// when the address ends in ?vorfuehrung. A pattern beginning with ~ is looked for on the whole screen, not in its last line; taste names a key instead of Enter, \t goes to the next field. Whoever types in between is found again by what stands on the screen.
 'use strict';
 (async()=>{
   const D=await (await fetch('../vorfuehrung.json',{headers:H})).json(),L=D.schritte,wait=ms=>new Promise(f=>setTimeout(f,ms));
@@ -10,8 +10,8 @@
   let i=0,run=0,active=false;
   const rows=()=>s.text().split('\n'),mode=()=>rows()[23].slice(58).trim().replace(/\s+SIXPACK.*/,''),last=()=>(rows().slice(0,22).filter(x=>x.trim()).pop()||' ').trimEnd();
   const all=()=>rows().slice(0,22).join('\n');         // the same question may come back: look at the whole screen
-  const now=()=>{const l=last();return (l||' ')+'|'+mode()},is=re=>new RegExp(re).test(now()),more=()=>/MORE|HOLDING/.test(mode());
-  const show=()=>{const d=i>=L.length;say.textContent=d?D.ende:L[i].sagt;note.textContent=d?'':`Schritt ${i+1} von ${L.length}`+(L[i].tippe&&L[i].tippe[0]!=='@'?`, getippt wird: ${L[i].tippe}`:'');go.disabled=d;go.textContent=!d&&sid&&s&&more()?'Weiter (nächster Bildschirm)':'Weiter'};
+  const now=()=>{const l=last();return (l||' ')+'|'+mode()},is=re=>re[0]==='~'?new RegExp(re.slice(1)).test(all()):new RegExp(re).test(now()),more=()=>/MORE|HOLDING/.test(mode());
+  const show=()=>{const d=i>=L.length;say.textContent=d?D.ende:L[i].sagt;note.textContent=d?'':`Schritt ${i+1} von ${L.length}`+(L[i].tippe&&L[i].tippe[0]!=='@'?`, getippt wird: ${L[i].tippe.replace('\t',' und ')}`:L[i].taste?`, gedrückt wird: ${L[i].taste}`:'');go.disabled=d;go.textContent=!d&&sid&&s&&more()?'Weiter (nächster Bildschirm)':'Weiter'};
   async function line(ok){                              // an old line needs up to a minute to end
     for(let k=0;k<40&&ok();k++){
       await connect();for(let n=0;n<20&&connect.on;n++)await wait(100);
@@ -35,8 +35,8 @@
     const x=L[i];
     if(x.drucker){const w=open('about:blank');try{const j=await (await fetch('../state.json')).json(),n=j.devices.find(d=>d.name===x.drucker).jobs;if(w)w.location=new URL(`../${x.drucker}/${n}`,location.href)}catch{if(w)w.close()}i++;show();return}
     if(x.leer){press('CLEAR');await wait(500)}
-    if(x.tippe){s.press('HOME');s.press('ERASE');for(const c of x.tippe){s.type(c);draw();await wait(45);if(!ok())return}await wait(250)}
-    const before=all();press('ENTER');return settle({x,before,moved:false,t:Date.now()},me)
+    if(x.tippe){s.press('HOME');s.press('ERASE');for(const c of x.tippe){if(c==='\t')s.press('TAB');else s.type(c);draw();await wait(45);if(!ok())return}await wait(250)}
+    const before=all();press(x.taste||'ENTER');return settle({x,before,moved:false,t:Date.now()},me)
   }
   let waiting=null;
   async function settle(w,me){

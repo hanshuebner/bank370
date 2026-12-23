@@ -10,6 +10,7 @@ Plan: `papers/1974-10-21-current-accounts.md`. Guest: `system/mvt/README.md`.
 | `giroteil.cobol` | gives every order to the account that decides about it |
 | `girodisp.cobol` | decides what is paid; changes no account |
 | `girobuch.cobol` | old master and postings give new master and statements; adds up the figures for the interest |
+| `giroums.cobol` | after posting: the last 24 or 64 movements of every account for the counter screen; old balance and movements must give the new balance. `umsatz.py` works them out from the books and compares |
 | `girodruc.cobol` | prints the statements by branch |
 | `giroabsl.cobol` | end of a quarter: interest from the figures of `girobuch`, charges, a settlement for every account |
 | `giroabsa.cobol` | after it: the settlements of the private customers become lines of their next monthly statement (July 1975; before that they were missing there, and `giroausz` stopped) |

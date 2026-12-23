@@ -1,0 +1,11 @@
+       01  UMSATZ.
+           02  U-NUMMER        PICTURE X(8).
+           02  U-TAG           PICTURE X(6).
+           02  U-SALDO         PICTURE S9(11)V99 COMPUTATIONAL-3.
+           02  U-ANZAHL        PICTURE S9(3)     COMPUTATIONAL-3.
+           02  FILLER          PICTURE X.
+           02  U-POSTEN OCCURS 64 TIMES.
+               03  P-MMTT      PICTURE S9(5)     COMPUTATIONAL-3.
+               03  P-ART       PICTURE S9(3)     COMPUTATIONAL-3.
+               03  P-BELEG     PICTURE S9(8)     COMPUTATIONAL-3.
+               03  P-BETRAG    PICTURE S9(9)V99  COMPUTATIONAL-3.

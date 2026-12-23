@@ -6,12 +6,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / 'mvt'))
 import importlib.util
 spec = importlib.util.spec_from_file_location('mvt_jobs', HERE.parent / 'mvt/jobs.py'); mvt = importlib.util.module_from_spec(spec); spec.loader.exec_module(mvt)
-PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa'
+PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf', 'girodruc', 'giroabsl', 'girodaue', 'giroaend', 'giroausz', 'giroausk', 'giroabsa', 'giroums'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
-PACK = {'BANK03': ('GIRO.STAMM', 'GIRO.DAUER', 'GIRO.WARTEN2'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
+PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.WARTEN2'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG')}      # everything else is work space
 def pack(dsn): return next((v for v, l in PACK.items() if dsn.startswith(l)), 'WORK02')
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
-def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text())
+def source(p): return (HERE / f'{p}.cobol').read_text().replace('           COPY GIROKTO.\n', (HERE / 'girokto.copy').read_text()).replace('           COPY UMSATZ.\n', (HERE / 'umsatz.copy').read_text())
 def gueb():
     lib = """//LIB      EXEC PGM=IEFBR14
 //LOAD     DD DSN=GIRO.LOAD,DISP=(NEW,CATLG),UNIT=3330,
@@ -20,6 +20,10 @@ def gueb():
 """
     steps = ''.join(mvt.schritte(p.upper(), i, n=str(i)) for i, p in enumerate(PROGRAMS)).replace('BANK.LOAD', 'GIRO.LOAD').replace('//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR', '//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR\n//         DD DSN=GIRO.LOAD,DISP=SHR')
     return mvt.job('GUEB', mvt.weg('GIRO.LOAD', 'BANK.SPARALT', 'BANK.SPARNEU', 'BANK.GIRO', 'BANK.PROTOK', 'BANK.AUFTRAG', 'BANK.SOLL', 'BANK.POSTEN') + lib + steps, *map(source, PROGRAMS))
+def eins(*names):
+    """Compile single programs again; GIRO.LOAD and the loan programs in it stay (gueb makes it anew)."""
+    steps = ''.join(mvt.schritte(p.upper(), i, n=str(i)) for i, p in enumerate(names)).replace('BANK.LOAD', 'GIRO.LOAD').replace('//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR', '//SYSLIB   DD DSN=SYS1.COBLIB,DISP=SHR\n//         DD DSN=GIRO.LOAD,DISP=SHR')
+    return mvt.job('EINS', steps, *map(source, names))
 LIB = '//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR\n//SYSOUT   DD SYSOUT=A\n//SYSUDUMP DD SYSOUT=A\n'
 # sort files of a run that was cut off stay on SORTA0; then there is no room for new ones and the initiator ends with S804
 SORTFREI = """//SORTFREI EXEC PGM=IEHPROGM
@@ -103,7 +107,7 @@ def gidx(d=None):
 //DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
 //SYSIN    DD *
  BLDG INDEX=GIRO.STAMM,ENTRIES=4,DELETE
- BLDG INDEX=GIRO.SAMMEL,ENTRIES=2,DELETE
+ BLDG INDEX=GIRO.SAMMEL,ENTRIES=1,DELETE
 /*
 """)
 def master(n): return new(GEN(n), 25, 120, 6000).replace('DCB=(', 'DCB=(GIRO.MODELL,')
@@ -161,6 +165,49 @@ def settle_lines(stamm, waiting, out):
 def qkorr(d=None):
     """Once, on 1 July 1975 before the first evening: the settlements of 30 June had not been put with the waiting lines."""
     return mvt.job('QKORR', SORTFREI + mvt.weg('GIRO.ABSAM', 'GIRO.ABSAMS') + settle_lines(GEN(0), 'GIRO.SAMMEL(0)', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,')))
+UMS = ('GIRO.UMSPRV', 408, 6120, 65), ('GIRO.UMSGES', 1048, 6288, 25)          # the last movements of private and of business customers; generations like the master file
+def ums(i, n): dsn, l, b, cyl = UMS[i]; return new(f"{dsn}({'+' if n > 0 else ''}{n})", cyl, l, b).replace('DCB=(', 'DCB=(GIRO.MODELL,')
+def movements(stamm, date):
+    """After posting: the last movements for the counter (giroums). It may run again after a stop; what is from today is taken out first."""
+    return f"""//UMSATZ   EXEC PGM=GIROUMS,COND=(0,NE)
+{LIB}//STAMALT  DD DSN={stamm},DISP=SHR
+//STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
+//BUCHUNG  DD DSN=GIRO.BUCHS,DISP=SHR
+//PRIVALT  DD DSN=GIRO.UMSPRV(0),DISP=SHR
+//GESALT   DD DSN=GIRO.UMSGES(0),DISP=SHR
+//PRIVNEU  DD {ums(0, 1)}
+//GESNEU   DD {ums(1, 1)}
+//DATUMK   DD *
+{date}
+/*
+"""
+def uidx(d=None):
+    """Once: the index for the generations of the movements."""
+    return mvt.job('UIDX', """//INDEX    EXEC PGM=IEHPROGM
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//SYSIN    DD *
+ BLDG INDEX=GIRO.UMSPRV,ENTRIES=1,DELETE
+ BLDG INDEX=GIRO.UMSGES,ENTRIES=1,DELETE
+/*
+""")
+def ulad(d=None):
+    """Once: the movements of October 1975 from tape 580 (umsatz.py tape); from November GIROUMS goes on by itself."""
+    return mvt.job('ULAD', ''.join(f"""//L{i}       EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD UNIT=580,VOL=(,RETAIN,SER=GIROEI),LABEL=({i},NL),
+//             DISP=(OLD,PASS),{FB(u[1], u[2])}
+//SYSUT2   DD {ums(i - 1, 1)}
+""" for i, u in enumerate(UMS, 1)))
+def quab(volume):
+    """The movements to tape 581 for the counter (save.sh counter VOLUME-date); CMS reads the tape."""
+    return mvt.job('QUAB', ''.join(f"""//AUF{i}     EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN={u[0]}(0),DISP=SHR
+//SYSUT2   DD DISP=(NEW,PASS),{cards(volume, i, u[1], u[2])}
+""" for i, u in enumerate(UMS, 1)))
 def qtag(d, n, lines=200):
     """Evening n of quarter.py: changes, standing orders, the evening run, and after the last evening of the quarter the closing."""
     plan = [l.split() for l in open(Path(d) / 'plan')]; e = [l for l in plan if l[0] == 'evening'][int(n) - 1]; day, before = e[2], e[3]; close = any(l[:2] == ['closing', day] for l in plan)
@@ -208,6 +255,7 @@ def qtag(d, n, lines=200):
 ##1
 /*
 """ + settle_lines('GIRO.STAMC', 'GIRO.WARTEN', new('GIRO.WARTEN2', 120))
+    if day >= '1975-11': text += movements('GIRO.STAMC' if close else 'GIRO.STAMB', c(day) + ('J' if close else 'N'))
     # only now the new state gets its generation; after a stop before SICH1 the job runs again from the start, after it with RESTART=SICH2
     text += keep('SICH1', 'GIRO.STAMC' if close else 'GIRO.STAMB', master(1)) + keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', new('GIRO.SAMMEL(+1)', 120).replace('DCB=(', 'DCB=(GIRO.MODELL,'))
     return mvt.job(f'QTAG{n}', text, c(day) + c(before) + '50000001', c(day) + '0050' + ('1000' if day >= '1975-10' else '1050' if day >= '1975-04' else '1100') + '00300' + '01200' + '000' + '030', f'{int(nth):02d}{last}')
