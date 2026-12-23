@@ -7,7 +7,7 @@ until ! ./system/bankctl status | grep -q "in use"; do sleep 5; done; t clock; p
 t guest; bash $G/mvsup.sh > $S/up.out 2>&1; bash $G/warm.sh > $S/up2.out 2>&1
 [ -z "$EINS" ] || { python3 system/giro/jobs.py eins $EINS > $S/eins.jcl; NOLIST=1 KEEP=1 MAX=60 bash $G/sub.sh eins | grep "EINS .*RC=" | grep -v "RC=000[04]" && { t month-done COMPILE WRONG; exit 1; }; bash $G/lst.sh $S/eins.txt > /dev/null; }
 # is there room for the evenings? On 1 March 1976 there was not, and nobody had looked
-python3 system/giro/jobs.py qkat > $S/qkat.jcl; NOLIST=1 KEEP=1 MAX=60 bash $G/sub.sh qkat > $S/qkat.out; bash $G/lst.sh $S/qkat.txt > /dev/null; python3 system/giro/room.py $S/qkat.txt || { t month-done NO ROOM; exit 1; }
+python3 system/giro/jobs.py qkat > $S/qkat.jcl; NOLIST=1 KEEP=1 MAX=60 bash $G/sub.sh qkat > $S/qkat.out; bash $G/lst.sh $S/qkat.txt > /dev/null; python3 system/giro/room.py $S/qkat.txt $([[ ${M:5:2} =~ 03|06|09|12 ]] && echo closing) || { t month-done NO ROOM; exit 1; }
 t runs; (TOGETHER=1 WEEKLY=1 bash system/savings/parallel.sh $M $S/p$n $DAY > $S/p$n.out 2>&1; echo "savings ended $(date +%T)" >> $S/p$n.out) & SP=$!
 bash system/giro/parallel.sh $S/g$n $WEEK > $S/g$n.out 2>&1; r=$?; t giro ended; wait $SP; tail -4 $S/p$n.out | cut -c1-200; cut -c1-200 $S/g$n.out | grep "WRONG\|ANDERS\|again\|expected" 
 grep -q 'Interest figure compared.* 0 different' $S/p$n.out || { echo month-done SAVINGS WRONG; exit 1; }; [ $r = 0 ] || { echo month-done GIRO WRONG; exit 1; }

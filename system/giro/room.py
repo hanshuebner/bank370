@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Is there room for the evenings? Usage: room.py LISTING (of the job qkat). For every pack: free cylinders, the longest free piece, and what one evening takes for its new files.
+"""Is there room for the evenings? Usage: room.py LISTING [closing] (of the job qkat); closing: the last evening of a quarter comes, with its settlements. For every pack: free cylinders, the longest free piece, and what one evening takes for its new files.
 On 1 March 1976 the evening stopped: 94 cylinders were free on BANK03, 121 were needed.
 Ends with 1 when a pack is too full."""
 import re, sys
 NEED = {'BANK03': 25 + 65 + 25 + 6, 'BANK05': 120, 'PERMA0': 120, 'BANK04': 25, 'WORKA0': 25, 'WORK02': 25}         # STAMM, UMSPRV, UMSGES, NICHTB; SAMMEL; WARTEN2 (jobs.py). On the last three the files are deleted before they are written again: a reserve
+CLOSING = {'BANK04': 40 + 100, 'WORKA0': 100, 'WORK02': 25}      # ABRECH and ABSAM; ABSAMS; STAMC. The lines of the closing took 97 cylinders on 30 June 1976
+if 'closing' in sys.argv[2:]: NEED = {v: n + CLOSING.get(v, 0) for v, n in NEED.items()}
 text = open(sys.argv[1], encoding='latin-1').read(); bad = 0
 for vol, need in NEED.items():
     m = re.search(rf'VTOC ON VOL {vol}(.*?)THERE ARE (\d+) EMPTY CYLINDERS', text, re.S)
