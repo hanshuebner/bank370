@@ -1,0 +1,846 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 04/29/77 *** 18:17:32 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         04/29/77 18:17:28                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0061                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0617                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 04/29/77 *** 18:17:32 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         04/29/77 18:17:28                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0061                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0617                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+           XXXXXXXXXX   XX        XX   XXXXXXXXXX   XXXXXXXXXXXX
+          XXXXXXXXXXXX  XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX      XX    XX        XX       XX
+          XX        XX  XX     XX     XX        XX       XX
+          XX        XX  XX    XX      XX        XX       XX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX
+          XX    XX  XX  XX    XX      XX        XX       XX
+          XX     XX XX  XX     XX     XX        XX       XX
+          XX      XXXX  XX      XX    XX        XX       XX
+          XXXXXXXXXXX   XX       XX   XX        XX       XX
+           XXXXXXXX XX  XX        XX  XX        XX       XX
+
+
+
+                                                         XX                                                  XXXXXXXXXX
+                                                        XXX                                                 XXXXXXXXXXXX
+                                                       XXXX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.13.59 JOB    1 -- QKAT     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.13.59 JOB    1 STEP: QKAT     LISTE             ET=00.00.00 RC=0000
+$21.13.59 JOB    1 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       22 CARDS READ
+
+
+
+      500 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.01 MINUTES EXECUTION TIME
+//QKAT     JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB    1
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//LISTE    EXEC PGM=IEHLIST
+//SYSPRINT DD SYSOUT=A
+//DD1      DD UNIT=3330,VOL=SER=BANK03,DISP=OLD
+//DD2      DD UNIT=3330,VOL=SER=BANK05,DISP=OLD
+//DD3      DD UNIT=3330,VOL=SER=PERMA0,DISP=OLD
+//DD4      DD UNIT=3330,VOL=SER=WORKA0,DISP=OLD
+//DD5      DD UNIT=3330,VOL=SER=ASPRES,DISP=OLD
+//DD6      DD UNIT=3330,VOL=SER=BANK04,DISP=OLD
+//DD7      DD UNIT=3330,VOL=SER=WORK02,DISP=OLD
+//SYSIN    DD *
+//
+IEF236I ALLOC. FOR QKAT     LISTE
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 153   ALLOCATED TO DD1
+IEF237I 156   ALLOCATED TO DD2
+IEF237I 158   ALLOCATED TO DD3
+IEF237I 159   ALLOCATED TO DD4
+IEF237I 150   ALLOCATED TO DD5
+IEF237I 155   ALLOCATED TO DD6
+IEF237I 157   ALLOCATED TO DD7
+IEF237I 701   ALLOCATED TO SYSIN
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000002         KEPT
+IEF285I   VOL SER NOS= BANK03.
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000003         KEPT
+IEF285I   VOL SER NOS= BANK05.
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000004         KEPT
+IEF285I   VOL SER NOS= PERMA0.
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000005         KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000006         KEPT
+IEF285I   VOL SER NOS= ASPRES.
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000007         KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   SYS37118.T211333.RV000.QKAT.R0000008         KEPT
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /LISTE   / START 37118.2113
+IEF374I STEP /LISTE   / STOP  37118.2113 CPU   0MIN 00.00SEC MAIN  60K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:13:59.26   ALLOC START    21:13:59.27   MAIN REGION ----- 512K                          *
+*   STEP NAME LISTE      STEP END TIME  21:13:59.93   PGM START TIME 21:13:59.27   MAIN STORAGE ----- 60K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.67   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEHLIST    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0721 ---------- 432       0153 ---------- 743       0156 ---------- 743       0158 ---------- 704       0159 ---------- 704    *
+*   0150 ----------- 22       0155 ---------- 743       0157 ---------- 743       0701 ------------ 9                              *
+************************************************************************************************************************************
+
+IEF375I  JOB /QKAT    / START 37118.2113
+IEF376I  JOB /QKAT    / STOP  37118.2113 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  QKAT       JOB READ TIME 21:13:59.24   JOB READ DATE 2037.118 2037/04/28 TUESDAY     JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 21:13:59.26   JOB INIT DATE 1937.118 1937/04/28 WEDNESDAY   JOB ELAPSED TIME  00:00:00.67   **   JOB ID    JOB00001   JOB END TIME  21:13:59.93   JOB END DATE  2037.118 2037/04/28 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    1
+
+
+ GENERAL INFORMATION FOR CATALOG ON VOL ASPRES
+ DS OR INDEX NAME         ENTRY TYPE              VOL.ID.   SEQ.NO.   DEV.TYPE  ALIAS OF
+   LISTING OF CATALOG BELOW NODE POINT GIRO
+GIRO.ABRECH                                       BANK04    000000    30502009
+GIRO.AEND1                                        BANK04    000000    30502009
+GIRO.AEND2                                        BANK04    000000    30502009
+GIRO.AEND3                                        BANK04    000000    30502009
+GIRO.AEND4                                        BANK04    000000    30502009
+GIRO.ARCH1                                        WORKA0    000000    30502009
+GIRO.ARCH2                                        WORKA0    000000    30502009
+GIRO.ARCH3                                        WORKA0    000000    30502009
+GIRO.ARCH4                                        WORKA0    000000    30502009
+GIRO.ARCH5                                        WORKA0    000000    30502009
+GIRO.AUFTR1                                       BANK04    000000    30502009
+GIRO.AUFTR2                                       BANK04    000000    30502009
+GIRO.AUFTR3                                       BANK04    000000    30502009
+GIRO.AUFTR4                                       BANK04    000000    30502009
+GIRO.AUSZUG                                       BANK04    000000    30502009
+GIRO.BUCHS                                        WORK02    000000    30502009
+GIRO.DAUER                                        BANK03    000000    30502009
+GIRO.DAUF                                         WORK02    000000    30502009
+GIRO.DIVERSE                                      WORK02    000000    30502009
+GIRO.LOAD                                         WORKA0    000000    30502009
+GIRO.MODELL                                       WORKA0    000000    30502009
+GIRO.MZEILS                                       WORK02    000000    30502009
+GIRO.NICHTB.G0306V00                              BANK03    000000    30502009
+GIRO.NICHTB.G0305V00                              BANK03    000000    30502009
+GIRO.NICHTB.G0304V00                              BANK03    000000    30502009
+GIRO.OFFEN                                        WORK02    000000    30502009
+GIRO.PRIVAT                                       BANK04    000000    30502009
+GIRO.SAMMEL.G0574V00                              BANK05    000000    30502009
+GIRO.SAMMEL.G0573V00                              BANK05    000000    30502009
+GIRO.SOLL                                         BANK04    000000    30502009
+GIRO.SPERR1                                       BANK04    000000    30502009
+GIRO.SPERR2                                       BANK04    000000    30502009
+GIRO.SPERR3                                       BANK04    000000    30502009
+GIRO.SPERR4                                       BANK04    000000    30502009
+GIRO.STAMA                                        WORK02    000000    30502009
+GIRO.STAMB                                        WORK02    000000    30502009
+GIRO.STAMC                                        WORK02    000000    30502009
+GIRO.STAMM.G0645V00                               BANK03    000000    30502009
+GIRO.STAMM.G0644V00                               BANK03    000000    30502009
+GIRO.STAMM.G0643V00                               BANK03    000000    30502009
+GIRO.STAMM.G0642V00                               BANK03    000000    30502009
+GIRO.TEILS                                        WORK02    000000    30502009
+GIRO.UMSGES.G0362V00                              PERMA0    000000    30502009
+GIRO.UMSPRV.G0362V00                              BANK03    000000    30502009
+GIRO.WARTEN                                       WORK02    000000    30502009
+GIRO.WARTEN2                                      PERMA0    000000    30502009                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    2
+
+
+ GENERAL INFORMATION FOR CATALOG ON VOL ASPRES
+ DS OR INDEX NAME         ENTRY TYPE              VOL.ID.   SEQ.NO.   DEV.TYPE  ALIAS OF
+   LISTING OF CATALOG BELOW NODE POINT NACH                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    3
+
+
+                CONTENTS OF VTOC ON VOL BANK03
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+GIRO.DAUER                                     08937   00000    SEQUENTIAL    00001     BANK03       00001      NO
+GIRO.STAMM.G0645V00                            08937   00000    SEQUENTIAL    00001     BANK03       00001      NO
+GIRO.NICHTB.G0306V00                           08937   00000    SEQUENTIAL    00004     BANK03       00001      NO
+GIRO.STAMM.G0642V00                            08937   00000    SEQUENTIAL    00001     BANK03       00001      NO
+GIRO.STAMM.G0644V00                            08937   00000    SEQUENTIAL    00001     BANK03       00001      NO
+GIRO.UMSPRV.G0362V00                           08937   00000    SEQUENTIAL    00002     BANK03       00001      NO
+GIRO.NICHTB.G0304V00                           08937   00000    SEQUENTIAL    00004     BANK03       00001      NO
+GIRO.STAMM.G0643V00                            08937   00000    SEQUENTIAL    00001     BANK03       00001      NO
+GIRO.NICHTB.G0305V00                           08937   00000    SEQUENTIAL    00004     BANK03       00001      NO
+DARL.STAMALT                                   05837   00000    SEQUENTIAL    00002     BANK03       00001      NO
+DARL.STAMM                                     08937   00000    SEQUENTIAL    00002     BANK03       00001      NO
+ THERE ARE 0153 EMPTY CYLINDERS PLUS 0018 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0725 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    4
+
+
+                CONTENTS OF VTOC ON VOL BANK05
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+GIRO.SAMMEL.G0573V00                           08937   00000    SEQUENTIAL    00001     BANK05       00001      NO
+GIRO.SAMMEL.G0574V00                           08937   00000    SEQUENTIAL    00002     BANK05       00001      NO
+ THERE ARE 0206 EMPTY CYLINDERS PLUS 0018 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0737 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    5
+
+
+                CONTENTS OF VTOC ON VOL PERMA0
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+KASSE.JARCH1                                   32636   00000    SEQUENTIAL    00001     PERMA0       00001      NO
+KASSE.JOURNAL                                  12336   00000    DIRECT ACC    00001     PERMA0       00001      NO
+GIRO.WARTEN2                                   08937   00000    SEQUENTIAL    00002     PERMA0       00001      NO
+GIRO.UMSGES.G0362V00                           08937   00000    SEQUENTIAL    00001     PERMA0       00001      NO
+ THERE ARE 0160 EMPTY CYLINDERS PLUS 0000 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0696 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    6
+
+
+                CONTENTS OF VTOC ON VOL WORKA0
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+GIRO.LOAD                                      21135   00000    PARTITIONED   00001     WORKA0       00001      NO
+GIRO.MODELL                                    00135   00000    NOT DEFINED   00000     WORKA0       00001      NO
+BANK.ZINSSATZ                                  21234   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+BANK.LOAD                                      21234   00000    PARTITIONED   00001     WORKA0       00001      NO
+GIRO.ARCH1                                     08937   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+GIRO.ARCH2                                     08937   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+GIRO.ARCH3                                     08937   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+GIRO.ARCH4                                     08937   00000    SEQUENTIAL    00012     WORKA0       00001      NO
+GIRO.ARCH5                                     08937   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+KASSE.KASSDAT                                  32636   00000    DIRECT ACC    00001     WORKA0       00001      NO
+BANK.IOSTUFE2                                  12036   00000    SEQUENTIAL    00001     WORKA0       00001      NO
+ THERE ARE 0185 EMPTY CYLINDERS PLUS 0000 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0688 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    7
+
+
+                CONTENTS OF VTOC ON VOL BANK04
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+GIRO.AUFTR1                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AEND1                                     08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.SPERR1                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AUSZUG                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AUFTR2                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761001                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+DARL.AUFTRAG                                   08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.PRIVAT                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761122                                  32636   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761123                                  32636   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.ABRECH                                    08937   00000    SEQUENTIAL    00003     BANK04       00001      NO
+HAUPT.SUMMEN                                   27336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770131                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D761231                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D770131                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761129                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761130                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D761029                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B760831                                  27336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B760930                                  27336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761115                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761116                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761118                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761124                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761004                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761005                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761006                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761007                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761008                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761011                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761012                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761013                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761014                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761015                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761018                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761019                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761020                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761021                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761022                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761025                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761026                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761027                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761028                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761029                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D760930                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D761130                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761029                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761029                                  30236   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761101                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761102                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761103                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761104                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761105                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    8
+
+
+HAUPT.G761108                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761109                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761110                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761111                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761112                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761119                                  32336   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761125                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761126                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761126                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761130                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761105                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761112                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761119                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761122                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761123                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761101                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761102                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761103                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761104                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761105                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761108                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761109                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761110                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761111                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761112                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761115                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761116                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761118                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761119                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761122                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761123                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761124                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761125                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761126                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761129                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761130                                  33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761130T                                 33436   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770107                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770114                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770121                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761201                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761202                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761203                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770128                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770131                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770103                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770104                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770105                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770106                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761206                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761207                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761208                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761209                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761210                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761213                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE    9
+
+
+HAUPT.G761214                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761215                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761216                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761217                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761220                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761221                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761222                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761223                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761224                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761227                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761228                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761229                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761230                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G761231                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770107                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761203                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761210                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761217                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761224                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761231                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S761231J                                 36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761201                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761202                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761203                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761206                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761207                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761208                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761209                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761210                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761213                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761214                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761215                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761216                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761217                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761220                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761221                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761222                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761223                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761224                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761227                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761228                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761229                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761230                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B761231                                  36536   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770103                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770104                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770105                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770106                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770107                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770110                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770111                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770112                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770113                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770114                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770117                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE   10
+
+
+HAUPT.G770118                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770119                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770120                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770121                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770124                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770125                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770126                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770127                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770128                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770110                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770111                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770112                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770113                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770114                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770117                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770118                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770119                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770120                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770121                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770124                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770125                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770126                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770127                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770128                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770131                                  03037   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770228                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D770228                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770204                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770211                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770218                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770225                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770228                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770201                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770202                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770201                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770202                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770203                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770204                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770203                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770204                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770207                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770207                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770208                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770209                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770210                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770211                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770214                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770215                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770216                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770217                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770218                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770221                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770222                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770223                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770224                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE   11
+
+
+HAUPT.G770225                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770208                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770209                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770210                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770211                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770214                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770215                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770216                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770217                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770218                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770221                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770222                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770223                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770224                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770225                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770228                                  05837   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AEND2                                     08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.SPERR2                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AUFTR3                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AEND3                                     08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.SPERR3                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AUFTR4                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.AEND4                                     08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.SPERR4                                    08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+GIRO.SOLL                                      08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770301                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770302                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770303                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770304                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770328                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770329                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770330                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770307                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770308                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770309                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770310                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770311                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770314                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770315                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770316                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770317                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770318                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770321                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770322                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770323                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770324                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770325                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.G770331                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.D770331                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770304                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770311                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770318                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770325                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.S770331                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770301                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE   12
+
+
+HAUPT.B770302                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770303                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770304                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770307                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770308                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770309                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770310                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770311                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770314                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770315                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770316                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770317                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770318                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770321                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770322                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770323                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770324                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770325                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770328                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770329                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770330                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+HAUPT.B770331                                  08937   00000    SEQUENTIAL    00001     BANK04       00001      NO
+ THERE ARE 0226 EMPTY CYLINDERS PLUS 0002 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0444 BLANK DSCBS IN THE VTOC ON THIS VOLUME                              SYSTEMS SUPPORT UTILITIES---IEHLIST                               PAGE   13
+
+
+                CONTENTS OF VTOC ON VOL WORK02
+                DATA SET NAME                  CREATED  PURGE     FILE TYPE  EXTENTS  FILE SERIAL  VOL. SEQ.  SECURITY
+GIRO.STAMA                                     08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.DAUF                                      08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.STAMB                                     08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.TEILS                                     08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.OFFEN                                     08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.BUCHS                                     08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.DIVERSE                                   08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.WARTEN                                    08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.LOAD                                     12036   00000    PARTITIONED   00003     WORK02       00001      NO
+KASSE.KONTEN                                   32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.STOPS                                    32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.INDEXD                                   32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.NAMEN                                    32636   00000    SEQUENTIAL    00002     WORK02       00001      NO
+GIRO.STAMC                                     08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.SPERRE.G0023V00                          24936   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.SPERRE.G0025V00                          32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.SPERRE.G0024V00                          32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.SPERRE.G0026V00                          32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+KASSE.AUFTR1                                   32636   00000    SEQUENTIAL    00001     WORK02       00001      NO
+GIRO.MZEILS                                    08937   00000    SEQUENTIAL    00001     WORK02       00001      NO
+ THERE ARE 0103 EMPTY CYLINDERS PLUS 0018 EMPTY TRACKS ON THIS VOLUME
+ THERE ARE 0719 BLANK DSCBS IN THE VTOC ON THIS VOLUME           XXXXXXXXXX   XX        XX   XXXXXXXXXX   XXXXXXXXXXXX
+          XXXXXXXXXXXX  XX       XX   XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX      XX    XX        XX       XX
+          XX        XX  XX     XX     XX        XX       XX
+          XX        XX  XX    XX      XX        XX       XX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX
+          XX        XX  XXXXXXX       XXXXXXXXXXXX       XX
+          XX    XX  XX  XX    XX      XX        XX       XX
+          XX     XX XX  XX     XX     XX        XX       XX
+          XX      XXXX  XX      XX    XX        XX       XX
+          XXXXXXXXXXX   XX       XX   XX        XX       XX
+           XXXXXXXX XX  XX        XX  XX        XX       XX
+
+
+
+                                                         XX                                                  XXXXXXXXXX
+                                                        XXX                                                 XXXXXXXXXXXX
+                                                       XXXX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XXXXXXXXXXXX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                         XX                                                 XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+                                                     XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB    1.....9.13.59 PM 28 APR 37....ROOM     ....QKAT    ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

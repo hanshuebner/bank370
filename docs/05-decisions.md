@@ -87,6 +87,7 @@
 | 83 | Cost accounting 1976 (18 February 1977) | A posting costs about 1.12 DM; private current accounts lose 1.8 million DM a year, every branch covers its cost. No branch closes, charges stay as they are in 1977. The spreading of costs and most rates are assumptions; next time February 1978 ([paper](../papers/1977-02-18-cost-accounting.md)) |
 | 84 | Next machine: proposal to both boards (21 February 1977) | Nothing is ordered now. 1977: savings programs to OS/360, better order of the nights. October 1977: decision about a Model 148 with MVS for 1978. This moves the change in decision 60 to 1978. No second printer: we have three, the estimates had counted one ([paper](../papers/1977-02-21-next-machine-proposal.md)) |
 | 85 | Paper ledger ends; pay (31 March 1977) | Accounting closes the paper general ledger on 31 March: January to March without a difference on every evening, Internal Audit agrees (assumed). Pay: 5% from April 1977 (assumed); the 5% of April 1976 had never been entered, 0.41 million DM are made good in April. Dividend for 1976: 1.2 million DM, 0.8 to the reserves ([report](../papers/1977-03-31-monthly-report.md)) |
+| 86 | Savings under OS/360, first trial (2 May 1977) | One evening on separate data sets: new total and all 57,290 accounts equal, the same evening refused the second time ([report](../papers/1977-04-29-monthly-report.md)). The whole of May follows; cut-off run, tapes, interest, new rate, lists and a day at the terminals must pass before the trial ends in June |
 
 ## Assumptions made by the chief engineer
 

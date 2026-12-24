@@ -1,0 +1,95 @@
+{
+ "titel": "Das Hauptbuch auf dem Bildschirm",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. Mai 1977: Seit dem 3. Januar führt die Maschine das Hauptbuch, seit dem 31. März ohne das Buch auf Papier. Der April ist der erste Monat, den es nur noch hier gibt. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "bis": "END = ENDE\\|",
+   "sagt": "Das Programm liest das Hauptbuch vom Abend des 29. April, wie OS/360 es gebucht hat. Es ist eine Auskunft: Buchen kann man damit nicht.",
+   "tippe": "hkonto",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Zuerst die Aktiva: was die Bank besitzt und was ihr geschuldet wird, Ende März und Ende April.",
+   "tippe": "akt",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Die Passiva: woher das Geld kommt. Ein Minus heißt Haben. Im April wurden 1,2 Millionen Dividende gezahlt und 0,8 Millionen in die Rücklagen gestellt, beides aus Konto 510.",
+   "tippe": "pas",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Erträge und Kosten seit Januar. Unter „Besondere Buchungen“ steht die Nachzahlung der Gehälter für die vergessene Erhöhung von 1976.",
+   "tippe": "erg",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Ein Konto Abend für Abend: die Spareinlagen. Soll sind Abhebungen, Haben sind Einzahlungen, jeweils mehr als das andere.",
+   "tippe": "200",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Und das Guthaben bei anderen Banken. Hier läuft jede Zahlung der Kunden an andere Banken durch.",
+   "tippe": "030",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "^Ready",
+   "sagt": "Mit END hört das Programm auf. Vorher können Sie jede Kontonummer selbst versuchen, zum Beispiel 100 oder 310.",
+   "tippe": "end"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. Juli."
+}

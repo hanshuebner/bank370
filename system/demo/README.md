@@ -148,3 +148,8 @@ New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern b
 
 The cost accounting of 1976 as a COBOL program. `kosten stellen` shows the branches, `kosten arten` the kinds of account; it asks for the interest rate inside the bank (`500` = 5.00%, `000` ends).
 To prepare it: `python3 system/demo/1977-02/deck.py > DECK`, read it on CMSUSER, `cobol kosten`.
+
+# The general ledger on the screen, 1 May 1977 (`1977-04/`)
+
+An inquiry into the general ledger of April as OS/360 printed it: `hkonto`, then `akt`, `pas`, `erg` or the number of an account (its last 14 evenings), `end` ends.
+To prepare it: `python3 system/demo/1977-04/deck.py LISTING > DECK` (LISTING of job `hwoche`), read it on CMSUSER, `cobol hkonto`.

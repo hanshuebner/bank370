@@ -133,3 +133,12 @@ Also open: whether a correction card fits an earlier posting is not checked; whe
 - `tools/month.py` takes the interest for its books from the same calculation (until 1973 it was worked out by hand, from the balances of the months).
 
 **From January 1975** `WEEKLY=1 parallel.sh ...` posts the evenings of a week one after another on the last one and writes one tape a week. That saves the simulation's time; every card is still posted and every account compared.
+
+## Under OS/360 (decision 84, side by side with CMS)
+
+`mvs.py` makes the decks, `mvs.sh` runs them with the guest up (`tape`, `job`, `week`; usage at the top of both files). The programs are the same sources as under CMS. Accounts `SPAR.STAMM`, posted cards `SPAR.GEBUCHT`, both with three generations, library `SPAR.LOAD`, on pack PERMA0.
+
+- One job per evening (`STAGn`): check, sort, post, totals for the ledger, lists. Accounts and posted cards become valid together at the end of step BUCHEN. An evening that is posted is refused by TAGPRUEF.
+- `mvs.sh tape SPARALT`, then `mvs.sh job svgl`: every account against SPAREN.
+- **2 May 1977:** loaded with `SPARVOR` (28 April), evening of 29 April posted: 331.704.409,70 DM and 57,290 accounts equal; second time refused with code 8; the tape of the evening before is reported as different.
+- Open: SPARBUCH shows a difference of the totals only on the list, it must abend here; a run cut off in the middle; ZINSEN, SATZNEU, BESTLIST; tapes; cards from the counters' journal (`stag` refuses such a day).
