@@ -49,6 +49,12 @@ def hours(day, n):
     """When the N customers of one counter come: 08:30 to 12:30 and 14:00 to 16:00, on Thursdays to 18:00; most of them before noon (assumed)."""
     r = random.Random(f'{day}/{n}'); d = datetime.datetime.fromisoformat(day); late = 18 if d.weekday() == 3 else 16
     return sorted(d + datetime.timedelta(hours=r.uniform(8.5, 12.5) if r.random() < .65 else r.uniform(14, late)) for _ in range(n))
+def mixed(rows, seed):
+    """The books list withdrawals first and deposits last; the customers come mixed (from September 1977). What one account does stays in its order, because the refusals depend on it."""
+    if seed < '1977-08-02': return rows
+    order = [x[0] for x in rows]; random.Random(seed).shuffle(order); own = collections.defaultdict(list)
+    for x in rows: own[x[0]].append(x)
+    return [own[k].pop(0) for k in order]
 def play(d, day, *files):
     # all places are switched on before the program opens: OS/360 asks the operator about every dark one, and with 14 counters that took longer than Lending waited (6 September 1976)
     import books; P = places(); n = len(P) - 1; f = open(d / 'told.jsonl', 'a'); lock = threading.Lock(); bad = []; count = collections.Counter()
@@ -69,6 +75,7 @@ def play(d, day, *files):
     todo = [[] for _ in range(n)]; done = collections.Counter(x['place'] for x in map(json.loads, open(d / 'told.jsonl')) if x['what'] in ('posting', 'refused')); gone = []      # done: before the machine was switched off in the middle of the day
     for p in files:
         for l in open(p): x = l.split(); todo[int(x[0][:7]) % n].append(x)
+    todo = [mixed(x, f'{day}/{i}') for i, x in enumerate(todo)]
     def counter(i):
         t = T[i]; who = tellers(P[i][2][:2]); on(t, who[i % len(who)])
         for at, (k, sign, v, check, ok) in list(zip(hours(day, len(todo[i])), todo[i]))[done[i + 1]:]:

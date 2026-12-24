@@ -1,0 +1,81 @@
+{
+ "titel": "Ein Tag an den Schaltern",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. September 1977: Wie viel Bargeld kam an einem Tag an die Schalter, und wie viel ging hinaus? Bisher zählte das jede Zweigstelle am Abend. Seit das Journal alle Schalter kennt, weiß es die Maschine. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "bis": "END = ENDE\\|",
+   "sagt": "Das Programm liest die Summen aus dem Journal des 1. August, nach Zweigstellen. Einzelne Konten und die Namen der Kassierer sieht es nicht.",
+   "tippe": "kasstag",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Zuerst die Girokonten. Ein Minus in der letzten Spalte heißt: Dort ging mehr Bargeld hinaus als herein.",
+   "tippe": "giro",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Dasselbe für die Sparkonten.",
+   "tippe": "spar",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Und der ganze Tag. Diese Summen stimmen auf den Pfennig mit den Büchern überein. Die Zweigstellen könnten damit ihren Geldbedarf besser bestellen; das ist ein Vorschlag, noch keine Funktion am Schalter.",
+   "tippe": "tag",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "^Ready",
+   "sagt": "Das Programm rechnet nur und ändert nichts. Mit END hört es auf.",
+   "tippe": "end"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. November."
+}

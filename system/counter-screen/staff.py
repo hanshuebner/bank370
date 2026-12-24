@@ -70,7 +70,9 @@ class Office:
             try:
                 with s.lock: t = Terminal(name, s.port)
                 s.open[name] = t; s.note(); s.shift(t, name, no, group, code, r)
-            except (OSError, AssertionError, ValueError) as e: s.away[name] = time.time() + 60; self_said(name, e)
+            except (OSError, AssertionError, ValueError) as e:
+                if s.fast: s.away[name] = time.time() + 2      # signed off by the fast clock: once more
+                else: s.away[name] = time.time() + 60; self_said(name, e)
             finally:
                 s.open.pop(name, None); s.note()
                 if t:
@@ -116,12 +118,13 @@ class Office:
                 s.note()
                 if not rest(25, 150): break
         finally:
-            t.press('pf12'); t.wait(4)
+            t.press('pf12'); t.wait(1 if s.fast else 4)
     def inquire(s, t, n):
         b = time.monotonic(); t.press('enter')
         while time.monotonic() < b + 25:
             if t.wait(5):
                 x = t.text()
+                if s.fast and 'EINGABE = ANMELDEN' in x: raise TimeoutError('signed off')      # who does nothing for some minutes is signed off; in the fast days they are over in no time
                 v = s.saldo[n]; right = f'{abs(v) // 100:,}'.replace(',', '.') + f',{abs(v) % 100:02d}' + ('-' if v < 0 else '')      # the balance in the books
                 if right not in x.replace(' ', ' ').split(): s.wrong += 1; self_said('wrong answer for', n, x[1700:1900].strip())
                 return time.monotonic() - b

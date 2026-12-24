@@ -158,3 +158,8 @@ To prepare it: `python3 system/demo/1977-02/deck.py > DECK`, read it on CMSUSER,
 
 An inquiry into the general ledger of April as OS/360 printed it: `hkonto`, then `akt`, `pas`, `erg` or the number of an account (its last 14 evenings), `end` ends.
 To prepare it: `python3 system/demo/1977-04/deck.py LISTING > DECK` (LISTING of job `hwoche`), read it on CMSUSER, `cobol hkonto`.
+
+## 1 September 1977: a day at the counters (`1977-08/`)
+
+What the counters paid in and out on 1 August, by branch: current accounts, savings, or both. `kasstag` reads totals only, no account and no name.
+To prepare it: `python3 system/demo/1977-08/deck.py DAY-DIRECTORY GIRO-FILE SAVINGS-FILE > DECK`, read it on CMSUSER, `cobol kasstag`. The deck stops if its sums differ from the books.
