@@ -23,6 +23,7 @@ Y = month[:4]; own = [(e['month'], e['item'], int(e['amount_pf'])) for e in read
 inc, staff, other = round(20.5 * M / 12), round(7.0 * M / 12), round(5.0 * M / 12)
 if month >= '1974-04': staff = round(staff * 1.11)      # pay talks of 1974, assumed like the public service
 if month >= '1975-04': staff = round(staff * 1.06)      # pay talks of 1975, assumed like the public service (6%)
+if month >= '1977-04': staff = round(staff * 1.05 * 1.05)      # pay talks of 1976 (5%, assumed; forgotten until March 1977, the year before is made good in entries.csv) and of 1977 (5%, assumed)
 if month >= '1973-10':       # decided on 3 September 1973: savings 5.5% (Rodenau had 4.25%), business loans and overdrafts +1%
     sp = collections.Counter()
     for x in csv.DictReader(open(ROOT / f'sim/bank/months/{month}.csv', encoding='utf-8')):

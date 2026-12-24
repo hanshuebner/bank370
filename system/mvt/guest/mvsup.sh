@@ -1,6 +1,7 @@
 : ${S:=$PWD/system/work/mvt-run}; mkdir -p $S; G_=system/mvt/guest
 # mvsup.sh: log the guest on at OPER (session mvs), give it disks, a real terminal as console 010 (session con), IPL
 cd /home/bank370/bank370; . $G_/tk.sh; B=./system/bankctl; pw(){ awk -v k=$1 '$1==k{print $2}' system/work/vm-passwords; }
+for f in $($B console '/query rdr mvs all' | sed -n 's/.* SPAREN  *\([0-9]\{4\}\) A PUN.*/\1/p'); do $B console "/change mvs rdr $f class s hold" > /dev/null; done      # given free, but not read before the guest stood still (31 March 1977)
 $B console '/purge mvs rdr class a' > /dev/null      # class S are the savings' totals for the general ledger, they wait for the evenings to end (all of them went on 19 and 23 November 1976). Decks left over from before would be read at the start, among others evenings out of turn
 tmux new-session -d -s mvs -x 90 -y 30 './system/bankctl terminal OPER'; for i in 1 2 3 4 5 6; do sleep .8; tmux capture-pane -p -t mvs | grep -q 'CP READ' && break; tmux send-keys -t mvs Enter; done
 tmux send-keys -t mvs "logon mvs $(pw MVS) noipl" Enter; sleep 1.5; k mvs "" 1; k mvs 'detach 480' 1; k mvs 'query set' 1

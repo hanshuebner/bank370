@@ -4,7 +4,7 @@
 # A fault here is told and stops nothing: until 1977 the paper is in charge.
 cd "$(dirname "$0")/../.." || exit 1; export S=${S:?}; M=$2; n=${M:2:2}${M:5:2}; G=system/mvt/guest; H=$S/h$n; J=system/hauptbuch/jobs.py; B=./system/bankctl
 old=$(cat system/work/ledger.day); read -r last _ < <(tail -1 $S/p$n/plan.csv | tr , ' '); new=${last:2:2}${last:5:2}${last:8:2}
-j() { python3 $J "$@" > $S/$1.jcl || return 1; NOLIST=1 KEEP=1 MAX=200 bash $G/sub.sh $1 > $S/$1.out; bash $G/lst.sh $S/$1.txt > /dev/null; grep "STEP: \|ABEND" $S/$1.out | grep -v 'RC=0000' | sort -u | cut -c1-90; grep -a '^\*\*\* [A-Z]' $S/$1.txt; }
+j() { python3 $J "$@" > $S/$1.jcl || return 1; NOLIST=1 KEEP=1 MAX=200 bash $G/sub.sh $1 > $S/$1.out; bash $G/lst.sh $S/$1.txt > /dev/null; grep "STEP: \|ABEND" $S/$1.out | grep -v 'RC=0000' | sort -u | cut -c1-90; grep -a '^\*\*\* [A-Z]' $S/$1.txt; [ ! -e $S/still ] || exit 1; }
 case $1 in
 before) if [ system/hauptbuch/hbuch.cobol -nt system/work/ledger.day ] || [ system/hauptbuch/hsumme.cobol -nt system/work/ledger.day ]; then j hueb; fi; j hdarl $old;;      # changed programs are compiled first
 after) [ -n "$AGAIN" ] || j hdarl $new; python3 system/hauptbuch/vouchers.py evenings $M $S/g$n $S/p$n $H || exit 1
