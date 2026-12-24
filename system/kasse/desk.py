@@ -36,7 +36,10 @@ def on(t, who):
 SAYS = {'J': 'GEBUCHT', 'D': 'NICHT GEBUCHT - BETRAG', 'S': 'NICHT GEBUCHT - KONTO', 'V': 'NICHT GEBUCHT - SCHECK'}
 def bank_time():
     """What the bank's clock says (bankctl writes down every change of its speed)."""
-    c = json.loads((ROOT / 'system/work/machine-clock.json').read_text()); return datetime.datetime.fromisoformat(c['vm']) + datetime.timedelta(seconds=(time.time() - c['real']) * c['speed'])
+    for _ in range(50):
+        try: c = json.loads((ROOT / 'system/work/machine-clock.json').read_text()); break
+        except (OSError, ValueError): time.sleep(.05)
+    return datetime.datetime.fromisoformat(c['vm']) + datetime.timedelta(seconds=(time.time() - c['real']) * c['speed'])
 def held(day):
     """Does the director hold the clock, or is it to stop on this day? Then the customers come at their own time and not one straight after the other."""
     try: c = json.loads((ROOT / 'system/work/clock-control.json').read_text())
@@ -80,7 +83,7 @@ def play(d, day, *files):
     def safe(i):
         try: counter(i)
         except OSError as e: gone.append((P[i][2], repr(e)[:100]))
-        except Exception as e: bad.append((P[i][2], repr(e)[:300]))
+        except Exception as e: bad.append((P[i][2], repr(e)[:300])); print('COUNTER STANDS STILL', bad[-1], flush=True)      # at once, not only in the evening
     th = [threading.Thread(target=safe, args=(i,)) for i in range(n)]; [x.start() for x in th]; [x.join() for x in th]
     if gone and not bad: print(len(gone), 'lines broken:', gone[0]); sys.exit(3)
     while held(day) and bank_time() < datetime.datetime.fromisoformat(day + ' 18:00'): time.sleep(.5)      # the counters stay open until the evening

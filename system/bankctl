@@ -87,7 +87,8 @@ def vm_time():
         if t: return dt.datetime.strptime(' '.join(t[-1]), '%H:%M:%S %m/%d/%y')
         time.sleep(.1)
     sys.exit('VM does not answer.')
-def note_clock(now, speed=1): CLOCK.write_text(json.dumps(dict(real=time.time(), vm=str(now), speed=speed)))
+def note_clock(now, speed=1):          # never half a file: others read it at any moment (1 August 1977: three counters stood still)
+    f = CLOCK.with_suffix(f'.{os.getpid()}'); f.write_text(json.dumps(dict(real=time.time(), vm=str(now), speed=speed))); f.replace(CLOCK)
 def machine_now():
     if not CLOCK.exists(): return dt.datetime.fromisoformat(sim_date() + ' 07:30:00')
     c = json.loads(CLOCK.read_text())
