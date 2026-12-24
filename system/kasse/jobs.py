@@ -148,10 +148,10 @@ def kabend(day, half, n):
 //SYSUT2   DD SYSOUT=B,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
 """), day + half)
 def kasse(day, n, cards, live=''):
-    """live: the stopped checks from KASSE.STOPS (kmorg) and not from the cards."""
+    """live: the stopped checks from KASSE.STOPS (kmorg) and not from the cards. A dump of this program has all the sign-on numbers in it: class D, which no printer takes."""
     n = int(n); text = [l for l in Path(cards).read_text().splitlines() if not (live and l[0] == 'S')]; a = [0xC0 + i if i < 32 else 0x3C0 + i - 32 for i in range(n)]
     return mvt.job('KASSE', f"""//KASSE    EXEC PGM=KASSE,REGION=512K
-{LIB}//INDEXD   DD DSN=KASSE.INDEXD,DISP=SHR
+{LIB.replace('SYSUDUMP DD SYSOUT=A', 'SYSUDUMP DD SYSOUT=D')}//INDEXD   DD DSN=KASSE.INDEXD,DISP=SHR
 //KASSDAT  DD DSN=KASSE.KASSDAT,DISP=OLD
 //JOURNAL  DD DSN=KASSE.JOURNAL,DISP=OLD
 """ + ''.join(f"//{'TERM' if i == 0 else '':8} DD UNIT={a[i]:03X}\n" for i in range(n)) + (f"//STOPS    DD {'DSN=KASSE.STOPS,DISP=SHR' if live else 'DUMMY,DCB=(' + fb(80, 6400) + ')'}\n//KARTEN   DD *\n") + """##0

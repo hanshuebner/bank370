@@ -99,6 +99,7 @@ def machine_now():
 # (system/run-month.sh, kasse/desk.py), and nothing after it. A pause is a clock a thousand times too slow: OS/360, CMS and the terminals go on working, only the time stands still.
 # A small program beside the machine, `bankctl keeper`, turns the clock; the page's server may only read and asks it through a socket. CALM is the fastest while the counters are open or people are at the terminals (up to there the emulator has the power of a real 145); up to SLOW every day is played;
 # during an evening run the clock keeps its normal speed, because its times are measured.
+STARTING = WORK / 'starting'
 CONTROL, KEEPER, PAUSE, CALM, SLOW = WORK / 'clock-control.json', WORK / 'clock.sock', .001, 100, 20
 WORKING = {f'{x}.sh' for x in 'month month-end run-month week day test parallel yearend side mvsup mvsdown warm sub save handover evenings after-evenings cms spar logon zweitschrift'.split()}
 def control(**new):
@@ -114,7 +115,10 @@ def running():
     """The goal of a run of ours that waits or runs in advance()."""
     try: g = json.loads((WORK / 'clock-goal.json').read_text()); return dt.datetime.fromisoformat(g['goal']) if b'bankctl' in Path(f"/proc/{g['pid']}/cmdline").read_bytes() else None
     except (OSError, ValueError, KeyError): return None
-def counters_open(): return run('pgrep', '-f', 'desk.py play ').returncode == 0
+def counters_open():
+    """Only when the first of them has signed on (kasse/desk.py): while they were being opened at 100 times speed, OS/360 took a terminal for dead and never finished (1 September 1977)."""
+    try: return b'desk.py' in Path(f"/proc/{(WORK / 'counters-open').read_text()}/cmdline").read_bytes()
+    except OSError: return False
 def working():
     """Is an evening run or a month-end under way?"""
     if running() or counters_open(): return False
@@ -134,7 +138,7 @@ def turn_clock():
         time.sleep(.4)
         try:
             c = control()
-            if not alive() or not CLOCK.exists(): continue
+            if not alive() or not CLOCK.exists() or STARTING.exists() and time.time() - STARTING.stat().st_mtime < 300: continue      # VM cannot start while the clock stands still
             now, speed = machine_now(), json.loads(CLOCK.read_text())['speed']; stop = dt.datetime.fromisoformat(c['stop']) if c['stop'] else None
             if stop and now >= stop: c = control(director=True, speed=0, stop=None, why='Haltezeit erreicht')
             if paused(c): want = PAUSE
@@ -288,6 +292,11 @@ def ipl():
     return False
 
 def start(everything=False, retry=True):
+    """Until VM is up the keeper of the clock waits."""
+    WORK.mkdir(exist_ok=True); STARTING.touch()
+    try: switch_on(everything, retry)
+    finally: STARTING.unlink(missing_ok=True)
+def switch_on(everything, retry):
     if alive(): print('The machine is already on.'); return
     WORK.mkdir(exist_ok=True)
     (WORK / 'all-devices').touch() if everything else (WORK / 'all-devices').unlink(missing_ok=True)
@@ -327,7 +336,7 @@ def start(everything=False, retry=True):
                 if not alive(): break
                 time.sleep(.25)
             if not retry: sys.exit(f'It happened twice. Check the disks; the log is {LOG}')
-            print('Starting once more.'); start(everything, False); return
+            print('Starting once more.'); switch_on(everything, False); return
     places()
     keeper_start()
     web_start()
@@ -480,6 +489,12 @@ def read_deck(path, user):
     print(''.join(l + '\n' for l in log(n).splitlines() if 'DMK' in l or 'RDR' in l or 'HHC' in l), end='')
 
 # ---- printers ----
+def secret(buf):
+    """Is a sign-on number of the counters in this printout? A dump of the counters' program has them all, and the page shows every printout (1 September 1977)."""
+    try: codes = {l[:10].encode() for l in (WORK / 'counter-codes').read_text().splitlines() if l[:4] != '9999'}
+    except OSError: return False
+    return not codes.isdisjoint(re.findall(rb'(?<![0-9])[0-9]{10}(?![0-9])', buf))
+
 def spool(name):
     """Take what one printer prints and file it as separate jobs. A pause ends a job."""
     d = PRINTS / name; d.mkdir(parents=True, exist_ok=True)
@@ -491,6 +506,9 @@ def spool(name):
         buf += data
         if not data and buf.strip():
             n = 1 + max([int(p.stem) for p in d.glob('*.txt')] or [0])
+            if secret(buf):                            # not for the page: under lock, with a note in its place
+                lock_up = WORK / 'standstill'; lock_up.mkdir(mode=0o700, exist_ok=True); g = lock_up / f'print-{name}-{n:05d}.txt'; g.touch(0o600); g.write_bytes(buf)
+                buf = 'Dieser Ausdruck enthält Kennzahlen und liegt unter Verschluss.\n'.encode()
             (d / f'{n:05d}.txt').write_bytes(buf)
             lines = buf.count(b'\n')
             new = not (d / 'index.csv').exists()

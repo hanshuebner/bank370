@@ -60,7 +60,7 @@ def play(d, day, *files):
     import books; P = places(); n = len(P) - 1; f = open(d / 'told.jsonl', 'a'); lock = threading.Lock(); bad = []; count = collections.Counter()
     def tell(**x):
         with lock: f.write(json.dumps({'at': round(time.time(), 3), **x}) + '\n'); f.flush()
-    num = {x['account']: x['new_number'] for x in books.read(books.BANK / 'new-numbers.csv')}; T = [Terminal(NAME(i + 1)) for i in range(n + 1)]; [x.wait(5) for x in T]; t = T[n]; mine = [x for x in books.read(books.BANK / 'blocks.csv') if day in (x['from'], x['until'])]
+    num = {x['account']: x['new_number'] for x in books.read(books.BANK / 'new-numbers.csv')}; T = [Terminal(NAME(i + 1)) for i in range(n + 1)]; time.sleep(1); (d / 'seated').touch(); [x.wait(5) for x in T]; t = T[n]; mine = [x for x in books.read(books.BANK / 'blocks.csv') if day in (x['from'], x['until'])]
     entered = {x['account'] for x in map(json.loads, open(d / 'told.jsonl')) if x['what'] == 'block'}; first = min(json.loads(os.environ.get('LIVE_DAYS', f'["{day}"]')))
     for pair, kinds in ((CHECKS, 'S'), (LEND, 'DK')):
         rows = [x for x in mine if x['kind'] in kinds and (x['from'] == day or x['kind'] == 'D' and x['from'] >= first)]
@@ -77,7 +77,7 @@ def play(d, day, *files):
         for l in open(p): x = l.split(); todo[int(x[0][:7]) % n].append(x)
     todo = [mixed(x, f'{day}/{i}') for i, x in enumerate(todo)]
     def counter(i):
-        t = T[i]; who = tellers(P[i][2][:2]); on(t, who[i % len(who)])
+        t = T[i]; who = tellers(P[i][2][:2]); on(t, who[i % len(who)]); mark = ROOT / 'system/work/counters-open'; i or mark.write_text(str(os.getpid()))      # now the clock may run faster
         for at, (k, sign, v, check, ok) in list(zip(hours(day, len(todo[i])), todo[i]))[done[i + 1]:]:
             while held(day) and bank_time() < at: time.sleep(.3)
             v = int(v); t.fill(5, k, 8); t.fill(7, '', 11); t.fill(9, '', 8); ask = t.key('enter')

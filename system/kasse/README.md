@@ -16,3 +16,6 @@
 - Trials: `NACHLAUF=1 TEST=1`, user SPTEST; then the accounts are NACH.* and nothing real is touched. Erase NACH.* afterwards (`giro/jobs.py qweg`), or BANK03 has no room for the evenings. The blocks (`KASSE.SPERRE`) are shared: load the real ones again with `kidx` or `kblock`.
 - `load.py` imitates terminals, `quiet.py` switches them off and on, `rehearsal.py` plays the cases of the staff, `evening_check.py` calculates day and evening a second time.
 - A terminal that is off when the program opens costs four seconds.
+
+**Opening.** The program needs OS/360's own time to open its terminals, about 1.4 seconds for each. So `week.sh` opens only when all terminals are switched on (`seated`), and while the director has paused the clock it waits.
+`RESUME=open` starts at this point when the morning's accounts are already made (1 September 1977, failure 33).
