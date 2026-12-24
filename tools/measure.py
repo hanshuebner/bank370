@@ -13,7 +13,7 @@ for w in sorted(giro.glob('w*')):
         if m: job = m[1]; runs.pop(days[job][2], None) if job in days else None      # a job that was run again counts once
         m = re.search(r'STEP NAME (\w+) +STEP END TIME +([\d:.]+) +PGM START TIME ([\d:.]+) +MAIN STORAGE -+ *(\d+)K', l)
         if m and job in days and sec(m[3]): d = days[job][2]; a, b = runs.get(d, (1e9, 0)); runs[d] = min(a, sec(m[3])), max(b, sec(m[2])); room = max(room, int(m[4])); orders[d] = int(days[job][5])
-t = {d: b - a for d, (a, b) in runs.items()}
+t = {d: b - a for d, (a, b) in runs.items() if b - a >= 2}      # less: the clock was paused by the director, nothing was measured
 if t: worst = max(t, key=t.get); put('current accounts, evening, average', f'{sum(t.values()) / len(t):.1f}', 's', f'{len(t)} evenings'); put('current accounts, longest evening', f'{t[worst]:.1f}', 's', f'{worst}, {orders[worst]} orders'); put('current accounts, largest step', room, 'KB', 'storage for one program step')
 u = []
 for f in sorted(sav.glob(f'{month}-??.out')):

@@ -11,4 +11,6 @@ if [ $f -gt 1 ]; then a=$(days 1 | head -1); b=$(days $((f - 1)) | tail -1); ech
   : > $W.a; for i in $(seq $((f - 1))); do ONLY=1 TAPES=1 bash system/giro/parallel.sh $W $i >> $W.a 2>&1 || { wait $sp; tail -4 $W.a; bad current accounts; }; done; wait $sp; tail -2 $P.a; cut -c1-160 $W.a | grep 'expected\|WRONG'; grep -q '^rc 0' $P.a || bad savings
   bash $G/mvsdown.sh 2>/dev/null | tail -1; fi
 d=$(days $f); quiet; date_ $d; ./system/bankctl advance 07:45 | head -2; bash system/kasse/week.sh $M $PV $f | tee $S/week.log; grep -q "week-done WEEK=$l" $S/week.log || bad counters
-bash $G/mvsdown.sh 2>/dev/null | tail -1; WEEK=$l DAY=$(days $l | head -1) bash system/month.sh $M $PV | tee $S/m$n.log; grep -q 'month-done$' $S/m$n.log || bad month; echo "$(date +%T) live-month-done"
+bash $G/mvsdown.sh 2>/dev/null | tail -1; r=$(days $l | head -1); STAY=$SIDE WEEK=$l DAY=$r bash system/month.sh $M $PV | tee $S/m$n.log
+if [ -n "$SIDE" ]; then grep -q WRONG $S/m$n.log && bad month; bash system/savings/side.sh $M $P $r | tee $S/side$n.log; tail -1 $S/side$n.log | grep -q 'side-done$' || bad side; bash $G/mvsdown.sh 2>/dev/null | tail -1      # SIDE=1: the savings a second time under OS/360
+else grep -q 'month-done$' $S/m$n.log || bad month; fi; echo "$(date +%T) live-month-done"

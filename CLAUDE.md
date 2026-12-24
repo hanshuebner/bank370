@@ -23,6 +23,8 @@ then `docs/01` to `docs/10`; decisions are in `docs/05-decisions.md`.
 - There the machine and its page are services. Use `systemctl start|stop|restart bank370` (and
   `bank370-web`), not `bankctl start|stop`. After the simulated date
   changes, run `./system/month-end.sh` and not a restart: the machine lives through the days with a fast clock, and the new balances are loaded.
+- The director may hold the clock with buttons on the page (decision 90, `system/README.md`): pause, speed, time to stop, give it back. Never release, unpause or delete a stop for them.
+  A month on the machine is `system/run-month.sh YYYY-MM PREV` (instead of `live-month.sh`; `SIDE=1` for savings side by side); it stops where the director wants, in the middle of a day as well.
 - The page is https://bank370.netmbx.org, for invited people. It shows what is in the checkout.
 - Every night at 04:15 the machine is off for a moment for the backup.
 - The server is set up by `roles/bank370` and `roles/claude-session` in the repository

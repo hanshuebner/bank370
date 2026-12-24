@@ -7,6 +7,10 @@
   bankctl advance [HH:MM]    let the machine live up to that hour of the simulated date (07:30 without it)
   bankctl advance [SPEED]    the same, its clock running SPEED times
                              as fast (default 10000; at 100 it still has the power of a real 145)
+  bankctl clock [pause | go SPEED | until "YYYY-MM-DD HH:MM" | until never | release]
+                             who holds the clock; the same as the buttons on the system page
+  bankctl gate               wait as long as the clock is paused
+  bankctl keeper             the program that turns the clock (bankctl start sees to it)
   bankctl status             what is running, which terminals are in use
   bankctl terminal NAME      sit down at a terminal (needs x3270 or c3270)
   bankctl console [COMMAND]  open the machine's own console, or type one line on it
@@ -89,23 +93,128 @@ def machine_now():
     c = json.loads(CLOCK.read_text())
     return dt.datetime.fromisoformat(c['vm']) + dt.timedelta(seconds=(time.time() - c['real']) * c['speed'])
 
+# ---- who holds the clock ----
+# The director may hold the clock (system page or `bankctl clock`): pause, speed, a time to stop at. The work of the bank follows the clock: up to a stop everything is done that was due by then
+# (system/run-month.sh, kasse/desk.py), and nothing after it. A pause is a clock a thousand times too slow: OS/360, CMS and the terminals go on working, only the time stands still.
+# A small program beside the machine, `bankctl keeper`, turns the clock; the page's server may only read and asks it through a socket. CALM is the fastest while OS/360 is up or people are at the terminals;
+# during an evening run the clock keeps its normal speed, because its times are measured.
+CONTROL, KEEPER, PAUSE, CALM = WORK / 'clock-control.json', WORK / 'clock.sock', .001, 20
+WORKING = {f'{x}.sh' for x in 'month month-end run-month week day test parallel yearend side mvsup mvsdown warm sub save handover evenings after-evenings cms spar logon zweitschrift'.split()}
+def control(**new):
+    """What the director wants: director (True: they hold it), speed (0 = pause), stop (or None), why (a word for the page). With arguments: change it."""
+    def read():
+        try: return dict(director=False, speed=1, stop=None, why='') | json.loads(CONTROL.read_text())
+        except (OSError, ValueError): return dict(director=False, speed=1, stop=None, why='')
+    if not new: return read()
+    with lock('clock-control'): c = read() | new; f = CONTROL.with_suffix('.new'); f.write_text(json.dumps(c)); f.replace(CONTROL)
+    return c
+def paused(c): return c['director'] and not c['speed']
+def running():
+    """The goal of a run of ours that waits or runs in advance()."""
+    try: g = json.loads((WORK / 'clock-goal.json').read_text()); return dt.datetime.fromisoformat(g['goal']) if b'bankctl' in Path(f"/proc/{g['pid']}/cmdline").read_bytes() else None
+    except (OSError, ValueError, KeyError): return None
+def counters_open(): return run('pgrep', '-f', 'desk.py play ').returncode == 0
+def working():
+    """Is an evening run or a month-end under way?"""
+    if running() or counters_open(): return False
+    if run('tmux', 'has-session', '-t', '=mvs').returncode == 0: return True
+    for f in Path('/proc').glob('[0-9]*/cmdline'):
+        try: v = f.read_bytes().split(b'\0')
+        except OSError: continue
+        if len(v) > 1 and v[0].endswith(b'bash') and v[1].rsplit(b'/', 1)[-1].decode('latin-1') in WORKING: return True
+    return False
+def turn(v):
+    """The clock at V times its normal speed; returns what VM says the time is."""
+    type_line(f'toddrag {1 / v:.8f}'); now = vm_time(); note_clock(now, v); return now
+def people(): return [n for n, d in config()[1].items() if d['addr'] in set(in_use()) - set(staff_at())]
+def turn_clock():
+    asked = 0
+    while True:
+        time.sleep(.4)
+        try:
+            c = control()
+            if not alive() or not CLOCK.exists(): continue
+            now, speed = machine_now(), json.loads(CLOCK.read_text())['speed']; stop = dt.datetime.fromisoformat(c['stop']) if c['stop'] else None
+            if stop and now >= stop: c = control(director=True, speed=0, stop=None, why='Haltezeit erreicht')
+            if paused(c): want = PAUSE
+            elif running(): continue                 # advance() turns the clock
+            elif counters_open(): want = min(c['speed'], CALM) if c['director'] else CALM if stop and str(stop.date()) == sim_date() else 1
+            elif working() or not c['director']: want = 1
+            else: want = c['speed']
+            if want > 1:
+                end = dt.datetime.fromisoformat(sim_date() + ' 18:00'); left = ((min(end, stop) if stop else end) - now).total_seconds()
+                if left <= 0: want = 1               # the evening: the next work turns the clock further
+                elif want > CALM and (who := people()): control(speed=CALM, why=f'höchstens {CALM}-fach, solange jemand am Terminal sitzt: ' + ', '.join(who)); continue
+                else: want = max(1, min(want, left / 1.5))
+            if abs(want - speed) > .05 * speed or want > 1 and time.time() - asked > 2: turn(want); asked = time.time()
+        except (OSError, ValueError, KeyError, SystemExit) as e: print('clock:', e, file=sys.stderr, flush=True); time.sleep(2)
+def ask_keeper(a):
+    """Hand a wish to the keeper; None if there is none."""
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(5)
+        try: s.connect(str(KEEPER)); s.sendall(json.dumps(a).encode() + b'\n'); return json.loads(s.makefile().readline())
+        except (OSError, ValueError): return None
+def keeper():
+    import threading
+    if ask_keeper(['?']): return
+    KEEPER.unlink(missing_ok=True); s = socket.socket(socket.AF_UNIX); s.bind(str(KEEPER)); KEEPER.chmod(0o600); s.listen(8); threading.Thread(target=turn_clock, daemon=True).start()
+    while True:
+        k, _ = s.accept()
+        with k:
+            try:
+                k.settimeout(2); a = json.loads(k.makefile().readline(300)); bad = None if a == ['?'] else clock(a) if isinstance(a, list) and a and all(isinstance(x, str) for x in a) else 'Unbekannter Befehl.'
+                a == ['?'] or print(f'{dt.datetime.now():%m-%d %H:%M:%S}', *a, bad or '', flush=True); k.sendall(json.dumps(dict(error=bad)).encode() + b'\n')
+            except (OSError, ValueError, AttributeError): pass
+def keeper_start():
+    if not ask_keeper(['?']): subprocess.Popen([sys.executable, __file__, 'keeper'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=open(WORK / 'keeper.log', 'a'), stderr=subprocess.STDOUT)
+def gate(goal=None):
+    """Wait as long as the clock is paused."""
+    f = WORK / 'clock-goal.json'
+    if paused(control()):
+        print(f'{dt.datetime.now():%H:%M:%S} The clock is paused by the director. Waiting.', file=sys.stderr, flush=True)
+        while paused(control()): time.sleep(1)
+        print(f'{dt.datetime.now():%H:%M:%S} The clock goes on.', file=sys.stderr, flush=True)
+def clock(a):
+    if a == ['pause']: control(director=True, speed=0, why='')
+    elif a[:1] == ['go'] and len(a) == 2 and re.fullmatch(r'\d{1,5}', a[1]) and 1 <= int(a[1]) <= 10000: control(director=True, speed=int(a[1]), why='')
+    elif a == ['until', 'never']: control(stop=None, why='')
+    elif a[:1] == ['until'] and len(a) == 2:
+        try: t = dt.datetime.strptime(a[1].replace('T', ' ')[:16], '%Y-%m-%d %H:%M')
+        except ValueError: return 'Datum und Uhrzeit fehlen.'
+        if t <= machine_now(): return 'Diese Zeit ist auf der Uhr der Bank schon vorbei.'
+        control(stop=str(t), why='')
+    elif a == ['release']: control(director=False, speed=1, why='')
+    else: return 'Unbekannter Befehl.'
+
 def advance(speed=10000, hour='07:30'):
+    """The days fly past until HOUR of the date in sim/clock.json, never past a time the director wants to stop at, and not faster than they allow. With STOPS=1 (system/run-month.sh) it does not wait
+    out a pause but comes back with return code 3, also when the director sets another time to stop or a speed at which every day is played."""
     if not alive(): sys.exit('The machine is off.')
     if not 1 < speed <= 10000: sys.exit('The speed is between 2 and 10000.')
+    goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); back = os.environ.get('STOPS'); begun = control(); slow = lambda c: c['director'] and 0 < c['speed'] <= CALM
+    if not back: gate(goal)
     ours = staff_at() if os.environ.get('STAFF') == 'stay' else staff('home') and ()      # STAFF=stay: the imitated staff goes on working while the days fly past
     if there := set(in_use()) - set(ours): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in there))
-    goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); first = now = vm_time()
+    first = now = vm_time()
     if now >= goal: print(f'The machine is already at {now}.'); return
-    began = time.time(); seen = LOG.stat().st_size
+    began = time.time(); seen = LOG.stat().st_size; f = WORK / 'clock-goal.json'; why = None
     try:
         while (left := (goal - now).total_seconds()) > 0:
-            v = min(speed, max(2, left / 2))       # brake before the goal
-            v = v if left / v > 1 else left
+            f.write_text(json.dumps(dict(goal=str(goal), pid=os.getpid()))); c = control(); stop = dt.datetime.fromisoformat(c['stop']) if c['stop'] else None
+            if stop and now >= stop: c = control(director=True, speed=0, stop=None, why='Haltezeit erreicht')
+            if back and (paused(c) or c['stop'] != begun['stop'] or slow(c) and not slow(begun)): why = 'the director'; break
+            if paused(c): turn(PAUSE); gate(goal); now = turn(1); continue
+            if stop and stop < goal: left = (stop - now).total_seconds()
+            top = min(speed, c['speed']) if c['director'] else speed
+            v = min(top, max(2, left / 2))         # brake before the goal
+            v = v if left / v > 1 else max(left, .2)
             type_line(f'toddrag {1 / v:.8f}'); note_clock(now, v)
-            time.sleep(min(20, max(.5, left * .9 / v if left > 60 else left / v)))
+            end = time.time() + min(20, max(.5, left * .9 / v if left > 60 else left / v))
+            while time.time() < end and control() == c: time.sleep(min(.4, max(0, end - time.time())))      # the director may take the clock at any moment
             now = vm_time()
     finally:
-        type_line('toddrag 1'); time.sleep(.3); now = vm_time(); note_clock(now)
+        now = turn(PAUSE if paused(control()) else 1); f.unlink(missing_ok=True)
+    if why: print(f'The machine stands at {now}: {why}.'); sys.exit(3)
     text = log(seen)
     print(f"The machine lived from {first} to {now}, {(now.date() - first.date()).days} midnights, in {time.time() - began:.0f} seconds.")
     told = len(re.findall(r'(?m)TIME IS 00:\d\d:\d\d \S+ \S+ \S+ *$(?![\s\S]{0,60}CONNECT)', text))   # VM says so itself, sometimes a little late
@@ -219,6 +328,7 @@ def start(everything=False, retry=True):
             if not retry: sys.exit(f'It happened twice. Check the disks; the log is {LOG}')
             print('Starting once more.'); start(everything, False); return
     places()
+    keeper_start()
     web_start()
     print(f"VM/370 is up. Date on the machine: {machine_now():%Y-%m-%d %H:%M}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
 
@@ -492,7 +602,7 @@ def state():
         live = on and d['addr'] != '-' and (inst or up)
         out.append({**d, 'name': n, 'installed': inst, 'live': live, 'web': live and n in open_terminals(), 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], ''),
                     'doing': doing.get(n, ('', False))[0] if live else '', 'busy': live and doing.get(n, ('', False))[1]})
-    return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, fast=fast, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out)
+    return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, fast=fast, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out, control=dict(control(), working=on and working(), rate=json.loads(CLOCK.read_text())['speed'] if on and CLOCK.exists() else 0))
 
 class Web(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -528,6 +638,12 @@ class Web(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         part = self.path.split('?')[0].strip('/').split('/')
         if len(part) == 3 and part[0] == 'terminal': self.line(part[1], part[2])
+        elif part == ['clock']:                    # the extra header keeps other web sites from using it
+            size = self.headers.get('Content-Length', '')
+            if self.headers.get('X-Terminal') != '1' or not size.isdecimal() or int(size) > 200: self.answer(403, {'error': 'Not allowed.'}); return
+            try: a = json.loads(self.rfile.read(int(size))); assert isinstance(a, list) and a and all(isinstance(x, str) for x in a)
+            except (ValueError, AssertionError): self.answer(400, {'error': 'Unknown.'}); return
+            k = ask_keeper(a) or {'error': 'Der Uhrwärter antwortet nicht.'}; self.answer(400 if k['error'] else 200, k)
         else: self.send_error(404)
     def do_GET(self):
         part = [urllib.parse.unquote(x) for x in self.path.split('?')[0].strip('/').split('/') if x]
@@ -572,7 +688,7 @@ def backup():
 
 def main():
     a = sys.argv[1:]
-    one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup, 'demo': demo_seen, 'places': places}
+    one = {'setup': setup, 'start': start, 'stop': stop, 'status': status, 'web': web, 'backup': backup, 'demo': demo_seen, 'places': places, 'gate': gate, 'keeper': keeper, 'keeper-start': keeper_start}
     if a == ['start', '--all']: start(True)
     elif len(a) == 1 and a[0] in one: one[a[0]]()
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())
@@ -580,6 +696,7 @@ def main():
     elif a[:1] == ['advance'] and len(a) <= 2 and all(x.isdigit() for x in a[1:]): advance(*map(int, a[1:]))
     elif a[:1] == ['staff'] and len(a) in (2, 3): print(staff(' '.join(a[1:])) or 'The imitated staff is not there.')
     elif a[:1] == ['console']: console(a[1:])
+    elif a[:1] == ['clock']: print(a[1:] and clock(a[1:]) or ', '.join(f'{k}: {v}' for k, v in control().items()) + f', on the machine {machine_now():%Y-%m-%d %H:%M}')
     elif a[:1] == ['read'] and len(a) == 3: read_deck(a[1], a[2].upper())
     elif a[:1] == ['tape']:
         with lock('tapes'): tape(a[1:])

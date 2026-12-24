@@ -35,5 +35,5 @@ while [ -d "$D/w$W" ]; do w=$D/w$W; files=$(python3 -c "import sys; sys.path.ins
   python3 system/giro/room.py $w/list1 | grep FULL && { echo 'no room for the next evening'; exit 1; }
   # the statements of the week go into the archive before anything of the next week is written over them (decision 63)
   if grep -q '^evening [0-9]* 1976-0*[1-9]\|^evening [0-9]* 197[7-9]' $w/plan || [ -n "$NACHLAUF" ]; then [ -n "$TEST" ] || bash system/giro/save.sh archive $w || exit 1; fi
-  if [ -n "$TAPES" ]; then d=$(grep ^evening $w/plan | tail -1 | cut -d' ' -f3); if [ -f $w/soll ] && [ ! -f $w/kasse ]; then bash system/giro/save.sh $d 396 'month-end copy'; else bash system/giro/save.sh $d 35 'Friday copy'; fi || exit 1; fi
+  if [ -n "$TAPES" ]; then d=$(grep ^evening $w/plan | tail -1 | cut -d' ' -f3); if [ -f $w/soll ] && { [ ! -f $w/kasse ] || [ ! -d $D/w$((W + 1)) ]; }; then bash system/giro/save.sh $d 396 'month-end copy'; else bash system/giro/save.sh $d 35 'Friday copy'; fi || exit 1; fi
   W=$((W + 1)); [ -z "$ONLY" ] || break; done; cpu 2

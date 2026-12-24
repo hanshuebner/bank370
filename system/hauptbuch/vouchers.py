@@ -59,11 +59,11 @@ def evenings(month, g, p, out):
     import csv, datetime as dt, re
     pf = lambda x: int(x.replace('.', '').replace(',', '')); G = {}; S = {r['date']: int(r['machine_pf']) for r in csv.DictReader(open(Path(p) / 'plan.csv'))}; week = {}; out = Path(out); out.mkdir(exist_ok=True)
     for f in sorted(Path(g).glob('w*/plan'), key=lambda f: int(f.parent.name[1:])):
+        own = [l.split()[2] for l in open(f) if l.startswith('evening')]; week |= {d: own[-1] for d in own}      # the evenings of one tape hand over their totals together
         for l in open(f):
             w = l.split()
             if w[0] in ('evening', 'closing'): G[w[2] if w[0] == 'evening' else w[1]] = pf(w[w.index('new') + 1])
     days = sorted(G); assert days == sorted(S), 'the plans have different days'
-    for d in days: week[d] = max(x for x in days if dt.date.fromisoformat(x).isocalendar()[:2] == dt.date.fromisoformat(d).isocalendar()[:2]) if d not in LIVE else d      # a day played at the counters hands over its own totals
     a, b = ledger(before(month)), ledger(month)
     interest = -b['200'] - S[days[-1]] if month[5:] == '12' else 0; S[days[-1]] += interest      # the year's interest is credited after the last evening; the savings hand over their totals once more (HAUPT.S<day>J)
     D = {k: b[k] - a[k] for k in CHART}; short = lambda d: d[2:].replace('-', '')

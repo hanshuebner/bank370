@@ -7,6 +7,7 @@
 a{color:#14532d}header{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.4rem;padding:.6rem 1.2rem .5rem;background:var(--ink);color:#fff}
 header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#facts{margin:0;color:#cdd3ca;flex:1 1 24rem}
 .bar{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;padding:.45rem 1.2rem 0;color:var(--soft)}select{font:inherit;padding:.1rem .3rem}
+#ctl{padding-top:.35rem}#ctl[hidden]{display:none}#ctl button,#ctl input{font:inherit;padding:.15rem .6rem}#ctl button{cursor:pointer;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#ctl button:disabled,#ctl select:disabled{opacity:.45;cursor:default}#ctl #c-back:enabled{background:var(--on);border-color:var(--on);color:#fff}#c-says{color:var(--ink)}#c-says.bad{color:#a11}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 .3rem 0 .9rem;background:var(--c)}
 #map{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.9rem 2rem;padding:.5rem 1.2rem .8rem}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#wires path{fill:none;stroke:#b3bbb0;stroke-width:2}#wires path.plan{stroke-dasharray:4 4;opacity:.75}#wires path.lit{stroke:var(--on);stroke-width:3;opacity:1}
@@ -54,6 +55,7 @@ header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#f
 <style>.d svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.d svg .f{fill:currentColor;stroke:none}.d svg .o{fill:#fff}</style>
 <header><h1>Ebersbrücker Bank AG, Rechenanlage</h1><p id="facts" aria-live="polite">Wird geladen …</p><div id="clock" role="timer" aria-label="Datum und Uhrzeit der Simulation"></div></header>
 <div class="bar"><label>Stand vom <select id="when"></select></label><div class="key"><i style="--c:var(--on)"></i>eingeschaltet<i style="--c:var(--use)"></i>arbeitet oder besetzt<i style="--c:#6b7468"></i>aus<i style="--c:#c3c8c0"></i>geplant</div><span>Zeigen: Einzelheiten. Klicken: Terminal öffnen oder Druckausgaben ansehen.</span></div>
+<form class="bar" id="ctl" hidden><b>Uhr</b><button type="button" id="c-pause">Pause</button><label>Tempo <select id="c-speed"><option value="">selbsttätig</option><option value="1">normal</option><option value="5">5-fach</option><option value="20">20-fach</option><option value="100">100-fach</option><option value="1000">1.000-fach</option><option value="10000">10.000-fach</option></select></label><label>Anhalten am <input type="datetime-local" id="c-stop" step="60"></label><button id="c-set">Haltezeit setzen</button><button type="button" id="c-never">Haltezeit löschen</button><button type="button" id="c-back">Steuerung zurückgeben</button><span id="c-says" aria-live="polite"></span></form>
 <main id="map"></main><div id="pop" hidden></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -88,13 +90,27 @@ function flip(s){
   v.forEach(([k,t],i)=>{const e=c.children[i];t=String(t);if(k[0]==='g'||e.dataset.v===t)return;const o=e.dataset.v??t;e.dataset.v=t;
     e.innerHTML=`<i><s>${t}</s></i><i class="b"><s>${o}</s></i>`+(o===t?'':`<i class="o"><s>${o}</s></i><i class="b n"><s>${t}</s></i>`)});
 }
+// the clock in the director's hand
+const when_=t=>t?`${day(t.slice(0,10))}, ${t.slice(11,16)} Uhr`:'';let bad='';
+function ctl(s){
+  const c=s.control,p=c&&c.director&&!c.speed,here=document.activeElement;$('ctl').hidden=!c||!s.on;if($('ctl').hidden)return;
+  $('c-pause').textContent=p?'Weiter':'Pause';$('c-back').disabled=!c.director;$('c-never').disabled=!c.stop;
+  if(here!==$('c-speed'))$('c-speed').value=!c.director||p?'':[...$('c-speed').options].some(o=>+o.value===c.speed)?c.speed:'';$('c-speed').options[0].disabled=c.director;
+  if(here!==$('c-stop')&&!$('c-stop').dataset.edit)$('c-stop').value=(c.stop||s.clock.slice(0,10)+' 12:00').slice(0,16).replace(' ','T');
+  const work=c.working?' Gerade wird gebucht, '+(p?'das geht bei stehender Uhr zu Ende.':'so lange geht die Uhr normal.'):'';
+  $('c-says').className=bad?'bad':'';$('c-says').textContent=bad||(p?`Angehalten${c.why?': '+c.why:''}.`:c.director?`Sie haben die Uhr${c.why?', '+c.why:''}.`:'Der Chefingenieur hat die Uhr.')+(c.stop?` Hält am ${when_(c.stop)}.`:'')+work;
+}
+async function tell(...a){bad='';try{const r=await fetch('clock',{method:'POST',headers:{'X-Terminal':'1'},body:JSON.stringify(a)}),x=await r.json();bad=r.ok?'':x.error}catch{bad='Keine Antwort vom Rechner.'}delete $('c-stop').dataset.edit;old='';load()}
+$('c-pause').onclick=()=>last.control.director&&!last.control.speed?tell('go','1'):tell('pause');
+$('c-speed').onchange=e=>{const v=e.target.value;e.target.blur();if(v)tell('go',v)};$('c-stop').oninput=e=>e.target.dataset.edit=1;
+$('ctl').onsubmit=e=>{e.preventDefault();tell('until',$('c-stop').value)};$('c-never').onclick=()=>tell('until','never');$('c-back').onclick=()=>tell('release');
 function draw(s){
   last=s;const dates=[...new Set(s.devices.map(d=>d.since).filter(x=>x>s.date))].sort();
   const opts=`<option value="">heute, ${day(s.date)}</option>`+dates.map(x=>`<option value="${x}">${day(x)} (geplant)</option>`).join('');
   if($('when').dataset.o!==opts){$('when').innerHTML=opts;$('when').dataset.o=opts;$('when').value=dates.includes(chosen)?chosen:chosen='';}
   at=chosen||s.date;const t=s.devices.filter(d=>d.kind==='terminals');
-  flip(s);$('facts').textContent=`Die Anlage ist ${s.on?s.fast?'eingeschaltet und durchlebt die Tage im Zeitraffer':'eingeschaltet':'ausgeschaltet'}${s.on&&s.all?', geplante Geräte sind zur Probe eingeschaltet':''}. ${t.filter(d=>d.since<=at).length} von ${t.length} Terminals aufgestellt${chosen?' bis '+day(at):''}, ${t.filter(d=>d.user).length} besetzt.`;
-  const cpu={name:'CPU',type:'CPU',addr:'',kind:'cpu',where:at<s.own?'IBM\'s data centre':'Machine room',since:'',what:'Zentraleinheit',live:s.on,busy:s.fast,doing:'fast',parent:''};
+  flip(s);ctl(s);$('facts').textContent=`Die Anlage ist ${s.on?s.fast?'eingeschaltet und durchlebt die Tage im Zeitraffer':'eingeschaltet':'ausgeschaltet'}${s.on&&s.all?', geplante Geräte sind zur Probe eingeschaltet':''}. ${t.filter(d=>d.since<=at).length} von ${t.length} Terminals aufgestellt${chosen?' bis '+day(at):''}, ${t.filter(d=>d.user).length} besetzt.`;
+  const cpu={name:'CPU',type:'CPU',addr:'',kind:'cpu',where:at<s.own?'IBM\'s data centre':'Machine room',since:'',what:'Zentraleinheit',live:s.on,busy:s.fast,doing:'',parent:''};
   by=Object.fromEntries(s.devices.map(d=>[d.name,d]));by.CPU=cpu;
   const CH=['KANAL1','KANAL4','KANAL0'],chans=kids('CPU').sort((a,b)=>CH.indexOf(a.name)-CH.indexOf(b.name));
   const last_=u=>u.type==='3272'||u.type==='3705'?1:0;

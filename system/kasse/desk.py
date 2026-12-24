@@ -6,7 +6,7 @@ desk.py play DIR DAY FILE...       places from PLACES: the counters first, the l
                                    the FILEs (account, sign, pfennigs, check, J or why the books refuse it), each account always at the same counter. Any other answer than the books' is a fault
 desk.py stop DIR                   the operator closes the program
 desk.py blocks DIR DECK LISTING    the blocks after the evening against the books' deck (dates left aside: the screen knows no end)"""
-import collections, json, os, re, sys, threading, time
+import collections, datetime, json, os, random, re, sys, threading, time
 from pathlib import Path
 import load
 from load import ROOT, NAME, Terminal, german, money, places, unsigned
@@ -34,15 +34,28 @@ def on(t, who):
     if 'ANMELDUNG' not in t.line(1): t.key('pf3')
     t.fill(5, who, 4); t.fill(7, secret()[who], 6); t.key('enter'); assert 'KASSE' in t.line(1), (t.name, who, t.line(22))
 SAYS = {'J': 'GEBUCHT', 'D': 'NICHT GEBUCHT - BETRAG', 'S': 'NICHT GEBUCHT - KONTO', 'V': 'NICHT GEBUCHT - SCHECK'}
+def bank_time():
+    """What the bank's clock says (bankctl writes down every change of its speed)."""
+    c = json.loads((ROOT / 'system/work/machine-clock.json').read_text()); return datetime.datetime.fromisoformat(c['vm']) + datetime.timedelta(seconds=(time.time() - c['real']) * c['speed'])
+def held(day):
+    """Does the director hold the clock, or is it to stop on this day? Then the customers come at their own time and not one straight after the other."""
+    try: c = json.loads((ROOT / 'system/work/clock-control.json').read_text())
+    except (OSError, ValueError): return False
+    return c.get('director') or (c.get('stop') or '')[:10] == day
+def hours(day, n):
+    """When the N customers of one counter come: 08:30 to 12:30 and 14:00 to 16:00, on Thursdays to 18:00; most of them before noon (assumed)."""
+    r = random.Random(f'{day}/{n}'); d = datetime.datetime.fromisoformat(day); late = 18 if d.weekday() == 3 else 16
+    return sorted(d + datetime.timedelta(hours=r.uniform(8.5, 12.5) if r.random() < .65 else r.uniform(14, late)) for _ in range(n))
 def play(d, day, *files):
     # all places are switched on before the program opens: OS/360 asks the operator about every dark one, and with 14 counters that took longer than Lending waited (6 September 1976)
     import books; P = places(); n = len(P) - 1; f = open(d / 'told.jsonl', 'a'); lock = threading.Lock(); bad = []; count = collections.Counter()
     def tell(**x):
         with lock: f.write(json.dumps({'at': round(time.time(), 3), **x}) + '\n'); f.flush()
     num = {x['account']: x['new_number'] for x in books.read(books.BANK / 'new-numbers.csv')}; T = [Terminal(NAME(i + 1)) for i in range(n + 1)]; [x.wait(5) for x in T]; t = T[n]; mine = [x for x in books.read(books.BANK / 'blocks.csv') if day in (x['from'], x['until'])]
-    first = min(json.loads(os.environ.get('LIVE_DAYS', f'["{day}"]')))
+    entered = {x['account'] for x in map(json.loads, open(d / 'told.jsonl')) if x['what'] == 'block'}; first = min(json.loads(os.environ.get('LIVE_DAYS', f'["{day}"]')))
     for pair, kinds in ((CHECKS, 'S'), (LEND, 'DK')):
         rows = [x for x in mine if x['kind'] in kinds and (x['from'] == day or x['kind'] == 'D' and x['from'] >= first)]
+        rows = [x for x in rows if num[x['account']] not in entered]
         if not rows: continue
         on(t, pair[0])
         for x in rows:
@@ -50,12 +63,13 @@ def play(d, day, *files):
             t.key('pf9'); t.fill(5, num[x['account']], 8); t.fill(7, art + (str(many) if many > 1 else ''), 3); t.fill(9, x['from_no'], 8); t.fill(11, pair[1], 4); t.fill(13, secret()[pair[1]], 6); t.key('enter'); m = t.line(22).strip(); count[f'block {art}'] += 1
             tell(place=n + 1, what='block', s=0, n=t.n, account=num[x['account']], art=art, check=x['from_no'], message=m); m.startswith('EINGETRAGEN,') or bad.append((x['account'], art, m))
         t.key('pf3')
-    todo = [[] for _ in range(n)]
+    todo = [[] for _ in range(n)]; done = collections.Counter(x['place'] for x in map(json.loads, open(d / 'told.jsonl')) if x['what'] in ('posting', 'refused')); gone = []      # done: before the machine was switched off in the middle of the day
     for p in files:
         for l in open(p): x = l.split(); todo[int(x[0][:7]) % n].append(x)
     def counter(i):
         t = T[i]; who = tellers(P[i][2][:2]); on(t, who[i % len(who)])
-        for k, sign, v, check, ok in todo[i]:
+        for at, (k, sign, v, check, ok) in list(zip(hours(day, len(todo[i])), todo[i]))[done[i + 1]:]:
+            while held(day) and bank_time() < at: time.sleep(.3)
             v = int(v); t.fill(5, k, 8); t.fill(7, '', 11); t.fill(9, '', 8); ask = t.key('enter')
             if 'SALDO' not in t.line(14): bad.append((k, 'no such account', t.line(22))); continue
             t.fill(7, german(v), 11); check != '-' and t.fill(9, check, 8); sec = t.key('pf5' if sign == '+' else 'pf6'); m = t.line(22).strip(); count[ok, sign] += 1
@@ -65,9 +79,12 @@ def play(d, day, *files):
         t.key('pf3')
     def safe(i):
         try: counter(i)
+        except OSError as e: gone.append((P[i][2], repr(e)[:100]))
         except Exception as e: bad.append((P[i][2], repr(e)[:300]))
     th = [threading.Thread(target=safe, args=(i,)) for i in range(n)]; [x.start() for x in th]; [x.join() for x in th]
-    print(day, 'at the counters:', *(f'{v} {k if isinstance(k, str) else ("paid in" if k[1] == "+" else "paid out") + ("" if k[0] == "J" else ", refused " + k[0])};' for k, v in sorted(count.items(), key=str)), len(bad), 'not as in the books', *bad[:5]); sys.exit(bool(bad))
+    if gone and not bad: print(len(gone), 'lines broken:', gone[0]); sys.exit(3)
+    while held(day) and bank_time() < datetime.datetime.fromisoformat(day + ' 18:00'): time.sleep(.5)      # the counters stay open until the evening
+    bad += gone; print(day, 'at the counters:', *(f'{v} {k if isinstance(k, str) else ("paid in" if k[1] == "+" else "paid out") + ("" if k[0] == "J" else ", refused " + k[0])};' for k, v in sorted(count.items(), key=str)), len(bad), 'not as in the books', *bad[:5]); sys.exit(bool(bad))
 def stop(d):
     t = Terminal(NAME(len(places()))); on(t, OPERATOR); t.fill(5, 'SCHLUSS', 8); print('closing' if t.key('pf3', 10) is not None else 'no answer')
 def blocks(d, deck, listing):
