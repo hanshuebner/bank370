@@ -34,7 +34,7 @@
 | Total assets (million DM) | 777.5 | 782.6 |
 | Result of the year before loan losses and tax (million DM) | 1.4 | 2.1 |
 
-**Pay.** Our books had no pay rise after April 1975. I assume 5% for April 1976 and 5% from today. For the year past 0.41 million DM are entered in April; from now on staff costs 0.75 instead of 0.69 million DM a month. The profit of 1976 was therefore about 0.3 million DM too high before tax. The bank stays well in profit: about 7 million DM a year before write-offs, loan losses and tax.
+**Pay.** Our books had no pay rise after April 1975. I assume 5% for April 1976 and 5% from today. For the year past 0.41 million DM are entered in April; from now on staff costs 0.76 instead of 0.69 million DM a month. The profit of 1976 was therefore about 0.3 million DM too high before tax. The bank stays well in profit: about 7.7 million DM a year before write-offs, loan losses and tax.
 
 **Dividend for 1976:** 1.2 million DM, and 0.8 million to the reserves, entered in April after the General Meeting (assumed).
 
