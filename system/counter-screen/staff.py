@@ -4,7 +4,7 @@ staff.py run      work until told to stop; started by `bankctl places`
 staff.py home     everybody signs off; they come back after `bankctl places`, or by themselves after 20 minutes
 staff.py leave X  terminal X is wanted by a real person; the page asks for it (port 3279, this computer only)
 staff.py who      what they are doing
-Their numbers begin with 8 (8001 to 8044), so that Internal Audit can tell them from people. They work only from Monday to Friday in opening hours, and never while OS/360 is up; while the clock runs through the days of a month they stay (STAFF=stay, a day takes four seconds): they must not slow anything down."""
+Their numbers begin with 8 (8001 to 8044), so that Internal Audit can tell them from people. They work only from Monday to Friday in opening hours, and while OS/360 is up only the head office, at normal clock and with the counters open (1 September 1977); while the clock runs through the days of a month they stay (STAFF=stay, a day takes four seconds): they must not slow anything down."""
 import datetime as dt, json, os, random, secrets, socket, sys, threading, time
 from pathlib import Path
 SYS = Path(__file__).resolve().parents[1]; ROOT = SYS.parent; WORK = SYS / 'work'; sys.path[:0] = [str(ROOT / 'tools'), str(SYS / 'kasse')]
@@ -33,7 +33,7 @@ class Office:
     def __init__(s):
         import runpy
         s.bank = runpy.run_path(str(SYS / 'bankctl'), run_name='bankctl'); s.port = int(s.bank['config']()[0]['terminal_port'])
-        s.lock = threading.Lock(); s.books(); s.calm = False; s.fast = False; s.open = {}; s.away = {}; s.quiet = 0; s.count = 0; s.wrong = 0; s.month = ''; s.times = []
+        s.lock = threading.Lock(); s.books(); s.calm = False; s.fast = False; s.guest = False; s.open = {}; s.away = {}; s.quiet = 0; s.count = 0; s.wrong = 0; s.month = ''; s.times = []
         if NOW.exists():
             try: o = json.loads(NOW.read_text()); s.month, s.count = o['month'], o['count']
             except (ValueError, KeyError): pass
@@ -47,7 +47,7 @@ class Office:
         want = set(s.private + s.business); s.saldo = {x['new_number']: bal[x['account']] for x in b.read(b.BANK / 'new-numbers.csv') if x['new_number'] in want}
     def works(s, name=''):
         """May somebody sit here now? The branches close from 12:30 to 14:00."""
-        if time.time() < s.quiet or not s.calm: return False
+        if time.time() < s.quiet or not s.calm or s.guest and (counter(name) or name == 'KREDIT1'): return False      # KREDIT1 signs the blocks at OS/360
         if s.fast: return s.count < MONTH and time.time() >= s.away.get(name, 0)      # a day takes four seconds: nobody goes home in between
         now = s.bank['machine_now'](); h = now.hour + now.minute / 60; m = f'{now:%Y-%m}'
         if m != s.month: s.month, s.count = m, 0
@@ -56,7 +56,7 @@ class Office:
     def watch(s):
         """Machine on, OS/360 down? And does the clock run fast?"""
         while True:
-            try: s.fast = json.loads(s.bank['CLOCK'].read_text())['speed'] > 1; s.calm = s.bank['alive']() and s.bank['run']('tmux', 'has-session', '-t', '=mvs').returncode != 0
+            try: v = json.loads(s.bank['CLOCK'].read_text())['speed']; s.fast = v > 1; s.guest = s.bank['run']('tmux', 'has-session', '-t', '=mvs').returncode == 0; s.calm = s.bank['alive']() and (not s.guest or v == 1 and s.bank['counters_open']())
             except (OSError, ValueError, KeyError): s.calm = False
             time.sleep(2)
     def note(s): NOW.write_text(json.dumps(dict(month=s.month, count=s.count, wrong=s.wrong, open=sorted(s.open), pid=os.getpid(), at=time.time(), answer=round(sorted(s.times[-200:])[len(s.times[-200:]) // 2], 2) if s.times else None)))
@@ -68,7 +68,7 @@ class Office:
             if not s.works(name): time.sleep(3); continue
             t = None
             try:
-                with s.lock: t = Terminal(name, s.port)
+                with s.lock: t = Terminal(name, s.port); t.slow = not s.fast
                 s.open[name] = t; s.note(); s.shift(t, name, no, group, code, r)
             except (OSError, AssertionError, ValueError) as e:
                 if s.fast: s.away[name] = time.time() + 2      # signed off by the fast clock: once more

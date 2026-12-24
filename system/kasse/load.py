@@ -8,6 +8,7 @@ load.py check DIR LISTING       the second calculation: start plus all postings,
 What the terminals were told goes to DIR/told.jsonl, one line for each answer."""
 import json, os, random, socket, sys, threading, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import watch
 ROOT = Path(__file__).resolve().parent.parent.parent
 IAC, DONT, DO, WONT, WILL, SB, SE, EOR = 255, 254, 253, 252, 251, 250, 240, 239
 CODE = [0x40] + list(range(0xC1, 0xCA)) + list(range(0x4A, 0x50)) + [0x50] + list(range(0xD1, 0xDA)) + list(range(0x5A, 0x60)) + [0x60, 0x61] + list(range(0xE2, 0xEA)) + list(range(0x6A, 0x70)) + list(range(0xF0, 0xFA)) + list(range(0x7A, 0x80))
@@ -28,7 +29,7 @@ class Terminal:
     """A 3277: 1,920 places, fields, modified fields."""
     def __init__(s, name, port=3270):
         s.name, s.buf, s.attr, s.cur, s.rec, s.n = name, [0x40] * 1920, {}, 0, bytearray(), 0
-        s.sock = socket.create_connection(('127.0.0.1', port), 10); s.state, s.cmd, s.sub, s.done = 'data', 0, bytearray(), set(); s.queue = []
+        s.sock = socket.create_connection(('127.0.0.1', port), 10); s.state, s.cmd, s.sub, s.done = 'data', 0, bytearray(), set(); s.queue = []; watch.add(s)
     def feed(s, timeout):
         s.sock.settimeout(timeout); data = s.sock.recv(65536)
         if not data: raise OSError('closed')
@@ -101,6 +102,7 @@ class Terminal:
         """Press a key; returns the seconds until the keyboard is free again, None if no answer came."""
         t = s.press(k); return time.monotonic() - t if s.wait(seconds) else None
     def press(s, k):
+        watch.look(s)
         ad = lambda p: bytes((CODE[p >> 6], CODE[p & 63])); out = bytearray((AID[k],))
         if k != 'clear':
             out += ad(s.cur)

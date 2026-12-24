@@ -67,6 +67,9 @@ is installed. `web_terminals` in `config/machine.conf` can limit it to some name
 (`terminal.html`, `terminal.js`); `web3270.py` holds the line to the machine and fixes which terminal it is. A line
 ends when the page is closed, or when nobody has typed for half an hour.
 
+`/watch` shows all terminals where the imitated staff or our own programs sit, `/watch?t=G1K1` one of them, live and only to look at (decision 91). `kasse/watch.py` answers for the
+programs at a socket (`work/watch/`), nothing is sent to the machine for it. Fields that a 3277 would not show are blanked there. Sessions of people are not shown.
+
 ## Passwords
 
 Since 1 June 1973 the VM passwords are our own. They are in `system/work/vm-passwords`, not in git; lines with

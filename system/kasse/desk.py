@@ -40,6 +40,9 @@ def bank_time():
         try: c = json.loads((ROOT / 'system/work/machine-clock.json').read_text()); break
         except (OSError, ValueError): time.sleep(.05)
     return datetime.datetime.fromisoformat(c['vm']) + datetime.timedelta(seconds=(time.time() - c['real']) * c['speed'])
+def normal():
+    try: return json.loads((ROOT / 'system/work/machine-clock.json').read_text())['speed'] == 1
+    except (OSError, ValueError, KeyError): return False
 def held(day):
     """Does the director hold the clock, or is it to stop on this day? Then the customers come at their own time and not one straight after the other."""
     try: c = json.loads((ROOT / 'system/work/clock-control.json').read_text())
@@ -80,6 +83,7 @@ def play(d, day, *files):
         t = T[i]; who = tellers(P[i][2][:2]); on(t, who[i % len(who)]); mark = ROOT / 'system/work/counters-open'; i or mark.write_text(str(os.getpid()))      # now the clock may run faster
         for at, (k, sign, v, check, ok) in list(zip(hours(day, len(todo[i])), todo[i]))[done[i + 1]:]:
             while held(day) and bank_time() < at: time.sleep(.3)
+            t.slow = normal() and held(day) and bank_time() - at < datetime.timedelta(minutes=2)      # somebody may watch (watch.py); not while customers wait
             v = int(v); t.fill(5, k, 8); t.fill(7, '', 11); t.fill(9, '', 8); ask = t.key('enter')
             if 'SALDO' not in t.line(14): bad.append((k, 'no such account', t.line(22))); continue
             t.fill(7, german(v), 11); check != '-' and t.fill(9, check, 8); sec = t.key('pf5' if sign == '+' else 'pf6'); m = t.line(22).strip(); count[ok, sign] += 1

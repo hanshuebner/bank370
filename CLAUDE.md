@@ -45,6 +45,7 @@ then `docs/01` to `docs/10`; decisions are in `docs/05-decisions.md`.
 - The counter screen has a menu by department (`papers/1973-11-16-rights.md`): rights in `deck.py`, groups from `sim/people/staff.csv`, `assignments.csv` and `changes.csv`. The Board has everything
   except the inquiry record. Since 1 August 1974 two entries: `dial schalter` (private customers, business customers by trade, bank totals) and `dial verwalt` (rights, records; VM user VERWALT): `papers/1974-08-01-screens.md`. Still missing: changing rights at the screen with a second signature.
 - Imitated staff (87, `system/counter-screen/staff.py`, `bankctl staff who|home|come`): 42 terminals look up accounts in opening hours at normal clock; numbers from 8001; they stay while `month.sh` lets the days run by and go home before OS/360 starts.
+- Watching (91): `/watch` on the page shows the screens of the imitated staff and of our own programs live (`system/kasse/watch.py`); secret numbers are blanked there.
 - Terminals at the counters (from June 1976) are attached to SCHALTER and closed for VM; `bankctl start` sees to it. Never give staff a terminal with CP.
 - From January 1974 current accounts move by single postings: `tools/movements.py`, `docs/09-money-model.md`. Other customers' numbers are not used for tests on the live machine, only the visitor's and 0261.
 - Decided: every inquiry at the counter notes staff number and account, for Internal Audit only. Agreement with the Works Council

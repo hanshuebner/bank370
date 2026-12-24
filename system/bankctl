@@ -446,7 +446,7 @@ def tape(a):
 def in_use():
     """Terminal addresses with somebody sitting at them, from the machine log."""
     used = {}
-    for m in re.finditer(r'HHCTE009I Client (\S+) connected to \S+ device 0:(\w{4})|HHCTE007I \S+ device (?:\d:)?(\w{4})\b', log()):
+    for m in re.finditer(r'HHCTE009I Client (\S+) connected to \S+ device 0:(\w{4})|HHCTE0(?:07|14)I \S+ device (?:\d:)?(\w{4})\b', log()):
         if m[2]: used[m[2][1:]] = m[1]
         else: used.pop(m[3][1:], None)
     return used
@@ -567,7 +567,7 @@ def open_terminals():
 def doings(dev):
     """What every device is doing right now: (text in German for the page, busy). Terminals, cards and tapes tell it in the machine log; printers by their last job."""
     out, person, tape_on, owner, deck = {}, {}, {}, {}, ''
-    for m in re.finditer(r'HHCTE009I Client \S+ connected to \S+ device 0:0(?P<on>\w{3})|HHCTE007I \S+ device (?:\d:)?0(?P<off>\w{3})\b'
+    for m in re.finditer(r'HHCTE009I Client \S+ connected to \S+ device 0:0(?P<on>\w{3})|HHCTE0(?:07|14)I \S+ device (?:\d:)?0(?P<off>\w{3})\b'
                          r'|GRAF (?P<g>\w{3}) (?P<what>LOGON  AS|LOGOFF AS|DIALED TO|DROP FROM|ATTACH TO|DETACHED|DISCONNECT|RECONNECT)\s+(?P<who>\w+)'
                          r'|devinit (?P<t>\w{3}) (?P<vol>tapes/\w+|\*)|TAPE (?P<ta>\w{3}) (?P<how>ATTACH TO|DETACHED)\s*(?P<whom>\w*)|RDR  00C INPUT FOR (?P<rd>\w+)', log()):
         if m['on']: person.setdefault(m['on'], '')
@@ -612,14 +612,28 @@ def doings(dev):
         out[n] = text, busy
     return out, fast
 
+def consoles():
+    """Terminals at which one of our own programs sits by way of tmux: name -> session."""
+    return {m[2]: m[1] for m in re.finditer(r'^(\S+) .*bankctl terminal (\w+)', run('tmux', 'list-panes', '-a', '-F', '#{session_name} #{pane_start_command}').stdout, re.M)}
+def watched(names):
+    """The screens of these terminals, as text (kasse/watch.py); 'names': only which ones can be watched. People's own sessions are not among them."""
+    sys.path.insert(0, str(SYS / 'kasse')); import watch
+    con = consoles()
+    if names == ['names']: return sorted({*watch.collect(names), *con})
+    out = watch.collect(names)
+    for n in set(names) & set(con):
+        rows = run('tmux', 'capture-pane', '-p', '-t', '=' + con[n] + ':').stdout.splitlines()[2:26]; rows = [re.sub(r'(?i)(\blogon\s+\w+).*', r'\1', l) for l in rows]      # a password may stand after the name; the first two lines are the menu of c3270
+        out[n] = dict(text=''.join(f'{l:80.80}' for l in rows + [''] * (24 - len(rows))), bright=[], cur=-1)
+    return out
+
 def state():
     """Everything the system page shows, as data."""
     m, dev = config(True); today = sim_date(); on = alive(); used = in_use() if on else {}; up = powered_all(); doing, fast = doings(dev) if on else ({}, False)
-    out = []
+    out = []; seen = watched(['names']) if on else []
     for n, d in dev.items():
         inst = d['since'] <= today
         live = on and d['addr'] != '-' and (inst or up)
-        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'web': live and n in open_terminals(), 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], ''),
+        out.append({**d, 'name': n, 'installed': inst, 'live': live, 'web': live and n in open_terminals(), 'watch': n in seen, 'user': used.get(d['addr'], '') if live else '', 'jobs': len(jobs(n)) if d['kind'] == 'printers' else 0, 'what': TYPES.get(d['type'], ''),
                     'doing': doing.get(n, ('', False))[0] if live else '', 'busy': live and doing.get(n, ('', False))[1]})
     return dict(date=today, clock=f'{machine_now():%Y-%m-%d %H:%M}' if on else '', on=on, fast=fast, all=up, own=m['own_machine_from'], port=m['terminal_port'], devices=out, control=dict(control(), working=on and working(), rate=json.loads(CLOCK.read_text())['speed'] if on and CLOCK.exists() else 0))
 
@@ -677,6 +691,10 @@ class Web(http.server.BaseHTTPRequestHandler):
         if part == ['demo-seen.json']: self.reply(json.dumps(SEEN).encode(), 'application/json'); return
         if part == ['vorfuehrung.js']: self.reply((SYS / 'vorfuehrung.js').read_bytes(), 'text/javascript; charset=utf-8'); return
         if part == ['vorfuehrung.json']: SEEN['demo'] = f'{dt.datetime.now():%Y-%m-%d %H:%M:%S}'; self.reply(json.dumps(demo()).encode(), 'application/json'); return
+        if part == ['watch']: self.reply((SYS / 'watch.html').read_bytes()); return
+        if part == ['watch.json']:
+            ask = [n for n in urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('t', [''])[0].split(',') if n in dev and dev[n]['kind'] == 'terminals'] or watched(['names'])
+            got = watched(ask) if ask else {}; self.answer(200, dict(clock=f'{machine_now():%Y-%m-%d %H:%M}' if alive() else '', screens={n: dict(got[n], where=dev[n]['where']) for n in dev if n in got})); return
         if part == ['forms']: self.reply((SYS / 'forms.html').read_bytes()); return
         if part == ['state.json']: self.reply(json.dumps(state()).encode(), 'application/json'); return
         if part == ['prints']:

@@ -54,7 +54,7 @@ header h1{font-size:1.15rem;margin:0}header a{color:#cfe8d5;margin-right:1rem}#f
 </defs></svg>
 <style>.d svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.d svg .f{fill:currentColor;stroke:none}.d svg .o{fill:#fff}</style>
 <header><h1>Ebersbrücker Bank AG, Rechenanlage</h1><p id="facts" aria-live="polite">Wird geladen …</p><div id="clock" role="timer" aria-label="Datum und Uhrzeit der Simulation"></div></header>
-<div class="bar"><label>Stand vom <select id="when"></select></label><div class="key"><i style="--c:var(--on)"></i>eingeschaltet<i style="--c:var(--use)"></i>arbeitet oder besetzt<i style="--c:#6b7468"></i>aus<i style="--c:#c3c8c0"></i>geplant</div><span>Zeigen: Einzelheiten. Klicken: Terminal öffnen oder Druckausgaben ansehen.</span></div>
+<div class="bar"><label>Stand vom <select id="when"></select></label><div class="key"><i style="--c:var(--on)"></i>eingeschaltet<i style="--c:var(--use)"></i>arbeitet oder besetzt<i style="--c:#6b7468"></i>aus<i style="--c:#c3c8c0"></i>geplant</div><span>Zeigen: Einzelheiten. Klicken: Terminal öffnen, zusehen oder Druckausgaben ansehen. <a href="watch">Alle Bildschirme ansehen</a></span></div>
 <form class="bar" id="ctl" hidden><b>Uhr</b><button type="button" id="c-pause">Pause</button><label>Tempo <select id="c-speed"><option value="">selbsttätig</option><option value="1">normal</option><option value="5">5-fach</option><option value="20">20-fach</option><option value="100">100-fach</option><option value="1000">1.000-fach</option><option value="10000">10.000-fach</option></select></label><label>Anhalten am <input type="datetime-local" id="c-stop" step="60"></label><button id="c-set">Haltezeit setzen</button><button type="button" id="c-never">Haltezeit löschen</button><button type="button" id="c-back">Steuerung zurückgeben</button><span id="c-says" aria-live="polite"></span></form>
 <main id="map"></main><div id="pop" hidden></div>
 <script>
@@ -144,8 +144,8 @@ function wires(){
   if(l&&t){const u=box(el(t.parent).parentNode),b=box(l);h+=path(t.name,`M${u.r} ${u.b-7}H${gut+9}V${b.y}H${b.l}`)}
   $('wires').innerHTML=h;for(const p of [...$('wires').querySelectorAll('.lit')])$('wires').append(p);
 }
-// what a click does: sit down at a free terminal, look at a printer's paper; other devices have nothing to do by hand
-const action=d=>!d||state(d)==='plan'||!last.on&&d.kind!=='printers'?null:d.web&&!d.user?{href:'terminal/'+d.name,text:'Terminal öffnen'}:d.kind==='printers'?{href:'prints#'+d.name,text:'Druckausgaben ansehen'}:null;
+// what a click does: sit down at a free terminal, watch at one where the bank's own people sit, look at a printer's paper; other devices have nothing to do by hand
+const action=d=>!d||state(d)==='plan'||!last.on&&d.kind!=='printers'?null:d.watch?{href:'watch?t='+d.name,text:'Zusehen'}:d.web&&!d.user?{href:'terminal/'+d.name,text:'Terminal öffnen'}:d.kind==='printers'?{href:'prints#'+d.name,text:'Druckausgaben ansehen'}:null;
 function show(n){
   const d=by[n],e=document.querySelector(`.d[data-n="${n}"]`);if(!d||!e){hide();return}
   document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');open=n;

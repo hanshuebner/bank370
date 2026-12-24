@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Bildschirme ansehen</title>
+<style>
+:root{--glass:#0b120d;--green:#6fe08a;--bright:#d9ffe1;--ink:#20261f;--soft:#5d665b}
+*{box-sizing:border-box}body{margin:0;padding:1.2rem 1.6rem 3rem;background:#f4f4f1;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+a{color:#14532d}nav a{margin-right:1.5rem}h1{font-size:1.5rem;margin:.6rem 0 .1rem}#info{color:var(--soft);margin:0 0 1rem;max-width:80ch}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(21rem,100%),1fr));gap:1rem}
+.t{display:block;text-decoration:none;color:inherit;min-width:0;container-type:inline-size}.t:focus-visible .g{outline:3px solid #1d7a3e;outline-offset:2px}
+.t b{font-weight:600}.t span{color:var(--soft)}.h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g{margin:.25rem 0 0;padding:.5em .8em;background:var(--glass);color:var(--green);border:6px solid #cfd0c6;border-radius:9px;overflow:hidden;white-space:pre;font:calc((100cqw - 12px)/50.4)/1.25 "DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}
+.g em{font-style:normal;color:var(--bright)}.g i{font-style:normal;background:var(--green);color:var(--glass)}
+.gone .g{opacity:.45}.one{grid-template-columns:minmax(0,56rem)!important}.one .t{cursor:default}
+</style>
+<nav><a href="./">System</a> <a href="watch" id="back">Alle Bildschirme</a> <a href="prints">Druckausgaben</a></nav>
+<h1 id="head">Bildschirme ansehen</h1><p id="info" role="status">Verbindung wird aufgebaut…</p><div id="all"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),ONE=new URLSearchParams(location.search).get('t')||'',cards={};
+const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c;
+if(ONE){$('head').textContent='Bildschirm '+ONE;document.title=ONE;$('all').className='one'}
+const WO=[['Counter printer','Schalterdrucker'],['Counter','Schalter'],['Machine room, second display for the operator','Maschinenraum, Bedienung'],['EDV office, systems programmer','EDV-Büro, Systemprogrammierer'],['EDV office, programmers','EDV-Büro, Programmierer'],['Head office, Management Board','Direktorat'],['Head office, Accounting','Rechnungswesen'],['Head office, Savings and payments','Sparen, Zahlungsverkehr'],['Head office, Lending','Kreditabteilung'],['Head office, Foreign department','Auslandsabteilung'],['Head office, Internal Audit','Revision'],['Head office, Personnel','Personal']];
+const wo=w=>{for(const [a,b] of WO)if(w.startsWith(a))return b+w.slice(a.length);return w};
+function paint(s){
+  const on=new Uint8Array(1920);for(const [a,b] of s.bright)on.fill(1,a,b);let h='';
+  for(let p=0;p<1920;p++){if(p&&p%80===0)h+='\n';const c=esc(s.text[p]);h+=p===s.cur?`<i>${c}</i>`:on[p]&&c!==' '?`<em>${c}</em>`:c}
+  return h
+}
+function draw(x){
+  const names=Object.keys(x.screens);
+  for(const n of names){
+    let c=cards[n];
+    if(!c){c=cards[n]=document.createElement(ONE?'div':'a');c.className='t';if(!ONE)c.href='watch?t='+n;c.innerHTML=`<div class="h"><b>${n}</b> <span>${esc_(wo(x.screens[n].where))}</span></div><pre class="g"></pre>`}
+    c.classList.remove('gone');const s=JSON.stringify(x.screens[n]);if(c.old!==s){c.old=s;c.lastChild.innerHTML=paint(x.screens[n])}
+  }
+  for(const n in cards)if(!x.screens[n]){if(ONE)cards[n].classList.add('gone');else{cards[n].remove();delete cards[n]}}
+  names.forEach((n,i)=>{if($('all').children[i]!==cards[n])$('all').insertBefore(cards[n],$('all').children[i]||null)});
+  const when=x.clock?`${x.clock.slice(8,10)}.${x.clock.slice(5,7)}.${x.clock.slice(0,4)}, ${x.clock.slice(11)} Uhr. `:'Die Anlage ist ausgeschaltet. ';
+  $('info').textContent=when+(ONE?names.length?'Sie sehen nur zu, Ihre Tasten bewirken nichts.':'Hier sitzt gerade niemand, dem man zusehen kann.':names.length?`${names.length} besetzte Terminals. Klicken vergrößert. Sie sehen nur zu; Geheimzahlen erscheinen nicht.`:'Gerade sitzt niemand an den Terminals.');
+}
+const esc_=s=>[...s].map(esc).join('');
+(async function again(){
+  if(!document.hidden)try{const r=await fetch('watch.json'+(ONE?'?t='+encodeURIComponent(ONE):''));draw(await r.json())}catch{$('info').textContent='Die Seite bekommt keine Antwort vom Rechner. Neuer Versuch läuft.'}
+  setTimeout(again,ONE?400:1000)
+})();
+</script>
+</html>
