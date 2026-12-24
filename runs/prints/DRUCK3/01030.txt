@@ -1,0 +1,2326 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 07/29/77 *** 19:03:44 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         07/29/77 19:03:41                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1503                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          2128                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 07/29/77 *** 19:03:44 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         07/29/77 19:03:41                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         1503                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          2128                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XX        XX  XX        XX  XXXXXXXXXXXX   XXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX            XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX            XX        XX  XX
+          XXXXXXXXXXXX  XX        XX  XX        XX  XX            XXXXXXXXXXXX  XXXXXXXX
+          XXXXXXXXXXXX  XX   XX   XX  XX        XX  XX            XXXXXXXXXXXX  XXXXXXXX
+          XX        XX  XX  XXXX  XX  XX        XX  XX            XX        XX  XX
+          XX        XX  XX XX  XX XX  XX        XX  XX            XX        XX  XX
+          XX        XX  XXXX    XXXX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XXX      XXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXXX   XXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                             XXXX          XXXX                                             XXXXXXXXXXXX
+                                             XXXX          XXXX                                             XXXXXXXXXXXX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                      XX        XX  XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                       XXXXXXXXXX    XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$22.00.10 JOB   33 -- HWOCHE   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 22.00.10 JOB   33 STEP: HWOCHE   B770701           ET=00.00.00 RC=0000
+ 22.00.10 JOB   33 STEP: HWOCHE   B770704           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770705           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770706           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770707           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770708           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770711           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770712           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770713           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770714           ET=00.00.00 RC=0000
+ 22.00.11 JOB   33 STEP: HWOCHE   B770715           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770718           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770719           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770720           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770721           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770722           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770725           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770726           ET=00.00.00 RC=0000
+ 22.00.12 JOB   33 STEP: HWOCHE   B770727           ET=00.00.00 RC=0000
+ 22.00.13 JOB   33 STEP: HWOCHE   B770728           ET=00.00.00 RC=0000
+ 22.00.13 JOB   33 STEP: HWOCHE   B770729           ET=00.00.00 RC=0000
+$22.00.13 JOB   33 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+      414 CARDS READ
+
+
+
+    2,011 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.04 MINUTES EXECUTION TIME
+//HWOCHE   JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   33
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//B770701  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770630,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770701,DISP=SHR
+//         DD DSN=HAUPT.S770701,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770701,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770701
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770701                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770701                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770701                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770701 / START 37209.2200
+IEF374I STEP /B770701 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 22:00:10.72   ALLOC START    22:00:10.72   MAIN REGION ----- 512K                          *
+*   STEP NAME B770701    STEP END TIME  22:00:10.82   PGM START TIME 22:00:10.75   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.10   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770704  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770701,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770704,DISP=SHR
+//         DD DSN=HAUPT.S770708,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770704,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770704
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770701                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770704                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770704                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770704 / START 37209.2200
+IEF374I STEP /B770704 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 22:00:10.83   ALLOC START    22:00:10.83   MAIN REGION ----- 512K                          *
+*   STEP NAME B770704    STEP END TIME  22:00:10.93   PGM START TIME 22:00:10.86   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.10   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770705  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770704,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770705,DISP=SHR
+//         DD DSN=HAUPT.S770708,DISP=SHR//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770705,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770705
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770704                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770705                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770705                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770705 / START 37209.2200
+IEF374I STEP /B770705 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  003        STEP INIT TIME 22:00:10.93   ALLOC START    22:00:10.94   MAIN REGION ----- 512K                          *
+*   STEP NAME B770705    STEP END TIME  22:00:11.04   PGM START TIME 22:00:10.97   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770706  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770705,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770706,DISP=SHR
+//         DD DSN=HAUPT.S770708,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770706,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770706
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770705                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770706                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770706                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770706 / START 37209.2200
+IEF374I STEP /B770706 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  004        STEP INIT TIME 22:00:11.04   ALLOC START    22:00:11.05   MAIN REGION ----- 512K                          *
+*   STEP NAME B770706    STEP END TIME  22:00:11.15   PGM START TIME 22:00:11.08   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770707  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770706,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770707,DISP=SHR
+//         DD DSN=HAUPT.S770708,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770707,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770707
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMPIEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770706                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770707                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770707                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770707 / START 37209.2200
+IEF374I STEP /B770707 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  005        STEP INIT TIME 22:00:11.15   ALLOC START    22:00:11.16   MAIN REGION ----- 512K                          *
+*   STEP NAME B770707    STEP END TIME  22:00:11.28   PGM START TIME 22:00:11.22   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.13   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770708  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770707,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770708,DISP=SHR
+//         DD DSN=HAUPT.S770708,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770708,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770708
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TOIEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770707                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770708                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770708 / START 37209.2200
+IEF374I STEP /B770708 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  006        STEP INIT TIME 22:00:11.28   ALLOC START    22:00:11.29   MAIN REGION ----- 512K                          *
+*   STEP NAME B770708    STEP END TIME  22:00:11.39   PGM START TIME 22:00:11.33   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770711  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770708,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770711,DISP=SHR
+//         DD DSN=HAUPT.S770715,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770711,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770711
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPTIEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770708                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770711                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770711                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770711 / START 37209.2200
+IEF374I STEP /B770711 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  007        STEP INIT TIME 22:00:11.39   ALLOC START    22:00:11.40   MAIN REGION ----- 512K                          *
+*   STEP NAME B770711    STEP END TIME  22:00:11.50   PGM START TIME 22:00:11.44   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770712  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770711,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770712,DISP=SHR
+//         DD DSN=HAUPT.S770715,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770712,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770712
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770711                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770712                                KEPT
+IEF285I   VOL SER NOS= BANK04.IEF285I   HAUPT.S770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770712                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770712 / START 37209.2200
+IEF374I STEP /B770712 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  008        STEP INIT TIME 22:00:11.51   ALLOC START    22:00:11.51   MAIN REGION ----- 512K                          *
+*   STEP NAME B770712    STEP END TIME  22:00:11.61   PGM START TIME 22:00:11.55   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.10   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770713  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770712,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770713,DISP=SHR
+//         DD DSN=HAUPT.S770715,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770713,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770713
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770712                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770713                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770713                                CATALOGEDIEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770713 / START 37209.2200
+IEF374I STEP /B770713 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  009        STEP INIT TIME 22:00:11.62   ALLOC START    22:00:11.63   MAIN REGION ----- 512K                          *
+*   STEP NAME B770713    STEP END TIME  22:00:11.73   PGM START TIME 22:00:11.66   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770714  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770713,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770714,DISP=SHR
+//         DD DSN=HAUPT.S770715,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770714,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770714
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770713                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770714                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770714                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770714 / START 37209.2200
+IEF374I STEP /B770714 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 ***********************************************                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  010        STEP INIT TIME 22:00:11.73   ALLOC START    22:00:11.74   MAIN REGION ----- 512K                          *
+*   STEP NAME B770714    STEP END TIME  22:00:11.84   PGM START TIME 22:00:11.78   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770715  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770714,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770715,DISP=SHR
+//         DD DSN=HAUPT.S770715,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770715,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770715
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770714                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770715                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770715 / START 37209.2200
+IEF374I STEP /B770715 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  011        STEP INIT TIME 22:00:11.84   ALLOC START    22:00:11.85   MAIN REGION ----- 512K                          *
+*   STEP NAME B770715    STEP END TIME  22:00:11.95   PGM START TIME 22:00:11.89   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          **..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 6                                                                                                            *
+************************************************************************************************************************************
+
+//B770718  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770715,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770718,DISP=SHR
+//         DD DSN=HAUPT.S770722,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770718,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770718
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770715                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770718                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770718                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770718 / START 37209.2200
+IEF374I STEP /B770718 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  012        STEP INIT TIME 22:00:11.96   ALLOC START    22:00:11.96   MAIN REGION ----- 512K                          *
+*   STEP NAME B770718    STEP END TIME  22:00:12.07   PGM START TIME 22:00:12.01   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    **   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770719  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770718,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770719,DISP=SHR
+//         DD DSN=HAUPT.S770722,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770719,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770719
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770718                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770719                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770719                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770719 / START 37209.2200
+IEF374I STEP /B770719 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  013        STEP INIT TIME 22:00:12.07   ALLOC START    22:00:12.08   MAIN REGION ----- 512K                          *
+*   STEP NAME B770719    STEP END TIME  22:00:12.18   PGM START TIME 22:00:12.12   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770720  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770719,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770720,DISP=SHR
+//         DD DSN=HAUPT.S770722,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770720,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770720
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770719                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770720                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770720                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770720 / START 37209.2200
+IEF374I STEP /B770720 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  014        STEP INIT TIME 22:00:12.19   ALLOC START    22:00:12.19   MAIN REGION ----- 512K                          *
+*   STEP NAME B770720    STEP END TIME  22:00:12.30   PGM START TIME 22:00:12.24   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770721  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770720,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770721,DISP=SHR//         DD DSN=HAUPT.S770722,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770721,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770721
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770720                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770721                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770721                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770721 / START 37209.2200
+IEF374I STEP /B770721 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  015        STEP INIT TIME 22:00:12.30   ALLOC START    22:00:12.31   MAIN REGION ----- 512K                          *
+*   STEP NAME B770721    STEP END TIME  22:00:12.41   PGM START TIME 22:00:12.35   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770722  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770721,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770722,DISP=SHR
+//         DD DSN=HAUPT.S770722,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770722,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770722
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770721                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770722                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770722 / START 37209.2200
+IEF374I STEP /B770722 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  016        STEP INIT TIME 22:00:12.42   ALLOC START    22:00:12.42   MAIN REGION ----- 512K                          *
+*   STEP NAME B770722    STEP END TIME  22:00:12.53   PGM START TIME 22:00:12.46   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.11   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770725  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770722,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770725,DISP=SHR
+//         DD DSN=HAUPT.S770729,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770725,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770725
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUTIEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770722                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770725                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770729                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770725                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770725 / START 37209.2200
+IEF374I STEP /B770725 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  017        STEP INIT TIME 22:00:12.53   ALLOC START    22:00:12.54   MAIN REGION ----- 512K                          *
+*   STEP NAME B770725    STEP END TIME  22:00:12.65   PGM START TIME 22:00:12.58   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.12   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770726  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770725,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770726,DISP=SHR
+//         DD DSN=HAUPT.S770729,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770726,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770726
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TOIEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770725                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770726                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770729                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770726                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770726 / START 37209.2200
+IEF374I STEP /B770726 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  018        STEP INIT TIME 22:00:12.65   ALLOC START    22:00:12.66   MAIN REGION ----- 512K                          *
+*   STEP NAME B770726    STEP END TIME  22:00:12.77   PGM START TIME 22:00:12.70   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.12   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770727  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770726,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770727,DISP=SHR
+//         DD DSN=HAUPT.S770729,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770727,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770727
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770726                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770727                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770729                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770727                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770727 / START 37209.2200
+IEF374I STEP /B770727 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  019        STEP INIT TIME 22:00:12.77   ALLOC START    22:00:12.78   MAIN REGION ----- 512K                          *
+*   STEP NAME B770727    STEP END TIME  22:00:12.89   PGM START TIME 22:00:12.82   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.12   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770728  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770727,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770728,DISP=SHR
+//         DD DSN=HAUPT.S770729,DISP=SHR
+//         DD DSN=HAUPT.D770630,DISP=SHR
+//NEU      DD DSN=HAUPT.B770728,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+IEF236I ALLOC. FOR HWOCHE   B770728
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770727                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770728                                KEPTIEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770729                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770630                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770728                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770728 / START 37209.2200
+IEF374I STEP /B770728 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  020        STEP INIT TIME 22:00:12.89   ALLOC START    22:00:12.90   MAIN REGION ----- 512K                          *
+*   STEP NAME B770728    STEP END TIME  22:00:13.01   PGM START TIME 22:00:12.94   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.12   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ------------ 4                                                                                                            *
+************************************************************************************************************************************
+
+//B770729  EXEC PGM=HBUCH,COND=(0,NE)
+//STEPLIB  DD DSN=GIRO.LOAD,DISP=SHR
+//SYSOUT   DD SYSOUT=A
+//SYSUDUMP DD SYSOUT=A
+//LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
+//ALT      DD DSN=HAUPT.B770728,DISP=SHR
+//SUMMEN   DD DSN=HAUPT.G770729,DISP=SHR
+//         DD DSN=HAUPT.S770729,DISP=SHR
+//         DD DSN=HAUPT.D770729,DISP=SHR
+//NEU      DD DSN=HAUPT.B770729,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//TAGK     DD *
+//BELEGE   DD *
+//
+IEF236I ALLOC. FOR HWOCHE   B770729
+IEF237I 159   ALLOCATED TO STEPLIB
+IEF237I 721   ALLOCATED TO SYSOUT
+IEF237I 722   ALLOCATED TO SYSUDUMP
+IEF237I 723   ALLOCATED TO LISTE
+IEF237I 155   ALLOCATED TO ALT
+IEF237I 155   ALLOCATED TO SUMMEN
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO
+IEF237I 155   ALLOCATED TO NEU
+IEF237I 701   ALLOCATED TO TAGK
+IEF237I 702   ALLOCATED TO BELEGE
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   GIRO.LOAD                                    KEPT
+IEF285I   VOL SER NOS= WORKA0.
+IEF285I   HAUPT.B770728                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.G770729                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.S770729                                KEPT
+IEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.D770729                                KEPTIEF285I   VOL SER NOS= BANK04.
+IEF285I   HAUPT.B770729                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /B770729 / START 37209.2200
+IEF374I STEP /B770729 / STOP  37209.2200 CPU   0MIN 00.00SEC MAIN  68K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  021        STEP INIT TIME 22:00:13.01   ALLOC START    22:00:13.02   MAIN REGION ----- 512K                          *
+*   STEP NAME B770729    STEP END TIME  22:00:13.13   PGM START TIME 22:00:13.06   MAIN STORAGE ----- 68K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.12   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  HBUCH      STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT    *
+*   0159 ------------ 0       0721 ------------ 8       0722 ------------ 0       0723 ----------- 30       0155 ------------ 3    *
+*   0155 ------------ 3       0155 ------------ 3       0155 ------------ 3       0155 ------------ 1       0701 ------------ 2    *
+*   0702 ----------- 14                                                                                                            *
+************************************************************************************************************************************
+
+IEF375I  JOB /HWOCHE  / START 37209.2200
+IEF376I  JOB /HWOCHE  / STOP  37209.2200 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HWOCHE     JOB READ TIME 22:00:10.48   JOB READ DATE 2037.209 2037/07/28 TUESDAY     JOB CPU TIME      00:00:00.00   *
+*   JOB CLASS A          JOB INIT TIME 22:00:10.72   JOB INIT DATE 1937.209 1937/07/28 WEDNESDAY   JOB ELAPSED TIME  00:00:02.41   *
+*   JOB ID    JOB00033   JOB END TIME  22:00:13.13   JOB END DATE  2037.209 2037/07/28 TUESDAY     JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         784.445.481,18
+PASSIVA        784.445.481,18-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770701
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              204.147.327,95                0,00       11.693.095,70      192.454.232,25
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             171.219.003,69-       9.870.447,91                0,00      161.348.555,78-
+ 200 SPAREINLAGEN                     333.301.363,23-               0,00           58.147,80      333.359.511,03-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    37.684.132,67        1.880.795,59                0,00       39.564.928,26
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00       11.751.243,50       11.751.243,50                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      784.445.481,18
+0SUMME DER PASSIVA                     784.445.481,18-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         780.283.110,28
+PASSIVA        780.283.110,28-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770704
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              192.454.232,25                0,00        5.113.637,12      187.340.595,13
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             161.348.555,78-       4.238.677,18                0,00      157.109.878,60-
+ 200 SPAREINLAGEN                     333.359.511,03-               0,00           76.306,28      333.435.817,31-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    39.564.928,26          951.266,22                0,00       40.516.194,48
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        5.189.943,40        5.189.943,40                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      780.283.110,28
+0SUMME DER PASSIVA                     780.283.110,28-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         782.856.726,76
+PASSIVA        782.856.726,76-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770705
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              187.340.595,13        3.360.473,03                0,00      190.701.068,16
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             157.109.878,60-               0,00        2.519.018,77      159.628.897,37-
+ 200 SPAREINLAGEN                     333.435.817,31-               0,00           54.597,71      333.490.415,02-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    40.516.194,48                0,00          786.856,55       39.729.337,93
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        3.360.473,03        3.360.473,03                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      782.856.726,76
+0SUMME DER PASSIVA                     782.856.726,76-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         785.130.151,42
+PASSIVA        785.130.151,42-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770706
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              190.701.068,16        2.637.672,94                0,00      193.338.741,10
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             159.628.897,37-               0,00        2.214.903,29      161.843.800,66-
+ 200 SPAREINLAGEN                     333.490.415,02-               0,00           58.521,37      333.548.936,39-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    39.729.337,93                0,00          364.248,28       39.365.089,65
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.637.672,94        2.637.672,94                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      785.130.151,42
+0SUMME DER PASSIVA                     785.130.151,42-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         787.516.853,88
+PASSIVA        787.516.853,88-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770707
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              193.338.741,10        2.957.590,95                0,00      196.296.332,05
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             161.843.800,66-               0,00        2.347.881,60      164.191.682,26-
+ 200 SPAREINLAGEN                     333.548.936,39-               0,00           38.820,86      333.587.757,25-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    39.365.089,65                0,00          570.888,49       38.794.201,16
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.957.590,95        2.957.590,95                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      787.516.853,88
+0SUMME DER PASSIVA                     787.516.853,88-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         791.503.878,79
+PASSIVA        791.503.878,79-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770708
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              196.296.332,05        4.813.708,98                0,00      201.110.041,03
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             164.191.682,26-               0,00        3.949.733,00      168.141.415,26-
+ 200 SPAREINLAGEN                     333.587.757,25-               0,00           37.291,91      333.625.049,16-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    38.794.201,16                0,00          826.684,07       37.967.517,09
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        4.813.708,98        4.813.708,98                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      791.503.878,79
+0SUMME DER PASSIVA                     791.503.878,79-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         785.755.963,91
+PASSIVA        785.755.963,91-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770711
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              201.110.041,03                0,00        6.878.193,34      194.231.847,69
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             168.141.415,26-       5.804.451,53                0,00      162.336.963,73-
+ 200 SPAREINLAGEN                     333.625.049,16-               0,00           56.536,65      333.681.585,81-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    37.967.517,09        1.130.278,46                0,00       39.097.795,55
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        6.934.729,99        6.934.729,99                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      785.755.963,91
+0SUMME DER PASSIVA                     785.755.963,91-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         788.754.473,08
+PASSIVA        788.754.473,08-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770712
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              194.231.847,69        3.475.842,52                0,00      197.707.690,21
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             162.336.963,73-               0,00        2.956.238,05      165.293.201,78-
+ 200 SPAREINLAGEN                     333.681.585,81-               0,00           42.271,12      333.723.856,93-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    39.097.795,55                0,00          477.333,35       38.620.462,20
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        3.475.842,52        3.475.842,52                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      788.754.473,08
+0SUMME DER PASSIVA                     788.754.473,08-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         790.983.519,99
+PASSIVA        790.983.519,99-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770713
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              197.707.690,21        2.514.223,19                0,00      200.221.913,40
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             165.293.201,78-               0,00        2.192.478,94      167.485.680,72-
+ 200 SPAREINLAGEN                     333.723.856,93-               0,00           36.567,97      333.760.424,90-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    38.620.462,20                0,00          285.176,28       38.335.285,92
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.514.223,19        2.514.223,19                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      790.983.519,99
+0SUMME DER PASSIVA                     790.983.519,99-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         3.654.349,19-
+AKTIVA         792.688.466,90
+PASSIVA        792.688.466,90-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770714
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              200.221.913,40        2.042.095,51                0,00      202.264.008,91
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             167.485.680,72-               0,00        1.664.248,63      169.149.929,35-
+ 200 SPAREINLAGEN                     333.760.424,90-               0,00           40.698,28      333.801.123,18-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    38.335.285,92                0,00          337.148,60       37.998.137,32
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64                0,00                0,00        4.329.152,64
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.042.095,51        2.042.095,51                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       3.654.349,19-
+0SUMME DER AKTIVA                      792.688.466,90
+0SUMME DER PASSIVA                     792.688.466,90-
+
+BELEGE GEBUCHT             2
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         774.240.390,74
+PASSIVA        774.240.390,74-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770715
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              202.264.008,91                0,00       23.619.571,01      178.644.437,90
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             169.149.929,35-      17.757.583,92                0,00      151.392.345,43-
+ 200 SPAREINLAGEN                     333.801.123,18-               0,00           66.208,64      333.867.331,82-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    37.998.137,32        5.171.494,85                0,00       43.169.632,17
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     4.329.152,64          756.700,88                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00       22.929.078,77       22.929.078,77                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      774.240.390,74
+0SUMME DER PASSIVA                     774.240.390,74-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         770.271.181,62
+PASSIVA        770.271.181,62-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770718
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              178.644.437,90                0,00        4.808.696,03      173.835.741,87
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             151.392.345,43-       4.023.569,42                0,00      147.368.776,01-
+ 200 SPAREINLAGEN                     333.867.331,82-               0,00           54.360,30      333.921.692,12-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    43.169.632,17          839.486,91                0,00       44.009.119,08
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        4.863.056,33        4.863.056,33                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      770.271.181,62
+0SUMME DER PASSIVA                     770.271.181,62-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         773.162.838,13
+PASSIVA        773.162.838,13-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770719
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              173.835.741,87        3.999.738,85                0,00      177.835.480,72
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             147.368.776,01-               0,00        2.870.065,27      150.238.841,28-
+ 200 SPAREINLAGEN                     333.921.692,12-               0,00           21.591,24      333.943.283,36-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    44.009.119,08                0,00        1.108.082,34       42.901.036,74
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        3.999.738,85        3.999.738,85                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      773.162.838,13
+0SUMME DER PASSIVA                     773.162.838,13-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         774.348.840,16
+PASSIVA        774.348.840,16-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770720
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              177.835.480,72        1.592.334,02                0,00      179.427.814,74
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             150.238.841,28-               0,00        1.135.003,20      151.373.844,48-
+ 200 SPAREINLAGEN                     333.943.283,36-               0,00           50.998,83      333.994.282,19-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    42.901.036,74                0,00          406.331,99       42.494.704,75
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        1.592.334,02        1.592.334,02                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      774.348.840,16
+0SUMME DER PASSIVA                     774.348.840,16-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         776.607.181,01
+PASSIVA        776.607.181,01-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770721
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              179.427.814,74        3.045.635,48                0,00      182.473.450,22
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             151.373.844,48-               0,00        2.226.846,84      153.600.691,32-
+ 200 SPAREINLAGEN                     333.994.282,19-               0,00           31.494,01      334.025.776,20-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    42.494.704,75                0,00          787.294,63       41.707.410,12
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        3.045.635,48        3.045.635,48                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      776.607.181,01
+0SUMME DER PASSIVA                     776.607.181,01-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         780.304.880,35
+PASSIVA        780.304.880,35-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770722
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              182.473.450,22        4.803.955,02                0,00      187.277.405,24
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             153.600.691,32-               0,00        3.667.810,71      157.268.502,03-
+ 200 SPAREINLAGEN                     334.025.776,20-               0,00           29.888,63      334.055.664,83-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    41.707.410,12                0,00        1.106.255,68       40.601.154,44
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        4.803.955,02        4.803.955,02                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      780.304.880,35
+0SUMME DER PASSIVA                     780.304.880,35-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         785.590.603,16
+PASSIVA        785.590.603,16-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770725
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              187.277.405,24        6.730.739,41                0,00      194.008.144,65
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             157.268.502,03-               0,00        5.232.408,53      162.500.910,56-
+ 200 SPAREINLAGEN                     334.055.664,83-               0,00           53.314,28      334.108.979,11-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    40.601.154,44                0,00        1.445.016,60       39.156.137,84
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        6.730.739,41        6.730.739,41                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      785.590.603,16
+0SUMME DER PASSIVA                     785.590.603,16-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         788.526.798,32
+PASSIVA        788.526.798,32-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770726
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              194.008.144,65        3.569.221,04                0,00      197.577.365,69
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             162.500.910,56-               0,00        2.918.118,87      165.419.029,43-
+ 200 SPAREINLAGEN                     334.108.979,11-               0,00           18.076,29      334.127.055,40-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    39.156.137,84                0,00          633.025,88       38.523.111,96
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        3.569.221,04        3.569.221,04                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      788.526.798,32
+0SUMME DER PASSIVA                     788.526.798,32-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         790.988.415,24
+PASSIVA        790.988.415,24-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770727
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              197.577.365,69        2.996.661,87                0,00      200.574.027,56
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             165.419.029,43-               0,00        2.437.650,99      167.856.680,42-
+ 200 SPAREINLAGEN                     334.127.055,40-               0,00           23.965,93      334.151.021,33-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    38.523.111,96                0,00          535.044,95       37.988.067,01
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.996.661,87        2.996.661,87                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      790.988.415,24
+0SUMME DER PASSIVA                     790.988.415,24-
+
+BELEGE GEBUCHT             1
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         2.897.648,31-
+AKTIVA         793.137.258,25
+PASSIVA        793.137.258,25-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770728
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              200.574.027,56        2.448.341,22                0,00      203.022.368,78
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             167.856.680,42-               0,00        2.148.788,25      170.005.468,67-
+ 200 SPAREINLAGEN                     334.151.021,33-               0,00               54,76      334.151.076,09-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00                0,00      141.995.910,11-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    37.988.067,01                0,00          299.498,21       37.688.568,80
+ 320 PRIVATDARLEHEN                    43.373.111,00                0,00                0,00       43.373.111,00
+ 330 HYPOTHEKEN                        97.893.420,00                0,00                0,00       97.893.420,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67                0,00                0,00      171.669.251,67
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00                0,00        8.643.238,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00                0,00       11.305.111,85-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02                0,00                0,00        2.500.000,02
+ 720 KOSTEN DER UMSTELLUNG                409.800,00                0,00                0,00          409.800,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.448.341,22        2.448.341,22                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       2.897.648,31-
+0SUMME DER AKTIVA                      793.137.258,25
+0SUMME DER PASSIVA                     793.137.258,25-
+
+BELEGE GEBUCHT             6
+BELEGE NICHT GEBUCHT       0
+ERGEBNIS         4.296.911,42-
+AKTIVA         793.822.968,96
+PASSIVA        793.822.968,96-
+UNTERSCHIED              0,00
+VERRECHNUNG              0,00
+1EBERSBRUECKER BANK AG   HAUPTBUCH   ABEND VOM   770729
+0KONTO                                    ALTER STAND                SOLL               HABEN         NEUER STAND
+ 010 KASSENBESTAND                      9.000.000,00                0,00                0,00        9.000.000,00
+ 020 GUTHABEN BEI DER LZB              45.000.000,00                0,00                0,00       45.000.000,00
+ 030 GUTHABEN BEI BANKEN              203.022.368,78        4.430.906,21        2.666.427,12      204.786.847,87
+ 040 WERTPAPIERE                      155.000.000,00                0,00                0,00      155.000.000,00
+ 100 GIROKONTEN, GUTHABEN             170.005.468,67-       1.057.629,69                0,00      168.947.838,98-
+ 200 SPAREINLAGEN                     334.151.076,09-               0,00           18.554,86      334.169.630,95-
+ 210 TERMINEINLAGEN                   141.995.910,11-               0,00          325.522,43      142.321.432,54-
+ 220 VERBINDLICHKEITEN BEI BANKEN      64.000.000,00-               0,00                0,00       64.000.000,00-
+ 230 SONSTIGE VERBINDLICHKEITEN        20.000.000,00-               0,00                0,00       20.000.000,00-
+ 310 UEBERZIEHUNGEN                    37.688.568,80                0,00          578.736,02       37.109.832,78
+ 320 PRIVATDARLEHEN                    43.373.111,00           10.796,00                0,00       43.383.907,00
+ 330 HYPOTHEKEN                        97.893.420,00           64.800,00                0,00       97.958.220,00
+ 340 GESCHAEFTSDARLEHEN               171.669.251,67        1.645.525,64                0,00      173.314.777,31
+ 345 DARLEHEN, NOCH NICHT IM BESTAN     8.643.238,00                0,00        2.221.154,00        6.422.084,00
+ 400 GRUNDSTUECKE, ANLAGEN, SONSTIG    21.847.300,00                0,00                0,00       21.847.300,00
+ 500 GRUNDKAPITAL UND RUECKLAGEN       44.800.000,00-               0,00                0,00       44.800.000,00-
+ 510 ERGEBNIS DER VORJAHRE                 87.155,07-               0,00                0,00           87.155,07-
+ 520 RUECKSTELLUNG KREDITAUSFAELLE     12.900.000,00-               0,00                0,00       12.900.000,00-
+ 530 RUECKSTELLUNG STEUERN              2.300.000,00-               0,00                0,00        2.300.000,00-
+ 600 ERTRAEGE, NETTO                   11.305.111,85-               0,00        1.884.229,78       13.189.341,63-
+ 700 PERSONALKOSTEN                     5.085.853,52                0,00                0,00        5.085.853,52
+ 710 SACHKOSTEN                         2.500.000,02          416.666,67                0,00        2.916.666,69
+ 720 KOSTEN DER UMSTELLUNG                409.800,00           68.300,00                0,00          478.100,00
+ 730 BESONDERE BUCHUNGEN                  411.810,00                0,00                0,00          411.810,00
+ 900 VERRECHNUNG NEBENBUECHER                   0,00        2.778.751,33        2.778.751,33                0,00
+0ERGEBNIS DES JAHRES, GEWINN MINUS       4.296.911,42-
+0SUMME DER AKTIVA                      793.822.968,96
+0SUMME DER PASSIVA                     793.822.968,96-
+          XX        XX  XX        XX  XXXXXXXXXXXX   XXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX            XX        XX  XX
+          XX        XX  XX        XX  XX        XX  XX            XX        XX  XX
+          XXXXXXXXXXXX  XX        XX  XX        XX  XX            XXXXXXXXXXXX  XXXXXXXX
+          XXXXXXXXXXXX  XX   XX   XX  XX        XX  XX            XXXXXXXXXXXX  XXXXXXXX
+          XX        XX  XX  XXXX  XX  XX        XX  XX            XX        XX  XX
+          XX        XX  XX XX  XX XX  XX        XX  XX            XX        XX  XX
+          XX        XX  XXXX    XXXX  XX        XX  XX        XX  XX        XX  XX
+          XX        XX  XXX      XXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XX        XX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XXXXXXXXXXXX   XXXXXXXXXX   XX        XX  XXXXXXXXXXXX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                             XXXX          XXXX                                             XXXXXXXXXXXX
+                                             XXXX          XXXX                                             XXXXXXXXXXXX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                      XX        XX  XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                       XXXXXXXXXX    XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   33....10.00.13 PM 28 JUL 37....ROOM     ....HWOCHE  ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

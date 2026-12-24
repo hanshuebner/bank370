@@ -4,7 +4,7 @@ staff.py run      work until told to stop; started by `bankctl places`
 staff.py home     everybody signs off; they come back after `bankctl places`, or by themselves after 20 minutes
 staff.py leave X  terminal X is wanted by a real person; the page asks for it (port 3279, this computer only)
 staff.py who      what they are doing
-Their numbers begin with 8 (8001 to 8044), so that Internal Audit can tell them from people. They work only from Monday to Friday in opening hours, with the clock at its normal speed and OS/360 down: they must not slow anything down."""
+Their numbers begin with 8 (8001 to 8044), so that Internal Audit can tell them from people. They work only from Monday to Friday in opening hours, and never while OS/360 is up; while the clock runs through the days of a month they stay (STAFF=stay, a day takes four seconds): they must not slow anything down."""
 import datetime as dt, json, os, random, secrets, socket, sys, threading, time
 from pathlib import Path
 SYS = Path(__file__).resolve().parents[1]; ROOT = SYS.parent; WORK = SYS / 'work'; sys.path[:0] = [str(ROOT / 'tools'), str(SYS / 'kasse')]
@@ -33,14 +33,14 @@ class Office:
     def __init__(s):
         import runpy
         s.bank = runpy.run_path(str(SYS / 'bankctl'), run_name='bankctl'); s.port = int(s.bank['config']()[0]['terminal_port'])
-        s.lock = threading.Lock(); s.books(); s.calm = False; s.open = {}; s.away = {}; s.quiet = 0; s.count = 0; s.wrong = 0; s.month = ''; s.times = []
+        s.lock = threading.Lock(); s.books(); s.calm = False; s.fast = False; s.open = {}; s.away = {}; s.quiet = 0; s.count = 0; s.wrong = 0; s.month = ''; s.times = []
         if NOW.exists():
             try: o = json.loads(NOW.read_text()); s.month, s.count = o['month'], o['count']
             except (ValueError, KeyError): pass
     def books(s):
         """The accounts to ask for and their balances at the last month's end; again after every month-end (on 1 July 1977 they still had May's)."""
-        import importlib, books as b; b = importlib.reload(b); s.of = b.months()[-1]
-        acc, gone, bal = b.accounts(), b.closed(), {x['account']: int(x['closing_pf']) for x in b.read(b.months()[-1])}; r = random.Random(1)
+        import importlib, books as b; b = importlib.reload(b); s.of = [p for p in b.months() if Path(p).stem < f"{s.bank['machine_now']():%Y-%m}"][-1]      # what month-end.sh loaded; the books may be a month ahead
+        acc, gone, bal = b.accounts(), b.closed(), {x['account']: int(x['closing_pf']) for x in b.read(s.of)}; r = random.Random(1)
         rows = [(x['new_number'], acc[x['account']]) for x in b.read(b.BANK / 'new-numbers.csv') if x['account'] in bal and x['account'] not in gone]
         kind = {c: v['kind'] for c, v in b.customers().items()}
         s.private = r.sample([n for n, a in rows if kind[a['customer']] != 'F' and a['product'] in ('GP', 'SP')], 3000); s.business = r.sample([n for n, a in rows if kind[a['customer']] == 'F' and a['product'] == 'GB'], 1000)
@@ -48,14 +48,15 @@ class Office:
     def works(s, name=''):
         """May somebody sit here now? The branches close from 12:30 to 14:00."""
         if time.time() < s.quiet or not s.calm: return False
+        if s.fast: return s.count < MONTH and time.time() >= s.away.get(name, 0)      # a day takes four seconds: nobody goes home in between
         now = s.bank['machine_now'](); h = now.hour + now.minute / 60; m = f'{now:%Y-%m}'
         if m != s.month: s.month, s.count = m, 0
         if s.count >= MONTH or now.weekday() > 4 or time.time() < s.away.get(name, 0): return False
         return (8.25 <= h < 12.5 or 14 <= h < 16) if counter(name) else 7.75 <= h < 16.5
     def watch(s):
-        """Machine on, clock at its normal speed, OS/360 down?"""
+        """Machine on, OS/360 down? And does the clock run fast?"""
         while True:
-            try: s.calm = s.bank['alive']() and json.loads(s.bank['CLOCK'].read_text())['speed'] == 1 and s.bank['run']('tmux', 'has-session', '-t', '=mvs').returncode != 0
+            try: s.fast = json.loads(s.bank['CLOCK'].read_text())['speed'] > 1; s.calm = s.bank['alive']() and s.bank['run']('tmux', 'has-session', '-t', '=mvs').returncode != 0
             except (OSError, ValueError, KeyError): s.calm = False
             time.sleep(2)
     def note(s): NOW.write_text(json.dumps(dict(month=s.month, count=s.count, wrong=s.wrong, open=sorted(s.open), pid=os.getpid(), at=time.time(), answer=round(sorted(s.times[-200:])[len(s.times[-200:]) // 2], 2) if s.times else None)))
@@ -75,7 +76,7 @@ class Office:
                 if t:
                     try: t.sock.close()
                     except OSError: pass
-            time.sleep(r.uniform(5, 90) if s.works(name) else 3)
+            time.sleep(r.uniform(5, 90) / (10 if s.fast else 1) if s.works(name) else 3)
     def shift(s, t, name, no, group, code, r):
         def until(word, k=None, seconds=25):
             """Press a key and read until the word is on the screen."""
@@ -92,7 +93,7 @@ class Office:
                 for i, c in enumerate(f'{v:{w}}'): t.buf[x + 1 + i] = c.encode('cp037')[0]
                 t.attr[x] |= 1; t.cur = x + 1 + len(v)
         def rest(a, b):
-            end = time.time() + r.uniform(a, b) * PACE
+            end = time.time() + r.uniform(a, b) * PACE / (10 if s.fast else 1)
             while time.time() < end and s.works(name): time.sleep(.5)
             return s.works(name)
         until('JEDE AUSKUNFT WIRD NOTIERT'); 

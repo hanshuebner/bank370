@@ -2,7 +2,7 @@
 # The savings evening under OS/360, beside the one under CMS (decision 84). The guest must be up, nothing else running. Accounts in own data sets SPAR.*; those of user SPAREN are only read.
 # mvs.sh tape FILE           FILE = SPARALT (now) or SPARVOR (before the last evening) of SPAREN to the tape system/work/tapes/spar-mvs.het
 # mvs.sh job ARGUMENTS       one job of mvs.py; slad and svgl read that tape (TAPE=NAME: another one in system/work/tapes, e.g. of mvs_expect.py)
-# mvs.sh week P DAY...       the evenings DAY... (cards in P, from parallel.py) as one deck; every new total against P/plan.csv. LISTS=DAY: that day with the lists for the branches
+# mvs.sh week P DAY...       the evenings DAY... (cards in P, from parallel.py) as one deck; every new total against P/plan.csv. LISTS=DAY: that day with the lists for the branches; JOURNAL=KASSE.SPARK1: a day at the terminals, right after its evening (kabend)
 cd "$(dirname "$0")/../.." || exit 1; export S=${S:?}; B=./system/bankctl; G=system/mvt/guest; . $G/tk.sh; TAPE=${TAPE:-spar-mvs.het}; T=system/work/tapes/$TAPE
 listing() { bash $G/lst.sh $S/$1.txt > /dev/null; grep -a "ABEND [SU][0-9]\|COMPLETION CODE\|^\*\*\* " $S/$1.txt | grep -v '^//\|^HASP' | cut -c1-110 | sort -u | head; grep -a "IEF272I\|IEF452I" $S/$1.txt | cut -c1-90; grep "STEP: " $S/$1.out | sort -u | grep -v 'RC=000[04]' | cut -c1-90; grep -q "STEP: " $S/$1.out || echo "$1: no step ran"; }
 case $1 in
@@ -16,7 +16,7 @@ job) J=$2; shift; python3 system/savings/mvs.py "$@" > $S/$J.jcl || exit 1; [[ $
   NOLIST=1 KEEP=1 MAX=${MAX:-300} bash $G/sub.sh $J > $S/$J.out
   [ -z "$W" ] || { kill $W 2>/dev/null; k mvs 'v 581,offline' 1 1 > /dev/null; $B console '/detach 481 from mvs' > /dev/null; $B console 'devinit 481 *' > /dev/null; }
   listing $J; echo "$J ended";;
-week) P=$2; shift 2; J=(); i=0; for d in "$@"; do i=$((i + 1)); python3 system/savings/mvs.py stag $i $P $d $([ "$LISTS" = $d ] && echo x) > $S/stag$i.jcl || exit 1; J+=(stag$i); done
+week) P=$2; shift 2; J=(); i=0; for d in "$@"; do i=$((i + 1)); python3 system/savings/mvs.py stag $i $P $d "$([ "$LISTS" = $d ] && echo x)" $JOURNAL > $S/stag$i.jcl || exit 1; J+=(stag$i); done
   NOLIST=1 KEEP=1 MAX=${MAX:-600} bash $G/sub.sh "${J[@]}" > $S/stag1.out; listing stag1
   python3 - $S/stag1.txt $P/plan.csv "$@" <<'PY';;
 import csv, re, sys

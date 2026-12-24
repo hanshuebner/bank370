@@ -3,7 +3,7 @@
 # month.sh YYYY-MM PREV (last month as YYMM): a whole month on the machine: the clock once, then savings and current accounts at the same time, then loans, tapes, comparisons
 cd "$(dirname "$0")/.." || exit 1; export S=${S:?a directory for work files, with pYYMM and gYYMM from parallel.py and evenings.py}; M=$1; n=${M:2:2}${M:5:2}; G=system/mvt/guest; export LM=$M PREV=$2 TAPES=1; t() { echo "$(date +%T) $*"; }
 last=$(tail -1 $S/p$n/plan.csv | cut -d, -f1); [ -f $S/g$n/w1/plan ] || { echo "no plan"; echo month-done WRONG; exit 1; }
-./system/bankctl staff home; until ! ./system/bankctl status | grep -q "in use"; do sleep 5; done; t clock; python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$last')"; ./system/bankctl advance 18:00 | head -3
+until ! ./system/bankctl status | grep -q "in use"; do sleep 5; done; ./system/bankctl staff come > /dev/null; t clock; python3 -c "import sys; sys.path.insert(0,'tools'); import books; books.set_date('$last')"; STAFF=stay ./system/bankctl advance 18:00 | head -3; ./system/bankctl staff home > /dev/null      # the imitated staff works through the fast days and is gone before OS/360 comes
 t guest; bash $G/mvsup.sh > $S/up.out 2>&1; bash $G/warm.sh > $S/up2.out 2>&1
 [ -z "$EINS" ] || { python3 system/giro/jobs.py eins $EINS > $S/eins.jcl; NOLIST=1 KEEP=1 MAX=60 bash $G/sub.sh eins | grep "EINS .*RC=" | grep -v "RC=000[04]" && { t month-done COMPILE WRONG; exit 1; }; bash $G/lst.sh $S/eins.txt > /dev/null; }
 # is there room for the evenings? On 1 March 1976 there was not, and nobody had looked

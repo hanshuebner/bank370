@@ -96,12 +96,13 @@ def knam():
 """)
 def band(n): return f"UNIT=581,VOL=(,RETAIN,SER=KASSEI),LABEL=({n},NL),\n//             DISP=(OLD,PASS),DCB=({fb(80, 8000)})"
 STAMM = ('NACH' if os.environ.get('NACHLAUF') else 'GIRO') + '.STAMM(0)'      # NACHLAUF=1: a trial beside the accounts of today
+MVS = os.environ.get('SAVINGS') == 'mvs'      # the savings accounts of OS/360 are in charge (from October 1977): no tape in the morning, no cards for CMS in the evening
 def kmorg(last, today):
     """Before the first customer: LAST evening and TODAY, both YYMMDD. Master file of the evening, savings from tape 581, blocks: the accounts for the counters."""
     return mvt.job('KMORG', weg('KASSE.KASSDAT', 'KASSE.INDEXD', 'KASSE.STOPS', 'KASSE.KONTEN') + f"""//MISCHEN  EXEC PGM=KMORG
 {LIB}//STAMALT  DD DSN={STAMM},DISP=SHR
 //STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
-//SPAREIN  DD {band(1)}
+//SPAREIN  DD {'DSN=SPAR.STAMM(0),DISP=SHR' if MVS else band(1)}
 //NAMEN    DD DSN=KASSE.NAMEN,DISP=SHR
 //SPERRE   DD DSN={SPERRE(0)},DISP=SHR
 //KONTEN   DD {pack('WORK02', 40, fb(80, 6400), 'KASSE.KONTEN').replace('((40)', '((40,5),RLSE').replace('(40)', '(40,5),RLSE')}
@@ -128,19 +129,24 @@ def kprob():
 //             DCB=({fb(80, 8000)})
 """)
 def kabend(day, half, n):
-    """The counters are closed: the journal of DAY (YYMMDD) for evening N of the week. HALF: until when a check stopped today is stopped. The savings go as cards to the user of VM whose the punch is (evening.sh)."""
-    return mvt.job('KABEND', weg(f'KASSE.AUFTR{n}', f'KASSE.JARCH{n}') + f"""//ABEND    EXEC PGM=KABEND
+    """The counters are closed: the journal of DAY (YYMMDD) for evening N of the week. HALF: until when a check stopped today is stopped. The savings cards stay in KASSE.SPARKn for the evening under OS/360 (savings/mvs.py stag); as long as CMS is in charge they are also punched, for the user of VM whose the punch is (day.sh)."""
+    return mvt.job('KABEND', weg(f'KASSE.AUFTR{n}', f'KASSE.JARCH{n}', f'KASSE.SPARK{n}') + f"""//ABEND    EXEC PGM=KABEND
 {LIB}//JOURNAL  DD DSN=KASSE.JOURNAL,DISP=SHR
 //SPERALT  DD DSN={SPERRE(0)},DISP=SHR
 //SPERNEU  DD {neu_sperre()}
 //GIROAUF  DD {pack('WORK02', 10, fb(80, 6400), f'KASSE.AUFTR{n}').replace('(10)', '(10,5),RLSE')}
 //ARCHIV   DD {pack('PERMA0', 10, fb(100, 13000), f'KASSE.JARCH{n}').replace('(10)', '(10,5),RLSE')}
-//SPARKAR  DD SYSOUT=B,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
+//SPARKAR  DD {pack('PERMA0', 1, 'RECFM=F,LRECL=80,BLKSIZE=80', f'KASSE.SPARK{n}').replace('(1)', '(1,2)')}
 //LISTE    DD SYSOUT=A,DCB=(RECFM=FA,LRECL=121,BLKSIZE=121)
 //TAGK     DD *
 ##0
 /*
-""", day + half)
+""" + ('' if MVS else f"""//STANZEN  EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN=KASSE.SPARK{n},DISP=SHR
+//SYSUT2   DD SYSOUT=B,DCB=(RECFM=F,LRECL=80,BLKSIZE=80)
+"""), day + half)
 def kasse(day, n, cards, live=''):
     """live: the stopped checks from KASSE.STOPS (kmorg) and not from the cards."""
     n = int(n); text = [l for l in Path(cards).read_text().splitlines() if not (live and l[0] == 'S')]; a = [0xC0 + i if i < 32 else 0x3C0 + i - 32 for i in range(n)]

@@ -112,7 +112,7 @@ Tried on SPTEST with 30 June 1975: 41,871 balances, the whole file equal to the 
 
 Since 1 June 1977 `staff.py` puts imitated staff at 42 terminals, so that the page shows a bank at work (wish of the director). They sign on, look up accounts and movements, and sign off; they post nothing. The counters' postings still come from `tools/movements.py`.
 
-- **When:** Monday to Friday, branches 8:15 to 12:30 and 14:00 to 16:00, head office 7:45 to 16:30, by the machine's clock. Never while the clock runs fast or OS/360 is up; `bankctl advance`, `month.sh` and `month-end.sh` send them home first. Nobody has to wait for them: `bankctl status` calls them `imitated staff`, not `in use`.
+- **When:** Monday to Friday, branches 8:15 to 12:30 and 14:00 to 16:00, head office 7:45 to 16:30, by the machine's clock. Never while OS/360 is up: the evening runs begin after closing time. While `month.sh` lets the days of a month run by, they stay (since July 1977, `STAFF=stay`); a day then takes four seconds, so they cannot do a day's number of inquiries. `month.sh` and `month-end.sh` send them home before the evening. Nobody has to wait for them: `bankctl status` calls them `imitated staff`, not `in use`.
 - **A real person goes first:** the page asks them to leave the terminal (0.1 seconds), for ten minutes.
 - **Numbers 8001 to 8044,** secret numbers in `system/work/staff-codes` (never in git). In the inquiry record a number that begins with 8 is always imitated. At most 25,000 inquiries a month, because the record ends at 65,535 lines.
 - **By hand:** `bankctl staff who|home|come`. `bankctl places` starts them. `PACE=.05 staff.py run` works twenty times as fast, for tests; every balance is compared with the books.

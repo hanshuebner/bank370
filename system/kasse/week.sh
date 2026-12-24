@@ -24,5 +24,6 @@ PY
   fi; EVENING= names= new=
   ONLY=1 TAPES=1 bash system/giro/parallel.sh $W $i > $D/giro.out 2>&1 || { tail -5 $D/giro.out; stop_ 'current accounts'; }; grep "expected\|ANDERS\|tape" $D/giro.out | cut -c1-160; grep -q 'ANDERS 0000000' $D/giro.out || stop_ 'current accounts'
   TOGETHER=1 WEEKLY=1 bash system/savings/parallel.sh $M $P $day $day > $D/savings.out 2>&1 || { tail -5 $D/savings.out; stop_ 'savings'; }; tail -1 $D/savings.out | cut -c1-160
+  [ -z "$SIDE" ] || { JOURNAL=KASSE.SPARK1 bash system/savings/mvs.sh week $P $day > $D/side.out 2>&1 || { cat $D/side.out; stop_ 'savings under OS/360'; }; tail -1 $D/side.out; }      # SIDE=1: side by side (decision 89)
   job kkont 'KASSE.SPERRE(0)' && python3 $K/desk.py blocks $D $W/w$i/sperre1 $S/kkont.txt || stop_ 'blocks'; rm -f $D/karten; i=$((i + 1)); done
 t lines back; bash $K/test.sh away $N | tail -3; echo "week-done WEEK=$i"

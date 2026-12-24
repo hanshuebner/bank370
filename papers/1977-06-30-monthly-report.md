@@ -18,7 +18,7 @@
 - **Restore test:** current accounts from the tape of 30 June, 46,110 accounts, none different.
 - Movements for the counter: 38,770 private and 5,477 business accounts, none different.
 - Loans: 6.96 million DM instalments, 471 new, 312.9 million DM at the end.
-- Not paid: 5,165 items for lack of cover, 1,172 on blocked accounts, 193 with a blocked receiver, 15 stopped checks. 1,081 paid after a decision, 348 checks returned.
+- Not paid: 5,165 items for lack of cover, 1,172 on blocked accounts, 193 with a blocked receiver, 15 stopped checks. 1,081 paid after a decision, 409 checks returned.
 
 ## Savings under OS/360
 

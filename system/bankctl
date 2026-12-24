@@ -92,8 +92,8 @@ def machine_now():
 def advance(speed=10000, hour='07:30'):
     if not alive(): sys.exit('The machine is off.')
     if not 1 < speed <= 10000: sys.exit('The speed is between 2 and 10000.')
-    staff('home')
-    if in_use(): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in in_use()))
+    ours = staff_at() if os.environ.get('STAFF') == 'stay' else staff('home') and ()      # STAFF=stay: the imitated staff goes on working while the days fly past
+    if there := set(in_use()) - set(ours): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in there))
     goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); first = now = vm_time()
     if now >= goal: print(f'The machine is already at {now}.'); return
     began = time.time(); seen = LOG.stat().st_size
