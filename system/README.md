@@ -94,7 +94,7 @@ Empty `STANZER1.punched` of old lists before step 1. The test suites use fresh d
 - **The director's clock** (decision 90): on the system page or with `bankctl clock pause | go SPEED | until "YYYY-MM-DD HH:MM" | until never | release`.
   `system/work/clock-control.json` holds the wish, `bankctl keeper` turns the clock (started with the machine, log `system/work/keeper.log`);
   the page's server can only read and asks the keeper through `system/work/clock.sock`. A pause is a clock a thousand times too slow: jobs and terminals go on,
-  the time stands still (36 seconds in ten hours). While OS/360 runs evenings the clock keeps its normal speed, at open counters it runs at most 20 times as fast.
+  the time stands still (36 seconds in ten hours). While OS/360 runs evenings the clock keeps its normal speed, at open counters it runs at most 100 times as fast.
 - **A month on the machine** is `system/run-month.sh YYYY-MM PREV` (`SIDE=1`: savings side by side). It never goes past a stop. If the stop is known, that day is
   played at the terminals from the morning on; if the clock is paused while the days fly past, the evenings before that day are posted and the counters
   catch up to that minute while the time stands still. At a speed of 20 or less every day is played. `kasse/replan.py` makes the tapes and cards anew for that; what

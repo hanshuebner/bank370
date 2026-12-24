@@ -98,7 +98,7 @@ function ctl(s){
   if(here!==$('c-speed'))$('c-speed').value=!c.director||p?'':[...$('c-speed').options].some(o=>+o.value===c.speed)?c.speed:'';$('c-speed').options[0].disabled=c.director;
   if(here!==$('c-stop')&&!$('c-stop').dataset.edit)$('c-stop').value=(c.stop||s.clock.slice(0,10)+' 12:00').slice(0,16).replace(' ','T');
   const work=c.working?' Gerade wird gebucht, '+(p?'das geht bei stehender Uhr zu Ende.':'so lange geht die Uhr normal.'):'';
-  $('c-says').className=bad?'bad':'';$('c-says').textContent=bad||(p?`Angehalten${c.why?': '+c.why:''}.`:c.director?`Sie haben die Uhr${c.why?', '+c.why:''}.`:'Der Chefingenieur hat die Uhr.')+(c.stop?` Hält am ${when_(c.stop)}.`:'')+work;
+  $('c-says').className=bad?'bad':'';$('c-says').textContent=bad||(p?`Angehalten${c.why?': '+c.why:''}.`:c.director?`Sie steuern die Uhr${c.why?', '+c.why:''}.`:'Die Uhr läuft selbsttätig.')+(c.stop?` Hält am ${when_(c.stop)}.`:'')+work;
 }
 async function tell(...a){bad='';try{const r=await fetch('clock',{method:'POST',headers:{'X-Terminal':'1'},body:JSON.stringify(a)}),x=await r.json();bad=r.ok?'':x.error}catch{bad='Keine Antwort vom Rechner.'}delete $('c-stop').dataset.edit;old='';load()}
 $('c-pause').onclick=()=>last.control.director&&!last.control.speed?tell('go','1'):tell('pause');

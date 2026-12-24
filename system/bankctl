@@ -96,9 +96,9 @@ def machine_now():
 # ---- who holds the clock ----
 # The director may hold the clock (system page or `bankctl clock`): pause, speed, a time to stop at. The work of the bank follows the clock: up to a stop everything is done that was due by then
 # (system/run-month.sh, kasse/desk.py), and nothing after it. A pause is a clock a thousand times too slow: OS/360, CMS and the terminals go on working, only the time stands still.
-# A small program beside the machine, `bankctl keeper`, turns the clock; the page's server may only read and asks it through a socket. CALM is the fastest while OS/360 is up or people are at the terminals;
+# A small program beside the machine, `bankctl keeper`, turns the clock; the page's server may only read and asks it through a socket. CALM is the fastest while the counters are open or people are at the terminals (up to there the emulator has the power of a real 145); up to SLOW every day is played;
 # during an evening run the clock keeps its normal speed, because its times are measured.
-CONTROL, KEEPER, PAUSE, CALM = WORK / 'clock-control.json', WORK / 'clock.sock', .001, 20
+CONTROL, KEEPER, PAUSE, CALM, SLOW = WORK / 'clock-control.json', WORK / 'clock.sock', .001, 100, 20
 WORKING = {f'{x}.sh' for x in 'month month-end run-month week day test parallel yearend side mvsup mvsdown warm sub save handover evenings after-evenings cms spar logon zweitschrift'.split()}
 def control(**new):
     """What the director wants: director (True: they hold it), speed (0 = pause), stop (or None), why (a word for the page). With arguments: change it."""
@@ -191,7 +191,7 @@ def advance(speed=10000, hour='07:30'):
     out a pause but comes back with return code 3, also when the director sets another time to stop or a speed at which every day is played."""
     if not alive(): sys.exit('The machine is off.')
     if not 1 < speed <= 10000: sys.exit('The speed is between 2 and 10000.')
-    goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); back = os.environ.get('STOPS'); begun = control(); slow = lambda c: c['director'] and 0 < c['speed'] <= CALM
+    goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); back = os.environ.get('STOPS'); begun = control(); slow = lambda c: c['director'] and 0 < c['speed'] <= SLOW
     if not back: gate(goal)
     ours = staff_at() if os.environ.get('STAFF') == 'stay' else staff('home') and ()      # STAFF=stay: the imitated staff goes on working while the days fly past
     if there := set(in_use()) - set(ours): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in there))
