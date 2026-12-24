@@ -1,9 +1,9 @@
 #!/bin/bash
 # The savings evening under OS/360, beside the one under CMS (decision 84). The guest must be up, nothing else running. Accounts in own data sets SPAR.*; those of user SPAREN are only read.
 # mvs.sh tape FILE           FILE = SPARALT (now) or SPARVOR (before the last evening) of SPAREN to the tape system/work/tapes/spar-mvs.het
-# mvs.sh job ARGUMENTS       one job of mvs.py; slad and svgl read that tape
+# mvs.sh job ARGUMENTS       one job of mvs.py; slad and svgl read that tape (TAPE=NAME: another one in system/work/tapes, e.g. of mvs_expect.py)
 # mvs.sh week P DAY...       the evenings DAY... (cards in P, from parallel.py) as one deck; every new total against P/plan.csv. LISTS=DAY: that day with the lists for the branches
-cd "$(dirname "$0")/../.." || exit 1; export S=${S:?}; B=./system/bankctl; G=system/mvt/guest; . $G/tk.sh; TAPE=spar-mvs.het; T=system/work/tapes/$TAPE
+cd "$(dirname "$0")/../.." || exit 1; export S=${S:?}; B=./system/bankctl; G=system/mvt/guest; . $G/tk.sh; TAPE=${TAPE:-spar-mvs.het}; T=system/work/tapes/$TAPE
 listing() { bash $G/lst.sh $S/$1.txt > /dev/null; grep -a "ABEND [SU][0-9]\|COMPLETION CODE\|^\*\*\* " $S/$1.txt | grep -v '^//\|^HASP' | cut -c1-110 | sort -u | head; grep -a "IEF272I\|IEF452I" $S/$1.txt | cut -c1-90; grep "STEP: " $S/$1.out | sort -u | grep -v 'RC=000[04]' | cut -c1-90; grep -q "STEP: " $S/$1.out || echo "$1: no step ran"; }
 case $1 in
 tape) rm -f $T; hetinit -n -d $T > /dev/null 2>&1; { echo ':READ SPARAUS EXEC A1'; cat system/savings/sparaus.exec; } > $S/sparaus.deck

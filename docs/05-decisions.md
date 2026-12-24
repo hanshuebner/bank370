@@ -90,6 +90,7 @@
 | 86 | Savings under OS/360, first trial (2 May 1977) | One evening on separate data sets: new total and all 57,290 accounts equal, the same evening refused the second time ([report](../papers/1977-04-29-monthly-report.md)). The whole of May follows; cut-off run, tapes, interest, new rate, lists and a day at the terminals must pass before the trial ends in June |
 | 87 | Imitated staff at the terminals (the director, 1 June 1977) | 42 terminals of branches and head office look up accounts in opening hours; own numbers from 8001, so that Internal Audit can tell them from people; they post nothing and never slow a run down. The counter program now has 48 places (`system/counter-screen/README.md`) |
 | 88 | Savings under OS/360: trial of May (1 June 1977) | 20 evenings on own data sets, all 57,500 accounts equal, one run cut off and repeated. A pretended difference showed that OS/360 makes a new generation valid at once; a last step of its own (`spargilt.cobol`) cures that ([report](../papers/1977-05-31-monthly-report.md)) |
+| 89 | Savings under OS/360: trial passed (1 July 1977) | New rate, yearly interest, lists, the counters' journal and tapes proved on separate files, every record against an independent calculation ([paper](../papers/1977-07-01-savings-trial.md)). Side by side in July and August; in charge 3 October. The interest program no longer lets day numbers run over |
 
 ## Assumptions made by the chief engineer
 

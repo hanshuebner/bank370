@@ -2,6 +2,7 @@
 # The current accounts to a tape of the library: save.sh YYYY-MM-DD KEEP-DAYS "KIND" (Friday copy, month-end copy). The guest must be up. Drive BAND2 is 581 there.
 # save.sh counter: the last movements of all accounts to the tape for the counter screen (umsatz.exec there).
 # save.sh loans YYYY-MM-DD: the loans (DARL.STAMM), month-end copy.
+# save.sh savings YYYY-MM-DD: the savings accounts and the rates of OS/360 (SPAR.STAMM, SPAR.SATZ).
 # save.sh check VOLUME: restore test, needs GIRO.SOLL of the same evening.
 # save.sh archive WEEK-DIRECTORY: the week's statements to a tape of the archive (decision 63). save.sh start VOLUME: the state of a month-end tape as the beginning of NACHLAUF=1; compare VOLUME: its state against a later month-end tape.
 cd "$(dirname "$0")/../.." || exit 1; B=./system/bankctl; G_=system/mvt/guest; export S=${S:-$PWD/system/work/mvt-run}; mkdir -p $S; . $G_/tk.sh
@@ -11,7 +12,7 @@ if [ "$1" = counter ]; then job=quab; V=B00100      # a tape of its own for the 
     mv system/work/tapes/$V.het system/work/tapes/$N.het; $B tape note $N "Movements for the counter screen of $W" 2005-12-31 'Bahnhofstraße vault'; flock system/work/tapes.lock sed -i "s/^$N,[0-9-]*,/$N,$W,/" sim/tapes/catalogue.csv; echo "the reel of $W is kept as $N"; fi
   [ -f system/work/tapes/$V.het ] || hetinit -n -d system/work/tapes/$V.het > /dev/null; grep -q ^$V, sim/tapes/catalogue.csv || echo "$V,,Movements for the counter screen,,Machine room" >> sim/tapes/catalogue.csv
 elif [ "$1" = archive ]; then job=qarch; days=($(grep ^evening $2/plan | cut -d' ' -f3)); D=${days[-1]}; V=$($B tape free "$D"); [ -n "$V" ] || { echo "no tape"; exit 1; }
-elif [ "$1" = loans ]; then job=qdarl; D=$2; V=$($B tape free "$D"); [ -n "$V" ] || { echo "no tape"; exit 1; }
+elif [ "$1" = loans ] || [ "$1" = savings ]; then job=qdarl; [ $1 = loans ] || job=qspar; D=$2; V=$($B tape free "$D"); [ -n "$V" ] || { echo "no tape"; exit 1; }
 elif [ "$1" = check ] || [ "$1" = start ] || [ "$1" = compare ]; then job=qhol; [ $1 = start ] && job=nidx; [ $1 = compare ] && job=nvgl; V=$2; WHERE=$(grep "^$V," sim/tapes/catalogue.csv); [ -n "$WHERE" ] || exit 1; fetch=$(python3 - "$V" <<'P'
 import csv, sys
 r = next(r for r in csv.DictReader(open('sim/tapes/catalogue.csv', encoding='utf-8')) if r['volume'] == sys.argv[1]); print(r['contents'], r['keep_until'], sep='|')
@@ -34,6 +35,8 @@ if [ $job = qarch ]; then [ $good = 2 ] || { echo "$steps"; echo "archive tape $
   echo "archive tape $V: statements of ${days[0]} to $D written, read back and compared"; exit; fi
 if [ $job = qdarl ]; then [ $good = 2 ] || { echo "$steps"; echo "tape $V is not good"; exit 1; }
   $B tape note $V "Loans, month-end copy of $D" "$(date -d "$D + 396 days" +%F)" "Bahnhofstraße vault" > /dev/null; flock system/work/tapes.lock sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv; echo "tape $V: loans of $D written, read back and compared"; exit; fi
+if [ $job = qspar ]; then [ $good = 4 ] || { echo "$steps"; echo "tape $V is not good"; exit 1; }
+  $B tape note $V "Savings accounts, copy of $D from OS/360" "$(date -d "$D + 396 days" +%F)" "Bahnhofstraße vault" > /dev/null; flock system/work/tapes.lock sed -i "s/^$V,[0-9-]*,/$V,$D,/" sim/tapes/catalogue.csv; echo "tape $V: savings accounts of $D written, read back and compared"; exit; fi
 if [ $job = quab ]; then [ $good = 2 ] && echo "movements for the counter on tape $V" || { echo "$steps"; exit 1; }; exit; fi
 [ $good = 6 ] || { echo "$steps"; echo "tape $V is not good"; exit 1; }
 $B tape note $V "Current accounts, $3 of $D" "$(date -d "$D + $2 days" +%F)" "Bahnhofstraße vault" > /dev/null; echo "tape $V: current accounts of $D written, read back and compared"

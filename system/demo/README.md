@@ -72,6 +72,11 @@ python3 system/demo/deck.py > /tmp/demo.deck
 
 then at a terminal, logged on as `cmsuser`: `readcard *`, `cobol konto`.
 
+## 1 July 1977: what does a savings rate cost? (`1977-06/`)
+
+`zinsfrag`, then a rate (`5,00`) or two (`4,50 5,00`: the second for balances from 10,000 DM, on the whole balance). It shows balances and a year's interest today and new, by size, and the difference; `fil` shows the same by branch.
+It works with totals only, reckons with unchanged balances and changes nothing. To prepare it: `python3 system/demo/1977-06/deck.py 1977-06 > DECK`, read it on CMSUSER, `cobol zinsfrag`. The deck stops if its total differs from the books.
+
 ## At the terminal
 
 In the browser: https://bank370.netmbx.org/terminal/DIREKTOR. On the server: `./system/bankctl terminal DIREKTOR`.

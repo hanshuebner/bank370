@@ -4,9 +4,11 @@ sidx                    once: the generations of accounts and posted cards, and 
 sueb [test]             compile the programs into SPAR.LOAD; the sources are the ones CMS uses. test: SPARBUCH pretends a difference
 slad YEAR LAST          the accounts from the tape of kasseaus.exec (drive 581) as a new generation; the rates of YEAR; LAST (YYMMDD) is the last evening in them
 stab YEAR               only the rates and the branches
-stag N DIR DAY [LIST]   evening N of a week (job STAGN): DIR/DAY-gut.deck is checked, sorted, posted; LIST: with the lists for the branches
-ssatz YYYY-MM-DD        a new rate from that day (sim/bank/savings-rates.csv), after the last evening before it
+sjour FILE N            for a trial: FILE as the savings cards from the counters' journal, KASSE.SPARKn
+stag N DIR DAY [LIST] [JOURNAL]   evening N of a week (job STAGN): DIR/DAY-gut.deck is checked, sorted, posted; LIST: with the lists for the branches (or ''); JOURNAL: the data set with the counters' savings cards, after a day at the terminals
+ssatz YYYY-MM-DD [RATE]  a new rate from that day (sim/bank/savings-rates.csv; RATE, hundredths of a percent, only for a trial), after the last evening before it
 szins YYYY              the year's interest, after the last evening of December; the list is SPAR.ZLISTE
+smarke NAME...          after a trial: remove its marks (SPAR.N010777, SPAR.ZINS77), or the real run would be refused
 sbest                   the balance lists for the branches
 svgl                    every account, all 80 characters, against the tape of kasseaus.exec from the same evening
 Accounts (SPAR.STAMM) and posted cards (SPAR.GEBUCHT) become valid in one and the same step (GILT, program SPARGILT), and only when all steps before ended with code 0. So an evening that was cut off is simply run again, and an evening that is posted is refused by TAGPRUEF: its cards are not later than the last ones posted."""
@@ -68,15 +70,16 @@ def stab(year): t = tables(year); return mvt.job('STAB', *t)
 def slad(year, last):
     card = f'{"0" * 24}{last[4:]}{last[2:4]}{last[:2]}'
     t, *cards = tables(year); return mvt.job('SLAD', t + copy('KONTEN', gen('SPAR.STAMM', 22), TAPE) + copy('KARTEN', gen('SPAR.GEBUCHT', 1), '*\n##2\n/*'), *cards, card)
-def stag(n, d, day, lists=''):
-    cards = (Path(d) / f'{day}-gut.deck').read_text().split('\n', 1)[1].rstrip('\n'); assert not (Path(d) / f'{day}.kasse').exists(), 'a day at the counters: their cards are not in this job yet'
-    text = weg('SPAR.GUT', 'SPAR.TAG', 'SPAR.NEU', 'SPAR.LISTE', 'SPAR.LISTS', 'SPAR.SUMMEN') + f"""//PRUEFEN  EXEC PGM=TAGPRUEF
+def sjour(file, n):
+    # the cards of FILE as the counters' journal of evening N would leave them
+    return mvt.job('SJOUR', weg(f'KASSE.SPARK{n}') + copy('JOURNAL', new(f'KASSE.SPARK{n}', 1), '*\n##0\n/*'), Path(file).read_text().rstrip('\n'))
+def stag(n, d, day, lists='', journal=''):
+    cards = (Path(d) / f'{day}-gut.deck').read_text().split('\n', 1)[1].rstrip('\n'); assert journal or not (Path(d) / f'{day}.kasse').exists(), 'a day at the counters: give the data set of their cards'
+    text = weg('SPAR.GUT', 'SPAR.TAG', 'SPAR.NEU', 'SPAR.LISTE', 'SPAR.LISTS', 'SPAR.SUMMEN', *(['SPAR.KARTEN'] if journal else [])) + (copy('KARTEN', new('SPAR.KARTEN', 2), '*\n##0\n/*') + copy('JOURNAL', 'DSN=SPAR.KARTEN,DISP=(MOD,KEEP)', f'DSN={journal},DISP=SHR') if journal else '') + f"""//PRUEFEN  EXEC PGM=TAGPRUEF,COND=(0,NE)
 {LIB}//STELLDAT DD DSN=SPAR.STELLEN,DISP=SHR
 //LETZTER  DD DSN=SPAR.GEBUCHT(0),DISP=SHR
 //GUTDAT   DD {new('SPAR.GUT', 1)}
-//KARTEN   DD *
-##0
-/*
+//KARTEN   DD {'DSN=SPAR.KARTEN,DISP=(OLD,DELETE,KEEP)' if journal else '*' + chr(10) + '##0' + chr(10) + '/*'}
 """ + sort('SORT1', 'SPAR.GUT', new('SPAR.TAG', 1), '1,8,CH,A,19,6,CH,A') + f"""//BUCHEN   EXEC PGM=SPARBUCH,COND=(0,NE)
 {LIB}//ALTDAT   DD DSN=SPAR.STAMM(0),DISP=SHR
 //SATZDAT  DD DSN=SPAR.SATZ(0),DISP=SHR
@@ -105,11 +108,12 @@ def rechnen(job, pgm, marke, extra, *cards):
 //SATZNEU  DD {new('SPAR.SATZNEU', 1)}
 //{extra}
 ''' + gilt('SPAR.SATZNEU', 'SPAR.SATZ', marke), *cards)
-def ssatz(date):
+def ssatz(date, trial=''):
     y, m, d = date.split('-'); sys.path.insert(0, str(ROOT / 'tools')); from books import read, BANK
-    rate, = [int(r['rate']) for r in read(BANK / 'savings-rates.csv') if r['from'] == date]; marke = f'SPAR.N{d}{m}{y[2:]}'
+    rate, = [int(trial)] if trial else [int(r['rate']) for r in read(BANK / 'savings-rates.csv') if r['from'] == date]; marke = f'SPAR.N{d}{m}{y[2:]}'
     return rechnen('SSATZ', 'SATZNEU', marke, 'AENDER   DD *\n##0\n/*', f'{d}{m}{rate:04d}')
 def szins(year): return rechnen('SZINS', 'ZINSEN', f'SPAR.ZINS{year[2:]}', f'ZLISTE   DD {new("SPAR.ZLISTE", 6)}')
+def smarke(*names): assert all(n.startswith(('SPAR.N', 'SPAR.ZINS')) and n[-6:].lstrip('ZINS').isdigit() for n in names), names; return mvt.job('SMARKE', weg(*names))
 def sbest(): return mvt.job('SBEST', f'''//BESTLIST EXEC PGM=BESTLIST
 {LIB}//ALTDAT   DD DSN=SPAR.STAMM(0),DISP=SHR
 //STELLDAT DD DSN=SPAR.STELLEN,DISP=SHR

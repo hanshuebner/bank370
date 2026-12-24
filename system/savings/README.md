@@ -143,4 +143,7 @@ Also open: whether a correction card fits an earlier posting is not checked; whe
 - `mvs.sh tape SPARALT`, then `mvs.sh job svgl`: every account against SPAREN.
 - **2 May 1977:** evening of 29 April: 57,290 accounts equal; second time refused.
 - **1 June 1977:** all 20 evenings of May: every total and all 57,500 accounts equal. OS/360 thrown out in the fourth evening of a run: three evenings were valid, the rest was repeated.
-- Written, not yet run: ZINSEN (`szins`), SATZNEU (`ssatz`), BESTLIST (`sbest`). Open: tapes; cards from the counters' journal (`stag` refuses such a day).
+- **1 July 1977, trial passed** ([paper](../../papers/1977-07-01-savings-trial.md)): `ssatz`, `szins`, `sbest`, the counters' journal and the tape. `mvs_expect.py` works out every record of a new rate or of the interest without the COBOL programs and writes them as a tape for `svgl` (`TAPE=NAME`). After a trial `smarke` removes its marks, or the real run would be refused; then `slad` brings the accounts back.
+- After a day at the terminals: the counters' cards in a data set, last argument of `stag` (`sjour` makes one for a trial). KABEND still sends them to SPAREN's reader; that has to change before October.
+- Tape: `system/giro/save.sh savings DATE` (accounts and rates).
+- **ZINSEN was changed on 30 June 1977** (days older than a year stay as they are, three digits). User SPAREN still has the old program: compile it there if CMS were to do the interest of 1977 after all.

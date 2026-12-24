@@ -31,16 +31,20 @@ def ask(text, seconds=40):
     except OSError: return ''
 class Office:
     def __init__(s):
-        import books as b, runpy
+        import runpy
         s.bank = runpy.run_path(str(SYS / 'bankctl'), run_name='bankctl'); s.port = int(s.bank['config']()[0]['terminal_port'])
+        s.lock = threading.Lock(); s.books(); s.calm = False; s.open = {}; s.away = {}; s.quiet = 0; s.count = 0; s.wrong = 0; s.month = ''; s.times = []
+        if NOW.exists():
+            try: o = json.loads(NOW.read_text()); s.month, s.count = o['month'], o['count']
+            except (ValueError, KeyError): pass
+    def books(s):
+        """The accounts to ask for and their balances at the last month's end; again after every month-end (on 1 July 1977 they still had May's)."""
+        import importlib, books as b; b = importlib.reload(b); s.of = b.months()[-1]
         acc, gone, bal = b.accounts(), b.closed(), {x['account']: int(x['closing_pf']) for x in b.read(b.months()[-1])}; r = random.Random(1)
         rows = [(x['new_number'], acc[x['account']]) for x in b.read(b.BANK / 'new-numbers.csv') if x['account'] in bal and x['account'] not in gone]
         kind = {c: v['kind'] for c, v in b.customers().items()}
         s.private = r.sample([n for n, a in rows if kind[a['customer']] != 'F' and a['product'] in ('GP', 'SP')], 3000); s.business = r.sample([n for n, a in rows if kind[a['customer']] == 'F' and a['product'] == 'GB'], 1000)
-        want = set(s.private + s.business); s.saldo = {x['new_number']: bal[x['account']] for x in b.read(b.BANK / 'new-numbers.csv') if x['new_number'] in want}; s.calm = False; s.open = {}; s.away = {}; s.quiet = 0; s.count = 0; s.wrong = 0; s.lock = threading.Lock(); s.month = ''; s.times = []
-        if NOW.exists():
-            try: o = json.loads(NOW.read_text()); s.month, s.count = o['month'], o['count']
-            except (ValueError, KeyError): pass
+        want = set(s.private + s.business); s.saldo = {x['new_number']: bal[x['account']] for x in b.read(b.BANK / 'new-numbers.csv') if x['new_number'] in want}
     def works(s, name=''):
         """May somebody sit here now? The branches close from 12:30 to 14:00."""
         if time.time() < s.quiet or not s.calm: return False
@@ -133,7 +137,7 @@ class Office:
                     try:
                         c.settimeout(3); w = c.recv(100).decode().split()
                         if w[:1] == ['home']: a = s.home()
-                        elif w[:1] == ['come']: s.quiet = 0; a = 'good morning'
+                        elif w[:1] == ['come']: s.books(); s.quiet = 0; a = 'good morning'
                         elif w[:1] == ['leave'] and len(w) == 2:
                             s.away[w[1]] = time.time() + 600; end = time.time() + 8
                             while w[1] in s.open and time.time() < end: time.sleep(.1)

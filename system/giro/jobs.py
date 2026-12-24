@@ -435,6 +435,22 @@ def qsich(volume):
 /*
 """
     return mvt.job('QSICH', text)
+def qspar(volume):
+    """The savings accounts and the table of rates to tape 581, read back and compared (save.sh savings)."""
+    sets = ('SPAR.STAMM(0)', 1), ('SPAR.SATZ(0)', 2)
+    return mvt.job('QSPAR', ''.join(f"""//AUF{i}     EXEC PGM=IEBGENER,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT1   DD DSN={d},DISP=SHR
+//SYSUT2   DD DISP=(NEW,PASS),{cards(volume, i, 80, 6400)}
+""" for d, i in sets) + ''.join(f"""//VERGL{i}   EXEC PGM=IEBCOMPR,COND=(0,NE)
+//SYSPRINT DD SYSOUT=A
+//SYSUT1   DD DSN={d},DISP=SHR
+//SYSUT2   DD DISP=(OLD,PASS),{cards(volume, i, 80, 6400)}
+//SYSIN    DD *
+ COMPARE TYPORG=PS
+/*
+""" for d, i in sets))
 def qdarl(volume):
     """The loans to tape 581, read back and compared (save.sh loans)."""
     t = cards(volume, 1, 120, 6000)

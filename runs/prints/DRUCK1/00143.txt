@@ -1,0 +1,592 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS A *** DEV 00E ******************************* 06/30/77 *** 18:39:43 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         06/30/77 18:32:40                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0605                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0403                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS A *** DEV 00E ******************************* 06/30/77 *** 18:39:43 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         06/30/77 18:32:40                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0605                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0403                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+000000 8000  IEE140I SYSTEM CONSOLES
+001    CONSOLE/ALT  COND AUTH     ID AREA  ROUTCD
+001      30E/010     H   CMDS     06       ALL
+001      010/02F     M   ALL      01 Z     ALL
+001      02F/010     N   ALL      02       ALL
+001      011/010     N   ALL      03 Z     ALL
+001      009/01F     A   ALL      04       ALL
+001      01F/009     N   ALL      05       ALL
+001      30E/010     A   NONE     06       NONE
+ IEE140I     30E/010     H   CMDS     06       ALL
+ IEE140I     30E/010     A   NONE     06       NONE
+ 000000 8000 IEE101A READY
+ 000000 0000 IEA218I MOD=158 ASSUMED S370
+ 000000 0000 IEA101A  SPECIFY SYSTEM PARAMETERS FOR RELEASE 21.8F MVT
+ 000000 0000
+ 000000 8000*00 IEE116A TOD CLOCK INVALID- REPLY WITH SET PARAMETERS
+ 000000 0000 R 0,DATE=77.181,CLOCK=08.10.00,AUTO=N
+ 000000 8000 IEE600I REPLY TO 00 IS; DATE=77.181,CLOCK=08.10.00,AUTO=N
+ 000000 0000 SET DATE=77.181,CLOCK=08.10.00,AUTO=N
+ 212914 0000 IEE118I SET PARAMETER(S) ACCEPTED
+ 212914 4000 IEF450I HASP    .HASP    .         ABEND S2F3       TIME=21.29.14
+ 212914 4000 IEF421I INIT=HASP.HASP (2) NO RESTART
+ 212914 0000 MONITOR JOBNAMES,T     **** FROM COMMND01 AT IPL
+ 212914 0000 MONITOR DSNAME         **** FROM COMMND01 AT IPL
+ 212914 0000 START HASP             **** FROM COMMND01 AT IPL
+ 212914 4000 IEF450I HOSRDR  .700     .         ABEND S2F3       TIME=21.29.14
+ 212914 4000 IEF421I INIT=HOSRDR.700 (2) NO RESTART
+ 212914 4000 IEF450I HOSBRDR .HOSBRDR .         ABEND S2F3       TIME=21.29.14
+ 212914 4000 IEF421I INIT=HOSBRDR.HOSBRDR (2) NO RESTART
+ 212914 4000 IEF450I INIT    .HOSINITA.         ABEND S2F3       TIME=21.29.14
+ 212914 4000 IEF421I INIT=INIT.HOSINITA (2) NO RESTART
+ 212914 4000 IEF450I INIT    .HOSINITB.         ABEND S2F3       TIME=21.29.14
+ 212914 4000 IEF421I INIT=INIT.HOSINITB (2) NO RESTART
+ 212914 4000 IEF450I INIT    .HOSINITC.         ABEND S2F3       TIME=21.29.14
+ 212914 4000 IEF421I INIT=INIT.HOSINITC (2) NO RESTART
+ 212920 0000 D R
+ 212920 0000 IEE110I  REPLY IDS:  01
+ 212914 4000 IEE252I MEMBER COMMND01 FOUND IN SYS1.PARMLIB
+ 212914 4000 IEE351I SMF SYS1.MAN RECORDING NOT BEING USED
+ 212914 0000 IEF403I HASP     STARTED    TIME=21.29.14
+ 212914 0000*01 $ SPECIFY HASP OPTIONS -- HASP-II VERSION 4.009762
+ 212923 0000 R 01,WARM,NOREQ
+ 212923 0000  21.29.23 S HOSRDR,700
+ 212923 0000  21.29.23 S HOSBRDR.HOSBRDR
+ 212923 0000  21.29.23 S INIT.HOSINITA,,,A
+ 212923 0000  21.29.23 S INIT.HOSINITB,,,B
+ 212923 0000  21.29.23 S INIT.HOSINITC,,,C
+ 212923 0000  21.29.23 IEE600I REPLY TO 01 IS; WARM,NOREQ
+ 212923 0000  21.29.23 MAXIMUM OF 2  PRINTER(S) EXCEEDED
+ 212923 0000  21.29.23 IEF403I HOSRDR   STARTED    TIME=21.29.23
+ 212923 0000  21.29.23 IEF403I HOSBRDR  STARTED    TIME=21.29.23
+ 212923 0000  21.29.23 IEF403I INIT     STARTED    TIME=21.29.23
+ 212923 0000  21.29.23 IEF403I INIT     STARTED    TIME=21.29.23
+ 212923 0000  21.29.23 IEF403I INIT     STARTED    TIME=21.29.23
+ 212923 0200 $21.29.23 PRINTER1 IDLE - CLASS=AJ
+ 212923 0200 $21.29.23 PRINTER2 IDLE - CLASS=AJ
+ 212923 0200 $21.29.23 PUNCH1   IDLE - CLASS=BK
+ 212923 C000 $21.29.23 INIT 1  IDLE-CLASS=RA9
+ 212923 C000 $21.29.23 INIT 2  IDLE-CLASS=RA9
+ 212923 C000 $21.29.23 INIT 3  IDLE-CLASS=RA9
+ 212923 FF4C $21.29.23 ALL AVAILABLE FUNCTIONS COMPLETE
+ 212933 0000  21.29.33 V 009,MSTCONS
+ 212933 4000 IEE143I OLD=010          NEW=009         VALDCMD= ALL
+ 212933 4000 IEE143I ROUTCDE=ALL                                           T=M H=N
+ 212935 0000  21.29.35 D R
+ 212935 0000  21.29.35 IEE111I NO OUTSTANDING REQUESTS
+ 212942 0000  21.29.42 IEE303I 010     OFFLINE
+ 212942 0000  21.29.42 V 010,OFFLINE
+ 212943 0000  21.29.43 $PI2
+ 212943 0000 $21.29.43 OK
+ 212943 0000  21.29.43 $PI3
+ 212943 0000 $21.29.43 OK
+ 212944 0000  21.29.44 D U,DASD,ONLINE
+212944 0000  IEE450I 21.29.44 UNIT STATUS 068
+068  UNIT TYPE STATUS  VOLSER VOLSTATE   UNIT TYPE STATUS  VOLSER VOLSTATE
+068  130  2314 O       SORTA0  PUB/RSERV 150  3330 S       ASPRES PRIV/RSDNT
+068  151  3330 A       ASPSUP PRIV/RSDNT 152  3330 A       SPOOL1 PRIV/RSDNT
+068  153  3330 O       BANK03 PRIV/RSERV 154  3330 O       ASPQVS PRIV/RSERV
+068  155  3330 O       BANK04 PRIV/RSERV 156  3330 O       BANK05 PRIV/RSERV
+068  157  3330 O       WORK02  PUB/RSERV 158  3330 O       PERMA0 STRG/RSERV
+068  159  3330 O       WORKA0  PUB/RSERV 250  3330 O       ASPDLB PRIV/RSERV
+ 213013 0200 $21.30.13 JOB    1 ON READER1  -- SUEB      EBERSBR. BANK
+ 213013 C000 $21.30.13 JOB    1 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213013 4000  21.30.13 JOB    1 STEP: SUEB     WEG               ET=00.00.00 RC=0000
+ 213013 4000  21.30.13 JOB    1 STEP: SUEB     LIB               ET=00.00.00 RC=0000
+ 213013 0020  21.30.13 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213013 4000  21.30.13 JOB    1 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 213014 4000  21.30.14 JOB    1 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 213014 0020  21.30.14 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213014 4000  21.30.14 JOB    1 STEP: SUEB     COB1              ET=00.00.00 RC=0004
+ 213014 4000  21.30.14 JOB    1 STEP: SUEB     LKED1             ET=00.00.00 RC=0000
+ 213014 0020  21.30.14 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213014 4000  21.30.14 JOB    1 STEP: SUEB     COB2              ET=00.00.00 RC=0004
+ 213015 4000  21.30.15 JOB    1 STEP: SUEB     LKED2             ET=00.00.00 RC=0000
+ 213015 0020  21.30.15 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213015 4000  21.30.15 JOB    1 STEP: SUEB     COB3              ET=00.00.00 RC=0004
+ 213015 4000  21.30.15 JOB    1 STEP: SUEB     LKED3             ET=00.00.00 RC=0000
+ 213015 0020  21.30.15 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213015 4000  21.30.15 JOB    1 STEP: SUEB     COB4              ET=00.00.00 RC=0004
+ 213015 4000  21.30.15 JOB    1 STEP: SUEB     LKED4             ET=00.00.00 RC=0000
+ 213015 0020  21.30.15 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213015 C000 $21.30.15 JOB    1 ESTIMATED LINES EXCEEDED
+ 213016 4000  21.30.16 JOB    1 STEP: SUEB     COB5              ET=00.00.00 RC=0004
+ 213016 4000  21.30.16 JOB    1 STEP: SUEB     LKED5             ET=00.00.00 RC=0000
+ 213016 0020  21.30.16 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213016 4000  21.30.16 JOB    1 STEP: SUEB     COB6              ET=00.00.00 RC=0004
+ 213016 4000  21.30.16 JOB    1 STEP: SUEB     LKED6             ET=00.00.00 RC=0000
+ 213016 0020  21.30.16 JOB    1 IEC130I SYSLIB   DD STATEMENT MISSING
+ 213017 4000  21.30.17 JOB    1 STEP: SUEB     COB7              ET=00.00.00 RC=0004
+ 213017 4000  21.30.17 JOB    1 STEP: SUEB     LKED7             ET=00.00.00 RC=0000
+ 213017 C000 $21.30.17 INIT 1  IDLE-CLASS=RA9
+ 213017 C000 $21.30.17 JOB    1 END EXECUTION.
+ 213017 0200 $21.30.17 JOB    1 PRINTING ON PRINTER1
+ 213017 0200 $21.30.17 PRINTER1 IDLE - CLASS=AJ
+ 213017 0200 $21.30.17 JOB    1 IS PURGED
+ 213017 FF4C $21.30.17 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213026 0000  21.30.26 V 581,ONLINE
+ 213026 0000  21.30.26 IEE302I 581     ONLINE
+ 213028 0200 $21.30.28 JOB    2 ON READER1  -- SLAD      EBERSBR. BANK
+ 213028 C000 $21.30.28 JOB    2 -- SLAD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213028 4000  21.30.28 JOB    2 STEP: SLAD     WEG               ET=00.00.00 RC=0000
+ 213028 4000  21.30.28 JOB    2 STEP: SLAD     SATZ              ET=00.00.00 RC=0000
+ 213028 4000  21.30.28 JOB    2 STEP: SLAD     STELLEN           ET=00.00.00 RC=0000
+ 213028 2000  21.30.28 JOB    2 IEF234E R 581,,SLAD
+ 213028 2800* 21.30.28 JOB    2 IEF233A M 581,KASSEI,,SLAD,KONTEN
+ 213030 4000  21.30.30 JOB    2 STEP: SLAD     KONTEN            ET=00.00.01 RC=0000
+ 213030 4000  21.30.30 JOB    2 STEP: SLAD     KARTEN            ET=00.00.00 RC=0000
+ 213030 2000  21.30.30 JOB    2 IEF280E K 581,KASSEI,SLAD,KARTEN,SYS37180.T212923.RV000.SLAD.R0000070
+ 213030 C000 $21.30.30 INIT 1  IDLE-CLASS=RA9
+ 213030 C000 $21.30.30 JOB    2 END EXECUTION.
+ 213030 0200 $21.30.30 JOB    2 PRINTING ON PRINTER1
+ 213030 0200 $21.30.30 PRINTER1 IDLE - CLASS=AJ
+ 213030 0200 $21.30.30 JOB    2 IS PURGED
+ 213030 FF4C $21.30.30 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213032 0000  21.30.32 V 581,OFFLINE
+ 213045 0000  21.30.45 V 581,ONLINE
+ 213045 0000  21.30.45 IEE302I 581     ONLINE
+ 213047 0200 $21.30.47 JOB    3 ON READER1  -- SVGL      EBERSBR. BANK
+ 213047 C000 $21.30.47 JOB    3 -- SVGL     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213047 2000  21.30.47 JOB    3 IEF234E R 581,,SVGL
+ 213047 2800* 21.30.47 JOB    3 IEF233A M 581,KASSEI,,SVGL,VERGL
+ 213048 4000  21.30.48 JOB    3 STEP: SVGL     VERGL             ET=00.00.00 RC=0000
+ 213048 2000  21.30.48 JOB    3 IEF280E K 581,KASSEI,SVGL,VERGL,SYS37180.T212923.RV000.SVGL.R0000074
+ 213048 C000 $21.30.48 INIT 1  IDLE-CLASS=RA9
+ 213048 C000 $21.30.48 JOB    3 END EXECUTION.
+ 213048 0200 $21.30.48 JOB    3 PRINTING ON PRINTER1
+ 213048 0200 $21.30.48 PRINTER1 IDLE - CLASS=AJ
+ 213048 0200 $21.30.48 JOB    3 IS PURGED
+ 213048 FF4C $21.30.48 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213051 0000  21.30.51 V 581,OFFLINE
+ 213102 0200 $21.31.02 JOB    4 ON READER1  -- SSATZ     EBERSBR. BANK
+ 213102 C000 $21.31.02 JOB    4 -- SSATZ    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213102 6000  21.31.02 JOB    4 IEF281I 581   NOW OFFLINE
+ 213102 4000  21.31.02 JOB    4 STEP: SSATZ    WEG               ET=00.00.00 RC=0000
+ 213102 4000  21.31.02 JOB    4 STEP: SSATZ    WEG2              ET=00.00.00 RC=0000
+ 213103 4000  21.31.03 JOB    4 STEP: SSATZ    RECHNEN           ET=00.00.00 RC=0000
+ 213104 4000  21.31.04 JOB    4 STEP: SSATZ    GILT              ET=00.00.00 RC=0000
+ 213104 C000 $21.31.04 INIT 1  IDLE-CLASS=RA9
+ 213104 C000 $21.31.04 JOB    4 END EXECUTION.
+ 213104 0200 $21.31.04 JOB    4 PRINTING ON PRINTER1
+ 213104 0200 $21.31.04 PRINTER1 IDLE - CLASS=AJ
+ 213104 0200 $21.31.04 JOB    4 IS PURGED
+ 213104 FF4C $21.31.04 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213115 0000  21.31.15 V 581,ONLINE
+ 213115 0000  21.31.15 IEE302I 581     ONLINE
+ 213117 0200 $21.31.17 JOB    5 ON READER1  -- SVGL      EBERSBR. BANK
+ 213117 C000 $21.31.17 JOB    5 -- SVGL     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213117 2000  21.31.17 JOB    5 IEF234E R 581,,SVGL
+ 213117 2800* 21.31.17 JOB    5 IEF233A M 581,KASSEI,,SVGL,VERGL
+ 213118 4000  21.31.18 JOB    5 STEP: SVGL     VERGL             ET=00.00.00 RC=0000
+ 213118 2000  21.31.18 JOB    5 IEF280E K 581,KASSEI,SVGL,VERGL,SYS37180.T212923.RV000.SVGL.R0000082
+ 213118 C000 $21.31.18 INIT 1  IDLE-CLASS=RA9
+ 213118 C000 $21.31.18 JOB    5 END EXECUTION.
+ 213118 0200 $21.31.18 JOB    5 PRINTING ON PRINTER1
+ 213118 0200 $21.31.18 PRINTER1 IDLE - CLASS=AJ
+ 213118 0200 $21.31.18 JOB    5 IS PURGED
+ 213118 FF4C $21.31.18 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213121 0000  21.31.21 V 581,OFFLINE
+ 213131 0200 $21.31.31 JOB    6 ON READER1  -- SSATZ     EBERSBR. BANK
+ 213131 C000 $21.31.31 JOB    6 -- SSATZ    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213131 6000  21.31.31 JOB    6 IEF281I 581   NOW OFFLINE
+ 213131 4000  21.31.31 JOB    6 STEP: SSATZ    WEG               ET=00.00.00 RC=0000
+ 213131 4000  21.31.31 JOB    6 STEP: SSATZ    WEG2              ET=00.00.00 RC=0000
+ 213132 4000  21.31.32 JOB    6 STEP: SSATZ    RECHNEN           ET=00.00.00 RC=0016
+ 213132 4000  21.31.32 JOB    6 STEP: SSATZ    GILT              *********** FLUSHED
+ 213132 C000 $21.31.32 INIT 1  IDLE-CLASS=RA9
+ 213132 C000 $21.31.32 JOB    6 END EXECUTION.
+ 213132 0200 $21.31.32 JOB    6 PRINTING ON PRINTER1
+ 213132 0200 $21.31.32 PRINTER1 IDLE - CLASS=AJ
+ 213132 0200 $21.31.32 JOB    6 IS PURGED
+ 213132 FF4C $21.31.32 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213143 0200 $21.31.43 JOB    7 ON READER1  -- SZINS     EBERSBR. BANK
+ 213143 C000 $21.31.43 JOB    7 -- SZINS    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213143 4000  21.31.43 JOB    7 STEP: SZINS    WEG               ET=00.00.00 RC=0000
+ 213143 4000  21.31.43 JOB    7 STEP: SZINS    WEG2              ET=00.00.00 RC=0000
+ 213145 4000  21.31.45 JOB    7 STEP: SZINS    RECHNEN           ET=00.00.01 RC=0000
+ 213145 4000  21.31.45 JOB    7 STEP: SZINS    GILT              ET=00.00.00 RC=0000
+ 213145 C000 $21.31.45 INIT 1  IDLE-CLASS=RA9
+ 213145 C000 $21.31.45 JOB    7 END EXECUTION.
+ 213145 0200 $21.31.45 JOB    7 PRINTING ON PRINTER1
+ 213145 0200 $21.31.45 PRINTER1 IDLE - CLASS=AJ
+ 213145 0200 $21.31.45 JOB    7 IS PURGED
+ 213145 FF4C $21.31.45 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213155 0000  21.31.55 V 581,ONLINE
+ 213155 0000  21.31.55 IEE302I 581     ONLINE
+ 213157 0200 $21.31.57 JOB    8 ON READER1  -- SVGL      EBERSBR. BANK
+ 213157 C000 $21.31.57 JOB    8 -- SVGL     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213157 2000  21.31.57 JOB    8 IEF234E R 581,,SVGL
+ 213157 2800* 21.31.57 JOB    8 IEF233A M 581,KASSEI,,SVGL,VERGL
+ 213158 4000  21.31.58 JOB    8 STEP: SVGL     VERGL             ET=00.00.00 RC=0000
+ 213158 2000  21.31.58 JOB    8 IEF280E K 581,KASSEI,SVGL,VERGL,SYS37180.T212923.RV000.SVGL.R0000094
+ 213158 C000 $21.31.58 INIT 1  IDLE-CLASS=RA9
+ 213158 C000 $21.31.58 JOB    8 END EXECUTION.
+ 213158 0200 $21.31.58 JOB    8 PRINTING ON PRINTER1
+ 213158 0200 $21.31.58 PRINTER1 IDLE - CLASS=AJ
+ 213158 0200 $21.31.58 JOB    8 IS PURGED
+ 213158 FF4C $21.31.58 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213201 0000  21.32.01 V 581,OFFLINE
+ 213212 0200 $21.32.12 JOB    9 ON READER1  -- SZINS     EBERSBR. BANK
+ 213212 C000 $21.32.12 JOB    9 -- SZINS    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213212 6000  21.32.12 JOB    9 IEF281I 581   NOW OFFLINE
+ 213212 4000  21.32.12 JOB    9 STEP: SZINS    WEG               ET=00.00.00 RC=0000
+ 213212 4000  21.32.12 JOB    9 STEP: SZINS    WEG2              ET=00.00.00 RC=0000
+ 213213 4000  21.32.13 JOB    9 STEP: SZINS    RECHNEN           ET=00.00.01 RC=0000
+ 213214 4000  21.32.14 JOB    9 STEP: SZINS    GILT              ET=00.00.00 RC=0000
+ 213214 C000 $21.32.14 INIT 1  IDLE-CLASS=RA9
+ 213214 C000 $21.32.14 JOB    9 END EXECUTION.
+ 213214 0200 $21.32.14 JOB    9 PRINTING ON PRINTER1
+ 213214 0200 $21.32.14 PRINTER1 IDLE - CLASS=AJ
+ 213214 0200 $21.32.14 JOB    9 IS PURGED
+ 213214 FF4C $21.32.14 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213214 4000  21.32.14 IEF453I SZINS    JOB FAILED - JCL ERROR TIME=21.32.14
+ 213222 0200 $21.32.22 JOB   10 ON READER1  -- SBEST     EBERSBR. BANK
+ 213222 C000 $21.32.22 JOB   10 -- SBEST    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213223 C000 $21.32.23 JOB   10 ESTIMATED LINES EXCEEDED
+ 213223 C000 $21.32.23 JOB   10 ESTIMATED LINES EXCEEDED BY   2000.
+ 213223 C000 $21.32.23 JOB   10 ESTIMATED LINES EXCEEDED BY   4000.
+ 213224 C000 $21.32.24 JOB   10 ESTIMATED LINES EXCEEDED BY   6000.
+ 213224 C000 $21.32.24 JOB   10 ESTIMATED LINES EXCEEDED BY   8000.
+ 213225 C000 $21.32.25 JOB   10 ESTIMATED LINES EXCEEDED BY  10000.
+ 213225 C000 $21.32.25 JOB   10 ESTIMATED LINES EXCEEDED BY  12000.
+ 213226 C000 $21.32.26 JOB   10 ESTIMATED LINES EXCEEDED BY  14000.
+ 213226 C000 $21.32.26 JOB   10 ESTIMATED LINES EXCEEDED BY  16000.
+ 213226 4000  21.32.26 JOB   10 STEP: SBEST    BESTLIST          ET=00.00.04 RC=0000
+ 213226 C000 $21.32.26 INIT 1  IDLE-CLASS=RA9
+ 213227 C000 $21.32.26 JOB   10 END EXECUTION.
+ 213227 0200 $21.32.26 JOB   10 PRINTING ON PRINTER1
+ 213227 0200 $21.32.27 PRINTER1 IDLE - CLASS=AJ
+ 213227 0200 $21.32.27 JOB   10 IS PURGED
+ 213227 FF4C $21.32.27 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213234 0200 $21.32.34 JOB   11 ON READER1  -- SMARKE    EBERSBR. BANK
+ 213234 C000 $21.32.34 JOB   11 -- SMARKE   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213234 4000  21.32.34 JOB   11 STEP: SMARKE   WEG               ET=00.00.00 RC=0000
+ 213234 4000  21.32.34 JOB   11 STEP: SMARKE   WEG2              ET=00.00.00 RC=0000
+ 213234 C000 $21.32.34 INIT 1  IDLE-CLASS=RA9
+ 213234 C000 $21.32.34 JOB   11 END EXECUTION.
+ 213234 0200 $21.32.34 JOB   11 PRINTING ON PRINTER1
+ 213234 0200 $21.32.34 PRINTER1 IDLE - CLASS=AJ
+ 213234 0200 $21.32.34 JOB   11 IS PURGED
+ 213234 FF4C $21.32.34 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213247 0000  21.32.47 V 581,ONLINE
+ 213247 0000  21.32.47 IEE302I 581     ONLINE
+ 213249 0200 $21.32.49 JOB   12 ON READER1  -- SLAD      EBERSBR. BANK
+ 213249 C000 $21.32.49 JOB   12 -- SLAD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213249 4000  21.32.49 JOB   12 STEP: SLAD     WEG               ET=00.00.00 RC=0000
+ 213249 4000  21.32.49 JOB   12 STEP: SLAD     SATZ              ET=00.00.00 RC=0000
+ 213249 4000  21.32.49 JOB   12 STEP: SLAD     STELLEN           ET=00.00.00 RC=0000
+ 213249 2000  21.32.49 JOB   12 IEF234E R 581,,SLAD
+ 213249 2800* 21.32.49 JOB   12 IEF233A M 581,KASSEI,,SLAD,KONTEN
+ 213250 4000  21.32.50 JOB   12 STEP: SLAD     KONTEN            ET=00.00.01 RC=0000
+ 213250 4000  21.32.50 JOB   12 STEP: SLAD     KARTEN            ET=00.00.00 RC=0000
+ 213250 2000  21.32.50 JOB   12 IEF280E K 581,KASSEI,SLAD,KARTEN,SYS37180.T212923.RV000.SLAD.R0000108
+ 213250 C000 $21.32.50 INIT 1  IDLE-CLASS=RA9
+ 213250 C000 $21.32.50 JOB   12 END EXECUTION.
+ 213250 0200 $21.32.50 JOB   12 PRINTING ON PRINTER1
+ 213250 0200 $21.32.50 PRINTER1 IDLE - CLASS=AJ
+ 213250 0200 $21.32.50 JOB   12 IS PURGED
+ 213250 FF4C $21.32.50 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213253 0000  21.32.53 V 581,OFFLINE
+ 213306 0000  21.33.06 V 581,ONLINE
+ 213306 0000  21.33.06 IEE302I 581     ONLINE
+ 213308 0200 $21.33.08 JOB   13 ON READER1  -- SVGL      EBERSBR. BANK
+ 213308 C000 $21.33.08 JOB   13 -- SVGL     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213308 2000  21.33.08 JOB   13 IEF234E R 581,,SVGL
+ 213308 2800* 21.33.08 JOB   13 IEF233A M 581,KASSEI,,SVGL,VERGL
+ 213309 4000  21.33.09 JOB   13 STEP: SVGL     VERGL             ET=00.00.00 RC=0000
+ 213309 2000  21.33.09 JOB   13 IEF280E K 581,KASSEI,SVGL,VERGL,SYS37180.T212923.RV000.SVGL.R0000112
+ 213309 C000 $21.33.09 INIT 1  IDLE-CLASS=RA9
+ 213309 C000 $21.33.09 JOB   13 END EXECUTION.
+ 213309 0200 $21.33.09 JOB   13 PRINTING ON PRINTER1
+ 213309 0200 $21.33.09 PRINTER1 IDLE - CLASS=AJ
+ 213309 0200 $21.33.09 JOB   13 IS PURGED
+ 213309 FF4C $21.33.09 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213312 0000  21.33.12 V 581,OFFLINE
+ 213350 0000  21.33.50 V 581,ONLINE
+ 213350 0000  21.33.50 IEE302I 581     ONLINE
+ 213352 0200 $21.33.52 JOB   14 ON READER1  -- SLAD      EBERSBR. BANK
+ 213352 C000 $21.33.52 JOB   14 -- SLAD     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213352 4000  21.33.52 JOB   14 STEP: SLAD     WEG               ET=00.00.00 RC=0000
+ 213352 4000  21.33.52 JOB   14 STEP: SLAD     SATZ              ET=00.00.00 RC=0000
+ 213352 4000  21.33.52 JOB   14 STEP: SLAD     STELLEN           ET=00.00.00 RC=0000
+ 213352 2000  21.33.52 JOB   14 IEF234E R 581,,SLAD
+ 213352 2800* 21.33.52 JOB   14 IEF233A M 581,KASSEI,,SLAD,KONTEN
+ 213353 4000  21.33.53 JOB   14 STEP: SLAD     KONTEN            ET=00.00.01 RC=0000
+ 213353 4000  21.33.53 JOB   14 STEP: SLAD     KARTEN            ET=00.00.00 RC=0000
+ 213353 2000  21.33.53 JOB   14 IEF280E K 581,KASSEI,SLAD,KARTEN,SYS37180.T212923.RV000.SLAD.R0000119
+ 213353 C000 $21.33.53 INIT 1  IDLE-CLASS=RA9
+ 213353 C000 $21.33.53 JOB   14 END EXECUTION.
+ 213353 0200 $21.33.53 JOB   14 PRINTING ON PRINTER1
+ 213353 0200 $21.33.53 PRINTER1 IDLE - CLASS=AJ
+ 213353 0200 $21.33.53 JOB   14 IS PURGED
+ 213353 FF4C $21.33.53 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213356 0000  21.33.56 V 581,OFFLINE
+ 213406 0200 $21.34.06 JOB   15 ON READER1  -- SJOUR     EBERSBR. BANK
+ 213406 C000 $21.34.06 JOB   15 -- SJOUR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213406 6000  21.34.06 JOB   15 IEF281I 581   NOW OFFLINE
+ 213406 4000  21.34.06 JOB   15 STEP: SJOUR    WEG               ET=00.00.00 RC=0000
+ 213406 4000  21.34.06 JOB   15 STEP: SJOUR    WEG2              ET=00.00.00 RC=0000
+ 213406 4000  21.34.06 JOB   15 STEP: SJOUR    JOURNAL           ET=00.00.00 RC=0000
+ 213406 C000 $21.34.06 INIT 1  IDLE-CLASS=RA9
+ 213406 C000 $21.34.06 JOB   15 END EXECUTION.
+ 213406 0200 $21.34.06 JOB   15 PRINTING ON PRINTER1
+ 213406 0200 $21.34.06 PRINTER1 IDLE - CLASS=AJ
+ 213406 0200 $21.34.06 JOB   15 IS PURGED
+ 213406 FF4C $21.34.06 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213417 0200 $21.34.17 JOB   16 ON READER1  -- STAG1     EBERSBR. BANK
+ 213417 C000 $21.34.17 JOB   16 -- STAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    WEG               ET=00.00.00 RC=0000
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    WEG2              ET=00.00.00 RC=0000
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    KARTEN            ET=00.00.00 RC=0000
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    JOURNAL           ET=00.00.00 RC=0000
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    PRUEFEN           ET=00.00.00 RC=0008
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    SORT1             *********** FLUSHED
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    BUCHEN            *********** FLUSHED
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    GILT              *********** FLUSHED
+ 213417 4000  21.34.17 JOB   16 STEP: STAG1    SUMMEN            *********** FLUSHED
+ 213417 C000 $21.34.17 INIT 1  IDLE-CLASS=RA9
+ 213417 C000 $21.34.17 JOB   16 END EXECUTION.
+ 213417 0200 $21.34.17 JOB   16 PRINTING ON PRINTER1
+ 213417 0200 $21.34.17 PRINTER1 IDLE - CLASS=AJ
+ 213417 0200 $21.34.17 JOB   16 IS PURGED
+ 213417 FF4C $21.34.17 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213427 0200 $21.34.27 JOB   17 ON READER1  -- SJOUR     EBERSBR. BANK
+ 213427 C000 $21.34.27 JOB   17 -- SJOUR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213427 4000  21.34.27 JOB   17 STEP: SJOUR    WEG               ET=00.00.00 RC=0000
+ 213427 4000  21.34.27 JOB   17 STEP: SJOUR    WEG2              ET=00.00.00 RC=0000
+ 213427 4000  21.34.27 JOB   17 STEP: SJOUR    JOURNAL           ET=00.00.00 RC=0000
+ 213427 C000 $21.34.27 INIT 1  IDLE-CLASS=RA9
+ 213427 C000 $21.34.27 JOB   17 END EXECUTION.
+ 213427 0200 $21.34.27 JOB   17 PRINTING ON PRINTER1
+ 213427 0200 $21.34.27 PRINTER1 IDLE - CLASS=AJ
+ 213427 0200 $21.34.27 JOB   17 IS PURGED
+ 213427 FF4C $21.34.27 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213437 0200 $21.34.37 JOB   18 ON READER1  -- STAG1     EBERSBR. BANK
+ 213437 C000 $21.34.37 JOB   18 -- STAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213437 4000  21.34.37 JOB   18 STEP: STAG1    WEG               ET=00.00.00 RC=0000
+ 213437 4000  21.34.37 JOB   18 STEP: STAG1    WEG2              ET=00.00.00 RC=0000
+ 213437 4000  21.34.37 JOB   18 STEP: STAG1    KARTEN            ET=00.00.00 RC=0000
+ 213437 4000  21.34.37 JOB   18 STEP: STAG1    JOURNAL           ET=00.00.00 RC=0000
+ 213438 4000  21.34.38 JOB   18 STEP: STAG1    PRUEFEN           ET=00.00.00 RC=0000
+ 213438 4000  21.34.38 JOB   18 STEP: STAG1    SORT1             ET=00.00.00 RC=0000
+ 213439 4000  21.34.39 JOB   18 STEP: STAG1    BUCHEN            ET=00.00.00 RC=0000
+ 213439 4000  21.34.39 JOB   18 STEP: STAG1    GILT              ET=00.00.00 RC=0000
+ 213440 4000  21.34.40 JOB   18 STEP: STAG1    SUMMEN            ET=00.00.00 RC=0000
+ 213440 C000 $21.34.40 INIT 1  IDLE-CLASS=RA9
+ 213440 C000 $21.34.40 JOB   18 END EXECUTION.
+ 213440 0200 $21.34.40 JOB   18 PRINTING ON PRINTER1
+ 213440 0200 $21.34.40 PRINTER1 IDLE - CLASS=AJ
+ 213440 0200 $21.34.40 JOB   18 IS PURGED
+ 213440 FF4C $21.34.40 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213449 0000  21.34.49 V 581,ONLINE
+ 213449 0000  21.34.49 IEE302I 581     ONLINE
+ 213452 0200 $21.34.52 JOB   19 ON READER1  -- SVGL      EBERSBR. BANK
+ 213452 C000 $21.34.52 JOB   19 -- SVGL     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213452 2000  21.34.52 JOB   19 IEF234E R 581,,SVGL
+ 213452 2800* 21.34.52 JOB   19 IEF233A M 581,KASSEI,,SVGL,VERGL
+ 213453 4000  21.34.53 JOB   19 STEP: SVGL     VERGL             ET=00.00.00 RC=0000
+ 213453 2000  21.34.53 JOB   19 IEF280E K 581,KASSEI,SVGL,VERGL,SYS37180.T212923.RV000.SVGL.R0000161
+ 213453 C000 $21.34.53 INIT 1  IDLE-CLASS=RA9
+ 213453 C000 $21.34.53 JOB   19 END EXECUTION.
+ 213453 0200 $21.34.53 JOB   19 PRINTING ON PRINTER1
+ 213453 0200 $21.34.53 PRINTER1 IDLE - CLASS=AJ
+ 213453 0200 $21.34.53 JOB   19 IS PURGED
+ 213453 FF4C $21.34.53 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213455 0000  21.34.55 V 581,OFFLINE
+ 213507 0000  21.35.07 V 581,ONLINE
+ 213507 0000  21.35.07 IEE302I 581     ONLINE
+ 213510 0200 $21.35.10 JOB   20 ON READER1  -- QSPAR     EBERSBR. BANK
+ 213510 C000 $21.35.10 JOB   20 -- QSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 213510 2000  21.35.10 JOB   20 IEF234E R 581,,QSPAR
+ 213510 2800* 21.35.10 JOB   20 IEF233A M 581,B00533,,QSPAR,AUF1
+ 213512 4000  21.35.12 JOB   20 STEP: QSPAR    AUF1              ET=00.00.01 RC=0000
+ 213512 4000  21.35.12 JOB   20 STEP: QSPAR    AUF2              ET=00.00.00 RC=0000
+ 213512 4000  21.35.12 JOB   20 STEP: QSPAR    VERGL1            ET=00.00.00 RC=0000
+ 213512 4000  21.35.12 JOB   20 STEP: QSPAR    VERGL2            ET=00.00.00 RC=0000
+ 213512 2000  21.35.12 JOB   20 IEF280E K 581,B00533,QSPAR,VERGL2,SYS37180.T212923.RV000.QSPAR.R0000168
+ 213512 C000 $21.35.12 INIT 1  IDLE-CLASS=RA9
+ 213512 C000 $21.35.12 JOB   20 END EXECUTION.
+ 213512 0200 $21.35.12 JOB   20 PRINTING ON PRINTER1
+ 213512 0200 $21.35.12 PRINTER1 IDLE - CLASS=AJ
+ 213512 0200 $21.35.12 JOB   20 IS PURGED
+ 213512 FF4C $21.35.12 ALL AVAILABLE FUNCTIONS COMPLETE
+ 213519 0000  21.35.19 V 581,OFFLINE

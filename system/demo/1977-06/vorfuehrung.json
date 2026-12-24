@@ -1,0 +1,95 @@
+{
+ "titel": "Was kostet ein Sparzins?",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. Juli 1977: Bisher rechnete die Buchhaltung einen Tag, wenn der Vorstand wissen wollte, was ein anderer Sparzins kostet. Jetzt antwortet die Maschine sofort. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "bis": "END = ENDE\\|",
+   "sagt": "Das Programm kennt die Summen aller Sparkonten vom 30. Juni, nach Zweigstelle und Größe, aber kein einzelnes Konto. Es ändert nichts.",
+   "tippe": "zinsfrag",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Zuerst der Satz von heute, 4,50 Prozent: was die Sparkunden im Jahr an Zinsen bekommen, nach Größe des Guthabens.",
+   "tippe": "4,50",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Ein halbes Prozent mehr für alle. Die letzte Zeile zeigt, was das im Jahr kostet.",
+   "tippe": "5,00",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Nur die Guthaben ab 10.000 DM bekommen 5 Prozent, für das ganze Guthaben. Das kostet weniger. Wer knapp darunter liegt, wird allerdings nachfragen.",
+   "tippe": "4,50 5,00",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Dasselbe nach Zweigstellen.",
+   "tippe": "fil",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "END = ENDE\\|",
+   "sagt": "Und ein halbes Prozent weniger: Das Minus ist die Ersparnis. Wie viele Kunden dann ihr Geld abholen, weiß die Maschine nicht.",
+   "tippe": "4,00",
+   "leer": true
+  },
+  {
+   "vor": "END = ENDE\\|",
+   "bis": "^Ready",
+   "sagt": "Vorher können Sie jeden Satz selbst versuchen. Mit END hört das Programm auf.",
+   "tippe": "end"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Wir melden uns ab.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. September."
+}
