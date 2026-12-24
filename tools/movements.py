@@ -12,7 +12,7 @@ import bisect, collections, datetime as dt, math, random, sys
 from books import *
 
 GUARANTEE = 300 * DM                                    # eurocheque with card, since 1972
-WAGES = {1974: 1150, 1975: 1230, 1976: 1300}                                    # median net monthly wage in DM; add a year when it begins
+WAGES = {1974: 1150, 1975: 1230, 1976: 1300, 1977: 1380}                                    # median net monthly wage in DM; add a year when it begins
 # trade: share of sales in cash, share by check, wages and goods as shares of sales, season January to December
 TRADE = {'Bäckerei': (.92, .02, .30, .42, '98 98 100 102 100 98 96 96 100 102 102 110'), 'Metzgerei': (.88, .05, .22, .55, '96 96 102 104 102 100 96 94 100 100 100 114'),
  'Drogerie': (.85, .08, .18, .60, '92 92 96 100 102 104 104 98 96 96 100 120'), 'Textilhaus': (.62, .28, .20, .58, '98 76 98 102 100 92 98 80 98 108 112 138'),

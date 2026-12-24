@@ -10,7 +10,7 @@ PROGRAMS = 'girodat', 'girolade', 'giroteil', 'girodisp', 'girobuch', 'giropruf'
 FB = lambda n, b: f'DCB=(RECFM=FB,LRECL={n},BLKSIZE={b})'
 PACK = {'BANK03': ('GIRO.UMS', 'GIRO.STAMM', 'GIRO.DAUER', 'GIRO.NICHTB'), 'BANK05': ('GIRO.SAMMEL',), 'BANK04': ('GIRO.AUFTR', 'GIRO.AEND', 'GIRO.SPERR', 'GIRO.SOLL', 'GIRO.ABRECH', 'GIRO.PRIVAT', 'GIRO.AUSZUG', 'GIRO.ABSAM')}      # everything else is work space
 # BANK05 belongs to the waiting lines alone: three generations fill it after a quarter's end. On 6 January 1976 the archive of the week stood there too, and there was no room
-PACK.update(PERMA0=('GIRO.WARTEN2', 'GIRO.UMSGES'), WORKA0=('GIRO.ARCH', 'GIRO.ABSAMS'))
+PACK.update(PERMA0=('GIRO.WARTEN2', 'GIRO.UMSGES'), WORKA0=('GIRO.ARCH', 'GIRO.ABSAMS', 'GIRO.SAMHEUT', 'GIRO.SAMS'))      # the day's lines not beside the waiting lines: on 3 January 1977 WORK02 was too small for both
 if os.environ.get('NACHLAUF'): PACK = {**{v: l for v, l in PACK.items() if v != 'BANK05'}, 'PERMA0': ('GIRO.SAMMEL', 'GIRO.WARTEN2')}      # a second set of files needs packs of its own
 def pack(dsn): return max(((len(x), v) for v, l in PACK.items() for x in l if dsn.startswith(x)), default=(0, 'WORK02'))[1]      # the longest name that fits
 def new(dsn, cyl, n=80, b=6400): return f"DSN={dsn},DISP=(NEW,CATLG,DELETE),\n//             UNIT=3330,VOL=SER={pack(dsn)},SPACE=(CYL,({cyl},5),RLSE),\n//             {FB(n, b)}"
@@ -462,7 +462,7 @@ def qhol(volume):
 {LIB}//STAMALT  DD DSN=GIRO.STAMPROB,DISP=SHR
 //STAMNEU  DD DUMMY,DCB=(LRECL=120,BLKSIZE=6000,RECFM=FB)
 //SOLL     DD DSN=GIRO.SOLL,DISP=SHR
-""")
+""" + mvt.weg('GIRO.STAMPROB').replace('//WEG  ', '//WEGE '))
 def qplatz(d=None):
     """The contents of the bank's four OS/360 packs, for tools/measure.py."""
     vols = 'BANK03', 'BANK04', 'BANK05', 'WORK02'

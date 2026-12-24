@@ -22,4 +22,4 @@ The ledger of a day is `HAUPT.B<YYMMDD>` on BANK04 and is never written twice. A
 
 - December: first `savings/yearend.sh` with the guest up, then `hspar` once more and `hauptaus` with `hkopf 761231 761231J`, then `evenings.sh after`: the last evening takes the savings with the year's interest.
 
-The first evening of a year closes the result accounts of the old one to account 510 (`closing` in `vouchers.py`; calculated for January 1976, not yet run on the machine).
+The first evening of a year closes the result accounts of the old one to account 510 (`closing` in `vouchers.py`; run for the first time on 3 January 1977, 25 accounts equal the books).
