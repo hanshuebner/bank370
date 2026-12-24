@@ -3,8 +3,8 @@
 On 1 March 1976 the evening stopped: 94 cylinders were free on BANK03, 121 were needed.
 Ends with 1 when a pack is too full."""
 import re, sys
-NEED = {'BANK03': 25 + 65 + 6, 'BANK05': 120, 'PERMA0': 120 + 25, 'BANK04': 25, 'WORKA0': 25, 'WORK02': 25}         # STAMM, UMSPRV, NICHTB; SAMMEL; WARTEN2 and since 15 November 1976 UMSGES (jobs.py). On the last three the files are deleted before they are written again: a reserve
-CLOSING = {'BANK04': 40 + 100, 'WORKA0': 100, 'WORK02': 25}      # ABRECH and ABSAM; ABSAMS; STAMC. The lines of the closing took 97 cylinders on 30 June 1976
+NEED = {'BANK03': 25 + 65 + 6, 'BANK05': 120, 'PERMA0': 25, 'BANK04': 25, 'WORKA0': 25, 'WORK02': 25}         # STAMM, UMSPRV, NICHTB; SAMMEL; WARTEN2 and since 15 November 1976 UMSGES (jobs.py). On the last three the files are deleted before they are written again: a reserve
+CLOSING = {'PERMA0': 120, 'BANK04': 40 + 100, 'WORKA0': 100, 'WORK02': 25}      # WARTEN2 (only a closing writes it, and it goes before the next evening); ABRECH and ABSAM; ABSAMS; STAMC. The lines of the closing took 97 cylinders on 30 June 1976
 if 'closing' in sys.argv[2:]: NEED = {v: n + CLOSING.get(v, 0) for v, n in NEED.items()}
 text = open(sys.argv[1], encoding='latin-1').read(); bad = 0
 for vol, need in NEED.items():

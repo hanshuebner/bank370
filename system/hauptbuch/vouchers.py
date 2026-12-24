@@ -33,6 +33,12 @@ def ledger(month):
     t['010'], t['020'] = 9 * 10**8, 45 * 10**8; t['900'] = 0
     t['030'] = -sum(t.values()); assert t['010'] + t['020'] + t['030'] == b['Cash, Bundesbank and other banks'], 'not the balance sheet of the books'
     return t
+def closing(month, a, D):
+    """The first evening of a year: the result accounts of the old year go to account 510. Changes D so that only the new year's business is left."""
+    if month[5:] != '01': return []
+    old = {k: a[k] for k in CHART if '600' <= k < '900' and a[k]}; s = sum(old.values())
+    for k, x in old.items(): D[k] += x
+    D['510'] -= s; return [(k, -x) for k, x in old.items()] + [('510', s)]
 def zoned(v, n):
     s = f'{abs(v):0{n}d}'; assert len(s) == n; return s[:-1] + ('}JKLMNOPQR' if v < 0 else '{ABCDEFGHI')[int(s[-1])]
 def last(month): return month[2:4] + month[5:] + f'{calendar.monthrange(int(month[:4]), int(month[5:]))[1]:02d}'
@@ -40,11 +46,11 @@ def before(month): y, m = int(month[:4]), int(month[5:]); return f'{y - (m == 1)
 def opening(month): return [f'{k}{a}{n:30.30}{zoned(ledger_[k], 15)}{last(month)}'.ljust(80) for ledger_ in [ledger(month)] for k, (a, n) in CHART.items()]
 def expected(month): return [f'{k} {ledger_[k]}' for ledger_ in [ledger(month)] for k in CHART]
 def vouchers(month):
-    assert month[5:] != '01', 'the first month of a year needs the closing of the result accounts first'
     a, b = ledger(before(month)), ledger(month); d = {k: b[k] - a[k] for k in CHART}; out = []; m = month[2:4] + month[5:]
     def v(text, *sides):
         n = len({c[:6] for c in out}) + 1; sides = [(k, x) for k, x in sides if x]; assert not sum(x for _, x in sides), text
         for k, x in sides: out.append(f"{m[1:]}{n:03d}{k}{'S' if x > 0 else 'H'}{abs(x):015d}{text:30.30}BUHABULE".ljust(80))
+    end = closing(month, a, d); end and v('ABSCHLUSS DES VORJAHRES', *end)
     n = sum(d[k] for k, (art, _) in CHART.items() if art == 'N')              # what the three ledgers moved together
     v('KUNDENGELDER UND KREDITE', ('900', n), ('030', -n)); v('NEUE DARLEHEN', ('345', d['345']), ('030', -d['345']))
     for k in ('040', '210', '220', '230', '400', '500', '510', '520', '530', '600', '700', '710', '720', '730'): v(CHART[k][1], (k, d[k]), ('030', -d[k]))
@@ -61,6 +67,7 @@ def evenings(month, g, p, out):
     a, b = ledger(before(month)), ledger(month)
     interest = -b['200'] - S[days[-1]] if month[5:] == '12' else 0; S[days[-1]] += interest      # the year's interest is credited after the last evening; the savings hand over their totals once more (HAUPT.S<day>J)
     D = {k: b[k] - a[k] for k in CHART}; short = lambda d: d[2:].replace('-', '')
+    end = closing(month, a, D)
     have = a['100'] + a['200'] + a['310']; pay = [d for d in days if d[8:] <= '15'][-1]; plan = []; loans = sum(D[k] for k in ('320', '330', '340'))
     for d in days:
         rows = []; now = -(G[d] + S[d]); n = now - have + (loans if d == days[-1] else 0); have = now; no = 0
@@ -69,6 +76,7 @@ def evenings(month, g, p, out):
             for k, x in sides:
                 if x: rows.append(f"{d[8:]}{no:04d}{k}{'S' if x > 0 else 'H'}{abs(x):015d}{text:30.30}BUHABULE".ljust(80))
         credited = -interest if d == days[-1] else 0; v('KUNDENGELDER UND KREDITE', ('900', n - credited), ('030', credited - n)); v('ZINSGUTSCHRIFT SPAREINLAGEN', ('900', credited), ('030', -credited))
+        if d == days[0] and end: v('ABSCHLUSS DES VORJAHRES', *end)
         if d == pay: v(CHART['700'][1], ('700', D['700']), ('030', -D['700']))
         if d == days[-1]:
             v('NEUE DARLEHEN', ('345', D['345']), ('030', -D['345']))

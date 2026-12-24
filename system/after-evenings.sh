@@ -9,4 +9,4 @@ bash system/giro/handover.sh
 bash system/giro/save.sh counter
 python3 tools/measure.py $LM $S/p$n $S/g$n $S/qplatz.txt
 mkdir -p $S/u$n; python3 system/giro/umsatz.py $LM $S/g$n $S/u$n $S/u$PREV > $S/u$n.out 2>&1; mkdir -p $S/chk; hetget -n system/work/tapes/B00100.het $S/chk/p 1 U 0 6120 > /dev/null; hetget -n system/work/tapes/B00100.het $S/chk/g 2 U 0 6288 > /dev/null; python3 system/giro/umsatz.py compare $S/u$n $S/chk/p $S/chk/g
-[[ ${LM:5:2} =~ 03|06|09|12 ]] && bash system/giro/save.sh check $(grep -o 'tape B[0-9]*' $S/g$n.out | tail -1 | cut -d' ' -f2)
+[[ ${LM:5:2} =~ 03|06|09|12 ]] && bash system/giro/save.sh check $(grep -h 'Current accounts, month-end copy of' sim/tapes/catalogue.csv | tail -1 | cut -d, -f1)

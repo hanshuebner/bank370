@@ -1,6 +1,6 @@
 # The general ledger under OS/360
 
-Plan: `papers/1976-07-09-general-ledger.md` (decision 77). In charge from 3 January 1977 if November and December agree with the paper.
+Plan: `papers/1976-07-09-general-ledger.md` (decision 77). In charge since 3 January 1977 (decision 82).
 
 | Program | What it does | State |
 |---|---|---|
@@ -22,4 +22,4 @@ The ledger of a day is `HAUPT.B<YYMMDD>` on BANK04 and is never written twice. A
 
 - December: first `savings/yearend.sh` with the guest up, then `hspar` once more and `hauptaus` with `hkopf 761231 761231J`, then `evenings.sh after`: the last evening takes the savings with the year's interest.
 
-Not yet done: result accounts at the change of the year (`vouchers.py` stops in January).
+The first evening of a year closes the result accounts of the old one to account 510 (`closing` in `vouchers.py`; calculated for January 1976, not yet run on the machine).

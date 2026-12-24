@@ -1,0 +1,111 @@
+{
+ "titel": "Der erste Jahresabschluss aus der Maschine",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 3. Januar 1977: Alle fünfzehn Geschäftsstellen buchen am Bildschirm, und das Hauptbuch hat zwei Monate neben dem Papier mitgerechnet. Heute sehen Sie die Bilanz vom 31. Dezember 1976. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Die Bilanz vom 31. Dezember, mit den Zinsen des Jahres und nach Abschreibungen, Kreditausfällen und Steuern:",
+   "tippe": "type bilanz bericht"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Woran merkt die Bank, wenn ein Lauf etwas vergisst? Auf einer Kopie fehlt den Girokonten eine Kasse mit 12.480 DM (erfunden). Wir buchen:",
+   "tippe": "exec buchen falsch"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "^Ready",
+   "sagt": "Das Verrechnungskonto zeigt genau die 12.480 DM. Abends muss dort null stehen, sonst wird gesucht. Jetzt mit allen Kassen:",
+   "tippe": "exec buchen richtig"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Wir melden uns hier ab und gehen an den Schalter.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  },
+  {
+   "vor": "LOGOFF|VM/370|^ \\|(RUNNING)?$",
+   "sagt": "Noch einmal die Eingabetaste.",
+   "bis": "CP READ$",
+   "wieder": true,
+   "auto": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Der Schalter, mit der Nummer für Besucher.",
+   "tippe": "dial schalter",
+   "bis": "~JEDE AUSKUNFT WIRD NOTIERT"
+  },
+  {
+   "vor": "~JEDE AUSKUNFT WIRD NOTIERT",
+   "sagt": "Personalnummer und Geheimzahl für Besucher.",
+   "tippe": "9999197300",
+   "bis": "~BITTE FUNKTION WAEHLEN"
+  },
+  {
+   "vor": "~BITTE FUNKTION WAEHLEN",
+   "sagt": "Funktion 2, Geschäftskunden:",
+   "tippe": "2",
+   "bis": "~KONTOAUSKUNFT GESCH"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT GESCH[^]*BITTE KONTONUMMER",
+   "sagt": "Derselbe Geschäftskunde wie bisher.",
+   "tippe": "10019200",
+   "bis": "~PF8 = LETZTE UMSAETZE"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT GESCH[^]*PF8 = LETZTE UMSAETZE",
+   "sagt": "Seine letzten Umsätze:",
+   "taste": "PF8",
+   "bis": "~ZEILE +1 BIS"
+  },
+  {
+   "vor": "~UMSAETZE 10019200",
+   "sagt": "Seine letzten Umsätze bis Ende Dezember, der neueste zuerst. PF12 meldet uns ab.",
+   "taste": "PF12",
+   "bis": "~DROP FROM SCHALTER"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. März."
+}
