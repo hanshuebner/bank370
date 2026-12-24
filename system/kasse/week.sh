@@ -9,6 +9,8 @@ W=$S/g$n; P=$S/p$n; t() { echo "$(date +%T) $*"; }; stop_() { t "$*"; echo week-
 job() { python3 $K/jobs.py "$@" > $S/$1.jcl; NOLIST=1 KEEP=1 MAX=120 bash $G/sub.sh $1 > $S/$1.out; bash $G/lst.sh $S/$1.txt > /dev/null; ! grep -aq "IEF272I\|IEF452I" $S/$1.txt && grep -q "STEP: .*RC=0000" $S/$1.out && ! grep "STEP: " $S/$1.out | grep -vq 'RC=000[04]'; }
 i=${3:-1}; export LIVE_DAYS=$(python3 -c "import sys,json; sys.path.insert(0,'tools'); import movements; print(json.dumps(sorted(d for d in movements.LIVE if d[:7]=='$M')))")
 names=names; new=1; [ -z "$GOON" ] || names= new=; $B console '/query names' | grep -q 'MVS ' || { t guest; bash $G/mvsup.sh > $S/up.out 2>&1; bash $G/warm.sh > $S/up2.out 2>&1; }
+# the machine was switched off (every night at 04:15 for the backup) while the counters were open or waited for the director's clock: OS/360 once more
+again(){ t 'the machine was switched off, the counters open again'; for x in $(seq 120); do $B console '/query time' 2>/dev/null | grep -q 'TIME IS' && break; sleep 5; done; bash $G/mvsdown.sh > $S/down.out 2>&1; bash $G/mvsup.sh > $S/up.out 2>&1; bash $G/warm.sh cold > $S/up2.out 2>&1; bash $K/test.sh lines $N > $S/lines.log; }
 [ "$RESUME" = 1 ] || { t lines; bash $K/test.sh lines $N | tee $S/lines.log; grep -q 'not connected' $S/lines.log && stop_ 'lines'; }
 while [ -f $W/w$i/kasse ]; do read -r _ _ day last _ < <(grep ^evening $W/w$i/plan); D=$S/day-$day; mkdir -p $D; t "$day, the evening before was $last"
   if [ -z "$EVENING" ]; then
@@ -24,8 +26,8 @@ PY
   (. $G/tk.sh; k mvs "set clock=$($B clock | sed 's/.* \([0-9][0-9]\):\([0-9][0-9]\)$/\1.\2.00/')" 1 6) > $D/clock.out      # the clock of OS/360 runs ahead when the bank's clock was fast or stood still (1 August 1977)
   # OS/360 needs its time to open the terminals, about a second and a half for each: while the director has paused the clock, the counters wait here.
   # The program opens only when every terminal is on: on 1 September 1977 it met the 13th in the very moment it was switched on, and its answer was lost
-  python3 $K/desk.py cards $D > /dev/null; rm -f $D/told.jsonl; fi; while :; do rm -f $D/seated; [ "$RESUME" = 1 ] || $B gate; [ "$RESUME" = 1 ] || (for x in $(seq 300); do [ -e $D/seated ] && break; sleep .2; done; LIVE=live timeout 180 bash $K/test.sh open $D $N $(short $day) > $D/open.out 2>&1 || { tail -3 $D/open.out; pkill -f "desk.py play $D"; }) & python3 $K/desk.py play $D $day $W/w$i/kasse $P/$day.kasse | cut -c1-600; r=${PIPESTATUS[0]}; wait; RESUME=; [ $r = 3 ] || break
-    t 'the machine was switched off, the counters open again'; for x in $(seq 120); do $B console '/query time' 2>/dev/null | grep -q 'TIME IS' && break; sleep 5; done; bash $G/mvsdown.sh > $S/down.out 2>&1; bash $G/mvsup.sh > $S/up.out 2>&1; bash $G/warm.sh cold > $S/up2.out 2>&1; bash $K/test.sh lines $N > $S/lines.log; done
+  python3 $K/desk.py cards $D > /dev/null; rm -f $D/told.jsonl; fi; while :; do rm -f $D/seated; [ "$RESUME" = 1 ] || { was=$(pgrep -xo hercules); $B gate; [ "$was" = "$(pgrep -xo hercules)" ] || again; }; [ "$RESUME" = 1 ] || (for x in $(seq 300); do [ -e $D/seated ] && break; sleep .2; done; LIVE=live timeout 180 bash $K/test.sh open $D $N $(short $day) > $D/open.out 2>&1 || { tail -3 $D/open.out; pkill -f "desk.py play $D"; }) & python3 $K/desk.py play $D $day $W/w$i/kasse $P/$day.kasse | cut -c1-600; r=${PIPESTATUS[0]}; wait; RESUME=; [ $r = 3 ] || break
+    again; done
   python3 $K/desk.py stop $D; sleep 4; bash $G/lst.sh $S/kasse.txt > /dev/null; grep -a "^KASSE GESCHL\|ABEND" $S/kasse.txt; bash $K/test.sh list $D | tail -3; [ $r = 0 ] || stop_ 'the counters did not do what the books say'; tail -1 <(python3 $K/load.py check $D $D/list) | grep -q '^0 diff' || stop_ 'second calculation'
   bash $K/day.sh evening $(short $day) 1 SPAREN > $D/evening.out || { cat $D/evening.out; stop_ 'the journal was not taken over'; }
   fi; EVENING= names= new=
