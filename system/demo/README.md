@@ -143,3 +143,8 @@ New in `vorfuehrung.json`: `taste` names a key instead of Enter, and a pattern b
 # The beginning of the general ledger, 1 September 1976 (`1976-09/`)
 
 `deck.py LISTING` makes two reports for CMSUSER from the listing of job `hsum` (`system/hauptbuch/`): the totals of the three ledgers (`HAUPTBU BERICHT`) and by branch (`STELLEN BERICHT`). Read them in with `readcard *`, then the counter's screen as before.
+
+# What does a posting cost? 1 March 1977 (`1977-02/`)
+
+The cost accounting of 1976 as a COBOL program. `kosten stellen` shows the branches, `kosten arten` the kinds of account; it asks for the interest rate inside the bank (`500` = 5.00%, `000` ends).
+To prepare it: `python3 system/demo/1977-02/deck.py > DECK`, read it on CMSUSER, `cobol kosten`.

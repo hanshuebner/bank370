@@ -1,0 +1,108 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. KOSTEN.
+       REMARKS. VORFUEHRUNG. KOSTENRECHNUNG 1976 AUS KARTEN MIT MENGEN,
+                KOSTENSAETZEN UND BESTAENDEN. DER INTERNE ZINSSATZ WIRD
+                AM TERMINAL GEFRAGT.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-360.
+       OBJECT-COMPUTER. IBM-360.
+       SPECIAL-NAMES. DECIMAL-POINT IS COMMA.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT FRAGEN ASSIGN TO UT-S-FRAGEN.
+           SELECT MENGEN ASSIGN TO UT-S-MENGEN.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  FRAGEN  LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS FSATZ.
+       01  FSATZ.
+           02  F-SATZ          PICTURE 999.
+           02  FILLER          PICTURE X(77).
+       FD  MENGEN  LABEL RECORDS ARE OMITTED
+           RECORDING MODE IS F  DATA RECORD IS MSATZ.
+       01  MSATZ.
+           02  M-NAME          PICTURE X(18).
+           02  M-KONTEN        PICTURE 9(6).
+           02  M-POSTEN        PICTURE 9(8).
+           02  M-KREDIT        PICTURE 9(9).
+           02  M-GEBUEHR       PICTURE 9(9).
+           02  M-FEST          PICTURE S9(12).
+           02  M-MENGE         PICTURE S9(14).
+           02  FILLER          PICTURE X(4).
+       01  KSATZ.
+           02  K-POSTEN        PICTURE 9(5)V9999.
+           02  K-KONTO         PICTURE 9(5)V9999.
+           02  K-ZENTRAL       PICTURE 9V9(6).
+           02  FILLER          PICTURE X(55).
+       WORKING-STORAGE SECTION.
+       77  KP              PICTURE 9(5)V9999 COMPUTATIONAL-3.
+       77  KK              PICTURE 9(5)V9999 COMPUTATIONAL-3.
+       77  KZ              PICTURE 9V9(6) COMPUTATIONAL-3.
+       77  KOST            PICTURE S9(13) COMPUTATIONAL-3.
+       77  SPANNE          PICTURE S9(13) COMPUTATIONAL-3.
+       77  REST            PICTURE S9(13) COMPUTATIONAL-3.
+       77  S-KOST          PICTURE S9(13) COMPUTATIONAL-3.
+       77  S-GEB           PICTURE S9(13) COMPUTATIONAL-3.
+       77  S-SPANNE        PICTURE S9(13) COMPUTATIONAL-3.
+       77  S-REST          PICTURE S9(13) COMPUTATIONAL-3.
+       77  LEER            PICTURE X VALUE SPACE.
+       01  KOPF.
+           02  FILLER          PICTURE X(40) VALUE
+               'TAUSEND DM            KOSTEN  GEBUEHREN '.
+           02  FILLER          PICTURE X(24) VALUE
+               ' ZINSSPANNE  UEBERSCHUSS'.
+       01  ZEILE.
+           02  Z-NAME          PICTURE X(18).
+           02  Z-KOST          PICTURE ZZ.ZZ9-.
+           02  FILLER          PICTURE X(3) VALUE SPACES.
+           02  Z-GEB           PICTURE ZZ.ZZ9-.
+           02  FILLER          PICTURE X(5) VALUE SPACES.
+           02  Z-SPANNE        PICTURE ZZ.ZZ9-.
+           02  FILLER          PICTURE X(6) VALUE SPACES.
+           02  Z-REST          PICTURE ZZ.ZZ9-.
+       PROCEDURE DIVISION.
+       ANFANG.
+           OPEN INPUT FRAGEN.
+       FRAGE.
+           DISPLAY 'INTERNER ZINSSATZ, 500 = 5,00 PROZENT; 000 = ENDE'.
+           READ FRAGEN AT END GO TO SCHLUSS.
+           IF F-SATZ NOT NUMERIC GO TO SCHLUSS.
+           IF F-SATZ = ZERO GO TO SCHLUSS.
+           MOVE ZERO TO S-KOST S-GEB S-SPANNE S-REST.
+           OPEN INPUT MENGEN.
+           READ MENGEN AT END GO TO SCHLUSS.
+           MOVE K-POSTEN TO KP.
+           MOVE K-KONTO TO KK.
+           MOVE K-ZENTRAL TO KZ.
+           DISPLAY KOPF.
+       LESEN.
+           READ MENGEN AT END GO TO SUMME.
+           COMPUTE KOST ROUNDED = (M-POSTEN * KP + M-KONTEN * KK
+               + M-KREDIT) * KZ.
+           COMPUTE SPANNE ROUNDED = M-FEST + M-MENGE * F-SATZ / 10000.
+           COMPUTE REST = M-GEBUEHR + SPANNE - KOST.
+           ADD KOST TO S-KOST.
+           ADD M-GEBUEHR TO S-GEB.
+           ADD SPANNE TO S-SPANNE.
+           ADD REST TO S-REST.
+           MOVE M-NAME TO Z-NAME.
+           COMPUTE Z-KOST ROUNDED = KOST / 100000.
+           COMPUTE Z-GEB ROUNDED = M-GEBUEHR / 100000.
+           COMPUTE Z-SPANNE ROUNDED = SPANNE / 100000.
+           COMPUTE Z-REST ROUNDED = REST / 100000.
+           DISPLAY ZEILE.
+           GO TO LESEN.
+       SUMME.
+           CLOSE MENGEN.
+           MOVE 'ZUSAMMEN' TO Z-NAME.
+           COMPUTE Z-KOST ROUNDED = S-KOST / 100000.
+           COMPUTE Z-GEB ROUNDED = S-GEB / 100000.
+           COMPUTE Z-SPANNE ROUNDED = S-SPANNE / 100000.
+           COMPUTE Z-REST ROUNDED = S-REST / 100000.
+           DISPLAY ZEILE.
+           DISPLAY LEER.
+           GO TO FRAGE.
+       SCHLUSS.
+           CLOSE FRAGEN.
+           STOP RUN.

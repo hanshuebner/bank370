@@ -78,6 +78,8 @@ def vm_time():
     n = LOG.stat().st_size; type_line('/cp query time')
     for _ in range(40):
         t = re.findall(r'TIME IS (\d\d:\d\d:\d\d) \S+ \S+ (\d\d/\d\d/\d\d)[\s\S]*?CONNECT=', log(n))
+        if t and t[-1][1][:5] == '02/29' and int(t[-1][1][6:]) % 4:      # VM fixes the length of February when it starts: up since the leap year 1976, it gave 1977 a 29th (failure 28)
+            print('VM counts a 29 February that does not exist: restart it.', file=sys.stderr); return dt.datetime.strptime(f'{t[-1][0]} 03/01/{t[-1][1][6:]}', '%H:%M:%S %m/%d/%y')
         if t: return dt.datetime.strptime(' '.join(t[-1]), '%H:%M:%S %m/%d/%y')
         time.sleep(.1)
     sys.exit('VM does not answer.')

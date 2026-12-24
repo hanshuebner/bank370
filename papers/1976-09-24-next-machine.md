@@ -4,6 +4,8 @@
 
 *First step of decision 60. **M** measured, **C** calculated, **A** assumed, **P** published. Proposal to both boards: early 1977.*
 
+> **Corrected on 21 February 1977:** this paper counts one printer. We have had three since February 1974. The printer is not what runs short ([proposal](1977-02-21-next-machine-proposal.md)).
+
 **We do not need a faster computer yet. What runs short is the printer, then the nights at a quarter's end. A second printer cures the first, a better order of the night's work most of the second. If a new computer comes, it should be the Model 148 that IBM announced on 30 June, not a larger 145. Nothing is ordered.**
 
 ## What we need

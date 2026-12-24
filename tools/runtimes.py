@@ -164,7 +164,7 @@ def nights(month=None, quiet=False):
             out.append(dict(stage=label, night=names[n], machine_low=round(m[0]), machine_high=round(m[1]), again_low=round(re_[0]), again_high=round(re_[1]), printer_low=round(p[0]), printer_high=round(p[1]), longest='; '.join(f'{b} {a:.0f}' for a, b in sorted(big, reverse=True)[:3])))
     with open(R / 'sim/machine/nights-145.csv', 'w', newline='', encoding='utf-8') as f: w = csv.DictWriter(f, out[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(out)
     h = lambda x: f'{x // 60}:{x % 60:02d}'; at = lambda x: f'{(19 * 60 + x) // 60 % 24}:{(19 * 60 + x) % 60:02d}'
-    for o in out: a, b = o['machine_low'], o['machine_high']; print(f"{o['stage'][:36]:37}{o['night']:17} machine {h(a):>5}-{h(b):>5} ends {at(a):>5}-{at(b):>5}  with the longest job twice {at(a + o['again_low']):>5}-{at(b + o['again_high']):>5}  all twice {at(2 * a):>5}-{at(2 * b):>5}  {'LATE' if b > 300 else '':5}{'JOB AGAIN LATE' if b + o['again_high'] > 600 else 'ALL AGAIN LATE' if 2 * b > 600 else '':15} printer {h(o['printer_low']):>5}-{h(o['printer_high']):>5}")
+    for o in out: a, b = o['machine_low'], o['machine_high']; print(f"{o['stage'][:36]:37}{o['night']:17} machine {h(a):>5}-{h(b):>5} ends {at(a):>5}-{at(b):>5}  with the longest job twice {at(a + o['again_low']):>5}-{at(b + o['again_high']):>5}  all twice {at(2 * a):>5}-{at(2 * b):>5}  {'LATE' if b > 300 else '':5}{'JOB AGAIN LATE' if b + o['again_high'] > 600 else 'ALL AGAIN LATE' if 2 * b > 600 else '':15} if one printer did it all (there are three) {h(o['printer_low']):>5}-{h(o['printer_high']):>5}")
     print()
     for r in csv.DictReader(open(R / 'sim/tapes/catalogue.csv', encoding='utf-8')): pass
     for r in rows:

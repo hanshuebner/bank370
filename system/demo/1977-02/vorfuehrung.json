@@ -1,0 +1,137 @@
+{
+ "titel": "Was kostet eine Buchung? Die Kostenrechnung 1976",
+ "terminal": "DIREKTOR",
+ "schritte": [
+  {
+   "vor": "Copyright|Release|LOGOFF|^ \\|(RUNNING)?$",
+   "sagt": "Vorführung zum 1. März 1977: Was kostet eine Buchung, ein Konto, eine Geschäftsstelle, und was bringt sie ein? Die Mengen stammen aus den Büchern von 1976, die Verteilung der Kosten ist angenommen. Das hier ist das Startbild; die Eingabetaste weckt das Terminal.",
+   "bis": "CP READ$",
+   "wieder": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Anmeldung mit der Benutzerkennung für Vorführungen.",
+   "tippe": "logon cmsuser",
+   "bis": "PASSWORD"
+  },
+  {
+   "vor": "PASSWORD",
+   "sagt": "Das Kennwort setzt der Server ein, es bleibt unsichtbar.",
+   "tippe": "@kennwort",
+   "bis": "VM READ$|RECONNECTED|CP READ$|RUNNING$",
+   "auto": true
+  },
+  {
+   "nur": "RECONNECTED|CP READ$",
+   "vor": ".",
+   "sagt": "Die Kennung war noch von einer früheren Vorführung angemeldet. Wir starten ihr System neu.",
+   "tippe": "#cp ipl cms",
+   "bis": "VM READ$|^CMS",
+   "auto": true
+  },
+  {
+   "vor": "VM READ$|^CMS|LOGON|RUNNING$",
+   "sagt": "Angemeldet. Noch einmal die Eingabetaste.",
+   "bis": "^Ready",
+   "auto": true,
+   "wieder": true
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "000 = ENDE\\|",
+   "sagt": "Zuerst die Geschäftsstellen. Das Programm fragt nach dem internen Zinssatz: was Geld innerhalb der Bank wert ist. Eine Einlage verdient ihn, ein Kredit bezahlt ihn.",
+   "tippe": "kosten stellen"
+  },
+  {
+   "vor": "000 = ENDE\\|",
+   "bis": "000 = ENDE\\|",
+   "sagt": "Mit 5 Prozent, unserer Annahme:",
+   "tippe": "500",
+   "leer": true
+  },
+  {
+   "vor": "000 = ENDE\\|",
+   "bis": "^Ready",
+   "sagt": "Jede Geschäftsstelle deckt ihre Kosten, auch die kleinen wie Tannroda. Kreditausfälle und Steuern sind nicht enthalten. Mit 000 hört das Programm auf.",
+   "tippe": "000"
+  },
+  {
+   "vor": "^Ready",
+   "leer": true,
+   "bis": "000 = ENDE\\|",
+   "sagt": "Jetzt dieselben Zahlen nach Art der Konten:",
+   "tippe": "kosten arten"
+  },
+  {
+   "vor": "000 = ENDE\\|",
+   "bis": "000 = ENDE\\|",
+   "sagt": "Wieder mit 5 Prozent:",
+   "tippe": "500",
+   "leer": true
+  },
+  {
+   "vor": "000 = ENDE\\|",
+   "bis": "000 = ENDE\\|",
+   "sagt": "Das private Girokonto kostet mehr, als es bringt; verdient wird an den Firmen. Nun mit 4,5 Prozent, dem Zinssatz der Sparbücher:",
+   "tippe": "450",
+   "leer": true
+  },
+  {
+   "vor": "000 = ENDE\\|",
+   "bis": "^Ready",
+   "sagt": "Das Sparen rutscht ins Minus. Bei den Sparkonten entscheidet also die Annahme und nicht der Rechner. Sie können hier auch selbst einen Satz eintippen. 000 beendet.",
+   "tippe": "000"
+  },
+  {
+   "vor": "^Ready",
+   "sagt": "Wir melden uns hier ab und gehen an den Schalter.",
+   "tippe": "cp logoff",
+   "bis": "LOGOFF|CP READ$|VM/370|^ \\|$"
+  },
+  {
+   "vor": "LOGOFF|VM/370|^ \\|(RUNNING)?$",
+   "sagt": "Noch einmal die Eingabetaste.",
+   "bis": "CP READ$",
+   "wieder": true,
+   "auto": true
+  },
+  {
+   "vor": "CP READ$",
+   "sagt": "Der Schalter, mit der Nummer für Besucher.",
+   "tippe": "dial schalter",
+   "bis": "~JEDE AUSKUNFT WIRD NOTIERT"
+  },
+  {
+   "vor": "~JEDE AUSKUNFT WIRD NOTIERT",
+   "sagt": "Personalnummer und Geheimzahl für Besucher.",
+   "tippe": "9999197300",
+   "bis": "~BITTE FUNKTION WAEHLEN"
+  },
+  {
+   "vor": "~BITTE FUNKTION WAEHLEN",
+   "sagt": "Funktion 2, Geschäftskunden:",
+   "tippe": "2",
+   "bis": "~KONTOAUSKUNFT GESCH"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT GESCH[^]*BITTE KONTONUMMER",
+   "sagt": "Derselbe Geschäftskunde wie bisher.",
+   "tippe": "10019200",
+   "bis": "~PF8 = LETZTE UMSAETZE"
+  },
+  {
+   "vor": "~KONTOAUSKUNFT GESCH[^]*PF8 = LETZTE UMSAETZE",
+   "sagt": "Seine letzten Umsätze:",
+   "taste": "PF8",
+   "bis": "~ZEILE +1 BIS"
+  },
+  {
+   "vor": "~UMSAETZE 10019200",
+   "sagt": "Seine letzten Umsätze bis Ende Februar, der neueste zuerst. PF12 meldet uns ab.",
+   "taste": "PF12",
+   "bis": "~DROP FROM SCHALTER"
+  }
+ ],
+ "ende": "Das war die Vorführung. Die nächste gibt es bis zum 1. Mai."
+}
