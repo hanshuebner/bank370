@@ -73,7 +73,7 @@ const wo=d=>{let t=d.where;if(/^Head/.test(t))return 'Hauptverwaltung, '+(DEPT.f
 let chosen='',old='',last=null,at='',by={},open='',touch=false,timer;
 const state=d=>d.since>at&&!d.live?'plan':d.busy?'use':d.live||d.addr==='-'&&last.on?'live':'off';
 // two words for the map, the whole sentence is in the pop-up
-const brief=d=>!d.busy||d.kind==='disks'?'':d.kind==='terminals'?(/Kontoauskunft/.test(d.doing)?'Auskunft':/ als /.test(d.doing)?d.doing.split(' als ')[1]:'besetzt'):d.kind==='tapes'?d.doing.split(/[ ,]/)[1]:d.doing.split(' ')[0];
+const brief=d=>!d.busy||d.kind==='disks'?'':d.kind==='terminals'?(/Kontoauskunft/.test(d.doing)?'':/ als /.test(d.doing)?d.doing.split(' als ')[1]:'besetzt'):d.kind==='tapes'?d.doing.split(/[ ,]/)[1]:d.doing.split(' ')[0];
 const icon=(d,label,big)=>`<button class="d ${state(d)}${big?' big':''}" data-n="${d.name}" aria-label="${esc(d.name+', '+wo(d))}"><svg viewBox="0 0 48 48"><use href="#i-${ICON[d.type]||'unit'}"/></svg><span>${label??d.name}${brief(d)?`<em>${esc(brief(d))}</em>`:''}</span></button>`;
 const kids=n=>last.devices.filter(d=>d.parent===n),counter=d=>/^Counter (\d+|printer), /.test(d.where),dept=d=>d.kind!=='terminals'&&d.kind!=='hardcopy'?'':/^Head office, /.test(d.where)?d.where.slice(13):/^EDV/.test(d.where)?'EDV office':/^Director/.test(d.where)?'Management Board':'',site=d=>d.where.replace(/^[^,]*, /,'');
 function unit(u){return `<div class="unit">${icon(u)}${row_(kids(u.name).filter(d=>d.kind!=='controllers'&&!counter(d)&&!dept(d)))}</div>`}

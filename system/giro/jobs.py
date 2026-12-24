@@ -472,6 +472,7 @@ def qkat(d=None):
     return mvt.job('QKAT', '//LISTE    EXEC PGM=IEHLIST\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0', 'ASPRES', 'BANK04', 'WORK02'), 1)) + """//SYSIN    DD *
  LISTCTLG VOL=3330=ASPRES,NODE=GIRO
  LISTCTLG VOL=3330=ASPRES,NODE=NACH
+ LISTCTLG VOL=3330=ASPRES,NODE=SPAR
  LISTVTOC VOL=3330=BANK03
  LISTVTOC VOL=3330=BANK05
  LISTVTOC VOL=3330=PERMA0
@@ -493,8 +494,8 @@ def qsammel(listing):
     return mvt.job('QSAMMEL', keep('SICH2', 'GIRO.WARTEN2' if close else 'GIRO.WARTEN', SAMMEL1))
 def qrest(listing):
     """Scratch the generations that are on a pack but in no catalogue: half written, and the next run could not make them again (S804). Nothing to do: no job."""
-    text = open(listing, encoding='latin-1').read(); gen = r'^\s*((?:GIRO|NACH)\.\w+\.G\d{4}V00)\s+'
-    known = set(re.findall(gen + r'\w{5}\d\s+\d{6}\s', text, re.M)); there = set(re.findall(gen + r'\d{5}\s.*?(BANK\d\d|PERMA0|WORKA0)', text, re.M)); left = sorted(x for x in there if x[0] not in known)
+    text = open(listing, encoding='latin-1').read(); gen = r'^\s*((?:GIRO|NACH|SPAR)\.\w+\.G\d{4}V00)\s+'
+    known = set(re.findall(gen + r'\w{5}\d\s+\d{6}\s', text, re.M)); there = set(re.findall(gen + r'\d{5}\s.*?(BANK\d\d|PERMA0|WORKA0)', text, re.M)); left = sorted(x for x in there if x[0] not in known and any(k.startswith(x[0][:4]) for k in known))      # nothing at all of a name in the catalogue: rather too careful
     if not left or not any('.STAMM.' in k for k in known): return ''
     return mvt.job('QREST', '//RAEUMEN  EXEC PGM=IEHPROGM\n//SYSPRINT DD SYSOUT=A\n' + ''.join(f'//DD{i}      DD UNIT=3330,VOL=SER={v},DISP=OLD\n' for i, v in enumerate(('BANK03', 'BANK05', 'PERMA0', 'WORKA0'), 1)) + '//SYSIN    DD *\n' + ''.join(f' SCRATCH DSNAME={n},VOL=3330={v},PURGE\n' for n, v in left) + '/*\n')
 def qweg(*names):

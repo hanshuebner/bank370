@@ -1,0 +1,1275 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 05/31/77 *** 18:34:00 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         05/31/77 18:33:34                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0381                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0950                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS D *** DEV 10E ******************************* 05/31/77 *** 18:34:00 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         05/31/77 18:33:34                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0381                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0950                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                               XX            XX                                             XXXXXXXXXXXX
+                                             XX            XX                                               XXXXXXXXXXXX
+                                           XX            XX                                                 XX        XX
+                                         XX            XX                                                   XX        XX
+                                       XX            XX                                                     XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.30.05 JOB   22 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.30.05 JOB   22 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 21.30.05 JOB   22 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+$21.30.05 JOB   22 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       89 CARDS READ
+
+
+
+       73 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//HSPAR    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   22
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=HAUPT.S770506,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR HSPAR    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770506                                DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /WEG     / START 37150.2130
+IEF374I STEP /WEG     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:30:05.67   ALLOC START    21:30:05.68   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:30:05.70   PGM START TIME 21:30:05.69   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT                                                                                                            *
+*   0157 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//LAD      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=HAUPT.S770506,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD *
+//
+IEF236I ALLOC. FOR HSPAR    LAD
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 701   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770506                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /LAD     / START 37150.2130
+IEF374I STEP /LAD     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:30:05.71   ALLOC START    21:30:05.71   MAIN REGION ----- 512K                          *
+*   STEP NAME LAD        STEP END TIME  21:30:05.76   PGM START TIME 21:30:05.73   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0701 ----------- 76                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /HSPAR   / START 37150.2130
+IEF376I  JOB /HSPAR   / STOP  37150.2130 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HSPAR      JOB READ TIME 21:30:05.65   JOB READ DATE 2037.150 2037/05/30 SATURDAY    JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:30:05.67   JOB INIT DATE 1937.150 1937/05/30 SUNDAY      JOB ELAPSED TIME  00:00:00.09   *
+*   JOB ID    JOB00022   JOB END TIME  21:30:05.76   JOB END DATE  2037.150 2037/05/30 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                               XX            XX                                             XXXXXXXXXXXX
+                                             XX            XX                                               XXXXXXXXXXXX
+                                           XX            XX                                                 XX        XX
+                                         XX            XX                                                   XX        XX
+                                       XX            XX                                                     XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   22.....9.30.05 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                               XX          XXXX                                             XXXXXXXXXXXX
+                                             XX            XXXX                                             XXXXXXXXXXXX
+                                           XX                 XX                                            XX        XX
+                                         XX                   XX                                            XX        XX
+                                       XX           XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.30.10 JOB   23 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.30.10 JOB   23 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 21.30.10 JOB   23 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+$21.30.10 JOB   23 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       89 CARDS READ
+
+
+
+       73 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//HSPAR    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   23
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=HAUPT.S770513,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR HSPAR    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770513                                DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /WEG     / START 37150.2130
+IEF374I STEP /WEG     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:30:10.88   ALLOC START    21:30:10.89   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:30:10.91   PGM START TIME 21:30:10.90   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT                                                                                                            *
+*   0157 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//LAD      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=HAUPT.S770513,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD *
+//
+IEF236I ALLOC. FOR HSPAR    LAD
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 701   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770513                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /LAD     / START 37150.2130
+IEF374I STEP /LAD     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:30:10.91   ALLOC START    21:30:10.92   MAIN REGION ----- 512K                          *
+*   STEP NAME LAD        STEP END TIME  21:30:10.96   PGM START TIME 21:30:10.94   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0701 ----------- 76                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /HSPAR   / START 37150.2130
+IEF376I  JOB /HSPAR   / STOP  37150.2130 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HSPAR      JOB READ TIME 21:30:10.86   JOB READ DATE 2037.150 2037/05/30 SATURDAY    JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:30:10.88   JOB INIT DATE 1937.150 1937/05/30 SUNDAY      JOB ELAPSED TIME  00:00:00.09   *
+*   JOB ID    JOB00023   JOB END TIME  21:30:10.97   JOB END DATE  2037.150 2037/05/30 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                                XX            XX                                            XX        XX
+                                               XX          XXXX                                             XXXXXXXXXXXX
+                                             XX            XXXX                                             XXXXXXXXXXXX
+                                           XX                 XX                                            XX        XX
+                                         XX                   XX                                            XX        XX
+                                       XX           XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   23.....9.30.10 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX         XXX                                                XXXXXXXXXX
+                                      XXXXXXXXXXXX       XXXX                                               XXXXXXXXXXXX
+                                      XX        XX      XX XX                                               XX        XX
+                                                XX     XX  XX                                               XX        XX
+                                                XX    XX   XX                                               XX        XX
+                                               XX    XXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                           XX              XX                                               XX        XX
+                                         XX                XX                                               XX        XX
+                                       XX                  XX                                               XX        XX
+                                      XXXXXXXXXXXX         XX                                               XX        XX
+                                      XXXXXXXXXXXX         XX                                               XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.30.16 JOB   24 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.30.16 JOB   24 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 21.30.16 JOB   24 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+$21.30.16 JOB   24 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       74 CARDS READ
+
+
+
+       73 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//HSPAR    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   24
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=HAUPT.S770520,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR HSPAR    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770520                                DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /WEG     / START 37150.2130
+IEF374I STEP /WEG     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:30:16.11   ALLOC START    21:30:16.12   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:30:16.16   PGM START TIME 21:30:16.14   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT                                                                                                            *
+*   0157 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//LAD      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=HAUPT.S770520,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD *
+//
+IEF236I ALLOC. FOR HSPAR    LAD
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 701   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770520                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /LAD     / START 37150.2130
+IEF374I STEP /LAD     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:30:16.16   ALLOC START    21:30:16.17   MAIN REGION ----- 512K                          *
+*   STEP NAME LAD        STEP END TIME  21:30:16.21   PGM START TIME 21:30:16.18   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0701 ----------- 61                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /HSPAR   / START 37150.2130
+IEF376I  JOB /HSPAR   / STOP  37150.2130 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HSPAR      JOB READ TIME 21:30:16.08   JOB READ DATE 2037.150 2037/05/30 SATURDAY    JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:30:16.11   JOB INIT DATE 1937.150 1937/05/30 SUNDAY      JOB ELAPSED TIME  00:00:00.11   *
+*   JOB ID    JOB00024   JOB END TIME  21:30:16.22   JOB END DATE  2037.150 2037/05/30 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX         XXX                                                XXXXXXXXXX
+                                      XXXXXXXXXXXX       XXXX                                               XXXXXXXXXXXX
+                                      XX        XX      XX XX                                               XX        XX
+                                                XX     XX  XX                                               XX        XX
+                                                XX    XX   XX                                               XX        XX
+                                               XX    XXXXXXXXXXX                                            XXXXXXXXXXXX
+                                             XX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                           XX              XX                                               XX        XX
+                                         XX                XX                                               XX        XX
+                                       XX                  XX                                               XX        XX
+                                      XXXXXXXXXXXX         XX                                               XX        XX
+                                      XXXXXXXXXXXX         XX                                               XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   24.....9.30.16 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX   XXXXXXXXXXXX                                             XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX                                                      XX        XX
+                                                XX  XX                                                      XX        XX
+                                                XX  XX                                                      XX        XX
+                                               XX   XXXXXXXXX                                               XXXXXXXXXXXX
+                                             XX     XXXXXXXXXX                                              XXXXXXXXXXXX
+                                           XX                XX                                             XX        XX
+                                         XX                   XX                                            XX        XX
+                                       XX                     XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.30.20 JOB   25 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.30.20 JOB   25 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 21.30.20 JOB   25 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+$21.30.20 JOB   25 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       89 CARDS READ
+
+
+
+       73 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//HSPAR    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   25
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=HAUPT.S770527,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR HSPAR    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770527                                DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /WEG     / START 37150.2130
+IEF374I STEP /WEG     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:30:20.64   ALLOC START    21:30:20.64   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:30:20.67   PGM START TIME 21:30:20.66   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT                                                                                                            *
+*   0157 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//LAD      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=HAUPT.S770527,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD *
+//
+IEF236I ALLOC. FOR HSPAR    LAD
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 701   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770527                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /LAD     / START 37150.2130
+IEF374I STEP /LAD     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:30:20.67   ALLOC START    21:30:20.68   MAIN REGION ----- 512K                          *
+*   STEP NAME LAD        STEP END TIME  21:30:20.73   PGM START TIME 21:30:20.69   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.06   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0701 ----------- 76                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /HSPAR   / START 37150.2130
+IEF376I  JOB /HSPAR   / STOP  37150.2130 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HSPAR      JOB READ TIME 21:30:20.62   JOB READ DATE 2037.150 2037/05/30 SATURDAY    JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:30:20.64   JOB INIT DATE 1937.150 1937/05/30 SUNDAY      JOB ELAPSED TIME  00:00:00.09   *
+*   JOB ID    JOB00025   JOB END TIME  21:30:20.73   JOB END DATE  2037.150 2037/05/30 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX   XXXXXXXXXXXX                                             XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX                                                      XX        XX
+                                                XX  XX                                                      XX        XX
+                                                XX  XX                                                      XX        XX
+                                               XX   XXXXXXXXX                                               XXXXXXXXXXXX
+                                             XX     XXXXXXXXXX                                              XXXXXXXXXXXX
+                                           XX                XX                                             XX        XX
+                                         XX                   XX                                            XX        XX
+                                       XX                     XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   25.....9.30.20 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX  XX                                                      XX        XX
+                                                XX  XX                                                      XX        XX
+                                               XX   XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                             XX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                           XX       XX        XX                                            XX        XX
+                                         XX         XX        XX                                            XX        XX
+                                       XX           XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1....START JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+                                                  H A S P    J O B    L O G
+
+
+$21.30.25 JOB   26 -- HSPAR    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 21.30.25 JOB   26 STEP: HSPAR    WEG               ET=00.00.00 RC=0000
+ 21.30.25 JOB   26 STEP: HSPAR    LAD               ET=00.00.00 RC=0000
+$21.30.25 JOB   26 END EXECUTION.
+
+
+
+---- HASP-II JOB STATISTICS ----
+
+
+
+       29 CARDS READ
+
+
+
+       73 SYSOUT PRINT RECORDS
+
+
+
+        0 SYSOUT PUNCH RECORDS
+
+
+
+     0.00 MINUTES EXECUTION TIME
+//HSPAR    JOB 1,'EBERSBR. BANK',CLASS=A,MSGCLASS=A,                    JOB   26
+//             MSGLEVEL=(1,1),REGION=512K,TIME=1440
+//WEG      EXEC PGM=IEFBR14
+//D0       DD DSN=HAUPT.S770531,DISP=(MOD,DELETE),
+//             UNIT=3330,SPACE=(TRK,(1,1))
+IEF236I ALLOC. FOR HSPAR    WEG
+IEF237I 157   ALLOCATED TO D0
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770531                                DELETED
+IEF285I   VOL SER NOS= WORK02.
+IEF373I STEP /WEG     / START 37150.2130
+IEF374I STEP /WEG     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  64K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  001        STEP INIT TIME 21:30:25.84   ALLOC START    21:30:25.85   MAIN REGION ----- 512K                          *
+*   STEP NAME WEG        STEP END TIME  21:30:25.87   PGM START TIME 21:30:25.86   MAIN STORAGE ----- 64K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.03   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEFBR14    STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT                                                                                                            *
+*   0157 ------------ 0                                                                                                            *
+************************************************************************************************************************************
+
+//LAD      EXEC PGM=IEBGENER
+//SYSPRINT DD SYSOUT=A
+//SYSIN    DD DUMMY
+//SYSUT2   DD DSN=HAUPT.S770531,DISP=(NEW,CATLG,DELETE),
+//             UNIT=3330,VOL=SER=BANK04,SPACE=(TRK,(1,1)),
+//             DCB=(RECFM=FB,LRECL=80,BLKSIZE=6400)
+//SYSUT1   DD *
+//
+IEF236I ALLOC. FOR HSPAR    LAD
+IEF237I 721   ALLOCATED TO SYSPRINT
+IEF237I 155   ALLOCATED TO SYSUT2
+IEF237I 701   ALLOCATED TO SYSUT1
+IEF142I - STEP WAS EXECUTED - COND CODE 0000
+IEF285I   HAUPT.S770531                                CATALOGED
+IEF285I   VOL SER NOS= BANK04.
+IEF373I STEP /LAD     / START 37150.2130
+IEF374I STEP /LAD     / STOP  37150.2130 CPU   0MIN 00.00SEC MAIN  62K LCS   0K
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                    <==STEP END STATISTICS==>                                                     *
+*   STEP NUM  002        STEP INIT TIME 21:30:25.88   ALLOC START    21:30:25.88   MAIN REGION ----- 512K                          *
+*   STEP NAME LAD        STEP END TIME  21:30:25.93   PGM START TIME 21:30:25.90   MAIN STORAGE ----- 62K    CONDITION CODE 0000   *
+*   PSTP NAME            ELAPSED TIME   00:00:00.05   STEP DPRTY ----------- 123   LCS REGION -------- 0K                          *
+*   PGM NAME  IEBGENER   STEP CPU TIME  00:00:00.00   PROTECT KEY ----------- 14   LCS STORAGE  ------ 0K                          *
+*..................................................................................................................................*
+*                                                    <==STEP EXCP STATISTICS==>                                                    *
+*   UNIT     EXCP COUNT       UNIT     EXCP COUNT       UNIT     EXCP COUNT                                                        *
+*   0721 ------------ 3       0155 ------------ 1       0701 ----------- 16                                                        *
+************************************************************************************************************************************
+
+IEF375I  JOB /HSPAR   / START 37150.2130
+IEF376I  JOB /HSPAR   / STOP  37150.2130 CPU   0MIN 00.00SEC
+
+********************************************* OS/360 MVT RELEASE 21.8F    SYSTEM ASP1 **********************************************
+*                                                     <==JOB END STATISTICS==>                                                     *
+*   JOB NAME  HSPAR      JOB READ TIME 21:30:25.82   JOB READ DATE 2037.150 2037/05/30 SATURDAY    JOB CPU TIME      00:00:00.00   **   JOB CLASS A          JOB INIT TIME 21:30:25.84   JOB INIT DATE 1937.150 1937/05/30 SUNDAY      JOB ELAPSED TIME  00:00:00.10   *
+*   JOB ID    JOB00026   JOB END TIME  21:30:25.94   JOB END DATE  2037.150 2037/05/30 SATURDAY    JOB PRIORITY -------------- 7   *
+************************************************************************************************************************************
+
+DATA SET UTILITY - GENERATE                                                                       PAGE 0001
+
+
+
+PROCESSING ENDED AT EOD          XX        XX   XXXXXXXXXX   XXXXXXXXXXX    XXXXXXXXXX   XXXXXXXXXXX
+          XX        XX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XX        XX  XX        XX  XX        XX  XX        XX  XX        XX
+          XX        XX  XX            XX        XX  XX        XX  XX        XX
+          XX        XX  XXX           XX        XX  XX        XX  XX        XX
+          XXXXXXXXXXXX   XXXXXXXXX    XXXXXXXXXXXX  XXXXXXXXXXXX  XXXXXXXXXXXX
+          XXXXXXXXXXXX    XXXXXXXXX   XXXXXXXXXXX   XXXXXXXXXXXX  XXXXXXXXXXX
+          XX        XX           XXX  XX            XX        XX  XX    XX
+          XX        XX            XX  XX            XX        XX  XX     XX
+          XX        XX  XX        XX  XX            XX        XX  XX      XX
+          XX        XX  XXXXXXXXXXXX  XX            XX        XX  XX       XX
+          XX        XX   XXXXXXXXXX   XX            XX        XX  XX        XX
+
+
+
+                                       XXXXXXXXXX    XXXXXXXXXX                                              XXXXXXXXXX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                      XX        XX  XX        XX                                            XX        XX
+                                                XX  XX                                                      XX        XX
+                                                XX  XX                                                      XX        XX
+                                               XX   XXXXXXXXXXX                                             XXXXXXXXXXXX
+                                             XX     XXXXXXXXXXXX                                            XXXXXXXXXXXX
+                                           XX       XX        XX                                            XX        XX
+                                         XX         XX        XX                                            XX        XX
+                                       XX           XX        XX                                            XX        XX
+                                      XXXXXXXXXXXX  XXXXXXXXXXXX                                            XX        XX
+                                      XXXXXXXXXXXX   XXXXXXXXXX                                             XX        XX
+
+
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+HASP-II*A*PRINTER1......END JOB   26.....9.30.25 PM 30 MAY 37....ROOM     ....HSPAR   ....EBERSBR. BANK       ....PRINTER1*A*HASP-II
+

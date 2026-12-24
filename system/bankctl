@@ -92,6 +92,7 @@ def machine_now():
 def advance(speed=10000, hour='07:30'):
     if not alive(): sys.exit('The machine is off.')
     if not 1 < speed <= 10000: sys.exit('The speed is between 2 and 10000.')
+    staff('home')
     if in_use(): sys.exit('Somebody is at a terminal: ' + ', '.join(n for n, d in config()[1].items() if d['addr'] in in_use()))
     goal = dt.datetime.fromisoformat(f'{sim_date()} {hour}:00'); first = now = vm_time()
     if now >= goal: print(f'The machine is already at {now}.'); return
@@ -221,16 +222,27 @@ def start(everything=False, retry=True):
     web_start()
     print(f"VM/370 is up. Date on the machine: {machine_now():%Y-%m-%d %H:%M}\nTerminals:     tn3270 port {m['terminal_port']}, e.g. ./system/bankctl terminal PROG1\nSystem page:   http://localhost:{m['web_port']}/")
 
-def places():
-    """Give the terminals at the counters and in the head office to the counter program, as its places 5 to 20."""
-    if 'NOT LOGGED ON' in said('/query schalter', 'SCHALTER'): print('The counter program is not running.'); return
+def places(to='schalter'):
+    """Give the terminals at the counters and in the head office to the counter program, as its places 5 to 48; then the imitated staff may come."""
+    if 'NOT LOGGED ON' in said(f'/query {to}', to.upper()): print('The counter program is not running.'); return
     fixed = sorted((d for d in config()[1].values() if closed(d)), key=lambda d: d['since'])
-    if len(fixed) > 16: print(f'{len(fixed)} terminals, but the counter program has 16 fixed places.')
-    for i, d in enumerate(fixed[:16]):
-        t = said(f"/query {d['addr']}", 'GRAF')
-        if 'SCHALTER' in t: continue
-        t = said(f"/attach {d['addr']} to schalter as {0xC4 + i:03x}", 'ATTACH')
-        if 'ATTACH TO SCHALTER' not in t: print(f"Terminal {d['addr']} did not reach the counter program: {t.strip()[-80:]}")
+    if len(fixed) > 44: print(f'{len(fixed)} terminals, but the counter program has 44 fixed places.')
+    n = LOG.stat().st_size
+    for i, d in enumerate(fixed[:44]): type_line(f"/attach {d['addr']} to {to} as {0xC4 + i:03x}"); time.sleep(.12)
+    time.sleep(1)
+    for d in fixed[:44]:
+        if not re.search(rf"GRAF {d['addr']} ATTACH TO {to}", log(n), re.I) and to.upper() not in said(f"/query {d['addr']}", 'GRAF'): print(f"Terminal {d['addr']} did not reach the counter program.")
+    if to != 'schalter': return
+    staff('come') or subprocess.Popen([sys.executable, SYS / 'counter-screen/staff.py', 'run'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=open(WORK / 'staff.log', 'a'))
+
+def staff(what):
+    """The imitated staff (counter-screen/staff.py): home, come, who, leave TERMINAL. Empty: they are not there."""
+    sys.path.insert(0, str(SYS / 'counter-screen')); import staff as s; return s.ask(what)
+def staff_at():
+    """Terminals where only imitated staff sits; for them nobody has to wait."""
+    try: a = json.loads(staff('who') or '{}')
+    except ValueError: a = {}
+    return {config()[1][n]['addr'] for n in a.get('open', [])}
 
 def said(command, word, seconds=5):
     """What VM answers at the operator's console."""
@@ -320,11 +332,11 @@ def in_use():
     return used
 
 def status():
-    m, dev = config(); used = in_use() if alive() else {}
+    m, dev = config(); used = in_use() if alive() else {}; ours = staff_at() if used else ()
     print('Machine is', 'ON' if alive() else 'OFF', '- simulated date', sim_date() + (f', on the machine {machine_now():%Y-%m-%d %H:%M}' if alive() else ''))
     for n, d in dev.items():
         if d['addr'] == '-': continue
-        x = 'in use from ' + used[d['addr']] if d['addr'] in used else f'{len(jobs(n))} print jobs' if d['kind'] == 'printers' else ''
+        x = 'imitated staff' if d['addr'] in ours else 'in use from ' + used[d['addr']] if d['addr'] in used else f'{len(jobs(n))} print jobs' if d['kind'] == 'printers' else ''
         print(f"  {n:9}{d['addr']}  {d['type']}  {d['where']:48}{x}")
 
 def terminal(name):
@@ -498,6 +510,7 @@ class Web(http.server.BaseHTTPRequestHandler):
         if name not in open_terminals() or self.headers.get('X-Terminal') != '1': self.answer(403, {'error': 'Not allowed.'}); return
         if what == 'open' and self.command == 'POST':
             if name not in dev or not alive(): self.answer(503, {'error': 'The machine is off.'}); return
+            if dev[name]['addr'] in in_use(): staff('leave ' + name)      # imitated staff gives way
             try: l = web3270.sit_down(int(m['terminal_port']), name, lambda: dev[name]['addr'] in in_use())
             except OSError: self.answer(503, {'error': 'The machine does not answer.'}); return
             self.answer(200, {'sid': l.sid, 'where': dev[name]['where']}) if l else self.answer(409, {'error': 'Somebody is sitting at this terminal.'}); return
@@ -565,6 +578,7 @@ def main():
     elif a[:1] == ['terminal'] and len(a) == 2: terminal(a[1].upper())
     elif a[:1] == ['advance'] and len(a) == 2 and re.fullmatch(r'[012]\d:[0-5]\d', a[1]): advance(hour=a[1])
     elif a[:1] == ['advance'] and len(a) <= 2 and all(x.isdigit() for x in a[1:]): advance(*map(int, a[1:]))
+    elif a[:1] == ['staff'] and len(a) in (2, 3): print(staff(' '.join(a[1:])) or 'The imitated staff is not there.')
     elif a[:1] == ['console']: console(a[1:])
     elif a[:1] == ['read'] and len(a) == 3: read_deck(a[1], a[2].upper())
     elif a[:1] == ['tape']:

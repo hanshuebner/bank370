@@ -13,10 +13,11 @@ cursor jumps to the secret number by itself. PF3 frees the terminal; closing the
 | `bericht.cobol`, `bericht.exec` | Makes the reports from the accounts after each loading: `STELLEN`, `ARTEN`, `BRANCHEN`, `UEBERZOG`; `BERICHT 7307` also erases the record of that month |
 | `profile.exec` | Starts the program when the user SCHALTER starts |
 | `deck.py` | Card deck: programs and all open accounts, in two files because CMS allows 65,535 records |
+| `staff.py` | Imitated staff at the terminals of branches and head office, see below |
 | `verwalt.py` | Gave VERWALT, the entry for administration, its place in the VM directory (done on 31 July 1974) |
 | `directory.py` | Gave SCHALTER its place in the VM directory (done; same steps as for passwords in `system/README.md`) |
 
-It serves twenty places from one program: four for callers (`dial`, a fifth hears that the line is busy) and sixteen for fixed terminals.
+It serves 48 places from one program: four for callers (`dial`, a fifth hears that the line is busy) and 44 for fixed terminals (sixteen until 1 June 1977).
 
 **Secret numbers** are in `system/work/counter-codes` (never in git); `deck.py` gives one to every new member of staff. On the machine they
 stand unencrypted in `PERSONAL DATEN` on SCHALTER's disk.
@@ -45,7 +46,7 @@ Tested in November 1973 on a copy: twelve people from eleven groups, each with e
 The branches get their terminals from June 1976 (`system/config/machine.conf`). They do not dial: the terminal is attached to SCHALTER as one of its places, so VM never listens to it.
 
 - `bankctl start` closes every terminal whose description begins with `Counter` or `Head office` (VM opens all of them by itself). Closed, it shows no VM screen and takes no logon. For about two seconds at each start it is still open.
-- `bankctl places` attaches every installed one, as places 5 to 20 (addresses `0c4` to `0d3`), oldest first; `bankctl start` and `month-end.sh` do it by themselves. If SCHALTER stops, VM takes the terminals back, and they are still closed.
+- `bankctl places` attaches every installed one, as places 5 to 48 (addresses `0c4` to `0ef`), oldest first; `bankctl start` and `month-end.sh` do it by themselves. If SCHALTER stops, VM takes the terminals back, and they are still closed.
 - PF3 at the end shows the sign-on again instead of giving the terminal back.
 
 Tested in February 1974 on a copy with the terminal E1K1: every key and button of the browser terminal, `logon` and `#cp` typed; CP never appeared. After a restart it was closed.
@@ -68,7 +69,7 @@ Whoever may see the account may see its movements; each look is recorded (`UMSAE
 ## The record
 
 Every sign-on, wrong sign-on, inquiry and sign-off adds one line to a file of the month (`PROTOKOL P7308` for August 1973) on SCHALTER's disk: date (month/day/year), time,
-place (1-4 dialled, A-Q fixed; A = VORST1, B = RECHN1, C = RECHN2, D = SPAR1, E = REV1), staff number, account. If the line cannot be written, there is no answer. Only Internal Audit reads it
+place (1-4 dialled, all others fixed, signs in `KENNUNGEN` in `schalter.cobol`; A = VORST1, B = RECHN1, C = RECHN2, D = SPAR1, E = REV1), staff number, account. If the line cannot be written, there is no answer. Only Internal Audit reads it
 ([agreement](../../papers/1973-07-20-works-council-agreement.md)), so never print it on DRUCK1: the print history is visible on the page.
 The entries of 2 July are tests with other people's numbers.  Those of the visitor on 1 August are tests too.
 
@@ -106,3 +107,14 @@ short numbers and empty input are refused. A caller who hangs up leaves nothing 
 From October 1975 the current accounts are kept under OS/360. After the last evening run `system/giro/handover.sh` lets OS/360 punch their balances (job `qausk`, program `giroausk`, four accounts on a card), and VM puts the cards into SCHALTER's reader. `SALDEN EXEC` enters them in `KONTEN1` and `KONTEN2` and makes the reports again. The new files count only if number and total on the last card agree. It needs room for a second copy of both files.
 
 Tried on SPTEST with 30 June 1975: 41,871 balances, the whole file equal to the books. OS/360 puts a separator card in front, CMS keeps it as `READCARD CMSUT1`; harmless.
+
+## Imitated staff
+
+Since 1 June 1977 `staff.py` puts imitated staff at 42 terminals, so that the page shows a bank at work (wish of the director). They sign on, look up accounts and movements, and sign off; they post nothing. The counters' postings still come from `tools/movements.py`.
+
+- **When:** Monday to Friday, branches 8:15 to 12:30 and 14:00 to 16:00, head office 7:45 to 16:30, by the machine's clock. Never while the clock runs fast or OS/360 is up; `bankctl advance`, `month.sh` and `month-end.sh` send them home first. Nobody has to wait for them: `bankctl status` calls them `imitated staff`, not `in use`.
+- **A real person goes first:** the page asks them to leave the terminal (0.1 seconds), for ten minutes.
+- **Numbers 8001 to 8044,** secret numbers in `system/work/staff-codes` (never in git). In the inquiry record a number that begins with 8 is always imitated. At most 25,000 inquiries a month, because the record ends at 65,535 lines.
+- **By hand:** `bankctl staff who|home|come`. `bankctl places` starts them. `PACE=.05 staff.py run` works twenty times as fast, for tests; every balance is compared with the books.
+
+**Tested on 1 June 1977,** first on VERWALT with 4,000 accounts: 395 inquiries, no balance different from the books. The emulator needed 2 to 4% of one core with 41 terminals and the same with none. The entries in VERWALT's record of June with numbers from 8001 are this test.

@@ -138,7 +138,9 @@ Also open: whether a correction card fits an earlier posting is not checked; whe
 
 `mvs.py` makes the decks, `mvs.sh` runs them with the guest up (`tape`, `job`, `week`; usage at the top of both files). The programs are the same sources as under CMS. Accounts `SPAR.STAMM`, posted cards `SPAR.GEBUCHT`, both with three generations, library `SPAR.LOAD`, on pack PERMA0.
 
-- One job per evening (`STAGn`): check, sort, post, totals for the ledger, lists. Accounts and posted cards become valid together at the end of step BUCHEN. An evening that is posted is refused by TAGPRUEF.
+- One job per evening (`STAGn`): check, sort, post, GILT, totals for the ledger, lists. The programs write plain files; only step GILT (`spargilt.cobol`) makes accounts and posted cards new generations, both in one step and only if everything before ended with code 0. OS/360 catalogues a new generation at once, even with `PASS`: found on 1 June with a pretended difference (`sueb test`).
+- An evening that is posted is refused by TAGPRUEF. A run that was cut off is simply started again from the first evening that is missing; the first two steps clear what it left behind. At most one week in one deck (failures, no. 30).
 - `mvs.sh tape SPARALT`, then `mvs.sh job svgl`: every account against SPAREN.
-- **2 May 1977:** loaded with `SPARVOR` (28 April), evening of 29 April posted: 331.704.409,70 DM and 57,290 accounts equal; second time refused with code 8; the tape of the evening before is reported as different.
-- Open: SPARBUCH shows a difference of the totals only on the list, it must abend here; a run cut off in the middle; ZINSEN, SATZNEU, BESTLIST; tapes; cards from the counters' journal (`stag` refuses such a day).
+- **2 May 1977:** evening of 29 April: 57,290 accounts equal; second time refused.
+- **1 June 1977:** all 20 evenings of May: every total and all 57,500 accounts equal. OS/360 thrown out in the fourth evening of a run: three evenings were valid, the rest was repeated.
+- Written, not yet run: ZINSEN (`szins`), SATZNEU (`ssatz`), BESTLIST (`sbest`). Open: tapes; cards from the counters' journal (`stag` refuses such a day).

@@ -1,0 +1,654 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS A *** DEV 00E ******************************* 06/01/77 *** 07:53:25 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         06/01/77 07:48:54                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0392                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0465                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  __  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _ _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+************************************************************************************************************************************
+** VM/370 VERSION 06 Hercules "SixPack" version 1.3 *** CLASS A *** DEV 00E ******************************* 06/01/77 *** 07:53:25 **
+
+
+
+           LOCATION  USERID      SIXPACK     MVS                                   VV        VV    MM        MM
+                                                                                   VV        VV    MMM      MMM
+           LOCATION  ORIGIN      SIXPACK     MVS                            3333333333     777777777777    MM00000000
+                                                                           333333333333    77777777777MM  MM0000000000
+           DISTRIBUTION CODE     MVS                                       33      VV33    77VV    77  MMMM00MM      00
+                                                                                    V33     VV    77M   MM 00MM      00
+           SPOOL FILE NAME TYPE                                                      33    VV    77MM      00MM      00
+                                                                                  3333VV  VV    77 MM      00MM      00
+           CREATION DATE         06/01/77 07:48:54                                3333 VVVV     77 MM      00MM      00
+                                                                                     33 VV      77 MM      00MM      00
+           SPOOL FILE ID         0392                                                33         77         00        00
+                                                                           33        33         77         00        00
+           RECORD COUNT          0465                                      333333333333         77          0000000000
+                                                                            3333333333          77           00000000
+
+                                                                              VM/370 Release 6 "SixPack" version 1.3
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+                                              MM        MM  VV        VV   SSSSSSSSSS
+                                              MMM      MMM  VV        VV  SSSSSSSSSSSS
+                                              MMMM    MMMM  VV        VV  SS        SS
+                                              MM MM  MM MM  VV        VV  SS
+                                              MM  MMMM  MM  VV        VV  SSS
+                                              MM   MM   MM  VV        VV   SSSSSSSSS
+                                              MM        MM  VV        VV    SSSSSSSSS
+                                              MM        MM   VV      VV            SSS
+                                              MM        MM    VV    VV              SS
+                                              MM        MM     VV  VV     SS        SS
+                                              MM        MM      VVVV      SSSSSSSSSSSS
+                                              MM        MM       VV        SSSSSSSSSS
+
+
+
+
+000000 8000  IEE140I SYSTEM CONSOLES
+001    CONSOLE/ALT  COND AUTH     ID AREA  ROUTCD
+001      30E/010     H   CMDS     06       ALL
+001      010/02F     M   ALL      01 Z     ALL
+001      02F/010     N   ALL      02       ALL
+001      011/010     N   ALL      03 Z     ALL
+001      009/01F     A   ALL      04       ALL
+001      01F/009     N   ALL      05       ALL
+001      30E/010     A   NONE     06       NONE
+ IEE140I     30E/010     H   CMDS     06       ALL
+ IEE140I     30E/010     A   NONE     06       NONE
+ 000000 8000 IEE101A READY
+ 000000 0000 IEA218I MOD=158 ASSUMED S370
+ 000000 0000 IEA101A  SPECIFY SYSTEM PARAMETERS FOR RELEASE 21.8F MVT
+ 000000 0000
+ 000000 8000*00 IEE116A TOD CLOCK INVALID- REPLY WITH SET PARAMETERS
+ 000000 0000 R 0,DATE=77.152,CLOCK=08.10.00,AUTO=N
+ 000000 8000 IEE600I REPLY TO 00 IS; DATE=77.152,CLOCK=08.10.00,AUTO=N
+ 000000 0000 SET DATE=77.152,CLOCK=08.10.00,AUTO=N
+ 104527 0000 IEE118I SET PARAMETER(S) ACCEPTED
+ 104528 4000 IEF450I HASP    .HASP    .         ABEND S2F3       TIME=10.45.28
+ 104528 4000 IEF421I INIT=HASP.HASP (2) NO RESTART
+ 104528 0000 MONITOR JOBNAMES,T     **** FROM COMMND01 AT IPL
+ 104528 0000 MONITOR DSNAME         **** FROM COMMND01 AT IPL
+ 104528 0000 START HASP             **** FROM COMMND01 AT IPL
+ 104528 4000 IEF450I HOSRDR  .700     .         ABEND S2F3       TIME=10.45.28
+ 104528 4000 IEF421I INIT=HOSRDR.700 (2) NO RESTART
+ 104528 4000 IEF450I HOSBRDR .HOSBRDR .         ABEND S2F3       TIME=10.45.28
+ 104528 4000 IEF421I INIT=HOSBRDR.HOSBRDR (2) NO RESTART
+ 104528 4000 IEF450I INIT    .HOSINITA.         ABEND S2F3       TIME=10.45.28
+ 104528 4000 IEF421I INIT=INIT.HOSINITA (2) NO RESTART
+ 104528 4000 IEF450I INIT    .HOSINITB.         ABEND S2F3       TIME=10.45.28
+ 104528 4000 IEF421I INIT=INIT.HOSINITB (2) NO RESTART
+ 104528 4000 IEF450I INIT    .HOSINITC.         ABEND S2F3       TIME=10.45.28
+ 104528 4000 IEF421I INIT=INIT.HOSINITC (2) NO RESTART
+ 104534 0000 D R
+ 104534 0000 IEE110I  REPLY IDS:  01
+ 104528 4000 IEE252I MEMBER COMMND01 FOUND IN SYS1.PARMLIB
+ 104528 4000 IEE351I SMF SYS1.MAN RECORDING NOT BEING USED
+ 104528 0000 IEF403I HASP     STARTED    TIME=10.45.28
+ 104528 0000*01 $ SPECIFY HASP OPTIONS -- HASP-II VERSION 4.009762
+ 104536 0000 R 01,WARM,NOREQ
+ 104536 0000  10.45.36 S HOSRDR,700
+ 104536 0000  10.45.36 S HOSBRDR.HOSBRDR
+ 104536 0000  10.45.36 S INIT.HOSINITA,,,A
+ 104536 0000  10.45.36 S INIT.HOSINITB,,,B
+ 104536 0000  10.45.36 S INIT.HOSINITC,,,C
+ 104536 0000  10.45.36 IEE600I REPLY TO 01 IS; WARM,NOREQ
+ 104536 0000  10.45.36 MAXIMUM OF 2  PRINTER(S) EXCEEDED
+ 104536 0000  10.45.36 IEF403I HOSRDR   STARTED    TIME=10.45.36
+ 104537 0000  10.45.37 IEF403I HOSBRDR  STARTED    TIME=10.45.37
+ 104537 0000  10.45.37 IEF403I INIT     STARTED    TIME=10.45.37
+ 104537 0000  10.45.37 IEF403I INIT     STARTED    TIME=10.45.37
+ 104537 0000  10.45.37 IEF403I INIT     STARTED    TIME=10.45.37
+ 104537 0200 $10.45.37 PRINTER1 IDLE - CLASS=AJ
+ 104537 0200 $10.45.37 PRINTER2 IDLE - CLASS=AJ
+ 104537 0200 $10.45.37 PUNCH1   IDLE - CLASS=BK
+ 104537 C000 $10.45.37 INIT 1  IDLE-CLASS=RA9
+ 104537 C000 $10.45.37 INIT 2  IDLE-CLASS=RA9
+ 104537 C000 $10.45.37 INIT 3  IDLE-CLASS=RA9
+ 104537 FF4C $10.45.37 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104547 0000  10.45.47 V 009,MSTCONS
+ 104547 4000 IEE143I OLD=010          NEW=009         VALDCMD= ALL
+ 104547 4000 IEE143I ROUTCDE=ALL                                           T=M H=N
+ 104549 0000  10.45.49 D R
+ 104549 0000  10.45.49 IEE111I NO OUTSTANDING REQUESTS
+ 104555 0000  10.45.55 IEE303I 010     OFFLINE
+ 104555 0000  10.45.55 V 010,OFFLINE
+ 104556 0000  10.45.56 $PI2
+ 104556 0000 $10.45.56 OK
+ 104557 0000  10.45.57 $PI3
+ 104557 0000 $10.45.57 OK
+ 104558 0000  10.45.58 D U,DASD,ONLINE
+104558 0000  IEE450I 10.45.58 UNIT STATUS 068
+068  UNIT TYPE STATUS  VOLSER VOLSTATE   UNIT TYPE STATUS  VOLSER VOLSTATE
+068  130  2314 O       SORTA0  PUB/RSERV 150  3330 S       ASPRES PRIV/RSDNT
+068  151  3330 A       ASPSUP PRIV/RSDNT 152  3330 A       SPOOL1 PRIV/RSDNT
+068  153  3330 O       BANK03 PRIV/RSERV 154  3330 O       ASPQVS PRIV/RSERV
+068  155  3330 O       BANK04 PRIV/RSERV 156  3330 O       BANK05 PRIV/RSERV
+068  157  3330 O       WORK02  PUB/RSERV 158  3330 O       PERMA0 STRG/RSERV
+068  159  3330 O       WORKA0  PUB/RSERV 250  3330 O       ASPDLB PRIV/RSERV
+ 104602 0200 $10.46.02 JOB    1 ON READER1  -- SATZIDX   EBERSBR. BANK
+ 104602 C000 $10.46.02 JOB    1 -- SATZIDX  -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104602 4000  10.46.02 JOB    1 STEP: SATZIDX  WEG               ET=00.00.00 RC=0000
+ 104602 4000  10.46.02 JOB    1 STEP: SATZIDX  INDEX             ET=00.00.00 RC=0000
+ 104602 C000 $10.46.02 INIT 1  IDLE-CLASS=RA9
+ 104602 C000 $10.46.02 JOB    1 END EXECUTION.
+ 104602 0200 $10.46.02 JOB    1 PRINTING ON PRINTER1
+ 104602 0200 $10.46.02 PRINTER1 IDLE - CLASS=AJ
+ 104602 0200 $10.46.02 JOB    1 IS PURGED
+ 104602 FF4C $10.46.02 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104612 0200 $10.46.12 JOB    2 ON READER1  -- SUEB      EBERSBR. BANK
+ 104613 C000 $10.46.12 JOB    2 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104613 4000  10.46.13 JOB    2 STEP: SUEB     WEG               ET=00.00.00 RC=0000
+ 104613 4000  10.46.13 JOB    2 STEP: SUEB     LIB               ET=00.00.00 RC=0000
+ 104613 0020  10.46.13 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104613 4000  10.46.13 JOB    2 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 104613 4000  10.46.13 JOB    2 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 104613 0020  10.46.13 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104614 4000  10.46.14 JOB    2 STEP: SUEB     COB1              ET=00.00.00 RC=0004
+ 104614 4000  10.46.14 JOB    2 STEP: SUEB     LKED1             ET=00.00.00 RC=0000
+ 104614 0020  10.46.14 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104614 4000  10.46.14 JOB    2 STEP: SUEB     COB2              ET=00.00.00 RC=0004
+ 104614 4000  10.46.14 JOB    2 STEP: SUEB     LKED2             ET=00.00.00 RC=0000
+ 104614 0020  10.46.14 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104614 4000  10.46.14 JOB    2 STEP: SUEB     COB3              ET=00.00.00 RC=0004
+ 104615 4000  10.46.15 JOB    2 STEP: SUEB     LKED3             ET=00.00.00 RC=0000
+ 104615 0020  10.46.15 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104615 4000  10.46.15 JOB    2 STEP: SUEB     COB4              ET=00.00.00 RC=0004
+ 104615 4000  10.46.15 JOB    2 STEP: SUEB     LKED4             ET=00.00.00 RC=0000
+ 104615 0020  10.46.15 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104615 C000 $10.46.15 JOB    2 ESTIMATED LINES EXCEEDED
+ 104615 4000  10.46.15 JOB    2 STEP: SUEB     COB5              ET=00.00.00 RC=0004
+ 104615 4000  10.46.15 JOB    2 STEP: SUEB     LKED5             ET=00.00.00 RC=0000
+ 104615 0020  10.46.15 JOB    2 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104616 4000  10.46.16 JOB    2 STEP: SUEB     COB6              ET=00.00.00 RC=0004
+ 104616 4000  10.46.16 JOB    2 STEP: SUEB     LKED6             ET=00.00.00 RC=0000
+ 104616 C000 $10.46.16 INIT 1  IDLE-CLASS=RA9
+ 104616 C000 $10.46.16 JOB    2 END EXECUTION.
+ 104616 0200 $10.46.16 JOB    2 PRINTING ON PRINTER1
+ 104616 0200 $10.46.16 PRINTER1 IDLE - CLASS=AJ
+ 104616 0200 $10.46.16 JOB    2 IS PURGED
+ 104616 FF4C $10.46.16 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104625 0200 $10.46.25 JOB    3 ON READER1  -- STAB      EBERSBR. BANK
+ 104625 C000 $10.46.25 JOB    3 -- STAB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104625 4000  10.46.25 JOB    3 STEP: STAB     WEG               ET=00.00.00 RC=0000
+ 104625 4000  10.46.25 JOB    3 STEP: STAB     SATZ              ET=00.00.00 RC=0000
+ 104625 4000  10.46.25 JOB    3 STEP: STAB     STELLEN           ET=00.00.00 RC=0000
+ 104626 C000 $10.46.25 INIT 1  IDLE-CLASS=RA9
+ 104626 C000 $10.46.26 JOB    3 END EXECUTION.
+ 104626 0200 $10.46.26 JOB    3 PRINTING ON PRINTER1
+ 104626 0200 $10.46.26 PRINTER1 IDLE - CLASS=AJ
+ 104626 0200 $10.46.26 JOB    3 IS PURGED
+ 104626 FF4C $10.46.26 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104636 0200 $10.46.36 JOB    4 ON READER1  -- SUEB      EBERSBR. BANK
+ 104636 C000 $10.46.36 JOB    4 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104636 0020  10.46.36 JOB    4 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104636 4000  10.46.36 JOB    4 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 104636 4000  10.46.36 JOB    4 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 104636 C000 $10.46.36 INIT 1  IDLE-CLASS=RA9
+ 104636 C000 $10.46.36 JOB    4 END EXECUTION.
+ 104636 0200 $10.46.36 JOB    4 PRINTING ON PRINTER1
+ 104636 0200 $10.46.36 PRINTER1 IDLE - CLASS=AJ
+ 104636 0200 $10.46.36 JOB    4 IS PURGED
+ 104636 FF4C $10.46.36 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104646 0200 $10.46.46 JOB    5 ON READER1  -- STAG1     EBERSBR. BANK
+ 104646 C000 $10.46.46 JOB    5 -- STAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104646 4000  10.46.46 JOB    5 STEP: STAG1    WEG               ET=00.00.00 RC=0000
+ 104646 4000  10.46.46 JOB    5 STEP: STAG1    PRUEFEN           ET=00.00.00 RC=0000
+ 104646 4000  10.46.46 JOB    5 STEP: STAG1    SORT1             ET=00.00.00 RC=0000
+ 104647 4000  10.46.47 JOB    5 STEP: STAG1    BUCHEN            ET=00.00.00 RC=0016
+ 104647 4000  10.46.47 JOB    5 STEP: STAG1    GILT              *********** FLUSHED
+ 104647 4000  10.46.47 JOB    5 STEP: STAG1    SUMMEN            *********** FLUSHED
+ 104647 C000 $10.46.47 INIT 1  IDLE-CLASS=RA9
+ 104647 C000 $10.46.47 JOB    5 END EXECUTION.
+ 104647 0200 $10.46.47 JOB    5 PRINTING ON PRINTER1
+ 104647 0200 $10.46.47 PRINTER1 IDLE - CLASS=AJ
+ 104647 0200 $10.46.47 JOB    5 IS PURGED
+ 104647 FF4C $10.46.47 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104656 0200 $10.46.56 JOB    6 ON READER1  -- SUEB      EBERSBR. BANK
+ 104656 C000 $10.46.56 JOB    6 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104656 4000  10.46.56 JOB    6 STEP: SUEB     WEG               ET=00.00.00 RC=0000
+ 104656 4000  10.46.56 JOB    6 STEP: SUEB     LIB               ET=00.00.00 RC=0000
+ 104656 0020  10.46.56 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104657 4000  10.46.57 JOB    6 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 104657 4000  10.46.57 JOB    6 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 104657 0020  10.46.57 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104657 4000  10.46.57 JOB    6 STEP: SUEB     COB1              ET=00.00.00 RC=0004
+ 104657 4000  10.46.57 JOB    6 STEP: SUEB     LKED1             ET=00.00.00 RC=0000
+ 104657 0020  10.46.57 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104658 4000  10.46.58 JOB    6 STEP: SUEB     COB2              ET=00.00.00 RC=0004
+ 104658 4000  10.46.58 JOB    6 STEP: SUEB     LKED2             ET=00.00.00 RC=0000
+ 104658 0020  10.46.58 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104658 4000  10.46.58 JOB    6 STEP: SUEB     COB3              ET=00.00.00 RC=0004
+ 104658 4000  10.46.58 JOB    6 STEP: SUEB     LKED3             ET=00.00.00 RC=0000
+ 104658 0020  10.46.58 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104658 4000  10.46.58 JOB    6 STEP: SUEB     COB4              ET=00.00.00 RC=0004
+ 104659 4000  10.46.59 JOB    6 STEP: SUEB     LKED4             ET=00.00.00 RC=0000
+ 104659 0020  10.46.59 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104659 C000 $10.46.59 JOB    6 ESTIMATED LINES EXCEEDED
+ 104659 4000  10.46.59 JOB    6 STEP: SUEB     COB5              ET=00.00.00 RC=0004
+ 104659 4000  10.46.59 JOB    6 STEP: SUEB     LKED5             ET=00.00.00 RC=0000
+ 104659 0020  10.46.59 JOB    6 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104659 4000  10.46.59 JOB    6 STEP: SUEB     COB6              ET=00.00.00 RC=0004
+ 104659 4000  10.46.59 JOB    6 STEP: SUEB     LKED6             ET=00.00.00 RC=0000
+ 104659 C000 $10.46.59 INIT 1  IDLE-CLASS=RA9
+ 104659 C000 $10.46.59 JOB    6 END EXECUTION.
+ 104659 0200 $10.46.59 JOB    6 PRINTING ON PRINTER1
+ 104659 0200 $10.46.59 PRINTER1 IDLE - CLASS=AJ
+ 104659 0200 $10.46.59 JOB    6 IS PURGED
+ 104659 FF4C $10.46.59 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104707 0000  10.47.07 $PI1
+ 104707 0000 $10.47.07 OK
+ 104709 0200 $10.47.09 JOB    7 ON READER1  -- STAG1     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB    8 ON READER1  -- STAG2     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB    9 ON READER1  -- STAG3     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   10 ON READER1  -- STAG4     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   11 ON READER1  -- STAG5     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   12 ON READER1  -- STAG6     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   13 ON READER1  -- STAG7     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   14 ON READER1  -- STAG8     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   15 ON READER1  -- STAG9     EBERSBR. BANK
+ 104709 0200 $10.47.09 JOB   16 ON READER1  -- STAG10    EBERSBR. BANK
+ 104709 FF4C $10.47.09 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104712 0000  10.47.12 $SI1
+ 104712 0000 $10.47.12 OK
+ 104712 C000 $10.47.12 JOB    7 -- STAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104712 4000  10.47.12 JOB    7 STEP: STAG1    WEG               ET=00.00.00 RC=0000
+ 104713 4000  10.47.13 JOB    7 STEP: STAG1    PRUEFEN           ET=00.00.00 RC=0008
+ 104713 4000  10.47.13 JOB    7 STEP: STAG1    SORT1             *********** FLUSHED
+ 104713 4000  10.47.13 JOB    7 STEP: STAG1    BUCHEN            *********** FLUSHED
+ 104713 4000  10.47.13 JOB    7 STEP: STAG1    GILT              *********** FLUSHED
+ 104713 4000  10.47.13 JOB    7 STEP: STAG1    SUMMEN            *********** FLUSHED
+ 104713 C000 $10.47.13 JOB    8 -- STAG2    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104713 C000 $10.47.13 JOB    7 END EXECUTION.
+ 104713 0200 $10.47.13 JOB    7 PRINTING ON PRINTER1
+ 104713 0200 $10.47.13 PRINTER1 IDLE - CLASS=AJ
+ 104713 0200 $10.47.13 JOB    7 IS PURGED
+ 104713 4000  10.47.13 JOB    8 STEP: STAG2    WEG               ET=00.00.00 RC=0000
+ 104713 4000  10.47.13 JOB    8 STEP: STAG2    PRUEFEN           ET=00.00.00 RC=0000
+ 104713 4000  10.47.13 JOB    8 STEP: STAG2    SORT1             ET=00.00.00 RC=0000
+ 104714 4000  10.47.14 JOB    8 STEP: STAG2    BUCHEN            ET=00.00.00 RC=0000
+ 104714 4000  10.47.14 JOB    8 STEP: STAG2    GILT              ET=00.00.00 RC=0000
+ 104714 4000  10.47.14 JOB    8 STEP: STAG2    SUMMEN            ET=00.00.00 RC=0000
+ 104715 C000 $10.47.15 JOB    9 -- STAG3    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104715 C000 $10.47.15 JOB    8 END EXECUTION.
+ 104715 0200 $10.47.15 JOB    8 PRINTING ON PRINTER1
+ 104715 0200 $10.47.15 PRINTER1 IDLE - CLASS=AJ
+ 104715 0200 $10.47.15 JOB    8 IS PURGED
+ 104715 4000  10.47.15 JOB    9 STEP: STAG3    WEG               ET=00.00.00 RC=0000
+ 104715 4000  10.47.15 JOB    9 STEP: STAG3    PRUEFEN           ET=00.00.00 RC=0000
+ 104715 4000  10.47.15 JOB    9 STEP: STAG3    SORT1             ET=00.00.00 RC=0000
+ 104716 4000  10.47.16 JOB    9 STEP: STAG3    BUCHEN            ET=00.00.00 RC=0000
+ 104716 4000  10.47.16 JOB    9 STEP: STAG3    GILT              ET=00.00.00 RC=0000
+ 104716 4000  10.47.16 JOB    9 STEP: STAG3    SUMMEN            ET=00.00.00 RC=0000
+ 104716 C000 $10.47.16 JOB   10 -- STAG4    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104716 C000 $10.47.16 JOB    9 END EXECUTION.
+ 104716 0200 $10.47.16 JOB    9 PRINTING ON PRINTER1
+ 104716 0200 $10.47.16 PRINTER1 IDLE - CLASS=AJ
+ 104716 0200 $10.47.16 JOB    9 IS PURGED
+ 104716 4000  10.47.16 JOB   10 STEP: STAG4    WEG               ET=00.00.00 RC=0000
+ 104717 4000  10.47.17 JOB   10 STEP: STAG4    PRUEFEN           ET=00.00.00 RC=0000
+ 104717 4000  10.47.17 JOB   10 STEP: STAG4    SORT1             ET=00.00.00 RC=0000
+ 104718 4000  10.47.18 JOB   10 STEP: STAG4    BUCHEN            ET=00.00.00 RC=0000
+ 104718 4000  10.47.18 JOB   10 STEP: STAG4    GILT              ET=00.00.00 RC=0000
+ 104718 4000  10.47.18 JOB   10 STEP: STAG4    SUMMEN            ET=00.00.00 RC=0000
+ 104718 C000 $10.47.18 JOB   11 -- STAG5    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104718 C000 $10.47.18 JOB   10 END EXECUTION.
+ 104718 0200 $10.47.18 JOB   10 PRINTING ON PRINTER1
+ 104718 0200 $10.47.18 PRINTER1 IDLE - CLASS=AJ
+ 104718 0200 $10.47.18 JOB   10 IS PURGED
+ 104718 4000  10.47.18 JOB   11 STEP: STAG5    WEG               ET=00.00.00 RC=0000
+ 104718 4000  10.47.18 JOB   11 STEP: STAG5    PRUEFEN           ET=00.00.00 RC=0000
+ 104719 4000  10.47.19 JOB   11 STEP: STAG5    SORT1             ET=00.00.00 RC=0000
+ 104719 4000  10.47.19 JOB   11 STEP: STAG5    BUCHEN            ET=00.00.00 RC=0000
+ 104719 4000  10.47.19 JOB   11 STEP: STAG5    GILT              ET=00.00.00 RC=0000
+ 104720 4000  10.47.20 JOB   11 STEP: STAG5    SUMMEN            ET=00.00.00 RC=0000
+ 104720 C000 $10.47.20 JOB   12 -- STAG6    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104720 C000 $10.47.20 JOB   11 END EXECUTION.
+ 104720 0200 $10.47.20 JOB   11 PRINTING ON PRINTER1
+ 104720 0200 $10.47.20 PRINTER1 IDLE - CLASS=AJ
+ 104720 0200 $10.47.20 JOB   11 IS PURGED
+ 104720 4000  10.47.20 JOB   12 STEP: STAG6    WEG               ET=00.00.00 RC=0000
+ 104720 4000  10.47.20 JOB   12 STEP: STAG6    PRUEFEN           ET=00.00.00 RC=0000
+ 104720 4000  10.47.20 JOB   12 STEP: STAG6    SORT1             ET=00.00.00 RC=0000
+ 104721 4000  10.47.21 JOB   12 STEP: STAG6    BUCHEN            ET=00.00.00 RC=0000
+ 104721 4000  10.47.21 JOB   12 STEP: STAG6    GILT              ET=00.00.00 RC=0000
+ 104721 4000  10.47.21 JOB   12 STEP: STAG6    SUMMEN            ET=00.00.00 RC=0000
+ 104721 C000 $10.47.21 JOB   13 -- STAG7    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104721 C000 $10.47.21 JOB   12 END EXECUTION.
+ 104721 0200 $10.47.21 JOB   12 PRINTING ON PRINTER1
+ 104721 0200 $10.47.21 PRINTER1 IDLE - CLASS=AJ
+ 104721 0200 $10.47.21 JOB   12 IS PURGED
+ 104722 4000  10.47.22 JOB   13 STEP: STAG7    WEG               ET=00.00.00 RC=0000
+ 104722 4000  10.47.22 JOB   13 STEP: STAG7    PRUEFEN           ET=00.00.00 RC=0000
+ 104722 4000  10.47.22 JOB   13 STEP: STAG7    SORT1             ET=00.00.00 RC=0000
+ 104723 4000  10.47.23 JOB   13 STEP: STAG7    BUCHEN            ET=00.00.00 RC=0000
+ 104723 4000  10.47.23 JOB   13 STEP: STAG7    GILT              ET=00.00.00 RC=0000
+ 104723 4000  10.47.23 JOB   13 STEP: STAG7    SUMMEN            ET=00.00.00 RC=0000
+ 104723 C000 $10.47.23 JOB   14 -- STAG8    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104723 C000 $10.47.23 JOB   13 END EXECUTION.
+ 104723 0200 $10.47.23 JOB   13 PRINTING ON PRINTER1
+ 104723 0200 $10.47.23 PRINTER1 IDLE - CLASS=AJ
+ 104723 0200 $10.47.23 JOB   13 IS PURGED
+ 104723 4000  10.47.23 JOB   14 STEP: STAG8    WEG               ET=00.00.00 RC=0000
+ 104724 4000  10.47.24 JOB   14 STEP: STAG8    PRUEFEN           ET=00.00.00 RC=0000
+ 104724 4000  10.47.24 JOB   14 STEP: STAG8    SORT1             ET=00.00.00 RC=0000
+ 104725 4000  10.47.25 JOB   14 STEP: STAG8    BUCHEN            ET=00.00.00 RC=0000
+ 104725 4000  10.47.25 JOB   14 STEP: STAG8    GILT              ET=00.00.00 RC=0000
+ 104725 4000  10.47.25 JOB   14 STEP: STAG8    SUMMEN            ET=00.00.00 RC=0000
+ 104725 C000 $10.47.25 JOB   15 -- STAG9    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104725 C000 $10.47.25 JOB   14 END EXECUTION.
+ 104725 0200 $10.47.25 JOB   14 PRINTING ON PRINTER1
+ 104725 0200 $10.47.25 PRINTER1 IDLE - CLASS=AJ
+ 104725 0200 $10.47.25 JOB   14 IS PURGED
+ 104725 4000  10.47.25 JOB   15 STEP: STAG9    WEG               ET=00.00.00 RC=0000
+ 104725 4000  10.47.25 JOB   15 STEP: STAG9    PRUEFEN           ET=00.00.00 RC=0000
+ 104725 4000  10.47.25 JOB   15 STEP: STAG9    SORT1             ET=00.00.00 RC=0000
+ 104726 4000  10.47.26 JOB   15 STEP: STAG9    BUCHEN            ET=00.00.00 RC=0000
+ 104726 4000  10.47.26 JOB   15 STEP: STAG9    GILT              ET=00.00.00 RC=0000
+ 104727 4000  10.47.27 JOB   15 STEP: STAG9    SUMMEN            ET=00.00.00 RC=0000
+ 104727 C000 $10.47.27 JOB   16 -- STAG10   -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104727 C000 $10.47.27 JOB   15 END EXECUTION.
+ 104727 0200 $10.47.27 JOB   15 PRINTING ON PRINTER1
+ 104727 0200 $10.47.27 PRINTER1 IDLE - CLASS=AJ
+ 104727 0200 $10.47.27 JOB   15 IS PURGED
+ 104727 4000  10.47.27 JOB   16 STEP: STAG10   WEG               ET=00.00.00 RC=0000
+ 104727 4000  10.47.27 JOB   16 STEP: STAG10   PRUEFEN           ET=00.00.00 RC=0000
+ 104727 4000  10.47.27 JOB   16 STEP: STAG10   SORT1             ET=00.00.00 RC=0000
+ 104728 4000  10.47.28 JOB   16 STEP: STAG10   BUCHEN            ET=00.00.00 RC=0000
+ 104728 4000  10.47.28 JOB   16 STEP: STAG10   GILT              ET=00.00.00 RC=0000
+ 104728 4000  10.47.28 JOB   16 STEP: STAG10   SUMMEN            ET=00.00.00 RC=0000
+ 104728 C000 $10.47.28 INIT 1  IDLE-CLASS=RA9
+ 104728 C000 $10.47.28 JOB   16 END EXECUTION.
+ 104728 0200 $10.47.28 JOB   16 PRINTING ON PRINTER1
+ 104728 0200 $10.47.28 PRINTER1 IDLE - CLASS=AJ
+ 104728 0200 $10.47.28 JOB   16 IS PURGED
+ 104728 FF4C $10.47.28 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104846 0200 $10.48.46 JOB   17 ON READER1  -- SUEB      EBERSBR. BANK
+ 104846 C000 $10.48.46 JOB   17 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104846 4000  10.48.46 JOB   17 STEP: SUEB     WEG               ET=00.00.00 RC=0000
+ 104846 4000  10.48.46 JOB   17 STEP: SUEB     LIB               ET=00.00.00 RC=0000
+ 104846 0020  10.48.46 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104847 4000  10.48.47 JOB   17 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 104847 4000  10.48.47 JOB   17 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 104847 0020  10.48.47 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104847 4000  10.48.47 JOB   17 STEP: SUEB     COB1              ET=00.00.00 RC=0004
+ 104847 4000  10.48.47 JOB   17 STEP: SUEB     LKED1             ET=00.00.00 RC=0000
+ 104847 0020  10.48.47 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104847 4000  10.48.47 JOB   17 STEP: SUEB     COB2              ET=00.00.00 RC=0004
+ 104847 4000  10.48.47 JOB   17 STEP: SUEB     LKED2             ET=00.00.00 RC=0000
+ 104848 0020  10.48.48 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104848 4000  10.48.48 JOB   17 STEP: SUEB     COB3              ET=00.00.00 RC=0004
+ 104848 4000  10.48.48 JOB   17 STEP: SUEB     LKED3             ET=00.00.00 RC=0000
+ 104848 0020  10.48.48 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104848 4000  10.48.48 JOB   17 STEP: SUEB     COB4              ET=00.00.00 RC=0004
+ 104848 4000  10.48.48 JOB   17 STEP: SUEB     LKED4             ET=00.00.00 RC=0000
+ 104848 0020  10.48.48 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104848 C000 $10.48.48 JOB   17 ESTIMATED LINES EXCEEDED
+ 104849 4000  10.48.49 JOB   17 STEP: SUEB     COB5              ET=00.00.00 RC=0004
+ 104849 4000  10.48.49 JOB   17 STEP: SUEB     LKED5             ET=00.00.00 RC=0000
+ 104849 0020  10.48.49 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104849 4000  10.48.49 JOB   17 STEP: SUEB     COB6              ET=00.00.00 RC=0004
+ 104849 4000  10.48.49 JOB   17 STEP: SUEB     LKED6             ET=00.00.00 RC=0000
+ 104849 0020  10.48.49 JOB   17 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104849 4000  10.48.49 JOB   17 STEP: SUEB     COB7              ET=00.00.00 RC=0004
+ 104849 4000  10.48.49 JOB   17 STEP: SUEB     LKED7             ET=00.00.00 RC=0000
+ 104849 C000 $10.48.49 INIT 1  IDLE-CLASS=RA9
+ 104850 C000 $10.48.49 JOB   17 END EXECUTION.
+ 104850 0200 $10.48.49 JOB   17 PRINTING ON PRINTER1
+ 104850 0200 $10.48.50 PRINTER1 IDLE - CLASS=AJ
+ 104850 0200 $10.48.50 JOB   17 IS PURGED
+ 104850 FF4C $10.48.50 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104857 0200 $10.48.57 JOB   18 ON READER1  -- SUEB      EBERSBR. BANK
+ 104857 C000 $10.48.57 JOB   18 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104857 0020  10.48.57 JOB   18 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104857 4000  10.48.57 JOB   18 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 104858 4000  10.48.58 JOB   18 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 104858 C000 $10.48.58 INIT 1  IDLE-CLASS=RA9
+ 104858 C000 $10.48.58 JOB   18 END EXECUTION.
+ 104858 0200 $10.48.58 JOB   18 PRINTING ON PRINTER1
+ 104858 0200 $10.48.58 PRINTER1 IDLE - CLASS=AJ
+ 104858 0200 $10.48.58 JOB   18 IS PURGED
+ 104858 FF4C $10.48.58 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104907 0200 $10.49.07 JOB   19 ON READER1  -- STAG1     EBERSBR. BANK
+ 104907 C000 $10.49.07 JOB   19 -- STAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104907 4000  10.49.07 JOB   19 STEP: STAG1    WEG               ET=00.00.00 RC=0000
+ 104908 4000  10.49.08 JOB   19 STEP: STAG1    PRUEFEN           ET=00.00.00 RC=0000
+ 104908 4000  10.49.08 JOB   19 STEP: STAG1    SORT1             ET=00.00.00 RC=0000
+ 104909 4000  10.49.09 JOB   19 STEP: STAG1    BUCHEN            ET=00.00.00 RC=0016
+ 104909 4000  10.49.09 JOB   19 STEP: STAG1    GILT              *********** FLUSHED
+ 104909 4000  10.49.09 JOB   19 STEP: STAG1    SUMMEN            *********** FLUSHED
+ 104909 C000 $10.49.09 INIT 1  IDLE-CLASS=RA9
+ 104909 C000 $10.49.09 JOB   19 END EXECUTION.
+ 104909 0200 $10.49.09 JOB   19 PRINTING ON PRINTER1
+ 104909 0200 $10.49.09 PRINTER1 IDLE - CLASS=AJ
+ 104909 0200 $10.49.09 JOB   19 IS PURGED
+ 104909 FF4C $10.49.09 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104933 0200 $10.49.33 JOB   20 ON READER1  -- SUEB      EBERSBR. BANK
+ 104933 C000 $10.49.33 JOB   20 -- SUEB     -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104933 4000  10.49.33 JOB   20 STEP: SUEB     WEG               ET=00.00.00 RC=0000
+ 104933 4000  10.49.33 JOB   20 STEP: SUEB     LIB               ET=00.00.00 RC=0000
+ 104933 0020  10.49.33 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104934 4000  10.49.34 JOB   20 STEP: SUEB     COB0              ET=00.00.00 RC=0004
+ 104934 4000  10.49.34 JOB   20 STEP: SUEB     LKED0             ET=00.00.00 RC=0000
+ 104934 0020  10.49.34 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104934 4000  10.49.34 JOB   20 STEP: SUEB     COB1              ET=00.00.00 RC=0004
+ 104934 4000  10.49.34 JOB   20 STEP: SUEB     LKED1             ET=00.00.00 RC=0000
+ 104934 0020  10.49.34 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104934 4000  10.49.34 JOB   20 STEP: SUEB     COB2              ET=00.00.00 RC=0004
+ 104935 4000  10.49.35 JOB   20 STEP: SUEB     LKED2             ET=00.00.00 RC=0000
+ 104935 0020  10.49.35 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104935 4000  10.49.35 JOB   20 STEP: SUEB     COB3              ET=00.00.00 RC=0004
+ 104935 4000  10.49.35 JOB   20 STEP: SUEB     LKED3             ET=00.00.00 RC=0000
+ 104935 0020  10.49.35 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104935 4000  10.49.35 JOB   20 STEP: SUEB     COB4              ET=00.00.00 RC=0004
+ 104935 4000  10.49.35 JOB   20 STEP: SUEB     LKED4             ET=00.00.00 RC=0000
+ 104935 0020  10.49.35 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104935 C000 $10.49.35 JOB   20 ESTIMATED LINES EXCEEDED
+ 104936 4000  10.49.36 JOB   20 STEP: SUEB     COB5              ET=00.00.00 RC=0004
+ 104936 4000  10.49.36 JOB   20 STEP: SUEB     LKED5             ET=00.00.00 RC=0000
+ 104936 0020  10.49.36 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104936 4000  10.49.36 JOB   20 STEP: SUEB     COB6              ET=00.00.00 RC=0004
+ 104936 4000  10.49.36 JOB   20 STEP: SUEB     LKED6             ET=00.00.00 RC=0000
+ 104936 0020  10.49.36 JOB   20 IEC130I SYSLIB   DD STATEMENT MISSING
+ 104936 4000  10.49.36 JOB   20 STEP: SUEB     COB7              ET=00.00.00 RC=0004
+ 104936 4000  10.49.36 JOB   20 STEP: SUEB     LKED7             ET=00.00.00 RC=0000
+ 104937 C000 $10.49.36 INIT 1  IDLE-CLASS=RA9
+ 104937 C000 $10.49.37 JOB   20 END EXECUTION.
+ 104937 0200 $10.49.37 JOB   20 PRINTING ON PRINTER1
+ 104937 0200 $10.49.37 PRINTER1 IDLE - CLASS=AJ
+ 104937 0200 $10.49.37 JOB   20 IS PURGED
+ 104937 FF4C $10.49.37 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104944 0000  10.49.44 $PI1
+ 104944 0000 $10.49.44 OK
+ 104945 0200 $10.49.45 JOB   21 ON READER1  -- STAG1     EBERSBR. BANK
+ 104946 0200 $10.49.45 JOB   22 ON READER1  -- STAG2     EBERSBR. BANK
+ 104946 0200 $10.49.45 JOB   23 ON READER1  -- STAG3     EBERSBR. BANK
+ 104946 0200 $10.49.45 JOB   24 ON READER1  -- STAG4     EBERSBR. BANK
+ 104946 0200 $10.49.45 JOB   25 ON READER1  -- STAG5     EBERSBR. BANK
+ 104946 0200 $10.49.45 JOB   26 ON READER1  -- STAG6     EBERSBR. BANK
+ 104946 0200 $10.49.46 JOB   27 ON READER1  -- STAG7     EBERSBR. BANK
+ 104946 0200 $10.49.46 JOB   28 ON READER1  -- STAG8     EBERSBR. BANK
+ 104946 0200 $10.49.46 JOB   29 ON READER1  -- STAG9     EBERSBR. BANK
+ 104946 0200 $10.49.46 JOB   30 ON READER1  -- STAG10    EBERSBR. BANK
+ 104946 FF4C $10.49.46 ALL AVAILABLE FUNCTIONS COMPLETE
+ 104949 0000  10.49.49 $SI1
+ 104949 0000 $10.49.49 OK
+ 104949 C000 $10.49.49 JOB   21 -- STAG1    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104949 4000  10.49.49 JOB   21 STEP: STAG1    WEG               ET=00.00.00 RC=0000
+ 104949 4000  10.49.49 JOB   21 STEP: STAG1    PRUEFEN           ET=00.00.00 RC=0000
+ 104950 4000  10.49.50 JOB   21 STEP: STAG1    SORT1             ET=00.00.00 RC=0000
+ 104950 4000  10.49.50 JOB   21 STEP: STAG1    BUCHEN            ET=00.00.00 RC=0000
+ 104951 4000  10.49.51 JOB   21 STEP: STAG1    GILT              ET=00.00.00 RC=0000
+ 104951 4000  10.49.51 JOB   21 STEP: STAG1    SUMMEN            ET=00.00.00 RC=0000
+ 104951 C000 $10.49.51 JOB   22 -- STAG2    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104951 C000 $10.49.51 JOB   21 END EXECUTION.
+ 104951 0200 $10.49.51 JOB   21 PRINTING ON PRINTER1
+ 104951 0200 $10.49.51 PRINTER1 IDLE - CLASS=AJ
+ 104951 0200 $10.49.51 JOB   21 IS PURGED
+ 104952 4000  10.49.52 JOB   22 STEP: STAG2    WEG               ET=00.00.00 RC=0000
+ 104952 4000  10.49.52 JOB   22 STEP: STAG2    PRUEFEN           ET=00.00.00 RC=0000
+ 104952 4000  10.49.52 JOB   22 STEP: STAG2    SORT1             ET=00.00.00 RC=0000
+ 104953 4000  10.49.53 JOB   22 STEP: STAG2    BUCHEN            ET=00.00.00 RC=0000
+ 104953 4000  10.49.53 JOB   22 STEP: STAG2    GILT              ET=00.00.00 RC=0000
+ 104954 4000  10.49.54 JOB   22 STEP: STAG2    SUMMEN            ET=00.00.00 RC=0000
+ 104954 C000 $10.49.54 JOB   23 -- STAG3    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104954 C000 $10.49.54 JOB   22 END EXECUTION.
+ 104954 0200 $10.49.54 JOB   22 PRINTING ON PRINTER1
+ 104954 0200 $10.49.54 PRINTER1 IDLE - CLASS=AJ
+ 104954 0200 $10.49.54 JOB   22 IS PURGED
+ 104954 4000  10.49.54 JOB   23 STEP: STAG3    WEG               ET=00.00.00 RC=0000
+ 104954 4000  10.49.54 JOB   23 STEP: STAG3    PRUEFEN           ET=00.00.00 RC=0000
+ 104954 4000  10.49.54 JOB   23 STEP: STAG3    SORT1             ET=00.00.00 RC=0000
+ 104955 4000  10.49.55 JOB   23 STEP: STAG3    BUCHEN            ET=00.00.00 RC=0000
+ 104956 4000  10.49.56 JOB   23 STEP: STAG3    GILT              ET=00.00.00 RC=0000
+ 104956 4000  10.49.56 JOB   23 STEP: STAG3    SUMMEN            ET=00.00.00 RC=0000
+ 104956 C000 $10.49.56 JOB   24 -- STAG4    -- BEGINNING EXEC - INIT 1 - CLASS A
+ 104956 C000 $10.49.56 JOB   23 END EXECUTION.
+ 104956 0200 $10.49.56 JOB   23 PRINTING ON PRINTER1
+ 104956 0200 $10.49.56 PRINTER1 IDLE - CLASS=AJ
+ 104956 0200 $10.49.56 JOB   23 IS PURGED
+ 104956 4000  10.49.56 JOB   24 STEP: STAG4    WEG               ET=00.00.00 RC=0000
+ 104957 4000  10.49.57 JOB   24 STEP: STAG4    PRUEFEN           ET=00.00.00 RC=0000
+ 104957 4000  10.49.57 JOB   24 STEP: STAG4    SORT1             ET=00.00.00 RC=0000

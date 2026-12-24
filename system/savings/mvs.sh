@@ -20,7 +20,7 @@ week) P=$2; shift 2; J=(); i=0; for d in "$@"; do i=$((i + 1)); python3 system/s
   NOLIST=1 KEEP=1 MAX=${MAX:-600} bash $G/sub.sh "${J[@]}" > $S/stag1.out; listing stag1
   python3 - $S/stag1.txt $P/plan.csv "$@" <<'PY';;
 import csv, re, sys
-got = [int(re.sub(r'\D', '', m)) for m in re.findall(r'NEUER BESTAND .* ([\d.]+,\d\d)', open(sys.argv[1], encoding='latin-1').read())]; want = {r['date']: int(r['machine_pf']) for r in csv.DictReader(open(sys.argv[2]))}; days = sys.argv[3:]
-bad = [d for i, d in enumerate(days) if i >= len(got) or got[i] != want[d]]; print(len(days), 'evenings under OS/360,', len(bad), 'different', *bad); sys.exit(bool(bad) or len(got) != len(days))
+text = open(sys.argv[1], encoding='latin-1').read(); got = [int(re.sub(r'\D', '', m)) for m in re.findall(r'NEUER BESTAND .* ([\d.]+,\d\d)', text)]; valid = len(re.findall(r'^.?NEUE GENERATION, KONTEN', text, re.M)); want = {r['date']: int(r['machine_pf']) for r in csv.DictReader(open(sys.argv[2]))}; days = sys.argv[3:]
+bad = [d for i, d in enumerate(days) if i >= len(got) or got[i] != want[d]]; print(len(days), 'evenings under OS/360,', len(bad), 'different', *bad); valid == len(days) or print('ONLY', valid, 'BECAME VALID'); sys.exit(bool(bad) or not len(got) == valid == len(days))
 PY
 esac

@@ -15,7 +15,7 @@ cms(){ for c in "$@"; do [ "$c" = BAND ] && { $B console '/attach 481 to schalte
     tmux capture-pane -p -t $T | grep -v '^ *$' | tail -4 | grep -q '^ *Ready' && break; done
   tmux capture-pane -p -t $T | grep -E '^ *Ready\(|DMS[A-Z]+[0-9]+[EST]' && { echo "Failed: ${c%% *}"; exit 1; }; done; true; }
 off(){ key C-c; sleep .3; key 'cp logoff' Enter; sleep 2; }
-python3 tools/check.py | tail -1
+$B staff home; python3 tools/check.py | tail -1
 python3 system/counter-screen/deck.py data > "$D/counter" && python3 system/counter-screen/deck.py admin data > "$D/admin" && python3 system/demo/deck.py > "$D/demo" || exit 1
 free; $B advance || exit 1
 $B console '/purge maint rdr class m' > /dev/null      # one measurement file a day; they once filled the spool space

@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent.parent / 'tools'), str(HERE.parent / 'demo')]
 from books import *
 from deck_text import text, punch, KIND
+from staff import roster
 acc, cust, gone = accounts(), customers(), closed()
 last = months()[-1]; bal = {x['account']: int(x['closing_pf']) for x in read(last)}
 off = {o['office']: o['name'] for o in read(BANK / 'offices.csv')}
@@ -71,7 +72,7 @@ half = len(rows) // 2; y, m = map(int, last.stem.split('-'))
 end = (dt.date(y + m // 12, m % 12 + 1, 1) - dt.timedelta(1)).strftime('%d.%m.%Y')
 head = f"{'0' * 8}{end}{half + 1:06d}{len(rows) - half:06d}{rows[half - 1][:8]}AUSWAHL".ljust(80)
 if not ONLY: programs('bild.assemble', 'schalter.cobol', 'profile.exec', 'bericht.cobol', 'bericht.exec')
-print(':READ PERSONAL DATEN A1'); g = today_groups(); print('\n'.join([l[:10] + g[int(l[:4])] for l in codes() if int(l[:4]) in g] + [VISITOR]))
+print(':READ PERSONAL DATEN A1'); g = today_groups(); print('\n'.join([l[:10] + g[int(l[:4])] for l in codes() if int(l[:4]) in g] + [no + code + group for no, group, code in roster().values()] + [VISITOR]))     # 8001 and up: imitated staff (staff.py)
 cards('RECHTE', functions(RIGHTS)); cards('ZWEIGE', [CODE[t] + text(t, 14) + text(g, 15) for g, t in TRADES])
 print(':READ KONTEN1 DATEN A1'); print(head); print('\n'.join(rows[:half]))
 print(':READ KONTEN2 DATEN A1'); print('\n'.join(rows[half:]))
